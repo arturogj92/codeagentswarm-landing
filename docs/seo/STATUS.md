@@ -1,8 +1,26 @@
 # SEO status
 
-Last updated: 2026-11-23
+Last updated: 2026-12-09
 
 Release state: the August 31 conversion, comparison and media changes passed production validation. Start post-release measurement only after the master deployment reports success.
+
+## December 9 review, macOS install guides and pricing date
+
+Evidence: the December 9 Search Console export (91 days to December 7), Umami through December 8 and Supabase. Clicks were flat across matched 28-day windows (16,988 against 17,023) while impressions rose 6.7% and CTR fell from 0.66% to 0.62%. The pricing cluster now brings 6,104 of the 14,735 clicks in the top 1,000 queries, up from 1,197 the quarter before (`claude code pricing` moved from position 6.2 to 3.7), and it is the least valuable traffic: `claude-code-plans-and-pricing` recorded 45 direct download clicks from 4,789 pageviews in 28 days. Brand clicks did not grow (1,271 against 1,331). No query in the top 1,000 contains "mac", and macOS has no install guide, while macOS is 21% of installer requests; the Linux install guides published September 29 went from nothing to 602 query clicks in the quarter.
+
+`claude-code-gui`, `codex-cli-on-windows` and `codex-cli-on-linux` lost visits in every search engine together (Codex on Windows, 28 days: Google 295 to 169, Bing 85 to 23, DuckDuckGo 34 to 11, Brave 25 to 6). That pattern points to lower demand, not a Google ranking loss, and their quarter positions are unchanged, so they were not rewritten. Codex YOLO queries improved position and lost clicks (`codex yolo` 3.1 to 1.9, 109 to 41 clicks): not pursued.
+
+Changed:
+
+- New guides, English and Spanish: `claude-code-on-mac` / `claude-code-en-mac` and `codex-cli-on-mac` / `codex-cli-en-mac`, registered in the guide index, the Codex family map and `llms.txt`, with reciprocal links from the Windows and Linux install guides of both agents. Facts come from code.claude.com (setup, troubleshoot-install, authentication), the openai/codex README and learn.chatgpt.com (CLI, auth, config, sandboxing, app), read December 9. Keyword evidence: `install claude code mac` difficulty 2 with a weak results page (a gist, a personal blog, a newsletter); SEO MCP failed for the Codex seeds, so that pair rests on first-party demand only. A separate writing review ran on the four files.
+- `claude-code-plans-and-pricing` and `planes-y-precios-de-claude-code`: the plan lineup was checked against claude.com/pricing on December 9 and matches the published table, so only the four visible dates moved from October 31 to December 9, plus `updatedAt`. The page showed an October date while competing results show December in their titles.
+- The weekly data session now also refreshes a visible verification date when it re-verifies a fact that did not change. Before, an unchanged price kept its old date indefinitely.
+
+Not stated on purpose: the Codex install script's target folder and a minimum macOS version for Codex, which the first-party pages do not give.
+
+Access: Search Console can now be read without a manual export through `seo-stats/gsc-pull.py` (local, untracked) once the read-only service account is accepted as a property user. Google currently rejects new service accounts in Search Console with "email not found", a known issue since April 2026; retry, or switch to owner OAuth.
+
+Measure from December 23: clicks, impressions and position of the four macOS URLs, and CTR and position of the Claude pricing pair against the 28 days to December 7 (English page: 0.28% CTR, position 6.1 over the quarter).
 
 ## November 23 weekly data refresh
 

@@ -138,7 +138,7 @@ codex`,
         },
         {
           type: 'paragraph',
-          text: 'Siguientes pasos: <a href="/es/guias/enjambre-de-agentes-codex" class="' + link + '">montar un enjambre de agentes Codex</a> y <a href="/es/guias/ejecutar-multiples-sesiones-codex" class="' + link + '">ejecutar múltiples sesiones de Codex</a>. ¿Quieres Claude Code en la misma máquina? Mira <a href="/es/guias/claude-code-en-linux" class="' + link + '">Claude Code en Linux</a>.',
+          text: 'Siguientes pasos: <a href="/es/guias/enjambre-de-agentes-codex" class="' + link + '">montar un enjambre de agentes Codex</a> y <a href="/es/guias/ejecutar-multiples-sesiones-codex" class="' + link + '">ejecutar múltiples sesiones de Codex</a>. ¿Quieres Claude Code en la misma máquina? Mira <a href="/es/guias/claude-code-en-linux" class="' + link + '">Claude Code en Linux</a>. ¿Usas un Mac? Mira <a href="/es/guias/codex-cli-en-mac" class="' + link + '">Codex CLI en Mac</a>.',
         },
       ],
     },

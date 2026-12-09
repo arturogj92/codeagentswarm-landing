@@ -138,7 +138,7 @@ codex`,
         },
         {
           type: 'paragraph',
-          text: 'Next steps: <a href="/en/guides/codex-agent-swarm" class="' + link + '">running a Codex agent swarm</a> and <a href="/en/guides/run-multiple-codex-sessions" class="' + link + '">running multiple Codex sessions</a>. Want Claude Code on the same machine? See <a href="/en/guides/claude-code-on-linux" class="' + link + '">Claude Code on Linux</a>.',
+          text: 'Next steps: <a href="/en/guides/codex-agent-swarm" class="' + link + '">running a Codex agent swarm</a> and <a href="/en/guides/run-multiple-codex-sessions" class="' + link + '">running multiple Codex sessions</a>. Want Claude Code on the same machine? See <a href="/en/guides/claude-code-on-linux" class="' + link + '">Claude Code on Linux</a>. On a Mac? See <a href="/en/guides/codex-cli-on-mac" class="' + link + '">Codex CLI on Mac</a>.',
         },
       ],
     },

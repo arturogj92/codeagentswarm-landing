@@ -87,6 +87,10 @@ import enClaudeCodeLinux from './en/claude-code-on-linux'
 import enCodexLinux from './en/codex-cli-on-linux'
 import esClaudeCodeLinux from './es/claude-code-en-linux'
 import esCodexLinux from './es/codex-cli-en-linux'
+import enClaudeCodeMac from './en/claude-code-on-mac'
+import enCodexMac from './en/codex-cli-on-mac'
+import esClaudeCodeMac from './es/claude-code-en-mac'
+import esCodexMac from './es/codex-cli-en-mac'
 import enOpencodeOnLinux from './en/opencode-on-linux'
 import esOpencodeEnLinux from './es/opencode-en-linux'
 import enKimiCodeOnLinux from './en/kimi-code-on-linux'
@@ -359,6 +363,8 @@ export const guides: Record<string, Record<string, Guide>> = {
     'codex-cli-on-windows': enCodexWindows,
     'claude-code-on-linux': enClaudeCodeLinux,
     'codex-cli-on-linux': enCodexLinux,
+    'claude-code-on-mac': enClaudeCodeMac,
+    'codex-cli-on-mac': enCodexMac,
     'opencode-on-linux': enOpencodeOnLinux,
     'kimi-code-on-linux': enKimiCodeOnLinux,
     'antigravity-cli-on-linux': enAntigravityCliOnLinux,
@@ -507,6 +513,8 @@ export const guides: Record<string, Record<string, Guide>> = {
     'codex-cli-en-windows': esCodexWindows,
     'claude-code-en-linux': esClaudeCodeLinux,
     'codex-cli-en-linux': esCodexLinux,
+    'claude-code-en-mac': esClaudeCodeMac,
+    'codex-cli-en-mac': esCodexMac,
     'opencode-en-linux': esOpencodeEnLinux,
     'kimi-code-en-linux': esKimiCodeEnLinux,
     'antigravity-cli-en-linux': esAntigravityCliEnLinux,

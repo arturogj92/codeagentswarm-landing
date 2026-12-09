@@ -89,6 +89,7 @@ const FAMILY_BY_EN_SLUG: Record<string, Family> = {
   'codex-cli-conversation-history': 'codex',
   'codex-cli-on-windows': 'codex',
   'codex-cli-on-linux': 'codex',
+  'codex-cli-on-mac': 'codex',
   'codex-mobile-app': 'codex',
   'how-to-use-antigravity-cli': 'antigravity',
   'run-multiple-antigravity-cli-sessions': 'antigravity',

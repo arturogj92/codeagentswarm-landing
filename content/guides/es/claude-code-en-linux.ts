@@ -198,7 +198,7 @@ sudo dnf install claude-code
         },
         {
           type: 'paragraph',
-          text: 'Siguientes pasos: <a href="/es/guias/como-usar-varios-terminales-claude-code" class="' + link + '">cómo usar varios terminales de Claude Code</a> y <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="' + link + '">ejecutar múltiples sesiones de Claude Code</a>. ¿Vas a instalar Codex en la misma máquina? Mira <a href="/es/guias/codex-cli-en-linux" class="' + link + '">Codex CLI en Linux</a>. Para seguirlas todas desde una pantalla, mira la <a href="/es/guias/panel-de-control-claude-code" class="' + link + '">guía del panel de control de Claude Code</a>.',
+          text: 'Siguientes pasos: <a href="/es/guias/como-usar-varios-terminales-claude-code" class="' + link + '">cómo usar varios terminales de Claude Code</a> y <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="' + link + '">ejecutar múltiples sesiones de Claude Code</a>. ¿Vas a instalar Codex en la misma máquina? Mira <a href="/es/guias/codex-cli-en-linux" class="' + link + '">Codex CLI en Linux</a>. ¿Usas un Mac? Mira <a href="/es/guias/claude-code-en-mac" class="' + link + '">Claude Code en Mac</a>. Para seguirlas todas desde una pantalla, mira la <a href="/es/guias/panel-de-control-claude-code" class="' + link + '">guía del panel de control de Claude Code</a>.',
         },
       ],
     },

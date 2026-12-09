@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Precios de Claude Code: cada plan y cuál necesitas para agentes en paralelo',
     metaTitle: 'Precios de Claude Code 2026: planes, límites y coste real',
     metaDescription: 'Pro 20 $, Max 100 $, Ultra 200 $, asientos Team y pago por token. Y lo que la web oficial no cuenta: qué plan aguanta 3 o 4 agentes a la vez.',
-    intro: `Claude Code viene con una suscripción de Claude. A 31 de octubre de 2026, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">la página de precios de Anthropic</a> lista: Free (sin Claude Code), Pro por 20 $/mes, Max por 100 $/mes, Ultra por 200 $/mes, Team desde 20 $/asiento y Enterprise. También existe la vía de pago por token a través de la API de Anthropic si prefieres no suscribirte.
+    intro: `Claude Code viene con una suscripción de Claude. A 9 de diciembre de 2026, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">la página de precios de Anthropic</a> lista: Free (sin Claude Code), Pro por 20 $/mes, Max por 100 $/mes, Ultra por 200 $/mes, Team desde 20 $/asiento y Enterprise. También existe la vía de pago por token a través de la API de Anthropic si prefieres no suscribirte.
 
 Esa es la respuesta de un párrafo, y ya incluye el cambio que la mayoría de comparativas se salta: <strong>Max 5x y Max 20x ya no aparecen en la página</strong>. Max es ahora un único nivel de 100 $ con 5x el uso de Pro, y el nivel de 200 $ se llama Ultra: da 10x el uso semanal de Pro y no tiene límite de 5 horas en las cuentas verificadas.
 
@@ -18,7 +18,7 @@ Esta guía deja claro lo que se sabe, fecha cada número y señala qué partes c
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Planes', 'precios'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-09',
     alternateSlug: 'claude-code-plans-and-pricing',
   },
   sections: [
@@ -28,7 +28,7 @@ Esta guía deja claro lo que se sabe, fecha cada número y señala qué partes c
       content: [
         {
           type: 'paragraph',
-          text: 'A 31 de octubre de 2026, esta es la oferta en la propia página de precios de Anthropic. Dos columnas importan más: Claude Code no está en el nivel gratuito, ni siquiera de forma limitada, y solo Ultra elimina el límite de 5 horas.',
+          text: 'A 9 de diciembre de 2026, esta es la oferta en la propia página de precios de Anthropic. Dos columnas importan más: Claude Code no está en el nivel gratuito, ni siquiera de forma limitada, y solo Ultra elimina el límite de 5 horas.',
         },
         {
           type: 'table',
@@ -42,7 +42,7 @@ Esta guía deja claro lo que se sabe, fecha cada número y señala qué partes c
             ['Team asiento premium', '100 $/asiento anual, 125 $/asiento mensual', 'Sí', '5x un asiento estándar'],
             ['Enterprise', '20 $/asiento anual (mínimo 20 asientos) más consumo a precio de API', 'Sí', 'Escala con el modelo y la tarea'],
           ],
-          caption: 'Planes de Anthropic según claude.com/pricing, verificados el 31 de octubre de 2026.',
+          caption: 'Planes de Anthropic según claude.com/pricing, verificados el 9 de diciembre de 2026.',
         },
         {
           type: 'paragraph',
@@ -225,7 +225,7 @@ Esta guía deja claro lo que se sabe, fecha cada número y señala qué partes c
     },
     {
       question: '¿Cuánto cuesta Claude Code al mes?',
-      answer: 'A 31 de octubre de 2026: Pro 20 $ (o 17 $ facturado anualmente), Max 100 $, Ultra 200 $ y Team desde 20 $ por asiento facturado anualmente. Todos incluyen Claude Code y todos comparten un único bote de uso con las apps de chat de Claude.',
+      answer: 'A 9 de diciembre de 2026: Pro 20 $ (o 17 $ facturado anualmente), Max 100 $, Ultra 200 $ y Team desde 20 $ por asiento facturado anualmente. Todos incluyen Claude Code y todos comparten un único bote de uso con las apps de chat de Claude.',
     },
     {
       question: '¿Cuál es la diferencia entre Max 5x y Max 20x?',
