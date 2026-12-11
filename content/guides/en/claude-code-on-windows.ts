@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'claude-code-on-windows',
     locale: 'en',
     title: 'How to Run Claude Code on Windows: Native Install or WSL',
-    metaTitle: 'How to Install & Run Claude Code on Windows (Native or WSL) - 2026 Guide',
-    metaDescription: 'Claude Code runs natively on Windows, no WSL required. One-line PowerShell install, requirements, WSL 2 setup, troubleshooting and the best way to run multiple sessions on Windows.',
+    metaTitle: 'Install Claude Code on Windows & WSL (2026 Setup Guide)',
+    metaDescription: 'Install Claude Code on Windows natively in PowerShell or inside WSL 2. Commands, requirements, common fixes, and running parallel sessions on Windows.',
     intro: `Yes, Claude Code runs natively on Windows. You do not need WSL anymore: open PowerShell and run "irm https://claude.ai/install.ps1 | iex", then type "claude" to log in. It works on Windows 10 (1809 or later) and Windows 11, with PowerShell alone or with Git Bash if you have Git for Windows installed.
 
 WSL is still a valid option, and in some cases the better one. In this guide we cover both paths: the native install step by step, the WSL 2 install, when to choose each, and how to fix the most common Windows-specific errors.
@@ -16,7 +16,7 @@ And once you have it running, we will also show you how to go from one Claude Co
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Windows'],
     publishedAt: '2026-06-12',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-11',
     alternateSlug: 'claude-code-en-windows',
   },
   sections: [
@@ -239,8 +239,12 @@ claude --version`,
       answer: 'The native installer auto-updates in the background on startup. If you installed via WinGet, run "winget upgrade Anthropic.ClaudeCode" manually, or set CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE=1 to opt into auto-updates.',
     },
     {
+      question: 'How do I install Claude Code on WSL?',
+      answer: 'Open your WSL 2 Linux terminal (not PowerShell) and run "curl -fsSL https://claude.ai/install.sh | bash". Then open a new WSL terminal, run "claude" inside your project folder, and sign in. If the browser displays a verification code instead of redirecting automatically, paste that code into the WSL terminal.',
+    },
+    {
       question: 'Does CodeAgentSwarm work on Windows?',
-      answer: 'Yes. CodeAgentSwarm is available for Windows (x64 and ARM64) and macOS. It runs on top of your existing Claude Code install and lets you supervise several terminals in parallel.',
+      answer: 'Yes. CodeAgentSwarm is available for Windows (x64 and ARM64), macOS and Linux. It runs on top of your existing Claude Code install and lets you supervise several terminals in parallel.',
     },
     {
       question: 'Can I run OpenAI Codex CLI on Windows too?',

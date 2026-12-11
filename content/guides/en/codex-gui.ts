@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'codex-gui',
     locale: 'en',
     title: 'Codex GUI: A Visual Desktop App for OpenAI Codex CLI',
-    metaTitle: 'Codex GUI: The Desktop App for OpenAI Codex CLI (2026)',
-    metaDescription: 'A Codex GUI is a graphical desktop app on top of OpenAI Codex CLI. CodeAgentSwarm gives Codex a visual workspace, task board, diffs and notifications.',
+    metaTitle: 'Codex GUI: Desktop App for Codex CLI on Mac, Windows & Linux',
+    metaDescription: 'Download a visual Codex GUI for OpenAI Codex CLI on macOS, Windows and Linux. Chat or terminal views, task board, live diffs and searchable history.',
     intro: 'CodeAgentSwarm is an independent app for working with Codex on macOS, Windows and Linux. Open sessions in Chat or terminal views, find saved conversations and review project changes from one window.\n\nUse your own Codex account. Downloading CodeAgentSwarm does not include model access or replace provider billing. This guide explains when a graphical interface helps and how to get started with your project.',
     ctaText: 'Open your project and start a Codex session in CodeAgentSwarm. Review one task and its changes before adding more agents. The app is available for macOS, Windows and Linux.',
     ctaAgent: 'codex',
@@ -15,7 +15,7 @@ export const guide: Guide = {
       'desktop app',
     ],
     publishedAt: '2026-07-13',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-11',
     alternateSlug: 'interfaz-grafica-codex',
   },
   sections: [
@@ -49,6 +49,10 @@ export const guide: Guide = {
             [
               'Get started on Windows',
               '<a href="/en/guides/codex-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Check the Codex Windows setup</a>',
+            ],
+            [
+              'Get started on Linux',
+              '<a href="/en/guides/codex-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Check the Codex Linux setup (.deb and AppImage)</a>',
             ],
           ],
         },

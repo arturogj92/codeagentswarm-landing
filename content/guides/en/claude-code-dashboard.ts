@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'claude-code-dashboard',
     locale: 'en',
     title: 'Claude Code Dashboard: Manage Every Session From One Window',
-    metaTitle: 'Claude Code Dashboard: Manage Every Session in One Place (2026)',
-    metaDescription: 'A Claude Code dashboard lets you monitor and manage every session from one window: per-terminal status, a kanban task board, notifications and history.',
+    metaTitle: 'Claude Code Dashboard: Monitor & Manage All Sessions (2026)',
+    metaDescription: 'Monitor every Claude Code session from one desktop dashboard: live agent status, Auto Kanban board, desktop notifications, diffs and searchable history.',
     intro: `A Claude Code dashboard helps you see which sessions are working, which need an answer and which changes are ready to review. Anthropic provides its own desktop interface with parallel sessions; independent workspaces offer another way to organize the work.
 
 CodeAgentSwarm is an independent desktop app for macOS, Windows and Linux. It combines session status, a task board, notifications, searchable history and file-change review across supported coding agents. It is useful when you want Claude Code and Codex in the same workspace or need to supervise work across several projects.
@@ -16,7 +16,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code Dashboard', 'Every Session'],
     publishedAt: '2026-07-13',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-11',
     alternateSlug: 'panel-de-control-claude-code',
   },
   sections: [
@@ -75,7 +75,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
         },
         {
           type: 'paragraph',
-          text: 'The Agent Task Board is a kanban board with four columns: Pending, In Progress, In Testing, and Completed. You create tasks and assign them to terminals, and the agents themselves move the cards over MCP as they work: they write a plan when they start, drop an implementation summary when they finish, and park the card in In Testing for your review. The board is your project-level view of the swarm, and the <a href="/en/guides/claude-code-task-management" class="text-neon-cyan hover:text-neon-purple transition-colors">task management guide</a> covers it in depth.',
+          text: 'The Agent Task Board is a kanban board with five columns: Pending, Auto, In Progress, In Testing, and Completed. You create tasks and assign them to terminals (or queue them in Auto), and the agents themselves move the cards over MCP as they work: they write a plan when they start, drop an implementation summary when they finish, and park the card in In Testing for your review. The board is your project-level view of the swarm, and the <a href="/en/guides/claude-code-task-management" class="text-neon-cyan hover:text-neon-purple transition-colors">task management guide</a> covers it in depth.',
         },
         {
           type: 'image',

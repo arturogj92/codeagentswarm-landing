@@ -7,8 +7,8 @@ export const guide: Guide = {
     slug: 'codex-cli-on-linux',
     locale: 'en',
     title: 'How to Install and Run Codex CLI on Linux',
-    metaTitle: 'How to Install OpenAI Codex CLI on Linux (Ubuntu, Fedora) - 2026',
-    metaDescription: 'Install OpenAI Codex CLI on Linux with the official script or npm, sign in over SSH with device auth, fix the usual PATH and npm errors, and run several Codex sessions in parallel.',
+    metaTitle: 'Install OpenAI Codex CLI on Linux: Ubuntu & Fedora (2026)',
+    metaDescription: 'Install OpenAI Codex CLI on Linux with the official script or npm. Includes SSH device auth, PATH and EACCES fixes, and running parallel Codex sessions.',
     intro: `Codex CLI runs natively on Linux. The quickest path is OpenAI's install script: run "curl -fsSL https://chatgpt.com/codex/install.sh | sh", then type "codex" in a project folder and sign in with your ChatGPT account or an API key. If you already use Node.js, "npm install -g @openai/codex" works just as well.
 
 In this guide we cover both install methods, signing in on a server with no browser, the errors that come up most on Linux, and how the new ChatGPT desktop app for Linux compares.
@@ -18,7 +18,7 @@ Once Codex is running, we also show how to run several Codex sessions in paralle
     ctaAgent: 'codex',
     highlightedWords: ['Codex CLI', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-11',
     alternateSlug: 'codex-cli-en-linux',
   },
   sections: [

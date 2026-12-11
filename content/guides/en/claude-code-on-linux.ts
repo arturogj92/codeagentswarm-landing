@@ -7,8 +7,8 @@ export const guide: Guide = {
     slug: 'claude-code-on-linux',
     locale: 'en',
     title: 'How to Install Claude Code on Linux (Ubuntu, Debian, Fedora)',
-    metaTitle: 'How to Install Claude Code on Linux: Ubuntu, Debian, Fedora (2026)',
-    metaDescription: 'Install Claude Code on Linux in one line, or from the official apt, dnf and apk repositories. Requirements, login over SSH, common errors and how to run several Claude Code sessions at once.',
+    metaTitle: 'Install Claude Code on Linux (Ubuntu, Debian, Fedora 2026)',
+    metaDescription: 'Install Claude Code on Linux in one line or via official apt, dnf and apk repos. Requirements, SSH login, common fixes, and running parallel sessions.',
     intro: `Claude Code runs natively on Linux. Open a terminal, run "curl -fsSL https://claude.ai/install.sh | bash", then type "claude" inside a project folder and log in. It works on x64 and ARM64, and Anthropic officially supports Ubuntu 20.04+, Debian 10+ and Alpine 3.19+, with signed package repositories for Debian, Ubuntu, Fedora, RHEL and Alpine.
 
 In this guide we cover the one-line install, the apt and dnf repositories (and when to prefer them), logging in on a server with no browser, the errors people hit most often, and where the official Claude desktop app for Linux fits in.
@@ -18,7 +18,7 @@ Once Claude Code is running, we also show how to go from one terminal to several
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-11',
     alternateSlug: 'claude-code-en-linux',
   },
   sections: [

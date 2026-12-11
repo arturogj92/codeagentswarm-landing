@@ -235,7 +235,7 @@ This guide covers finding, searching and backing up conversations. If you work a
         {
           type: 'callout',
           variant: 'tip',
-          content: 'If you work with multiple Claude Code terminals in parallel, conversation history becomes even more valuable. Check our guide on <a href="/en/guides/how-to-use-multiple-claude-code-terminals" class="text-neon-cyan hover:text-neon-purple transition-colors">running multiple Claude Code terminals in parallel</a>.',
+          content: 'If you work with multiple Claude Code terminals in parallel, conversation history becomes even more valuable. Check our guides on <a href="/en/guides/how-to-use-multiple-claude-code-terminals" class="text-neon-cyan hover:text-neon-purple transition-colors">running multiple Claude Code terminals in parallel</a>, the <a href="/en/guides/claude-code-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code GUI</a> and the <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard</a>.',
         },
       ],
     },
@@ -247,7 +247,7 @@ This guide covers finding, searching and backing up conversations. If you work a
     },
     {
       question: 'Does Claude Code save conversation history automatically?',
-      answer: 'Yes. Every conversation is automatically saved. You do not need to enable anything - history is on by default.',
+      answer: 'Yes. Every conversation is automatically saved. You do not need to enable anything because history is on by default.',
     },
     {
       question: 'How do I find old Claude Code conversations?',

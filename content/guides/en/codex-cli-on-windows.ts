@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'codex-cli-on-windows',
     locale: 'en',
     title: 'How to Run Codex CLI on Windows: Native Install or WSL',
-    metaTitle: 'How to Run Codex CLI on Windows (Native or WSL) (2026)',
-    metaDescription: 'Run OpenAI Codex CLI on Windows. Install it with npm in PowerShell or run it inside WSL, fix the common Windows gotchas, and learn the cleanest way to run several Codex sessions in parallel.',
+    metaTitle: 'Install Codex CLI on Windows & WSL (2026 Setup Guide)',
+    metaDescription: 'Install OpenAI Codex CLI on Windows natively with npm in PowerShell or in WSL 2. Commands, requirements, PATH fixes, and running parallel Codex sessions.',
     intro: `Yes, you can run OpenAI Codex CLI on Windows. The simplest path is to install it with npm in PowerShell, sign in once, and type "codex" inside any project folder. If your stack leans on Linux tooling, you can run the exact same Codex CLI inside WSL instead, where Linux-first projects behave like they would on a server.
 
 In this guide we cover both paths: the native Windows install with Node.js and npm, the WSL setup, when to prefer each one, and how to fix the Windows-specific errors that trip people up.
@@ -16,7 +16,7 @@ And once Codex is running, we will also show you how to go from a single Codex t
     ctaAgent: 'codex',
     highlightedWords: ['Codex CLI', 'Windows'],
     publishedAt: '2026-06-24',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-11',
     alternateSlug: 'codex-cli-en-windows',
   },
   sections: [
@@ -156,7 +156,7 @@ codex`,
         },
         {
           type: 'paragraph',
-          text: 'One thing to watch in WSL: the browser-based sign-in sometimes shows you a code instead of redirecting back automatically. If that happens, paste the code into the terminal when it asks for it, and keep your project files inside the Linux filesystem for the best performance.',
+          text: 'One thing to watch in WSL: the browser-based sign-in sometimes shows you a code instead of redirecting back automatically. If that happens, paste the code into the terminal when it asks for it, and keep your project files inside the Linux filesystem for the best performance. For Linux-specific flags and SSH device auth, see <a href="/en/guides/codex-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI on Linux</a>.',
         },
       ],
     },

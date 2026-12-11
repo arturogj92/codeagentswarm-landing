@@ -191,7 +191,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
         },
         {
           type: 'paragraph',
-          text: 'The CLI itself is a free download and you can install it in one line. What you cannot do is run it without a paid plan or an API key with credit on it. If you want to evaluate Claude Code before paying, the cheapest honest path is a month of Pro at $20, or a small API top-up, which for evaluation purposes is usually a few dollars.',
+          text: 'The CLI itself is a free download and you can install it in one line on <a href="/en/guides/claude-code-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows</a>, <a href="/en/guides/claude-code-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a> or <a href="/en/guides/claude-code-on-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Mac</a>. What you cannot do is run it without a paid plan or an API key with credit on it. If you want to evaluate Claude Code before paying, the cheapest honest path is a month of Pro at $20, or a small API top-up, which for evaluation purposes is usually a few dollars.',
         },
         {
           type: 'paragraph',
@@ -213,7 +213,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
         },
         {
           type: 'paragraph',
-          text: 'It also pairs with the obvious mitigation: when Claude is close to its weekly ceiling, move the less demanding work to another agent for a day rather than upgrading a tier you only need occasionally. <a href="/en/guides/opencode-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode</a> bills per token with no wall, and <a href="/en/guides/codex-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex</a> has its own separate quota, so a mixed setup rarely stops entirely. If you would rather work in a window than in terminal tabs, see <a href="/en/guides/claude-code-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">what a Claude Code GUI adds</a>.',
+          text: 'It also pairs with the obvious mitigation: when Claude is close to its weekly ceiling, move the less demanding work to another agent for a day rather than upgrading a tier you only need occasionally. <a href="/en/guides/opencode-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode</a> bills per token with no wall, and <a href="/en/guides/codex-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex</a> has its own separate quota, so a mixed setup rarely stops entirely. If you would rather work in a window than in terminal tabs, see <a href="/en/guides/claude-code-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">what a Claude Code GUI adds</a> or how a <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard</a> tracks every session in one place.',
         },
       ],
     },

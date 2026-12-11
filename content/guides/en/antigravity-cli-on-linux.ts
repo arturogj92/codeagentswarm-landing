@@ -7,8 +7,8 @@ export const guide: Guide = {
     slug: 'antigravity-cli-on-linux',
     locale: 'en',
     title: 'How to Install Antigravity CLI on Linux (Ubuntu, Debian, Fedora)',
-    metaTitle: 'How to Install Antigravity CLI (agy) on Linux: Ubuntu, Debian, Fedora (2026)',
-    metaDescription: 'Install Antigravity CLI on Linux in one line. Requirements, signing in over SSH or with an API key, common Linux errors like a locked keyring, and how to run several agy sessions at once.',
+    metaTitle: 'Antigravity CLI on Linux: Ubuntu, Debian & Fedora (2026)',
+    metaDescription: 'Install Antigravity CLI (agy) on Ubuntu, Debian and Fedora. Check glibc 2.28+, fix GNOME Keyring and SSH login errors, and run parallel Linux sessions.',
     intro: `Antigravity CLI runs natively on Linux. Open a terminal, run "curl -fsSL https://antigravity.google/cli/install.sh | bash", then type "agy" inside a project folder and sign in with your Google account. It is a single binary, so there is no Node.js or Python to install first.
 
 In this guide we cover the requirements (the one that matters is your glibc version), what the installer does, signing in on a desktop, over SSH or with an API key, and the Linux errors people hit most often.
@@ -18,7 +18,7 @@ Once agy is running, we also show how to go from one terminal to several Antigra
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-11',
     alternateSlug: 'antigravity-cli-en-linux',
   },
   sections: [
@@ -43,7 +43,7 @@ agy`,
         },
         {
           type: 'paragraph',
-          text: 'This is the same command CodeAgentSwarm uses when it installs Antigravity for you on Linux. Every command in this guide comes from the <a href="https://antigravity.google/docs/getting-started?tab=cli" target="_blank" rel="noopener noreferrer" class="' + link + '">official Antigravity CLI getting started page</a> and its <a href="https://antigravity.google/docs/install?tab=cli" target="_blank" rel="noopener noreferrer" class="' + link + '">install and auth guide</a>.',
+          text: 'This page focuses on Linux distributions, glibc requirements, keyring auth and SSH. If you want the general cross-platform install and everyday agy commands, read <a href="/en/guides/how-to-use-antigravity-cli" class="' + link + '">How to use Antigravity CLI (agy)</a>. Every command below comes from the <a href="https://antigravity.google/docs/getting-started?tab=cli" target="_blank" rel="noopener noreferrer" class="' + link + '">official Antigravity CLI getting started page</a> and its <a href="https://antigravity.google/docs/install?tab=cli" target="_blank" rel="noopener noreferrer" class="' + link + '">install and auth guide</a>.',
         },
       ],
     },

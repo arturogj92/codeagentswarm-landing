@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'how-to-use-antigravity-cli',
     locale: 'en',
     title: 'How to Use Antigravity CLI (agy): Install, Commands, and Multiple Sessions',
-    metaTitle: 'How to Use Antigravity CLI (agy): Install and Commands (2026)',
-    metaDescription: 'agy install in one line, plus the essential agy commands: the complete guide to Antigravity CLI, Google\'s successor to Gemini CLI, and parallel sessions.',
+    metaTitle: 'Antigravity CLI (agy): Install, Commands & Setup (2026)',
+    metaDescription: 'One-line agy install for macOS, Linux and Windows, essential agy commands, Gemini CLI migration, MCP config, and running parallel Antigravity sessions.',
     intro: `If you used Gemini CLI and went looking for it recently, you found it gone. On June 18, 2026 Google stopped serving Gemini CLI for free and Google AI Pro and Ultra accounts and moved those users to Antigravity CLI, the <code>agy</code> command. This guide is the practical walkthrough: what Antigravity CLI actually is, how to install it on macOS, Linux, and Windows, the commands you will use every day, and how it picks up your old Gemini config on the first run.
 
 Antigravity CLI is a single compiled binary with no Node or Python runtime to manage, and it offers Gemini, Claude and open-weight models in the same terminal instead of Gemini alone. It is also multi-agent by default, so a single agy session dispatches and coordinates its own sub-agents inside a task rather than running as one linear chat.
@@ -16,7 +16,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'agy'],
     publishedAt: '2026-06-29',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-11',
     alternateSlug: 'como-usar-antigravity-cli',
   },
   sections: [
@@ -50,7 +50,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'Where Gemini CLI gave you Gemini, Antigravity CLI puts Gemini, Claude and open-weight models behind the same command. Which ones you get depends on your plan. As of October 2026 the <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official model list</a> offers Gemini 3.8 Flash on every plan, adds Gemini 4 Argon, Claude Sonnet 5.5 and Claude Opus 5.5 on paid Google AI plans, and keeps Claude Sonnet 4.6, Claude Opus 4.6 and GPT-OSS 120B on the free tier until Google removes them on November 2, 2026. You switch with <code>/model</code> or <code>--model</code>, and <code>agy models</code> lists what your account can use. Having more models in one CLI is the headline change, and it means you rarely have to leave agy to reach for a different model.',
+          text: 'Where Gemini CLI gave you Gemini, Antigravity CLI puts Gemini, Claude and open-weight models behind the same command. Which ones you get depends on your plan. The <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official model list</a> includes Gemini 3.8 Flash on every plan and adds Gemini 4 Argon, Claude Sonnet 5.5 and Claude Opus 5.5 on paid Google AI plans (older free-tier entries such as Claude 4.6 and GPT-OSS 120B were scheduled for removal on November 2, 2026). Switch models with <code>/model</code> or <code>--model</code>, and run <code>agy models</code> to see the live list for your account.',
         },
         {
           type: 'heading',
@@ -104,7 +104,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'When it finishes, open a new terminal and run <code>agy</code> to confirm it is on your PATH. The first launch handles sign-in and, if you had Gemini CLI before, offers to bring your old config across (covered in the next section).',
+          text: 'When it finishes, open a new terminal and run <code>agy</code> to confirm it is on your PATH. The first launch handles sign-in and, if you had Gemini CLI before, offers to bring your old config across (covered in the next section). On Ubuntu, Debian, Fedora or a headless SSH box? See our dedicated <a href="/en/guides/antigravity-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI on Linux guide</a> for glibc checks and GNOME Keyring fixes.',
         },
         {
           type: 'heading',
@@ -153,9 +153,9 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         {
           type: 'list',
           items: [
-            '<code>~/.gemini</code> - the shared home directory Antigravity reuses, so your existing data and history are right where you left them',
-            '<code>~/.gemini/GEMINI.md</code> - your global instructions file, read on every session, the same way the old CLI used it',
-            '<code>~/.gemini/antigravity-cli/settings.json</code> - the Antigravity CLI settings file, where the agy-specific configuration is stored',
+            '<code>~/.gemini</code>: the shared home directory Antigravity reuses, so your existing data and history are right where you left them',
+            '<code>~/.gemini/GEMINI.md</code>: your global instructions file, read on every session, the same way the old CLI used it',
+            '<code>~/.gemini/antigravity-cli/settings.json</code>: the Antigravity CLI settings file, where the agy-specific configuration is stored',
           ],
         },
         {
@@ -305,7 +305,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
     },
     {
       question: 'What models does Antigravity CLI support?',
-      answer: 'It depends on your plan. As of October 2026 Google lists Gemini 3.8 Flash on every plan, Gemini 4 Argon and Claude Sonnet 5.5 and Opus 5.5 on paid Google AI plans, and Claude Sonnet 4.6, Claude Opus 4.6 and GPT-OSS 120B on the free tier until November 2, 2026. Switch with /model or --model, and run agy models to see yours.',
+      answer: 'It depends on your plan. Google lists Gemini 3.8 Flash on every plan and adds Gemini 4 Argon, Claude Sonnet 5.5 and Claude Opus 5.5 on paid Google AI plans. Switch with /model or --model, and run agy models to check the live list for your account.',
     },
     {
       question: 'How do I run multiple Antigravity CLI sessions at once?',

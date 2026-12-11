@@ -5,14 +5,14 @@ export const guide: Guide = {
     slug: 'codex-cli-conversation-history',
     locale: 'en',
     title: 'How to Find and Resume Your Codex CLI Conversation History',
-    metaTitle: 'Codex CLI Conversation History: How to Find and Resume Your Sessions (2026)',
-    metaDescription: 'How to find your Codex CLI conversation history, resume a past session, and search every Codex conversation by keyword. Native Codex resume plus CodeAgentSwarm searchable history across all your agents.',
+    metaTitle: 'Codex CLI History: Find & Resume Past Sessions (2026)',
+    metaDescription: 'Find Codex CLI conversation history in ~/.codex/sessions, resume sessions with codex resume, and search every conversation by keyword across projects.',
     intro: 'Run codex resume to pick a saved conversation, codex resume --last to continue the most recent, or codex resume --all to include other projects. Transcripts are stored in $CODEX_HOME/sessions, which defaults to ~/.codex/sessions.\n\nThis guide explains how to resume a session and bring conversations from different agents into one view in CodeAgentSwarm.',
     ctaText: 'Search your Codex conversations by content and filter by project in CodeAgentSwarm. Open the session you need alongside your other tasks. Available for macOS, Windows and Linux.',
     ctaAgent: 'codex',
     highlightedWords: ['history', 'Codex CLI', 'resume'],
     publishedAt: '2026-06-24',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-11',
     alternateSlug: 'historial-conversaciones-codex',
   },
   sections: [
@@ -231,7 +231,7 @@ export const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: 'Codex CLI lets you pick a session, continue the last one or include other projects. CodeAgentSwarm adds a shared view of conversations from several agents. You can use the native picker for a specific session and the app to organize work across projects.',
+          text: 'Codex CLI lets you pick a session, continue the last one or include other projects. CodeAgentSwarm adds a shared view of conversations from several agents. You can use the native picker for a specific session and the app to organize work across projects. For the visual desktop workflow, see the <a href="/en/guides/codex-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex GUI guide</a>, or jump to <a href="/en/guides/codex-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI on Windows</a> and <a href="/en/guides/codex-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI on Linux</a> for setup.',
         },
       ],
     },

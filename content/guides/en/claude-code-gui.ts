@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'claude-code-gui',
     locale: 'en',
     title: 'Claude Code GUI: A Visual Desktop App for Your AI Coding CLIs',
-    metaTitle: 'Claude Code GUI: Desktop App, Task Board & Live Diffs (2026)',
-    metaDescription: 'A Claude Code GUI is a graphical desktop app on top of the CLI. CodeAgentSwarm gives Claude Code a visual workspace, task board, diffs and notifications.',
+    metaTitle: 'Claude Code GUI: Desktop App for Mac, Windows & Linux (2026)',
+    metaDescription: 'Visual Claude Code GUI for macOS, Windows and Linux. Run parallel sessions, inspect live diffs, search history, and track tasks on a Kanban board.',
     intro: `Claude Code can be used from a terminal or through Anthropic’s desktop interface. A graphical workspace helps you follow sessions and review changes without relying only on terminal tabs.
 
 CodeAgentSwarm is an independent desktop workspace for macOS, Windows and Linux. It brings Claude Code together with other coding agents, project tasks, searchable conversation history, live diffs and notifications. You keep your existing agent accounts and decide which work each session should do.
@@ -16,7 +16,7 @@ Choose it when you want shared supervision across providers or projects. For a s
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code GUI', 'desktop app'],
     publishedAt: '2026-06-07',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-11',
     alternateSlug: 'interfaz-grafica-claude-code',
   },
   sections: [
@@ -192,7 +192,7 @@ Choose it when you want shared supervision across providers or projects. For a s
         },
         {
           type: 'paragraph',
-          text: 'The same sessions also reach your phone. If you are looking for a Claude Code mobile app, read <a href="/en/guides/claude-code-mobile-app" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code mobile app: what exists</a>.',
+          text: 'The same sessions also reach your phone. If you are looking for a Claude Code mobile app, read <a href="/en/guides/claude-code-mobile-app" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code mobile app: what exists</a>. Need the underlying CLI installed first? See <a href="/en/guides/claude-code-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on Windows</a>, <a href="/en/guides/claude-code-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on Linux</a> or <a href="/en/guides/claude-code-on-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on Mac</a>.',
         },
       ],
     },
