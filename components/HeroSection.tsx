@@ -123,7 +123,7 @@ export function VideoShowcase() {
   const videos = [
     {
       id: 1,
-      src: cdnVideo('feature-overview-2612.mp4'),
+      src: cdnVideo('feature-overview-2612b.mp4'),
       title: t('multiTerminal.title'),
       icon: Monitor,
       description: t('multiTerminal.description')
