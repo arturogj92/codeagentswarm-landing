@@ -4,14 +4,18 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Image from 'next/image'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import LocaleSwitcher from '../LocaleSwitcher'
 import LogoText from '../LogoText'
+import { useGuideDownload } from '@/hooks/useGuideDownload'
+import { trackAppDownload } from '@/lib/releases'
 
 export default function GuidesHeader() {
   const tCommon = useTranslations('common')
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const locale = useLocale() === 'es' ? 'es' : 'en'
+  const download = useGuideDownload(locale)
 
   return (
     <header className="fixed left-0 right-0 top-0 z-40 py-3 bg-black/95 border-b border-white/5">
@@ -71,19 +75,19 @@ export default function GuidesHeader() {
           <LocaleSwitcher />
 
           {/* Download Free */}
-          <Link
-            href="/#download"
+          {/* Starts the detected installer; without one it falls back to the home chooser. */}
+          <a
+            href={download.href}
             onClick={() => {
-              if (typeof window !== 'undefined') {
-                window.umami?.track('nav_download_guides', { position: 'header' })
-              }
+              window.umami?.track('nav_download_guides', { position: 'header' })
+              if (download.direct && download.target) trackAppDownload('guide', download.target, download.version, { source: 'guide', position: 'header' })
             }}
             className="relative group px-5 py-2 rounded-full bg-white hover:bg-neutral-200 transition-all duration-300"
           >
             <span className="relative text-sm font-semibold text-black">
               {tCommon('downloadFree')}
             </span>
-          </Link>
+          </a>
         </motion.div>
 
         {/* Mobile Menu Button */}

@@ -10,6 +10,8 @@ import { usePathname } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import LocaleSwitcher from './LocaleSwitcher'
 import LogoText from './LogoText'
+import { useGuideDownload } from '@/hooks/useGuideDownload'
+import { trackAppDownload } from '@/lib/releases'
 
 export default function Header() {
   const t = useTranslations('header')
@@ -24,6 +26,9 @@ export default function Header() {
   const isHomePage = pathname === `/${locale}` || pathname === `/${locale}/`
   const homeSectionHref = (section: string) => isHomePage ? `#${section}` : `/${locale}#${section}`
   const downloadHref = isBetaPage || isHomePage ? '#download' : `/${locale}#download`
+  // On the home page the desktop pill starts the detected installer directly.
+  const download = useGuideDownload(locale === 'es' ? 'es' : 'en')
+  const directHome = isHomePage && download.direct && download.target
 
   // When scrolled, banner hides so header moves to top
   // When not scrolled, header is below banner
@@ -171,11 +176,10 @@ export default function Header() {
           </a>
           <LocaleSwitcher />
           <a
-            href={downloadHref}
+            href={directHome ? download.href : downloadHref}
             onClick={() => {
-              if (typeof window !== 'undefined') {
-                window.umami?.track('nav_download_header')
-              }
+              window.umami?.track('nav_download_header')
+              if (directHome && download.target) trackAppDownload('home', download.target, download.version, { source: 'home', position: 'header' })
             }}
             className="relative group px-5 py-2 rounded-full overflow-hidden bg-white hover:bg-neutral-200 transition-all duration-300"
           >

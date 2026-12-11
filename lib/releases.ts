@@ -19,7 +19,7 @@ export interface Release {
 }
 
 export type DownloadSource = 'guide' | 'home' | 'guides_index'
-export type DownloadPosition = 'inline' | 'product_block' | 'final' | 'feature_videos' | 'after_first_group' | 'download_section'
+export type DownloadPosition = 'inline' | 'product_block' | 'final' | 'feature_videos' | 'after_first_group' | 'download_section' | 'hero' | 'header'
 
 export const LINUX_TARGETS = ['linux_x64_deb', 'linux_x64_appimage', 'linux_arm64_deb', 'linux_arm64_appimage'] as const
 export type DownloadTarget = 'silicon' | 'intel' | 'windows_x64' | 'windows_arm64' | (typeof LINUX_TARGETS)[number]
@@ -43,6 +43,15 @@ export function notifyLandingEvent(event: string, data: Record<string, string>) 
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ event, data }),
   }).catch(() => {})
+}
+
+export const osOfTarget = (target: DownloadTarget) => (target.startsWith('windows') ? 'windows' : target.startsWith('linux') ? 'linux' : 'mac')
+
+// One direct installer click: the Umami event (download_app_<source>_<target>,
+// whose {source, position} says which button earned it) plus the backend ping.
+export function trackAppDownload(source: DownloadSource, target: DownloadTarget, version: string | null, attribution: Record<string, string>) {
+  window.umami?.track(`download_app_${source}_${target}`, { ...attribution, version: version ?? '' })
+  notifyLandingEvent('download_app', { architecture: ARCHITECTURE_BY_TARGET[target], version: version ?? '', ...attribution })
 }
 
 // The newest version may be platform-specific (e.g. a Windows-only patch), so

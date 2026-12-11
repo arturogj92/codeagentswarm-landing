@@ -4,7 +4,7 @@ import { Download } from 'lucide-react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useGuideDownload } from '@/hooks/useGuideDownload'
-import { ARCHITECTURE_BY_TARGET, notifyLandingEvent, type DownloadTarget, type DownloadSource, type DownloadPosition } from '@/lib/releases'
+import { osOfTarget as osOf, trackAppDownload, type DownloadTarget, type DownloadSource, type DownloadPosition } from '@/lib/releases'
 
 const PLATFORM_MESSAGE_KEY: Record<DownloadTarget, string> = {
   silicon: 'silicon',
@@ -16,8 +16,6 @@ const PLATFORM_MESSAGE_KEY: Record<DownloadTarget, string> = {
   linux_arm64_deb: 'linuxArm64Deb',
   linux_arm64_appimage: 'linuxArm64AppImage',
 }
-
-const osOf = (target: DownloadTarget) => (target.startsWith('windows') ? 'windows' : target.startsWith('linux') ? 'linux' : 'mac')
 
 interface GuideDownloadButtonProps {
   locale: 'en' | 'es'
@@ -45,18 +43,7 @@ export default function GuideDownloadButton({ locale, slug, position, source = '
     } else {
       window.umami?.track(`${source}_cta_click`, attribution)
     }
-    if (choice.direct && choice.target) {
-      // New guide-born download events, parallel to download_app_home_*.
-      window.umami?.track(`download_app_${source}_${choice.target}`, {
-        ...attribution,
-        version: choice.version ?? '',
-      })
-      notifyLandingEvent('download_app', {
-        architecture: ARCHITECTURE_BY_TARGET[choice.target],
-        version: choice.version ?? '',
-        ...attribution,
-      })
-    }
+    if (choice.direct && choice.target) trackAppDownload(source, choice.target, choice.version, attribution)
   }
 
   const buttonClasses =

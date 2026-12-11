@@ -128,15 +128,18 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
               )}
             </header>
 
-            {/* ponytail: show product footage only when it depicts the guide's agent. */}
-            {!['cursor-agent', 'pi', 'devin', 'muse', 'copilot', 'cline'].includes(meta.ctaAgent) && (
-              <GuideProductBlock
-                locale={locale}
-                slug={meta.slug}
-                videoKey={pickGuideVideo(meta.slug)}
-                ctaAgent={meta.ctaAgent}
-              />
-            )}
+            {/* The block carries the guide's own pitch (ctaText); the inline CTA
+                below then falls back to the agent copy so the page never says it
+                twice. Agents without footage of their own get the compact block:
+                same download, no picture of a different agent. */}
+            <GuideProductBlock
+              locale={locale}
+              slug={meta.slug}
+              videoKey={pickGuideVideo(meta.slug)}
+              ctaAgent={meta.ctaAgent}
+              ctaText={meta.ctaText}
+              compact={['cursor-agent', 'pi', 'devin', 'muse', 'copilot', 'cline'].includes(meta.ctaAgent)}
+            />
 
             {/* Divider */}
             <hr className="border-t border-white/10 mb-10" />
@@ -151,7 +154,6 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
                   locale={locale}
                   slug={meta.slug}
                   ctaAgent={meta.ctaAgent}
-                  ctaText={meta.ctaText}
                 />
                 <ContentRenderer sections={sections.slice(1)} />
               </>

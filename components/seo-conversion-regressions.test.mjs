@@ -41,17 +41,21 @@ test('guide pages do not import the full content registry into the client bundle
   assert.doesNotMatch(source, /from ['"]@\/content\/guides['"]/)
 })
 
-test('the inline guide CTA reuses each guide-specific conversion message', async () => {
+// Since Dec 2026 the guide's own pitch lives in the product block, the CTA that
+// earns most guide clicks; the inline CTA falls back to the agent copy so the
+// page never repeats the same sentence.
+test('the guide product block carries each guide-specific conversion message once', async () => {
   const layout = await readFile(new URL('./guides/GuideLayout.tsx', import.meta.url), 'utf8')
   const inline = await readFile(new URL('./guides/GuideInlineCTA.tsx', import.meta.url), 'utf8')
   const product = await readFile(new URL('./guides/GuideProductBlock.tsx', import.meta.url), 'utf8')
 
-  assert.match(layout, /<GuideInlineCTA[\s\S]*ctaText=\{meta\.ctaText\}/)
+  assert.match(layout, /<GuideProductBlock[\s\S]*?ctaText=\{meta\.ctaText\}/)
+  assert.doesNotMatch(layout.match(/<GuideInlineCTA[\s\S]*?\/>/)?.[0] ?? '', /ctaText/)
   assert.match(layout, /sections\.length >= 2/)
   assert.equal(layout.match(/meta\.ctaText/g)?.length, 1)
-  assert.match(inline, /ctaText\?: string/)
-  assert.match(inline, /\{ctaText \?\? t\(`context\.\$\{CTA_AGENT_MESSAGE_KEY\[ctaAgent\]\}`\)\}/)
-  assert.doesNotMatch(product, /ctaText/)
+  assert.match(product, /ctaText\?: string/)
+  assert.match(product, /\{ctaText \?\? \(compact/)
+  assert.match(inline, /t\(`context\.\$\{CTA_AGENT_MESSAGE_KEY\[ctaAgent\]\}`\)/)
 })
 
 test('beta conversion links point to the real download section', async () => {
@@ -263,4 +267,18 @@ test('Codex guides give usable commands and link to existing bilingual destinati
       }
     }
   }
+})
+
+test('home and guide header CTAs start the detected installer, and videos come before the simulator', async () => {
+  const hero = await readFile(new URL('./HeroSection.tsx', import.meta.url), 'utf8')
+  const header = await readFile(new URL('./Header.tsx', import.meta.url), 'utf8')
+  const guidesHeader = await readFile(new URL('./guides/GuidesHeader.tsx', import.meta.url), 'utf8')
+  const page = await readFile(new URL('../app/[locale]/page.tsx', import.meta.url), 'utf8')
+
+  assert.match(hero, /trackAppDownload\('home', download\.target, download\.version, \{ source: 'home', position: 'hero' \}\)/)
+  assert.doesNotMatch(hero, /delay: 0\.5/)
+  assert.match(header, /trackAppDownload\('home', download\.target, download\.version, \{ source: 'home', position: 'header' \}\)/)
+  assert.match(guidesHeader, /trackAppDownload\('guide', download\.target, download\.version, \{ source: 'guide', position: 'header' \}\)/)
+  assert.ok(page.indexOf('<FeatureVideosSection />') < page.indexOf('<InteractiveDemoSection />'))
+  assert.ok(page.indexOf('<HeroSection />') < page.indexOf('<FeatureVideosSection />'))
 })

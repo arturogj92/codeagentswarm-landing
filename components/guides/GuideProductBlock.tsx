@@ -48,6 +48,8 @@ interface GuideProductBlockProps {
   slug?: string
   videoKey?: string
   ctaAgent?: GuideCtaAgent
+  // The guide's own pitch (meta.ctaText). It replaces the generic block copy.
+  ctaText?: string
   source?: DownloadSource
   position?: DownloadPosition
   compact?: boolean
@@ -56,7 +58,7 @@ interface GuideProductBlockProps {
 // Product showcase block rendered inside the guide article, right after the
 // intro. The video only starts loading when the block approaches the viewport
 // (IntersectionObserver) so it never competes with the guide's LCP.
-export default function GuideProductBlock({ locale, slug, videoKey = 'guide-terminals.mp4', ctaAgent = 'multi', source = 'guide', position = 'product_block', compact = false }: GuideProductBlockProps) {
+export default function GuideProductBlock({ locale, slug, videoKey = 'guide-terminals.mp4', ctaAgent = 'multi', ctaText, source = 'guide', position = 'product_block', compact = false }: GuideProductBlockProps) {
   const t = useTranslations('guides.productBlock')
   const cta = useTranslations('guides.downloadCta')
   const headingId = useId()
@@ -150,7 +152,7 @@ export default function GuideProductBlock({ locale, slug, videoKey = 'guide-term
           {compact ? t('compactTitle') : message ? t(`${message}.title`) : agent ? t('agentTitle', { agent }) : t('parallel.title')}
         </h2>
         <p className={`text-sm leading-[1.65] text-white/65 ${compact ? '' : 'mb-6'}`}>
-          {compact ? cta(`context.${CTA_AGENT_MESSAGE_KEY[ctaAgent]}`) : message ? t(`${message}.copy`) : agent ? t('agentCopy', { agent }) : t('parallel.copy')}
+          {ctaText ?? (compact ? cta(`context.${CTA_AGENT_MESSAGE_KEY[ctaAgent]}`) : message ? t(`${message}.copy`) : agent ? t('agentCopy', { agent }) : t('parallel.copy'))}
         </p>
         {!compact && actions}
       </div>

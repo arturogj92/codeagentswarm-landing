@@ -8,6 +8,8 @@ import { useTranslations, useLocale } from 'next-intl'
 import VideoWithProgress from './VideoWithProgress'
 import CapabilitiesGrid from './CapabilitiesGrid'
 import { cdnVideo } from '@/lib/cdn'
+import { useGuideDownload } from '@/hooks/useGuideDownload'
+import { osOfTarget, trackAppDownload } from '@/lib/releases'
 
 // Hero promo video (single, autoplay-loop muted) per locale. Click to unmute.
 function HeroPromo() {
@@ -343,6 +345,11 @@ export function VideoShowcase() {
 export default function HeroSection() {
   const locale = useLocale()
   const t = useTranslations('hero')
+  const tCta = useTranslations('guides.downloadCta')
+  // Starts the installer for the detected OS; phones and unknown systems keep
+  // the old jump to the #download chooser.
+  const download = useGuideDownload(locale === 'es' ? 'es' : 'en')
+  const os = download.direct && download.target ? osOfTarget(download.target) : null
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24 pb-16 px-6">
@@ -370,26 +377,28 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
+            transition={{ duration: 0.6 }}
             className="flex flex-col items-center gap-4 mb-16"
           >
             <a
-              href="#download"
+              href={os ? download.href : '#download'}
               className="group relative inline-flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
               onClick={() => {
-                if (typeof window !== 'undefined') {
-                  window.umami?.track('hero_claim_access_click')
-                }
+                window.umami?.track('hero_claim_access_click', { direct: os ? 'true' : 'false' })
+                if (os && download.target) trackAppDownload('home', download.target, download.version, { source: 'home', position: 'hero' })
               }}
             >
               <span className="absolute -inset-0.5 rounded-full blur-sm opacity-30 group-hover:opacity-70 transition-opacity bg-neon-cyan" />
               <span className="relative flex items-center gap-3 px-10 py-5 text-black font-bold text-lg rounded-full transition-all bg-neon-cyan group-hover:bg-amber-400 group-hover:scale-105">
                 <Zap className="w-6 h-6" />
-                {t('claimAccess')}
+                {os ? tCta(`${os}Button`) : t('claimAccess')}
               </span>
             </a>
 
-            <p className="text-xs text-white/30">{t('microcopy')}</p>
+            <p className="text-xs text-white/30">
+              {t('microcopy')}
+              {os && <>{' · '}<a href="#download" onClick={() => window.umami?.track('hero_other_platforms_click')} className="underline underline-offset-2 hover:text-white/60">{tCta('otherPlatforms')}</a></>}
+            </p>
 
             <div className="mt-4 flex flex-col items-center gap-5">
               <div className="flex items-center gap-4">

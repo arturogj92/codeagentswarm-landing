@@ -180,20 +180,21 @@ export default function Home() {
 
       <main>
         <HeroSection />
-        {/* The proof of the headline it sits under: "Parallel coding agents.
-            Zero window chaos." is a claim until you watch a swarm of them work
-            in one window. Desktop only - on a phone this renders nothing and
-            the page flows straight into Problem. */}
+        {/* Real-app proof first, with a download right under it: the feature
+            videos drew 751 clicks in a month against 83 touches on the
+            simulator (Umami, Nov-Dec 2026). */}
+        <FeatureVideosSection />
+        <div className="relative max-w-5xl mx-auto px-6 pb-8">
+          <GuideProductBlock locale={locale === 'es' ? 'es' : 'en'} source="home" position="feature_videos" />
+        </div>
+        {/* Optional hands-on demo for whoever wants to drive it. Desktop only:
+            on a phone this renders nothing. */}
         <InteractiveDemoSection />
         <ProblemSection />
         <FeaturesSection />
         <NewIn240Section />
         <ScheduledConversationsSection />
         <VisualRepliesSection />
-        <FeatureVideosSection />
-        <div className="relative max-w-5xl mx-auto px-6 pb-8">
-          <GuideProductBlock locale={locale === 'es' ? 'es' : 'en'} source="home" position="feature_videos" />
-        </div>
         <WorksWithSection />
         {/* After the agent roster on purpose: you have just read WHICH CLIs it
             runs, and this answers how you read them - same session as chat or
