@@ -42,27 +42,31 @@
     "videos": {
       "multiTerminal": {
         "title": "Multi-Agent Control",
-        "description": "Manage multiple AI agents simultaneously"
+        "description": "Every agent from every model, grouped by status"
       },
-      "multiModel": {
-        "title": "Multi-Model",
-        "description": "Run different AI models side by side"
+      "mobile": {
+        "title": "Control from Your Phone",
+        "description": "Reply from your phone while your computer does the work"
+      },
+      "coordinator": {
+        "title": "Coordinator",
+        "description": "Give one goal and it delegates the work to other agents"
       },
       "kanban": {
         "title": "Task Board",
-        "description": "Track and organize tasks with Kanban view"
-      },
-      "git": {
-        "title": "Git Integration",
-        "description": "Seamless version control workflow"
-      },
-      "notifications": {
-        "title": "AI CLI Notifications",
-        "description": "Real-time notifications for AI coding updates"
+        "description": "Send any task straight to an agent"
       },
       "conversationHistory": {
         "title": "Conversation History",
-        "description": "Save and search AI CLI history across all sessions"
+        "description": "Search past conversations and pick up where you left off"
+      },
+      "notifications": {
+        "title": "AI CLI Notifications",
+        "description": "See who finished or needs you and answer in one click"
+      },
+      "git": {
+        "title": "Git Integration",
+        "description": "Review each agent's changes and commit them"
       },
       "downloadCta": "Download free"
     }

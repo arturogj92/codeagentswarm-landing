@@ -3,7 +3,7 @@
 import { useLocale } from 'next-intl'
 import { VideoShowcase } from './HeroSection'
 
-// The 6 feature videos (multi-agent, multi-model, history, kanban, Git, notifications),
+// The 7 feature videos (multi-agent, mobile, coordinator, kanban, history, notifications, Git),
 // moved out of the hero to a detail section below it.
 export default function FeatureVideosSection() {
   const locale = useLocale()
@@ -15,8 +15,8 @@ export default function FeatureVideosSection() {
         </h2>
         <p className="text-lg text-white/50 max-w-2xl mx-auto">
           {locale === 'es'
-            ? 'Control multiagente, varios modelos, historial de conversaciones, kanban, Git y notificaciones.'
-            : 'Multi-agent control, multiple models, conversation history, kanban, Git and notifications.'}
+            ? 'Control multiagente, el móvil, el coordinador, kanban, historial, avisos y Git.'
+            : 'Multi-agent control, your phone, the coordinator, kanban, history, notifications and Git.'}
         </p>
       </div>
       <VideoShowcase />

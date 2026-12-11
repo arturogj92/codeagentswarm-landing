@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Play, Zap, Grid3X3, Bell, Terminal, Monitor, Layout, GitBranch, Pause, History, Layers, Volume2, VolumeX } from 'lucide-react'
+import { Play, Zap, Grid3X3, Bell, Terminal, Monitor, Layout, GitBranch, Pause, History, Layers, Volume2, VolumeX, Smartphone, Network } from 'lucide-react'
 import { useEffect, useState, useRef } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import VideoWithProgress from './VideoWithProgress'
@@ -115,52 +115,60 @@ function HeroPromo() {
   )
 }
 
-// Video Showcase Component with Carousel (the 6 feature videos, moved below the hero)
+// Video Showcase Component with Carousel (the 7 feature videos, moved below the hero)
 export function VideoShowcase() {
   const t = useTranslations('hero.videos')
 
+  // Real-app recordings (Dec 2026): 1920x1080, 60 fps, optimized for fast start.
   const videos = [
     {
       id: 1,
-      src: cdnVideo('guide-terminals.mp4'),
+      src: cdnVideo('feature-overview-2612.mp4'),
       title: t('multiTerminal.title'),
       icon: Monitor,
       description: t('multiTerminal.description')
     },
     {
       id: 2,
-      src: cdnVideo('multi-model-v2.mp4'),
-      title: t('multiModel.title'),
-      icon: Layers,
-      description: t('multiModel.description')
+      src: cdnVideo('feature-mobile-2612.mp4'),
+      title: t('mobile.title'),
+      icon: Smartphone,
+      description: t('mobile.description')
     },
     {
       id: 3,
-      src: cdnVideo('conversation_history.mp4'),
-      title: t('conversationHistory.title'),
-      icon: History,
-      description: t('conversationHistory.description')
+      src: cdnVideo('feature-coordinator-2612.mp4'),
+      title: t('coordinator.title'),
+      icon: Network,
+      description: t('coordinator.description')
     },
     {
       id: 4,
-      src: cdnVideo('kanban.mp4'),
+      src: cdnVideo('feature-kanban-2612.mp4'),
       title: t('kanban.title'),
       icon: Layout,
       description: t('kanban.description')
     },
     {
       id: 5,
-      src: cdnVideo('gitmanager.mp4'),
-      title: t('git.title'),
-      icon: GitBranch,
-      description: t('git.description')
+      src: cdnVideo('feature-history-2612.mp4'),
+      title: t('conversationHistory.title'),
+      icon: History,
+      description: t('conversationHistory.description')
     },
     {
       id: 6,
-      src: cdnVideo('terminal-notifications.mp4'),
+      src: cdnVideo('feature-notifications-2612.mp4'),
       title: t('notifications.title'),
       icon: Bell,
       description: t('notifications.description')
+    },
+    {
+      id: 7,
+      src: cdnVideo('feature-git-2612.mp4'),
+      title: t('git.title'),
+      icon: GitBranch,
+      description: t('git.description')
     }
   ]
 
@@ -310,7 +318,7 @@ export function VideoShowcase() {
                 window.umami?.track('video_thumbnail_click', { video_name: video.title })
               }
             }}
-            className={`relative rounded-xl overflow-hidden border-2 transition-all w-40 h-24 ${
+            className={`relative rounded-xl overflow-hidden border-2 transition-all w-40 md:w-[132px] h-24 ${
               index === currentVideo
                 ? "border-neon-cyan shadow-2xl shadow-neon-cyan/20 scale-105"
                 : "border-white/10 hover:border-white/20 opacity-60 hover:opacity-100"

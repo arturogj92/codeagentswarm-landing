@@ -42,27 +42,31 @@
     "videos": {
       "multiTerminal": {
         "title": "Control Multiagente",
-        "description": "Gestiona varios agentes de IA simultáneamente"
+        "description": "Todos tus agentes y modelos, agrupados por estado"
       },
-      "multiModel": {
-        "title": "Multi-Modelo",
-        "description": "Ejecuta diferentes modelos de IA en paralelo"
+      "mobile": {
+        "title": "Control desde el Móvil",
+        "description": "Responde desde el teléfono mientras el ordenador trabaja"
+      },
+      "coordinator": {
+        "title": "Coordinador",
+        "description": "Le das un objetivo y reparte el trabajo entre agentes"
       },
       "kanban": {
         "title": "Tablero Agentic",
-        "description": "Tareas que tus agentes leen y completan"
-      },
-      "git": {
-        "title": "Integración Git",
-        "description": "Control de versiones fluido"
-      },
-      "notifications": {
-        "title": "Notificaciones AI CLI",
-        "description": "Notificaciones en tiempo real para programación con IA"
+        "description": "Envía cualquier tarea directamente a un agente"
       },
       "conversationHistory": {
         "title": "Historial de Conversaciones",
-        "description": "Guarda y busca el historial AI CLI en todas las sesiones"
+        "description": "Busca conversaciones anteriores y sigue donde lo dejaste"
+      },
+      "notifications": {
+        "title": "Notificaciones AI CLI",
+        "description": "Mira quién ha terminado o te necesita y responde con un clic"
+      },
+      "git": {
+        "title": "Integración Git",
+        "description": "Revisa los cambios de cada agente y haz commit"
       },
       "downloadCta": "Descargar gratis"
     }
