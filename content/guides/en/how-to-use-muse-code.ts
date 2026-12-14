@@ -41,6 +41,10 @@ const guide: Guide = {
         {
           "type": "paragraph",
           "text": "Use a normal terminal in your own account. If the command is missing after installation, open a fresh terminal so it receives the updated PATH. Record the version when reporting a failure. For native PowerShell commands and platform differences, follow <a href=\"/en/guides/muse-code-on-windows\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">Muse Code on Windows</a>."
+        },
+        {
+          "type": "paragraph",
+          "text": "If a fresh terminal still cannot find the command, check the executable path in the <a href=\"/en/guides/muse-code-on-linux\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">Muse Code Linux installation guide</a>."
         }
       ]
     },

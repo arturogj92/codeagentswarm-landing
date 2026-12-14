@@ -4,384 +4,178 @@ export const guide: Guide = {
   meta: {
     slug: 'opencode-agent-swarm',
     locale: 'en',
-    title: 'OpenCode Agent Swarm: Run Multiple opencode Agents in Parallel',
-    metaTitle: 'OpenCode Agent Swarm: Run Multiple opencode Agents in Parallel (2026)',
-    metaDescription: 'An opencode agent swarm runs several opencode agents in parallel. Learn 3 ways: terminal tabs, tmux, and CodeAgentSwarm, with each agent on any model provider.',
-    intro: `An opencode agent swarm just means several opencode agents working in parallel instead of one at a time. Since every opencode session is its own process, nothing stops you from running a handful of them side by side, each on a different task.
+    title: 'How to run an OpenCode agent swarm with a reviewer',
+    metaTitle: 'OpenCode agent swarm | Subagents and parallel sessions',
+    metaDescription: 'Set up an OpenCode 2 reviewer with a Markdown file, verify its permissions and decide when two tasks need independent sessions and Git worktrees.',
+    intro: `For a second opinion on a change, give the main OpenCode agent a <a href="#add-reviewer" class="text-neon-cyan hover:text-neon-purple transition-colors">reviewer subagent</a>. It can check the calculation while the main agent reads the tests. For two agents that both need to edit code, use <a href="/en/guides/run-multiple-opencode-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">separate sessions and worktrees</a>.
 
-The catch is not whether you can start the processes. It is how you keep track of them once three or four agents are editing files, waiting on permissions, and finishing at different moments. That part is where most swarm setups fall apart. opencode adds one twist worth knowing up front: because it is provider-agnostic, the agents in your swarm do not even have to share a model vendor.
-
-In this guide I walk through the three practical ways to run an opencode swarm, compare them honestly, and show where each one starts to hurt. If you want the broader picture across every CLI, start with the <a href="/en/guides/ai-cli-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">AI CLI agent swarm</a> overview, and if you want the mechanics of parallel sessions specifically see <a href="/en/guides/run-multiple-opencode-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">running multiple opencode sessions</a>.`,
-    ctaText: 'Run your opencode agent swarm in CodeAgentSwarm. Several opencode terminals in parallel, on any model provider, with live diffs and desktop notifications keeping every agent honest.',
+Here is how to divide a checkout bug between a developer and a reviewer, then check whether the review caught anything.`,
+    ctaText: 'Use CodeAgentSwarm when you want to follow separate OpenCode, Codex or Claude Code sessions yourself. Check the diff and the task board before deciding which change to keep.',
     ctaAgent: 'opencode',
-    highlightedWords: ['OpenCode Agent Swarm', 'opencode'],
+    highlightedWords: ['OpenCode', 'agent swarm'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-14',
     alternateSlug: 'enjambre-de-agentes-opencode',
+    relatedSlug: 'run-multiple-opencode-sessions',
   },
   sections: [
     {
       id: 'short-answer',
-      title: 'The short answer: yes, you can run an opencode swarm',
+      title: 'What does “OpenCode swarm” mean here?',
       content: [
         {
           type: 'paragraph',
-          text: 'For another provider-flexible coding workflow, compare <a href="/en/guides/pi-vs-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">Pi vs OpenCode</a>: model access, planning, permissions and integration are separate decisions. Pi is available from CodeAgentSwarm 2.4.0.',
+          text: 'An <a href="/en/guides/ai-cli-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">agent swarm</a> is a way of organizing work. In this example you can use the <a href="https://opencode.ai/docs/agents/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">agent roles built into OpenCode 2</a> without installing a swarm plugin. Choose who should receive the results first.',
         },
         {
-          type: 'image',
-          alt: 'CodeAgentSwarm in List mode with agents, statuses, current activities and project shortcuts',
-          src: '/images/guides/workspace-list.webp',
-          caption: 'CodeAgentSwarm List view: each session shows its agent, status and current activity. Sample tasks shown.',
+          type: 'table',
+          headers: ['Who reviews the result?', 'How to split the work'],
+          rows: [
+            [
+              'The primary OpenCode agent',
+              'Delegate a specific question to a subagent. It runs in a child session and reports back to the parent.',
+            ],
+            ['You, in two OpenCode sessions', 'Give each session a task and a folder. You compare the changes and decide what to merge.'],
+            ['You, across several coding tools', 'Use a shared workspace to follow the tasks. Give each editor a separate checkout.'],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'add-reviewer',
+      title: 'Add a reviewer to OpenCode 2',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Suppose a customer sees a different discount in their cart and on the receipt. Ask a reviewer to trace when the total gets rounded. Keep code changes with the main agent until you know which calculation is wrong.',
         },
         {
           type: 'paragraph',
-          text: 'An <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode</a> session is just a process. You start it with the <code>opencode</code> command, connect a model provider once (check the official opencode docs for the exact auth flow, something like <code>opencode auth login</code>), and from then on each session has its own conversation, its own context, and its own working directory. Two sessions know nothing about each other.',
+          text: 'Create <code>.opencode/agents/discount-review.md</code> at the repository root. The file name gives this agent its name. The two permission rules deny editing files and running shell commands through the corresponding OpenCode tools.',
+        },
+        {
+          type: 'code',
+          language: 'markdown',
+          code: `---
+description: Check the order of discounts and rounding in a checkout
+mode: subagent
+permissions:
+  - { action: edit, resource: "*", effect: deny }
+  - { action: shell, resource: "*", effect: deny }
+---
+
+Trace the total from the cart to the receipt. Report each rounding
+step with the file, the function and one input that exposes the issue.`,
+        },
+        { type: 'heading', level: 3, id: 'check-reviewer', text: 'Verify the role before using it' },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `opencode --version
+opencode debug agents`,
         },
         {
           type: 'paragraph',
-          text: 'So an opencode agent swarm is not some special mode you unlock. It is simply more than one opencode agent running at the same time. Open a second terminal, run <code>opencode</code> again, and you now have two independent agents. One can be migrating a database layer while the other writes integration tests. Add a third and a fourth and you have a small swarm.',
+          text: 'Look for <code>discount-review</code> with mode <code>subagent</code>. Check that the rules for <code>edit</code> and <code>shell</code> both say <code>deny</code>. Also check the parent’s permission to start this subagent. If you have enabled other tools or integrations, review their permissions separately.',
+        },
+      ],
+    },
+    {
+      id: 'delegate',
+      title: 'Give the reviewer a question it can answer',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Subagents start with fresh context. Include the observed discrepancy, the part of the project to inspect and the evidence you expect. Try this in the main OpenCode session.',
+        },
+        {
+          type: 'code',
+          language: 'text',
+          code: `Ask discount-review to trace rounding from the cart to the receipt.
+While it works, find the tests for discounts in the checkout.
+Wait for the report. Compare its example with the expected total.
+Show me the smallest failing test before changing the calculation.`,
         },
         {
           type: 'paragraph',
-          text: 'opencode has a property most other CLI agents do not: it is provider-agnostic, so it works with Anthropic, OpenAI, Google, and local models. That means a swarm does not have to be single-vendor at the model level. You can point one terminal at Anthropic, another at OpenAI, a third at Google, and a fourth at a local model, all on the same repository. Each agent picks whichever model fits its task, and none of them care what the others are running on.',
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          content: 'opencode is open source. Each agent uses whatever provider account you connected to it, so there is no separate "swarm" plan and no premium for running several agents in parallel. You pay each provider for what each agent actually does.',
-        },
-        {
-          type: 'paragraph',
-          text: 'The real work is managing the swarm once it grows. Depending on your permission config, opencode agents pause for approval on some actions, they finish at different times, and sometimes they touch the same files. The three methods below handle that coordination with very different amounts of friction.',
+          text: 'A useful report names the functions, gives an input and shows two different totals. For example, with three items at $0.05 each and a 10% discount, rounding each half-cent up gives a $0.03 discount. Rounding the combined $0.015 once gives $0.02. Ask which rule the store actually promises customers before choosing a fix.',
         },
       ],
     },
     {
       id: 'method-terminal-windows',
-      title: 'Method 1: Multiple terminal windows (free, basic)',
+      title: 'When two agents need to edit files',
       content: [
         {
           type: 'paragraph',
-          text: 'The most obvious way to build an opencode swarm is to open several terminal tabs, move into your project in each one, and start opencode. Nothing to install beyond opencode itself (<code>npm install -g opencode-ai</code>).',
-        },
-        {
-          type: 'code',
-          language: 'bash',
-          code: '# Terminal tab 1\ncd ~/my-project\nopencode\n\n# Terminal tab 2\ncd ~/my-project\nopencode\n\n# Terminal tab 3\ncd ~/my-project\nopencode',
-        },
-        {
-          type: 'paragraph',
-          text: 'Each tab is now an independent opencode agent. You can hand each one a different task and switch between them as they work. If your permission config makes agents ask before running commands or writing files, each tab will stop and wait for you, which means you are bouncing between tabs to keep them moving. Point each tab at a different provider and you also have to remember which model is behind which tab.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Pros',
-          id: 'terminal-windows-pros',
-        },
-        {
-          type: 'list',
-          items: [
-            'Free, nothing to set up beyond opencode',
-            'Works instantly with tools you already have',
-            'Easy to reason about, one tab is one agent',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Cons',
-          id: 'terminal-windows-cons',
-        },
-        {
-          type: 'list',
-          items: [
-            'You lose track of which tab is running which task almost immediately',
-            'No notification when an opencode agent finishes or stops for a permission prompt',
-            'No shared view, you have to click into each tab to check progress',
-            'No way to search across the conversation history of different agents',
-            'If two agents edit the same file, untangling it is on you',
-            'With three or more tabs they all look the same, and nothing shows which provider each one is using',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'For two agents this is fine. Beyond that, the time you spend hunting for the tab that needs input starts to cancel out the speed you gained by going parallel in the first place.',
+          text: 'Give one session the calculation and another the regression test. Start them from the same commit using <a href="/en/guides/run-multiple-opencode-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">two Git worktrees</a>. Each task has a separate working directory and branch. A prompt asking an agent to stay in its folder is a useful instruction, but you still need to review the resulting diff.',
         },
       ],
     },
     {
       id: 'method-tmux',
-      title: 'Method 2: tmux or screen (free, advanced)',
+      title: 'Who coordinates two terminal windows?',
       content: [
         {
           type: 'paragraph',
-          text: 'If you live in the terminal, <a href="https://github.com/tmux/tmux/wiki" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">tmux</a> lets you split one window into panes and keep sessions alive in the background. You can watch several opencode agents at once without flipping between tabs.',
-        },
-        {
-          type: 'code',
-          language: 'bash',
-          code: '# Start a new tmux session\ntmux new-session -s opencode-swarm\n\n# Split horizontally\ntmux split-window -h\n\n# Split the right pane vertically\ntmux split-window -v\n\n# Now you have 3 panes - run opencode in each one',
-        },
-        {
-          type: 'paragraph',
-          text: 'tmux also lets you detach and reattach, so your opencode agents keep running even after you close the terminal window. That is genuinely useful for long migrations or refactors, especially when one pane is on a slower or cheaper model than the others and takes longer to finish.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Pros',
-          id: 'tmux-pros',
-        },
-        {
-          type: 'list',
-          items: [
-            'Free and available on almost any Unix machine',
-            'See several panes at once, no tab switching',
-            'Sessions survive disconnects, good for long runs',
-            'Scriptable and configurable down to the keybinding',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Cons',
-          id: 'tmux-cons',
-        },
-        {
-          type: 'list',
-          items: [
-            'Real learning curve if you have never used tmux',
-            'Still no desktop notification when an agent finishes or asks for a permission',
-            'No conversation history or cross-agent search',
-            'Text-only panes get cramped past three or four opencode agents',
-            'No task board or organization layer on top',
-            'You rebuild the layout by hand every session unless you script it',
-            'Conflicts between agents touching the same file are still your problem',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'tmux is a great general-purpose multiplexer and plenty of developers already use it. But it was never built for supervising AI agents specifically. The moment an opencode agent in pane 3 quietly stops for a permission prompt while you are reading pane 1, you feel the gap.',
+          text: 'Two tabs or tmux windows let you keep both sessions open. You pass the failing input from the test writer to the developer. If one session needs a decision, leave a short note with the file, the expected result and the person responsible for the next step.',
         },
       ],
     },
     {
       id: 'method-codeagentswarm',
-      title: 'Method 3: CodeAgentSwarm (visual, full-featured)',
+      title: 'Track the work across OpenCode and other agents',
       content: [
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm is a desktop app built for exactly this: running and supervising a swarm of AI CLI agents in one place. It runs on macOS, Windows and Linux, gives you multiple terminals in a single workspace, and lets you choose the agent per terminal. For an opencode swarm you just pick "opencode" in the SELECT AI AGENT picker in each terminal you want running opencode.',
+          text: 'In <a href="/en" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a>, open one project per worktree. Use OpenCode in both, or let another CLI review one change. The <a href="/en/guides/pi-vs-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">Pi and OpenCode comparison</a> covers how those two agents handle models and permissions.',
         },
+        {
+          type: 'image',
+          alt: 'CodeAgentSwarm in List mode with agents, statuses, current activities and project shortcuts',
+          src: '/images/guides/workspace-list.webp',
+          caption: 'The List view shows each session’s project, agent and status. These tasks are examples.',
+        },
+        { type: 'heading', level: 3, id: 'task-board', text: 'Record the decision on the task board' },
         {
           type: 'paragraph',
-          text: 'Here is what that gives you when the agents are all opencode (or a mix):',
+          text: 'For the checkout example, record the rounding rule and the test input on the task. Before you approve an edit, check which project requested it. If you want one agent to distribute work across sessions, see <a href="/en/guides/ai-coding-agent-coordinator" class="text-neon-cyan hover:text-neon-purple transition-colors">how a coordinator works</a>.',
         },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Multiple opencode agents in parallel',
-          id: 'six-terminals',
-        },
+        { type: 'heading', level: 3, id: 'conversation-history', text: 'Keep the evidence with the result' },
         {
           type: 'paragraph',
-          text: 'Set every terminal to "opencode" for a pure opencode swarm, or mix in Claude Code and Codex CLI where they fit better. Each terminal is a fully independent opencode process with its own conversation and project context, and each one can point at whichever provider you connected. CodeAgentSwarm runs on top of your existing accounts, so it is not a model provider, it just orchestrates the agents you already pay for.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Real-time visibility with dynamic titles',
-          id: 'dynamic-titles',
-        },
-        {
-          type: 'paragraph',
-          text: 'Every terminal updates its own title to reflect what its opencode agent is doing right now. Instead of several tabs all labelled "opencode", you read titles like "Migrating User Schema", "Writing API Tests", "Refactoring Auth". You can tell which agent is on which task without clicking into any of them.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Desktop notifications',
-          id: 'desktop-notifications',
-        },
-        {
-          type: 'paragraph',
-          text: 'This is the single biggest fix for a swarm. When an opencode agent finishes its task or stops to ask for a permission, you get a native desktop notification. You stop babysitting panes and let the agents call you when they actually need you, which is the whole point of running them in parallel.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Full conversation history, searchable',
-          id: 'conversation-history',
-        },
-        {
-          type: 'paragraph',
-          text: 'opencode stores its sessions locally, and CodeAgentSwarm reads them, so every opencode conversation is saved and searchable, including across different agents. You can go back and find what an opencode agent decided yesterday, resume it, or trace exactly which agent made a given change. The <a href="/en/guides/opencode-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode conversation history guide</a> covers how that works. With a swarm running, that audit trail is what keeps the whole thing legible.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Built-in task board',
-          id: 'task-board',
-        },
-        {
-          type: 'paragraph',
-          text: 'A kanban task board sits next to your terminals, and the agents update it themselves over MCP. You create tasks, hand them to terminals, and watch cards move as each opencode agent picks up, works, and finishes. When several agents are chipping away at related features, the board keeps the plan visible instead of living in your head.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Full auto driven by opencode config',
-          id: 'full-auto-config',
-        },
-        {
-          type: 'paragraph',
-          text: 'opencode has one hands-off switch, <code>--auto</code>, which approves every permission request that a rule does not explicitly deny (<a href="https://opencode.ai/docs/permissions/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode permissions docs</a>). Lasting autonomy is decided by its permission config in <code>opencode.json</code>, which you can set globally at <code>~/.config/opencode/opencode.json</code>, per project, or per agent. CodeAgentSwarm does not add a Turbo Mode toggle for opencode the way it does for Claude Code and Codex. Instead it keeps a permissive opencode config supervised: you get the live diffs and desktop notifications below so a hands-off config never runs blind. The <a href="/en/guides/opencode-yolo-mode" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode YOLO mode guide</a> has the full picture on autonomy and permissions.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Per-terminal live file diffs',
-          id: 'file-diffs',
-        },
-        {
-          type: 'paragraph',
-          text: 'You can watch the file changes each opencode agent is making in real time, per terminal and at the project level. When two agents edit the same file, you see it as it happens instead of discovering it in a messy diff later. Git still handles the merge, but the visibility means overlapping edits never surprise you. With opencode --auto or a permissive config, live diffs are how you keep the run accountable.',
-        },
-        {
-          type: 'callout',
-          variant: 'tip',
-          content: 'New to running several terminals at once? The <a href="/en/guides/how-to-use-multiple-claude-code-terminals" class="text-neon-cyan hover:text-neon-purple transition-colors">multi-terminal guide</a> walks through the layout and workflow, and applies the same way whether the agent is opencode or Claude Code.',
+          text: 'Save the command, the original failure and the passing result. If you need the exact exchange later, <a href="/en/guides/opencode-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">find the OpenCode conversation</a> using a distinctive term from the report.',
         },
       ],
     },
     {
       id: 'comparison',
-      title: 'Quick comparison',
+      title: 'Is another agent worth the cost?',
       content: [
         {
           type: 'paragraph',
-          text: 'Here is how the three ways to run an opencode swarm compare on the things that actually bite once you scale past two agents:',
+          text: 'For one small change with a clear test, a single session is often enough. Add a reviewer when you can name a question it can answer independently. If both agents need the same design decision before writing any code, make that decision first.',
         },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Cost',
-          id: 'compare-cost',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> Free',
-            '<strong>tmux/screen:</strong> Free',
-            '<strong>CodeAgentSwarm:</strong> All Pro features are free during the open beta. Your opencode usage is billed by whichever providers you connect.',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Setup time',
-          id: 'compare-setup',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> Zero, just open tabs and run opencode',
-            '<strong>tmux/screen:</strong> 10-30 minutes to learn the basics, longer to script a reusable layout',
-            '<strong>CodeAgentSwarm:</strong> A couple of minutes to download, open, and pick opencode per terminal',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Notifications',
-          id: 'compare-notifications',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> None',
-            '<strong>tmux/screen:</strong> None unless you script something custom',
-            '<strong>CodeAgentSwarm:</strong> Native desktop notifications when an agent finishes or needs a permission',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Conversation history',
-          id: 'compare-history',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> Gone when you close the tab',
-            '<strong>tmux/screen:</strong> Kept while the session lives, no search',
-            '<strong>CodeAgentSwarm:</strong> Reads opencode\'s locally stored sessions and makes them searchable across every agent',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Full-auto supervision',
-          id: 'compare-supervision',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> All on you, one tab at a time',
-            '<strong>tmux/screen:</strong> Visible in panes, but no guardrails on top',
-            '<strong>CodeAgentSwarm:</strong> opencode\'s config decides autonomy, CodeAgentSwarm adds live diffs, notifications and per-terminal visibility so permissive configs stay supervised',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Learning curve',
-          id: 'compare-learning',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> None',
-            '<strong>tmux/screen:</strong> Moderate to steep, with keybindings and config files',
-            '<strong>CodeAgentSwarm:</strong> Low, a visual interface with familiar patterns',
-          ],
-        },
-        {
-          type: 'divider',
-        },
+        { type: 'heading', level: 3, id: 'compare-cost', text: 'Check the cost of the review' },
         {
           type: 'paragraph',
-          text: 'If you only ever need two opencode agents at once, terminal tabs are perfectly fine. If you already run your day inside tmux, dropping a few opencode sessions into your existing panes is natural. But once you regularly run three or more opencode agents, especially across different model providers, and want to actually see what each one is doing, CodeAgentSwarm removes the coordination overhead that the other two leave on your plate.',
+          text: 'Check which model the reviewer uses. A hosted model can draw from your subscription or charge for the tokens in the review. A local model uses your own hardware. For the discount example, give the reviewer the failing case and the calculation instead of the full conversation. See <a href="/en/guides/opencode-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">how OpenCode usage is billed</a>.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: 'What is an opencode agent swarm?',
-      answer: 'An opencode agent swarm is simply several opencode agents running in parallel instead of one at a time. Each agent is its own process with its own conversation and context, so they can work on different tasks in the same repository at the same time. It is not a special opencode feature, just a way of working that you can set up with terminal tabs, tmux, or a tool like CodeAgentSwarm.',
+      question: 'Does OpenCode support multiple agents without a plugin?',
+      answer: 'Yes. OpenCode 2 supports primary agents and subagents. A parent can delegate to an allowed subagent and receive its report. Independent sessions are also available.',
     },
     {
-      question: 'Can you run multiple opencode sessions at once?',
-      answer: 'Yes. Each time you run the opencode command you get an independent session, so you can open several terminals and run opencode in each one. They do not share context or step on each other unless they edit the same files. CodeAgentSwarm supports multiple terminals so you can supervise the whole swarm in one window.',
+      question: 'Do OpenCode subagents share their parent’s conversation?',
+      answer: 'A subagent starts in a child session with its own context. Include the background, constraints and expected result in the delegated task.',
     },
     {
-      question: 'Can I mix opencode and Claude Code in one swarm?',
-      answer: 'Yes. Because every agent is just a separate process, you can run opencode in some terminals and Claude Code or Codex CLI in others, all on the same project. In CodeAgentSwarm you choose the agent per terminal with the SELECT AI AGENT picker, so a mixed swarm is the default rather than a workaround.',
-    },
-    {
-      question: 'Can each opencode agent use a different model provider?',
-      answer: 'Yes, and this is one of opencode\'s strengths. opencode is provider-agnostic, so it works with Anthropic, OpenAI, Google, and local models. In a swarm you can put each terminal on a different provider: one agent on Anthropic, another on OpenAI, another on a local model, all in the same repository. Each agent runs on whichever provider you connected to it, so you can match the model to the task rather than being locked to a single vendor.',
-    },
-    {
-      question: 'Does running multiple opencode agents cost more?',
-      answer: 'There is no surcharge for running agents in parallel. Each opencode agent uses whichever provider account you connected, and each provider bills you for the work its agent actually does, the same as if you ran them one after another. Running them at the same time finishes sooner, it does not change the per-agent cost.',
-    },
-    {
-      question: 'OpenCode agent swarm vs tmux?',
-      answer: 'tmux can absolutely host an opencode swarm in split panes, and it is free. What it lacks is anything built for AI agents: no desktop notification when an agent finishes or asks for a permission, no searchable history across agents, no dynamic titles, no task board, and no live diffs to keep a permissive opencode config accountable. CodeAgentSwarm adds all of that on top, which matters most exactly when you are running several opencode agents at once, possibly on different providers.',
+      question: 'Does each agent get its own copy of the code?',
+      answer: 'A separate conversation alone does not give you a separate checkout. For independent edits, create a working directory per task and verify the resulting changes before merging.',
     },
   ],
 }

@@ -31,7 +31,7 @@ In this guide I will walk you through the three main methods, compare them hones
         },
         {
           type: 'paragraph',
-          text: 'That means you can open a second terminal, run <code>claude</code> again, and you now have two completely separate AI coding sessions running side by side. One can be refactoring your auth module while the other writes tests for your API layer. They do not know about each other.',
+          text: 'Open a second terminal and run <code>claude</code> again. One session can review your login code while the other writes API tests. If you use claude.ai in a browser, you can also <a href="/en/guides/run-multiple-claude-chats" class="text-neon-cyan hover:text-neon-purple transition-colors">open several Claude chats in separate tabs</a>.',
         },
         {
           type: 'paragraph',
@@ -340,7 +340,7 @@ In this guide I will walk you through the three main methods, compare them hones
           items: [
             '<strong>Terminal tabs:</strong> Possible but disorganized',
             '<strong>tmux/screen:</strong> Possible with named sessions',
-            '<strong>CodeAgentSwarm:</strong> Project-aware workspaces with per-project file tracking',
+            '<strong>CodeAgentSwarm:</strong> <a href="/en/guides/claude-code-project-switcher" class="text-neon-cyan hover:text-neon-purple transition-colors">Switch between Claude Code projects</a> and check the files changed in each one.',
           ],
         },
         {

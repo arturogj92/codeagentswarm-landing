@@ -4,19 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'claude-squad-vs-codeagentswarm',
     locale: 'es',
-    title: 'Claude Squad vs CodeAgentSwarm: comparativa honesta (2026)',
-    metaTitle: 'Claude Squad vs CodeAgentSwarm: comparativa honesta (2026)',
-    metaDescription: 'Claude Squad gestiona agentes de IA en paralelo dentro de tu terminal. CodeAgentSwarm hace lo mismo desde el escritorio. Comparativa honesta verificada en octubre de 2026.',
-    intro: `Claude Squad gestiona varios agentes de programación con IA dentro de tu terminal. CodeAgentSwarm le da a ese mismo paralelismo una interfaz de escritorio, con notificaciones, historial buscable entre agentes y un tablero kanban que los propios agentes actualizan.
+    title: 'Claude Squad vs CodeAgentSwarm | ¿tmux o escritorio?',
+    metaTitle: 'Claude Squad vs CodeAgentSwarm | ¿tmux o escritorio?',
+    metaDescription: 'Compara Claude Squad en tmux con CodeAgentSwarm en el escritorio. Revisa los worktrees, la compatibilidad con Windows y los avisos de cada agente.',
+    intro: `Claude Squad ejecuta sesiones independientes en tmux. Si trabajas por SSH, puedes seguir en esa terminal. CodeAgentSwarm reúne sesiones, permisos y cambios de varios proyectos en una aplicación para macOS, Windows y Linux.
 
-Antes de seguir, transparencia total: CodeAgentSwarm lo hacemos nosotros. Justo por eso esta página dice dónde gana Claude Squad y enumera nuestros límites en voz alta (código cerrado, Mobile Connect aún en alpha, todavía en beta, y tú pones tus propias suscripciones de agentes). Los dos se juzgan con los mismos criterios, y cada dato de terceros se verificó el 23 de noviembre de 2026 en la web del fabricante, su README público y los datos públicos de GitHub. La disponibilidad y los agentes compatibles de CodeAgentSwarm se actualizaron el 5 de octubre de 2026.
-
-Resumen rápido: si vives en la terminal, trabajas por SSH en máquinas remotas y quieres código abierto AGPL, Claude Squad te encaja mejor. Si prefieres una ventana de escritorio con notificaciones, historial entre agentes, diffs en vivo y doce agentes CLI en el mismo sitio, eso es lo que construimos nosotros.`,
-    ctaText: 'Si quieres los mismos agentes en paralelo pero con ventana de escritorio, notificaciones e historial buscable de todos los agentes, descarga CodeAgentSwarm y pruébalo junto a Claude Squad.',
+Somos el equipo de CodeAgentSwarm. Prueba una tarea en cada herramienta y comprueba cómo la recuperas al volver.`,
+    ctaText: 'Abre dos sesiones en CodeAgentSwarm y deja una pendiente de aprobación. Comprueba si el aviso y la lista de proyectos te ayudan a volver a ella.',
     ctaAgent: 'comparison',
     highlightedWords: ['Claude Squad', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'claude-squad-vs-codeagentswarm',
   },
   sections: [
@@ -35,7 +33,7 @@ Resumen rápido: si vives en la terminal, trabajas por SSH en máquinas remotas 
         {
           type: 'callout',
           variant: 'info',
-          content: 'Nosotros hacemos CodeAgentSwarm, así que léelo como lo que es, una comparativa con parte interesada, y comprueba los datos por tu cuenta. Todos los datos de terceros de esta página se verificaron el 23 de noviembre de 2026 en la web del fabricante, su README público y los datos públicos de GitHub. Cuando algo no está documentado, lo decimos en vez de inventarlo.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/smtg-ai/claude-squad" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Claude Squad</a> el 14 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -54,7 +52,7 @@ Resumen rápido: si vives en la terminal, trabajas por SSH en máquinas remotas 
         {
           type: 'list',
           items: [
-            'Código abierto con licencia AGPL-3.0 y unas 8.900 estrellas en GitHub (8.851 el 23 de noviembre de 2026)',
+            'Código abierto con licencia AGPL-3.0 y unas 9.000 estrellas en GitHub (8.972 el 14 de diciembre de 2026)',
             'Última versión (v1.0.20) el 20 de agosto de 2026, y último commit el 13 de noviembre de 2026',
             'Una sesión de tmux y un git worktree por tarea, así las ramas no chocan',
             'Una pestaña de diff para revisar cambios, más teclas para commitear, hacer push, pausar y reanudar una sesión',
@@ -117,9 +115,9 @@ Resumen rápido: si vives en la terminal, trabajas por SSH en máquinas remotas 
             ['Gestión de tareas', 'Lista de sesiones con su estado. Un tablero kanban no está documentado en su web a 23 de noviembre de 2026', 'Tablero kanban que los agentes actualizan por MCP'],
             ['Código abierto', 'Sí, AGPL-3.0', 'No, código cerrado y sin repositorio público de la app'],
             ['Precio', 'Gratis', 'Gratis durante la beta con Pro incluido, y tú pones tus suscripciones de agentes'],
-            ['Último commit público (verificado el 23 nov 2026)', '13 de noviembre de 2026 (última versión v1.0.20 del 20 de agosto de 2026)', 'Código cerrado, sin repositorio público'],
+            ['Último commit público (verificado el 14 dic 2026)', '13 de noviembre de 2026 (última versión v1.0.20 del 20 de agosto de 2026)', 'Código cerrado, sin repositorio público'],
           ],
-          caption: 'Verificado el 23 de noviembre de 2026 en la web de Claude Squad, su README público y GitHub. Evitamos a propósito afirmar que le falta algo: donde su documentación no dice nada, esta tabla tampoco.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 14 de diciembre de 2026.',
         },
       ],
     },
@@ -135,7 +133,7 @@ Resumen rápido: si vives en la terminal, trabajas por SSH en máquinas remotas 
           type: 'list',
           items: [
             '<strong>Trabajas en máquinas remotas.</strong> Claude Squad se ejecuta donde vive tu código. Por SSH contra un servidor de desarrollo, un VPS o una estación Linux, una app de terminal tiene la forma correcta y una interfaz de escritorio directamente no está.',
-            '<strong>Quieres código abierto.</strong> AGPL-3.0, repositorio público y unas 8.900 estrellas. Puedes leer cada línea, hacer un fork y auditar qué hace con tu código. CodeAgentSwarm no puede ofrecerte eso.',
+            '<strong>Quieres código abierto.</strong> AGPL-3.0, repositorio público y unas 9.000 estrellas. Puedes leer cada línea, hacer un fork y auditar qué hace con tu código. CodeAgentSwarm no puede ofrecerte eso.',
             '<strong>Ya vives en tmux.</strong> Si tu memoria muscular es de teclado y te molesta pasar al ratón, una interfaz de texto con gestión de sesiones a una tecla te va a parecer más rápida que cualquier ventana.',
             '<strong>Quieres cero peso de instalación.</strong> Un binario, sin cuenta, sin actualizador y sin runtime de escritorio empaquetado.',
             '<strong>Quieres Aider u otro agente local.</strong> Su flag de programa lanza cualquier comando de agente local, algo más amplio que nuestra lista fija de doce.',
@@ -184,11 +182,11 @@ Resumen rápido: si vives en la terminal, trabajas por SSH en máquinas remotas 
   faq: [
     {
       question: '¿Claude Squad es código abierto?',
-      answer: 'Sí. Claude Squad se publica en github.com/smtg-ai/claude-squad con licencia AGPL-3.0 y unas 8.900 estrellas (8.851 al verificarlo el 23 de noviembre de 2026). CodeAgentSwarm es de código cerrado y no tiene repositorio público de la aplicación, lo cual es un punto real a favor de Claude Squad si te importa auditar el código o hacer un fork.',
+      answer: 'Sí. Claude Squad se publica en github.com/smtg-ai/claude-squad con licencia AGPL-3.0 y unas 9.000 estrellas (8.972 al verificarlo el 14 de diciembre de 2026). CodeAgentSwarm es de código cerrado y no tiene repositorio público de la aplicación, lo cual es un punto real a favor de Claude Squad si te importa auditar el código o hacer un fork.',
     },
     {
       question: '¿Claude Squad sigue mantenido?',
-      answer: 'Su última versión, la v1.0.20, es del 20 de agosto de 2026. Su último commit en la rama principal, una corrección en la forma en que las sesiones suben su rama, llegó el 13 de noviembre de 2026, diez días antes de verificar esta página el 23 de noviembre de 2026. Las versiones anteriores de 2026 salieron en marzo, mayo y junio. En noviembre de 2026 se seguían abriendo issues y pull requests nuevos, y el proyecto no ha anunciado que deje de mantenerse. Mira tú mismo el repositorio antes de montar un flujo de trabajo encima.',
+      answer: 'Su última versión, la v1.0.20, es del 20 de agosto de 2026. Su último commit en la rama principal, una corrección en la forma en que las sesiones suben su rama, llegó el 13 de noviembre de 2026, diez días antes de verificar esta página el 14 de diciembre de 2026. Las versiones anteriores de 2026 salieron en marzo, mayo y junio. En noviembre de 2026 se seguían abriendo issues y pull requests nuevos, y el proyecto no ha anunciado que deje de mantenerse. Mira tú mismo el repositorio antes de montar un flujo de trabajo encima.',
     },
     {
       question: '¿Claude Squad soporta Antigravity CLI o Kimi Code?',

@@ -17,6 +17,7 @@ This guide covers what each route actually costs, the free models Console carrie
     highlightedWords: ['OpenCode', 'Plans', 'Pricing'],
     publishedAt: '2026-08-05',
     updatedAt: '2026-11-23',
+    relatedSlug: 'opencode-vs-cursor',
     alternateSlug: 'planes-y-precios-de-opencode',
   },
   sections: [
@@ -54,6 +55,10 @@ This guide covers what each route actually costs, the free models Console carrie
           type: 'callout',
           variant: 'tip',
           content: 'If you already pay for an Anthropic or OpenAI API key for something else, BYOK costs you nothing extra to try. That makes OpenCode the cheapest agent in this category to evaluate: you can be running it in minutes without creating a new billing relationship.',
+        },
+        {
+          type: 'paragraph',
+          text: 'You can try the CLI before choosing a plan. Install OpenCode on <a href="/en/guides/opencode-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows or WSL</a> or <a href="/en/guides/opencode-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a>, then check which models your current provider offers.',
         },
       ],
     },

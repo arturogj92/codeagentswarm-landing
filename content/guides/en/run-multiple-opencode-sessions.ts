@@ -4,388 +4,177 @@ export const guide: Guide = {
   meta: {
     slug: 'run-multiple-opencode-sessions',
     locale: 'en',
-    title: 'How to Run Multiple OpenCode Sessions at Once',
-    metaTitle: 'How to Run Multiple OpenCode Sessions at Once (3 Methods, 2026)',
-    metaDescription: 'Run multiple opencode sessions at once. 3 practical methods: terminal tabs, tmux, and CodeAgentSwarm, plus how to run opencode alongside Claude Code or Codex.',
-    intro: `Yes, you can run multiple opencode sessions at once. Each opencode session is its own process, so two or more of them can work on different tasks in the same repository at the same time without sharing any context.
+    title: 'How to run multiple OpenCode sessions in parallel',
+    metaTitle: 'Run multiple OpenCode sessions with Git worktrees',
+    metaDescription: 'Start two OpenCode sessions in separate Git worktrees. Use two tabs, tmux or CodeAgentSwarm, check each branch and resume the right conversation.',
+    intro: `Open two terminal tabs and run <code>opencode</code> in each. For two agents editing the same repository, create a <a href="#method-terminal-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Git worktree for each task</a> first. Each tab gets its own files and branch.
 
-The part that takes a bit of thought is not starting the processes, it is keeping track of them once several opencode agents are editing files, pausing for permissions, and finishing at different moments. And because opencode is provider-agnostic, one session can be on Anthropic while another runs on OpenAI or a local model, which is powerful but also one more thing to track.
-
-This guide walks through the three practical ways to run several opencode sessions side by side: plain terminal tabs, tmux, and CodeAgentSwarm. I compare them honestly and show where each one starts to slow you down.`,
-    ctaText: 'Run several opencode sessions at once in CodeAgentSwarm. Multiple terminals in one window, desktop notifications when a session finishes, and searchable history across all of them.',
+This example splits one checkout bug into a code fix and a regression test. You can try it with two local branches before you ask either session to write anything.`,
+    ctaText: 'Open both worktrees in CodeAgentSwarm. You can see which session is waiting, review the files it touched and return to the test run without switching terminal windows.',
     ctaAgent: 'opencode',
-    highlightedWords: ['multiple OpenCode sessions', 'at once'],
+    highlightedWords: ['OpenCode', 'parallel'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-14',
     alternateSlug: 'ejecutar-multiples-sesiones-opencode',
+    relatedSlug: 'opencode-conversation-history',
   },
   sections: [
     {
       id: 'short-answer',
-      title: 'Short answer: yes, each opencode session is its own process',
+      title: 'When do you need a separate working directory?',
       content: [
         {
-          type: 'image',
-          alt: 'CodeAgentSwarm in List mode with agents, statuses, current activities and project shortcuts',
-          src: '/images/guides/workspace-list.webp',
-          caption: 'CodeAgentSwarm List view: each session shows its agent, status and current activity. Sample tasks shown.',
+          type: 'table',
+          headers: ['What the sessions will do', 'Where to start them'],
+          rows: [
+            ['Read the same code and answer questions', 'Two tabs in the same folder can work if neither changes files.'],
+            ['Edit different projects', 'One tab in each project directory.'],
+            [
+              'Change one repository independently',
+              'One <a href="/en/guides/git-worktrees-for-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">Git worktree</a> per task.',
+            ],
+            [
+              'Report back to one lead agent',
+              'Use <a href="/en/guides/opencode-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode subagents</a> inside a parent session.',
+            ],
+          ],
         },
         {
           type: 'paragraph',
-          text: 'An <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode</a> session is just a process. opencode is SST\'s open-source AI coding agent for the terminal, installed with <code>npm install -g opencode-ai</code> and started with the <code>opencode</code> command. You connect a model provider once (check the official opencode docs for the exact auth command, usually something like <code>opencode auth login</code>), and from then on each session keeps its own conversation, its own context, and its own working directory. Two sessions know nothing about each other.',
-        },
-        {
-          type: 'paragraph',
-          text: 'So running multiple opencode sessions at once is not a special mode you have to unlock. Open a second terminal, run <code>opencode</code> again, and you already have two independent sessions. One can be migrating a database layer while the other writes integration tests. If you want the bigger picture of what that looks like at scale, the <a href="/en/guides/opencode-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode agent swarm</a> guide covers the concept in depth.',
-        },
-        {
-          type: 'paragraph',
-          text: 'You are not limited to opencode either. Because each agent is its own process, you can run opencode in some terminals and Claude Code or Codex CLI in others, all on the same repository. Running opencode and Claude Code together is a common setup, and the <a href="/en/guides/ai-cli-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">AI CLI agent swarm</a> overview shows how the different tools fit side by side.',
-        },
-        {
-          type: 'paragraph',
-          text: 'There is one thing that is genuinely opencode-specific here: because opencode is provider-agnostic, your parallel sessions do not all have to sit on the same model. One session can talk to Anthropic, another to OpenAI, another to a local model, all at the same time. That is something Codex CLI, which is tied to OpenAI models, cannot do.',
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          content: 'There is no separate plan and no surcharge for running several opencode sessions in parallel. Each session bills whatever provider you connected it to, for the work it actually does. Running them at the same time just finishes sooner.',
-        },
-        {
-          type: 'paragraph',
-          text: 'The real question is how you keep several sessions legible once you go past one or two. That is what the three methods below are about.',
+          text: 'By default, <a href="https://opencode.ai/docs/cli/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">OpenCode 2 clients share a background service</a>. Two conversations can still edit the same file. The <code>--standalone</code> flag starts a private server and leaves the working directory unchanged.',
         },
       ],
     },
     {
       id: 'method-terminal-windows',
-      title: 'Method 1: Multiple terminal tabs (free, basic)',
+      title: 'Start two OpenCode sessions with Git worktrees',
       content: [
         {
           type: 'paragraph',
-          text: 'The most direct way to run two opencode sessions at once is to open several terminal tabs, move into your project in each one, and start opencode. Nothing to install beyond opencode itself.',
+          text: 'Start in the root of a Git repository with at least one commit. Confirm that the branch and directory names below are free. Both new worktrees start at <code>HEAD</code>, so uncommitted changes in the original folder stay there.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Terminal tab 1\ncd ~/my-project\nopencode\n\n# Terminal tab 2\ncd ~/my-project\nopencode\n\n# Terminal tab 3\ncd ~/my-project\nopencode',
+          code: `git status --short --branch
+git worktree list
+git worktree add -b checkout-fix ../checkout-fix HEAD
+git worktree add -b checkout-tests ../checkout-tests HEAD
+git worktree list`,
         },
         {
           type: 'paragraph',
-          text: 'Each tab is now an independent opencode session. Hand each one a different task and switch between them as they work. Whether a session pauses to ask you before acting depends on your opencode permission config: with ask-style settings every tab stops and waits for your approval, so you end up bouncing between tabs just to keep them moving.',
+          text: 'Look for two new lines ending in <code>[checkout-fix]</code> and <code>[checkout-tests]</code>. The two directories initially share the same commit. Install project dependencies in each as needed. Git leaves ignored files such as local environment files in the original checkout.',
         },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Pros',
-          id: 'terminal-windows-pros',
-        },
-        {
-          type: 'list',
-          items: [
-            'Free, nothing to set up beyond opencode',
-            'Works instantly with tools you already have',
-            'Easy to reason about, one tab is one session',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Cons',
-          id: 'terminal-windows-cons',
-        },
-        {
-          type: 'list',
-          items: [
-            'You lose track of which tab is running which task almost immediately',
-            'No notification when an opencode session finishes or stops for a permission prompt',
-            'No shared view, you have to click into each tab to check progress',
-            'No way to search across the conversation history of different sessions',
-            'If two sessions edit the same file, untangling it is on you',
-            'With three or more tabs they all look the same',
-          ],
-        },
+        { type: 'heading', level: 3, id: 'first-tab', text: 'First tab, the fix' },
+        { type: 'paragraph', text: 'From the original repository root, start the first session.' },
+        { type: 'code', language: 'bash', code: 'opencode ../checkout-fix' },
         {
           type: 'paragraph',
-          text: 'For two opencode sessions this is fine. Beyond that, the time you spend hunting for the tab that is waiting on a permission prompt starts to cancel out the speed you gained by going parallel in the first place.',
+          text: 'Give it one task. “Fix the double rounding of discounts in checkout totals. Only edit the calculation code. Tell me which files changed and how to verify the result.”',
+        },
+        { type: 'heading', level: 3, id: 'second-tab', text: 'Second tab, the regression test' },
+        {
+          type: 'paragraph',
+          text: 'Open a second tab at the original repository root. Start the session in the other worktree.',
+        },
+        { type: 'code', language: 'bash', code: 'opencode ../checkout-tests' },
+        {
+          type: 'paragraph',
+          text: 'Ask “Write a failing test for a discount rounded twice. Only edit tests. Show the failing assertion and the command you ran.” This session still sees the original bug, so a failing test gives you a useful starting point.',
+        },
+        { type: 'heading', level: 3, id: 'terminal-windows-cons', text: 'What two terminal windows still share' },
+        {
+          type: 'callout',
+          variant: 'warning',
+          content: 'If both sessions start a local server, choose different ports. Assign separate test databases when tests write data. Git worktrees share external services and can still produce merge conflicts.',
         },
       ],
     },
     {
       id: 'method-tmux',
-      title: 'Method 2: tmux or screen (free, advanced)',
+      title: 'Keep both sessions available with tmux',
       content: [
         {
           type: 'paragraph',
-          text: 'If you live in the terminal, <a href="https://github.com/tmux/tmux/wiki" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">tmux</a> lets you split one window into panes and keep sessions alive in the background. You can watch several opencode sessions at once without flipping between tabs, which is closer to running opencode in parallel than tabs ever get.',
+          text: 'On Linux, macOS or WSL with <a href="https://github.com/tmux/tmux/wiki" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">tmux</a> installed, you can use two named windows instead of two tabs. Start in the original repository root after creating the worktrees. Skip this step if you already opened both sessions.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Start a new tmux session\ntmux new-session -s opencode\n\n# Split horizontally\ntmux split-window -h\n\n# Split the right pane vertically\ntmux split-window -v\n\n# Now you have 3 panes - run opencode in each one',
+          code: `tmux new-session -d -s checkout -n fix -c "$PWD/../checkout-fix"
+tmux new-window -t checkout -n tests -c "$PWD/../checkout-tests"
+tmux list-windows -t checkout -F '#{window_name} #{pane_current_path}'
+tmux attach -t checkout`,
         },
         {
           type: 'paragraph',
-          text: 'tmux also lets you detach and reattach, so your opencode sessions keep running even after you close the terminal window. That is genuinely useful for long migrations or refactors where you have configured opencode to run with few permission prompts.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Pros',
-          id: 'tmux-pros',
-        },
-        {
-          type: 'list',
-          items: [
-            'Free and available on almost any Unix machine',
-            'See several panes at once, no tab switching',
-            'Sessions survive disconnects, good for long unattended runs',
-            'Scriptable and configurable down to the keybinding',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Cons',
-          id: 'tmux-cons',
-        },
-        {
-          type: 'list',
-          items: [
-            'Real learning curve if you have never used tmux',
-            'Still no desktop notification when a session finishes or asks for a permission',
-            'No conversation history or cross-session search',
-            'Text-only panes get cramped past three or four opencode sessions',
-            'No task board or organization layer on top',
-            'You rebuild the layout by hand every session unless you script it',
-            'Conflicts between sessions touching the same file are still your problem',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'tmux is a great general-purpose multiplexer and plenty of developers already use it. But it was never built for supervising AI agents specifically. The moment an opencode session in pane 3 quietly stops for a permission prompt while you are reading pane 1, you feel the gap.',
+          text: 'Check that <code>fix</code> and <code>tests</code> point to different folders. Run <code>opencode</code> in each window. If you disconnect while tmux is still running, use <code>tmux attach -t checkout</code> to return.',
         },
       ],
     },
     {
       id: 'method-codeagentswarm',
-      title: 'Method 3: CodeAgentSwarm (visual, full-featured)',
+      title: 'Watch both worktrees in CodeAgentSwarm',
       content: [
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm is a desktop app built for exactly this: running and supervising several AI CLI sessions in one place. It runs on macOS, Windows and Linux, gives you multiple terminals in a single workspace, and lets you choose the agent per terminal. To run opencode in parallel you just pick "opencode" in the SELECT AI AGENT picker in each terminal you want running opencode.',
+          text: 'For a desktop view, add <code>checkout-fix</code> and <code>checkout-tests</code> as projects in <a href="/en" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a>. Open an OpenCode session in each. Check the folder shown for each project before sending the two prompts.',
         },
+        {
+          type: 'image',
+          alt: 'CodeAgentSwarm in List mode with agents, statuses, current activities and project shortcuts',
+          src: '/images/guides/workspace-list.webp',
+          caption: 'The List view shows each session’s project, agent and status. These tasks are examples.',
+        },
+        { type: 'heading', level: 3, id: 'desktop-notifications', text: 'Handle a request in the right session' },
         {
           type: 'paragraph',
-          text: 'Here is what that gives you when several opencode sessions are running at once:',
+          text: 'If the test writer asks to edit the calculation, check the project name in the notification. Send that finding to the fix session and keep the test branch focused on reproducing the bug.',
         },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Multiple opencode sessions in parallel',
-          id: 'six-terminals',
-        },
+        { type: 'heading', level: 3, id: 'conversation-history', text: 'Return after closing a window' },
         {
           type: 'paragraph',
-          text: 'Set every terminal to "opencode" to run several opencode sessions at once, or mix in Claude Code and Codex CLI where they fit better. Each terminal is a fully independent opencode process with its own conversation and project context, and since opencode is provider-agnostic each one can even sit on a different model provider. CodeAgentSwarm runs on top of your existing accounts and subscriptions, so it is not a model provider, it just orchestrates the agents you already pay for. If Claude Code is your main agent, the same setup is covered in the <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">running multiple Claude Code sessions</a> guide.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Real-time visibility with dynamic titles',
-          id: 'dynamic-titles',
-        },
-        {
-          type: 'paragraph',
-          text: 'Every terminal updates its own title to reflect what its opencode session is doing right now. Instead of several tabs all labelled "opencode", you read titles like "Migrating User Schema", "Writing API Tests", "Refactoring Auth". You can tell which session is on which task without clicking into any of them.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Desktop notifications',
-          id: 'desktop-notifications',
-        },
-        {
-          type: 'paragraph',
-          text: 'This is the single biggest fix when you run several sessions. When an opencode session finishes its task or stops to ask for a permission, you get a native desktop notification. You stop babysitting panes and let the sessions call you when they actually need you, which is the whole point of running them in parallel.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Full conversation history, searchable',
-          id: 'conversation-history',
-        },
-        {
-          type: 'paragraph',
-          text: 'opencode stores its sessions locally, and CodeAgentSwarm reads them, so every conversation across every terminal is saved and searchable, including across different agents. You can go back and find what an opencode session decided yesterday, resume it, or trace exactly which session made a given change. The <a href="/en/guides/opencode-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode conversation history</a> guide goes deeper on how that works. With several sessions running, that audit trail is what keeps the whole thing legible.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Built-in task board',
-          id: 'task-board',
-        },
-        {
-          type: 'paragraph',
-          text: 'A kanban task board sits next to your terminals, and the agents update it themselves over MCP. You create tasks, hand them to terminals, and watch cards move as each opencode session picks up, works, and finishes. When several sessions are chipping away at related features, the board keeps the plan visible instead of living in your head.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Full auto driven by opencode config',
-          id: 'full-auto-config',
-        },
-        {
-          type: 'paragraph',
-          text: 'opencode has one hands-off flag, <code>--auto</code>, which approves every permission request that a rule does not explicitly deny (<a href="https://opencode.ai/docs/permissions/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode permissions docs</a>). Lasting autonomy is config-driven: you set permissions in <code>opencode.json</code>, globally, per project, or per agent, to decide when a session acts on its own and when it stops to ask. CodeAgentSwarm does not add a Turbo Mode toggle for opencode terminals the way it does for Claude Code and Codex. Instead it keeps your permissive configs supervised, with live file diffs and desktop notifications so a session running with few prompts is still one you can watch. The <a href="/en/guides/opencode-yolo-mode" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode YOLO mode</a> guide walks through the config side of this.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Per-terminal live file diffs',
-          id: 'file-diffs',
-        },
-        {
-          type: 'paragraph',
-          text: 'You can watch the file changes each opencode session is making in real time, per terminal and at the project level. When two sessions edit the same file, you see it as it happens instead of discovering it in a messy diff later. Git still handles the merge, but the visibility means overlapping edits never surprise you.',
-        },
-        {
-          type: 'callout',
-          variant: 'tip',
-          content: 'New to running several terminals at once? The <a href="/en/guides/how-to-use-multiple-claude-code-terminals" class="text-neon-cyan hover:text-neon-purple transition-colors">multi-terminal guide</a> walks through the layout and workflow, and applies the same way whether the agent is opencode or Claude Code.',
+          text: 'From the relevant folder, run <code>opencode session list</code> and copy the ID. <a href="/en/guides/opencode-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Resume that session by ID</a> when several tasks are active. A recent conversation may belong to another worktree.',
         },
       ],
     },
     {
       id: 'comparison',
-      title: 'Quick comparison',
+      title: 'Review both changes before combining them',
       content: [
+        { type: 'heading', level: 3, id: 'file-diffs', text: 'Check the two branches from the original directory' },
         {
-          type: 'paragraph',
-          text: 'Here is how the three ways to run multiple opencode sessions compare on the things that actually bite once you scale past two:',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Cost',
-          id: 'compare-cost',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> Free',
-            '<strong>tmux/screen:</strong> Free',
-            '<strong>CodeAgentSwarm:</strong> All Pro features are free during the open beta. Your opencode usage is billed by whichever providers you connect.',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Setup time',
-          id: 'compare-setup',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> Zero, just open tabs and run opencode',
-            '<strong>tmux/screen:</strong> 10-30 minutes to learn the basics, longer to script a reusable layout',
-            '<strong>CodeAgentSwarm:</strong> A couple of minutes to download, open, and pick opencode per terminal',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Notifications',
-          id: 'compare-notifications',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> None',
-            '<strong>tmux/screen:</strong> None unless you script something custom',
-            '<strong>CodeAgentSwarm:</strong> Native desktop notifications when a session finishes or needs a permission',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Conversation history',
-          id: 'compare-history',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> Gone when you close the tab',
-            '<strong>tmux/screen:</strong> Kept while the session lives, no search',
-            '<strong>CodeAgentSwarm:</strong> Reads opencode\'s local sessions and makes them searchable across every terminal',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Full-auto supervision',
-          id: 'compare-supervision',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> All on you, one tab at a time',
-            '<strong>tmux/screen:</strong> Visible in panes, but no guardrails or shared view',
-            '<strong>CodeAgentSwarm:</strong> opencode\'s config decides autonomy, and CodeAgentSwarm adds live diffs, notifications and per-terminal visibility on top',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Learning curve',
-          id: 'compare-learning',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Terminal tabs:</strong> None',
-            '<strong>tmux/screen:</strong> Moderate to steep, with keybindings and config files',
-            '<strong>CodeAgentSwarm:</strong> Low, a visual interface with familiar patterns',
-          ],
-        },
-        {
-          type: 'divider',
+          type: 'code',
+          language: 'bash',
+          code: `git -C ../checkout-fix status --short --branch
+git -C ../checkout-fix diff --stat HEAD
+git -C ../checkout-tests status --short --branch
+git -C ../checkout-tests diff --stat HEAD`,
         },
         {
           type: 'paragraph',
-          text: 'If you only ever need two opencode sessions at once, terminal tabs are perfectly fine. If you already run your day inside tmux, dropping a few opencode sessions into your existing panes is natural. But once you regularly run three or more opencode sessions, often on different providers, and want to actually see what each one is doing, CodeAgentSwarm removes the coordination overhead that the other two leave on your plate.',
+          text: 'Check <code>git status</code> for new, untracked test files that the diff may omit. Review each change, combine the branches using your normal workflow and rerun the same test. It should fail on the original code and pass with the fix. Keep both worktrees until their changes are saved.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For the full set of worktree commands, see the <a href="https://git-scm.com/docs/git-worktree" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Git documentation</a>. If you use another CLI for the review, the same directory split works with <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">parallel Claude Code sessions</a>.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: 'Can you run multiple opencode sessions at once?',
-      answer: 'Yes. Each time you run the opencode command you get an independent session with its own conversation and context, so you can open several terminals and run opencode in each one. They do not share state or step on each other unless they edit the same files. CodeAgentSwarm supports multiple terminals so you can supervise several opencode sessions in one window.',
+      question: 'Can two OpenCode sessions run in the same directory?',
+      answer: 'Yes. Both sessions see the same files, including uncommitted edits. Separate worktrees are useful when both sessions need to write independently.',
     },
     {
-      question: 'How do I run two opencode sessions at the same time?',
-      answer: 'Open two terminal tabs, move into your project in each one with cd, and run opencode in both. Each tab is now a separate opencode session you can give different instructions to, and since opencode is provider-agnostic they can even run on different models. For more than two, tmux split panes or CodeAgentSwarm make the extra sessions much easier to keep track of.',
+      question: 'Do I need separate OpenCode accounts for multiple sessions?',
+      answer: 'You can start multiple sessions with one configured provider. Its usage limits and billing still apply across the requests. A second terminal does not add quota.',
     },
     {
-      question: 'Does running multiple opencode sessions cost more?',
-      answer: 'There is no surcharge for running sessions in parallel. Each opencode session bills whatever model provider you connected it to, for the work it actually does, the same as if you ran them one after another. Running them at the same time finishes sooner, it does not change the per-session cost.',
-    },
-    {
-      question: 'Can I run opencode and Claude Code together?',
-      answer: 'Yes. Because every agent is just a separate process, you can run opencode in some terminals and Claude Code or Codex CLI in others, all on the same project. In CodeAgentSwarm you choose the agent per terminal with the SELECT AI AGENT picker, so a mixed setup of opencode and Claude Code is the default rather than a workaround.',
-    },
-    {
-      question: 'How do I run opencode sessions in full auto?',
-      answer: 'Start each session with opencode --auto, which approves every permission request that is not explicitly denied, or make it permanent in config: you set permissions in opencode.json, globally, per project, or per agent, to decide when a session acts on its own and when it stops to ask. When you run several sessions with permissive configs at once, the risk is that they act without you watching, so CodeAgentSwarm keeps those runs supervised with live file diffs and desktop notifications rather than adding a separate toggle.',
-    },
-    {
-      question: 'How many opencode sessions can I run at once?',
-      answer: 'There is no hard limit from opencode itself, since each session is just a process. In practice your machine resources and screen space are the constraints. CodeAgentSwarm supports multiple simultaneous terminals with a layout that keeps several opencode sessions manageable in one window.',
-    },
-    {
-      question: 'Running multiple opencode sessions vs tmux, which is better?',
-      answer: 'tmux can host several opencode sessions in split panes for free, and if you already use it that works well. What it lacks is anything built for AI agents: no desktop notification when a session finishes or asks for a permission, no searchable history across sessions, no dynamic titles, and no task board. CodeAgentSwarm adds all of that and reads opencode\'s local sessions directly, which matters most exactly when you are running several opencode sessions at once.',
+      question: 'Does --standalone keep one session from changing another session’s files?',
+      answer: 'No. It starts a private OpenCode server. To separate edits, open a different working directory for each task.',
     },
   ],
 }

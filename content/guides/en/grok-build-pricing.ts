@@ -92,6 +92,10 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
           language: 'bash',
           code: '# Interactive: browser login on first launch\ngrok\n\n# Headless / CI\nexport XAI_API_KEY=...\ngrok -p "run the migration and report what changed"',
         },
+        {
+          type: 'paragraph',
+          text: 'For a remote development machine, the <a href="/en/guides/grok-build-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux setup guide</a> walks through the first sign-in and the checks to run when the CLI cannot find your account.',
+        },
       ],
     },
     {

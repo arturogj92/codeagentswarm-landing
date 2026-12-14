@@ -48,10 +48,6 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'The rest of this guide is about the swarm: several independent Claude Code sessions, and how to run them without losing track.',
-        },
-        {
-          type: 'paragraph',
           text: 'To keep track of which session is working or needs input, use the <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard</a>.',
         },
       ],

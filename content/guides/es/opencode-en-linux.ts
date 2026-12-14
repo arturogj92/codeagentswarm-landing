@@ -1,194 +1,185 @@
 import type { Guide } from '../types'
 
-const link = 'text-neon-cyan hover:text-neon-purple transition-colors'
-
 export const guide: Guide = {
   meta: {
     slug: 'opencode-en-linux',
     locale: 'es',
-    title: 'Cómo instalar OpenCode en Linux (Ubuntu, Debian, Fedora, Arch)',
-    metaTitle: 'Cómo instalar OpenCode en Linux: Ubuntu, Debian, Fedora, Arch (2026)',
-    metaDescription: 'Instala OpenCode en Linux con el script oficial de una línea, npm, Homebrew o pacman. Requisitos, cómo conectar un proveedor por SSH, arreglos de portapapeles y PATH, y cómo usar varias sesiones de OpenCode a la vez.',
-    intro: `OpenCode funciona de forma nativa en Linux. Abre un terminal, ejecuta "curl -fsSL https://opencode.ai/install | bash", entra en la carpeta de tu proyecto, escribe "opencode" y conecta un proveedor de modelos con /connect. El script elige la versión correcta para x64 o ARM64, también en distros con musl como Alpine.
+    title: 'Cómo instalar OpenCode en Linux, de Ubuntu a Arch',
+    metaTitle: 'Instalar OpenCode en Linux (Ubuntu, Debian, Fedora y Arch)',
+    metaDescription: 'Instala OpenCode 2 en Linux con el script oficial, npm o el paquete de AUR en Arch. Elige el binario, revisa el PATH y abre tu primera sesión.',
+    intro: `En Ubuntu, Debian y Fedora, el <a href="https://opencode.ai/docs/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">instalador de OpenCode 2</a> elige el binario de Linux para tu equipo. Si ya usas npm, también puedes ejecutar <code>npm install -g @opencode/cli</code>. En Arch, <a href="#gestores-de-paquetes" class="text-neon-cyan hover:text-neon-purple transition-colors">consulta el paquete de AUR</a> si prefieres gestionar las actualizaciones desde allí.
 
-En esta guía vemos la instalación en una línea, las alternativas con gestores de paquetes (npm, Homebrew, pacman y AUR), cómo conectar un proveedor en un servidor sin navegador, los errores más habituales en Linux y dónde guarda OpenCode sus archivos.
-
-Cuando lo tengas funcionando, también te enseñamos a pasar de un terminal a varias sesiones de OpenCode trabajando en paralelo en la misma máquina Linux.`,
-    ctaText: 'CodeAgentSwarm ya funciona en Linux (deb y AppImage, x64 y ARM64). Descárgalo gratis y ejecuta varios terminales de OpenCode en paralelo, con notificaciones, historial buscable y diffs en tiempo real.',
+Si buscas un .deb, .rpm o AppImage, los encontrarás entre las <a href="https://opencode.ai/docs/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">descargas de OpenCode Desktop</a>, la aplicación gráfica.`,
+    ctaText: 'Con CodeAgentSwarm para Linux puedes ver cómo avanza OpenCode en un proyecto mientras se ejecutan las pruebas de otro. Elige el .deb para Ubuntu o Debian, o la AppImage para Fedora o Arch.',
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-14',
     alternateSlug: 'opencode-on-linux',
+    relatedSlug: 'ejecutar-multiples-sesiones-opencode',
   },
   sections: [
     {
       id: 'instalacion-rapida',
-      title: 'Respuesta rápida: instala OpenCode en Linux en una línea',
+      title: 'Instala la CLI en Ubuntu, Debian o Fedora',
       content: [
         {
-          type: 'callout',
-          variant: 'tip',
-          content: 'Respuesta rápida: ejecuta el script oficial en cualquier terminal. Sin sudo y sin Node.js. Cuando termine, abre un terminal nuevo, escribe <code>opencode</code> en tu proyecto y ejecuta <code>/connect</code> para añadir un proveedor.',
+          type: 'paragraph',
+          text: 'Empieza con <code>type -a opencode</code>. Si ya hay una copia, comprueba <code>opencode --version</code>. En un equipo nuevo con Bash y curl, revisa el <a href="https://opencode.ai/v2/install" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">instalador oficial</a> antes de ejecutarlo con tu usuario habitual.',
+        },
+        { type: 'code', language: 'bash', code: 'curl -fsSL https://opencode.ai/v2/install | bash' },
+        {
+          type: 'paragraph',
+          text: 'Abre otra terminal para que cargue los cambios del PATH. El primer comando muestra qué copia se abrirá. El segundo debería indicar una versión 2.x.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: `# Script de instalación oficial (recomendado)
-curl -fsSL https://opencode.ai/install | bash
-
-# Comprueba la instalación
-opencode --version
-
-# Arráncalo dentro de un proyecto
-cd ~/mi-proyecto
-opencode`,
+          code: `type -a opencode
+opencode --version`,
         },
         {
-          type: 'paragraph',
-          text: 'El script detecta tu arquitectura (x64 o ARM64) y si tu sistema usa musl, descarga el binario que toca y añade su carpeta al PATH en la configuración de tu shell. Es también el comando que usa CodeAgentSwarm cuando instala OpenCode por ti en Linux. Todos los comandos de esta guía salen de la <a href="https://opencode.ai/docs" target="_blank" rel="noopener noreferrer" class="' + link + '">documentación oficial de OpenCode</a>.',
+          type: 'callout',
+          variant: 'warning',
+          content: 'Si vienes de la versión 1, el script sustituye el binario antiguo. Si lo instalaste con un gestor de paquetes, quita primero ese paquete. Conserva una copia de la configuración y las conversaciones y revisa la <a href="https://opencode.ai/docs/migrate-v1/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">migración de los complementos</a>.',
         },
       ],
     },
     {
       id: 'requisitos',
-      title: 'Requisitos',
+      title: 'Comprueba el procesador y la biblioteca de C',
       content: [
         {
-          type: 'list',
-          items: [
-            'Un Linux de 64 bits en x64 o ARM64. El script funciona en distros con glibc (Ubuntu, Debian, Fedora, Arch) y con musl, como Alpine.',
-            '<code>curl</code> y <code>tar</code> para el script de instalación. Casi todas las distros traen los dos.',
-            'Un emulador de terminal moderno. La documentación pone como ejemplo WezTerm, Alacritty, Ghostty y Kitty.',
-            'Una cuenta o API key de al menos un proveedor de modelos (Anthropic, OpenAI, Google, GitHub Copilot u otro). OpenCode no te ata a un único proveedor.',
-            'En un escritorio, una herramienta de portapapeles: <code>xclip</code> o <code>xsel</code> en X11, o <code>wl-clipboard</code> en Wayland.',
-          ],
+          type: 'code',
+          language: 'bash',
+          code: `uname -m
+ldd --version`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si descargas el binario a mano, elige x64 para <code>x86_64</code> y ARM64 para <code>aarch64</code>. Las <a href="https://opencode.ai/docs/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">descargas de la CLI para Linux</a> separan glibc y musl. Ubuntu, Debian, Fedora y Arch suelen usar glibc. En Alpine suele corresponder musl. Confírmalo con la salida de los comandos.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si tu procesador x64 carece de AVX2, busca la variante baseline. OpenCode sigue necesitando SSE4.2 y POPCNT. El instalador y npm comprueban estos requisitos.',
         },
       ],
     },
     {
       id: 'gestores-de-paquetes',
-      title: 'Otras formas de instalarlo: npm, Homebrew, pacman',
+      title: 'Instala con npm o desde AUR en Arch Linux',
       content: [
         {
           type: 'paragraph',
-          text: 'Si prefieres un gestor de paquetes, OpenCode publica varias opciones oficiales. Elige una y quédate con ella, para no acabar con dos copias en el PATH.',
+          text: 'Elige un solo método. Si gestionas las herramientas de terminal con npm, su paquete instala el ejecutable nativo. Revisa la configuración de npm si tienes desactivados los scripts de instalación.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: `# npm (también vale bun, pnpm o yarn)
-npm install -g opencode-ai
-
-# Homebrew en Linux
-brew install anomalyco/tap/opencode
-
-# Arch Linux (estable)
-sudo pacman -S opencode
-
-# Arch Linux, lo último desde AUR
-paru -S opencode-bin`,
+          code: `npm install -g @opencode/cli
+opencode --version`,
         },
         {
           type: 'paragraph',
-          text: '¿Quieres el binario en una carpeta concreta? El script mira primero <code>$OPENCODE_INSTALL_DIR</code>, luego <code>$XDG_BIN_DIR</code>, luego <code>$HOME/bin</code>, y si no, usa <code>$HOME/.opencode/bin</code>. Por ejemplo: <code>XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://opencode.ai/install | bash</code>. Para actualizar más adelante, ejecuta <code>opencode upgrade</code>.',
+          text: 'En Arch Linux, la <a href="https://opencode.ai/docs/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">página de instalación de OpenCode</a> indica el paquete <code>opencode-beta</code> de AUR para la versión 2. Si usas paru, revisa las instrucciones de compilación del paquete antes de instalarlo.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `paru -S opencode-beta
+opencode --version`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si usas Ubuntu o Debian dentro de Windows, la <a href="/es/guias/opencode-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de WSL</a> te ayuda a identificar qué ejecutable ha encontrado tu terminal.',
         },
       ],
     },
     {
       id: 'primer-arranque-y-login',
-      title: 'Primer arranque y conexión de un proveedor (también por SSH)',
+      title: 'Conecta un proveedor desde el proyecto',
       content: [
         {
-          type: 'list',
-          items: [
-            'Abre un terminal en la carpeta de un proyecto y escribe <code>opencode</code>.',
-            'Ejecuta <code>/connect</code>, busca tu proveedor y pega una API key, o sigue el inicio de sesión en el navegador si el proveedor lo ofrece (como ChatGPT Plus/Pro o GitHub Copilot).',
-            'Ejecuta <code>/models</code> para elegir modelo y después <code>/init</code> para que OpenCode analice el proyecto y cree un archivo <code>AGENTS.md</code>.',
-          ],
+          type: 'paragraph',
+          text: 'Abre una terminal en el repositorio. Confirma la carpeta con <code>pwd</code> y arranca <code>opencode</code>. Escribe <code>/connect</code> en la interfaz para configurar un proveedor. Con <code>/models</code> podrás elegir un modelo disponible en esa cuenta.',
         },
         {
           type: 'paragraph',
-          text: 'En un servidor o por SSH, lo más sencillo es usar una API key: ejecuta <code>opencode auth login</code>, elige el proveedor y pega la clave. Varios proveedores también leen sus credenciales de variables de entorno, que puedes definir en el perfil de tu shell. Todo lo que añadas se guarda en <code>~/.local/share/opencode/auth.json</code>, y <code>opencode auth list</code> te dice qué proveedores tienes conectados.',
+          text: 'Prueba con «¿Qué comando ejecuta una sola prueba unitaria en este proyecto? Indícame el archivo que lo define». Si puedes verificar la ruta, sabes que el modelo ve el proyecto. Consulta los <a href="/es/guias/planes-y-precios-de-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">precios de OpenCode</a> antes de lanzar tareas largas.',
         },
       ],
     },
     {
       id: 'solucion-de-errores',
-      title: 'Errores comunes en Linux y cómo arreglarlos',
+      title: 'Qué revisar si falta el comando o se abre otra versión',
       content: [
         {
-          type: 'list',
-          items: [
-            '<strong>"opencode: command not found" tras instalar:</strong> tu shell aún no ha recargado el PATH. Abre un terminal nuevo o añade <code>export PATH=$HOME/.opencode/bin:$PATH</code> (o la carpeta que indicó el script) a tu <code>~/.bashrc</code> o <code>~/.zshrc</code>.',
-            '<strong>"Error: \'tar\' is required but not installed":</strong> pasa en imágenes mínimas y contenedores. Instala <code>tar</code> con tu gestor de paquetes y vuelve a lanzar el script.',
-            '<strong>Copiar y pegar no hace nada:</strong> en Linux OpenCode necesita una herramienta de portapapeles. Instala <code>wl-clipboard</code> en Wayland, o <code>xclip</code> o <code>xsel</code> en X11.',
-            '<strong>ProviderInitError o configuración rota:</strong> borra <code>~/.local/share/opencode</code> y vuelve a conectar tu proveedor con <code>/connect</code>. Ojo, esto también borra las credenciales guardadas.',
-            '<strong>Errores de llamadas a la API tras actualizar:</strong> puede que haya un paquete de proveedor antiguo en caché. Ejecuta <code>rm -rf ~/.cache/opencode</code> y vuelve a abrir OpenCode.',
-            '<strong>No arranca:</strong> ejecuta <code>opencode --print-logs</code> para ver qué falla y asegúrate de tener la última versión con <code>opencode upgrade</code>. Los logs están en <code>~/.local/share/opencode/log/</code>.',
+          type: 'table',
+          headers: ['Síntoma', 'Primera comprobación'],
+          rows: [
+            [
+              '<code>opencode: command not found</code>',
+              'Abre otra terminal. Compara <code>echo "$PATH"</code> con la carpeta que indicó el instalador. Con npm en Linux, busca el subdirectorio bin dentro de la ruta que devuelve <code>npm prefix -g</code>.',
+            ],
+            [
+              'Sigue apareciendo la versión 1.x',
+              'Con <code>type -a opencode</code> localiza los ejecutables y comprueba qué paquete instaló el primero.',
+            ],
+            [
+              'El archivo existe, pero aparece «No such file or directory»',
+              'Compara <code>uname -m</code> y <code>ldd --version</code> con el binario elegido. Puede faltar el cargador que necesita el ejecutable.',
+            ],
+            [
+              'Arranca la CLI, pero falla un modelo',
+              'Comprueba el proveedor y el modelo con <code>/models</code>. Confirma que tu cuenta tenga acceso.',
+            ],
           ],
         },
         {
           type: 'paragraph',
-          text: 'Para todo lo demás, la <a href="https://opencode.ai/docs/troubleshooting/" target="_blank" rel="noopener noreferrer" class="' + link + '">página oficial de problemas de OpenCode</a> explica los logs, el almacenamiento y las soluciones conocidas.',
+          text: 'Si la CLI sigue sin arrancar, consulta la <a href="https://opencode.ai/docs/troubleshooting/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">guía de problemas de OpenCode</a> antes de tocar los archivos de configuración.',
         },
       ],
     },
     {
       id: 'varias-sesiones-en-linux',
-      title: 'Varias sesiones de OpenCode en Linux',
+      title: 'Abre dos sesiones en Linux sin mezclar los cambios',
       content: [
         {
           type: 'paragraph',
-          text: 'Con OpenCode funcionando, el siguiente límite llega rápido: un terminal solo lleva una tarea a la vez. Le das un trabajo a OpenCode y esperas. Abrir más pestañas en GNOME Terminal o en tmux ayuda, hasta que pierdes la cuenta de qué sesión ha terminado, cuál espera tu aprobación y qué ha cambiado cada una.',
+          text: 'Si vas a hacer dos cambios en el mismo repositorio, <a href="/es/guias/ejecutar-multiples-sesiones-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">crea un worktree por sesión</a>. Deja una terminal en cada directorio. En <a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a>, abre las dos carpetas y comprueba el nombre del proyecto antes de aprobar un cambio.',
         },
         {
           type: 'image',
           alt: 'CodeAgentSwarm en modo lista con agentes, estados, actividad y accesos a proyectos',
           src: '/images/guides/workspace-list.webp',
-          caption: 'Vista de lista de CodeAgentSwarm: cada sesión muestra su agente, estado y actividad. Tareas de ejemplo.',
-        },
-        {
-          type: 'paragraph',
-          text: '<a href="/es" class="' + link + '">CodeAgentSwarm</a> es una app de escritorio pensada justo para eso, y ya funciona en Linux como .deb (Ubuntu, Debian y derivadas) o AppImage (Fedora y la mayoría de las demás distros), en x64 y ARM64. Pone varios terminales de OpenCode uno al lado del otro y añade notificaciones cuando un agente termina o necesita algo, historial buscable de todas las sesiones y un diff en tiempo real de lo que ha cambiado cada terminal. Además puedes combinar OpenCode con Claude Code, Codex y otros agentes en la misma ventana.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Siguientes pasos: <a href="/es/guias/ejecutar-multiples-sesiones-opencode" class="' + link + '">ejecutar múltiples sesiones de OpenCode</a> y <a href="/es/guias/enjambre-de-agentes-opencode" class="' + link + '">montar un enjambre de agentes OpenCode</a>. ¿Vas a instalar otros agentes en la misma máquina? Mira <a href="/es/guias/claude-code-en-linux" class="' + link + '">Claude Code en Linux</a>.',
+          caption: 'La vista de lista muestra el proyecto, el agente y el estado de cada sesión. Las tareas son de ejemplo.',
         },
       ],
     },
     {
       id: 'conclusion',
-      title: 'Conclusión',
+      title: 'Vuelve a la sesión',
       content: [
         {
           type: 'paragraph',
-          text: 'En Linux, OpenCode está a un comando curl, o a un npm, brew o pacman si prefieres un gestor de paquetes. Conecta un proveedor con <code>/connect</code> o <code>opencode auth login</code>, instala una herramienta de portapapeles y revisa los logs si algo falla. Cuando un solo terminal se te quede corto, CodeAgentSwarm te deja usar varios a la vez.',
+          text: 'Ejecuta <code>opencode session list</code> desde el repositorio para <a href="/es/guias/historial-conversaciones-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">retomar una sesión anterior</a>. Si en la otra terminal usas <a href="/es/guias/claude-code-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a> o <a href="/es/guias/codex-cli-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex</a>, comprueba esa CLI por separado en el directorio donde vayas a trabajar.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: '¿OpenCode funciona en Linux?',
-      answer: 'Sí. OpenCode funciona de forma nativa en Linux, en x64 y ARM64. El script oficial detecta también distros con musl como Alpine, y hay paquetes oficiales para npm, Homebrew, pacman y AUR.',
+      question: '¿Cómo instalo OpenCode en Ubuntu sin Node.js?',
+      answer: 'Usa el script oficial de Linux con Bash y curl o descarga el binario para tu procesador y biblioteca de C. Abre otra terminal y ejecuta opencode --version.',
     },
     {
-      question: '¿Cómo instalo OpenCode en Ubuntu?',
-      answer: 'Ejecuta "curl -fsSL https://opencode.ai/install | bash" en un terminal, abre otro terminal y escribe "opencode". Si ya usas Node.js, "npm install -g opencode-ai" también funciona.',
+      question: '¿Qué elijo entre .deb, RPM y AppImage?',
+      answer: 'Esos formatos instalan OpenCode Desktop. La CLI tiene su propio instalador y binarios. Para descargar la aplicación CodeAgentSwarm, elige .deb en Ubuntu o Debian y AppImage en Fedora o Arch.',
     },
     {
-      question: '¿Necesito Node.js para usar OpenCode en Linux?',
-      answer: 'No. El script de instalación, Homebrew y pacman instalan un binario independiente. Node.js solo hace falta si eliges el paquete de npm, bun, pnpm o yarn.',
-    },
-    {
-      question: '¿Puedo usar OpenCode en un servidor Linux por SSH?',
-      answer: 'Sí. Instálalo igual, ejecuta "opencode auth login" y pega una API key de tu proveedor. No hace falta navegador. Las credenciales se guardan en ~/.local/share/opencode/auth.json.',
-    },
-    {
-      question: '¿CodeAgentSwarm funciona en Linux?',
-      answer: 'Sí. CodeAgentSwarm funciona en Linux como .deb para Ubuntu, Debian y derivadas o como AppImage para Fedora y la mayoría de las demás distros, en x64 y ARM64. Funciona con OpenCode y te deja trabajar con varias sesiones en paralelo.',
+      question: '¿Qué paquete de OpenCode busco en Arch?',
+      answer: 'Las instrucciones de OpenCode 2 indican opencode-beta en AUR. Comprueba la versión instalada y usa type -a opencode para detectar si hay un ejecutable anterior en el PATH.',
     },
   ],
 }

@@ -17,6 +17,7 @@ And once you have it running, we will also show you how to go from one Claude Co
     highlightedWords: ['Claude Code', 'Windows'],
     publishedAt: '2026-06-12',
     updatedAt: '2026-12-11',
+    relatedSlug: 'best-claude-code-setup-windows',
     alternateSlug: 'claude-code-en-windows',
   },
   sections: [

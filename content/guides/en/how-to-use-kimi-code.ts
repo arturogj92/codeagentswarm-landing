@@ -110,6 +110,10 @@ Kimi Code moves fast, with new releases every few days, so where something is li
           variant: 'tip',
           content: 'On Windows, install Git for Windows before the first launch: Kimi Code uses Git Bash as its shell environment. The <a href="/en/guides/kimi-code-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Kimi Code on Windows guide</a> covers that requirement, the current rendering issues, and the WSL route in detail.',
         },
+        {
+          type: 'paragraph',
+          text: 'If the terminal still cannot find kimi, follow the <a href="/en/guides/kimi-code-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Kimi Code setup for Linux</a> to check which executable your shell loads.',
+        },
       ],
     },
     {

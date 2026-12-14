@@ -15,6 +15,7 @@ const guide: Guide = {
     ],
     "publishedAt": "2026-09-11",
     "updatedAt": "2026-09-24",
+    "relatedSlug": "devin-cli-en-linux",
     "alternateSlug": "how-to-use-devin-cli",
     "socialImage": "/images/guides/devin-cli-og-es.png"
   },

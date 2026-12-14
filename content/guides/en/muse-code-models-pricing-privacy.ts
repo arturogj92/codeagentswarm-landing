@@ -178,6 +178,10 @@ const guide: Guide = {
         {
           "type": "paragraph",
           "text": "Use <a href=\"/en/guides/how-to-use-muse-code\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">the first-task guide</a> to validate the standalone CLI before adding a desktop integration. Muse is included from CodeAgentSwarm 2.4.0."
+        },
+        {
+          "type": "paragraph",
+          "text": "On Ubuntu or Fedora, follow the <a href=\"/en/guides/muse-code-on-linux\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">Muse Code Linux setup</a> to check which version is running before comparing model access."
         }
       ]
     }

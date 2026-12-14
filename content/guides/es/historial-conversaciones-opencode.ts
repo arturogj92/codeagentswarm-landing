@@ -4,30 +4,98 @@ export const guide: Guide = {
   meta: {
     slug: 'historial-conversaciones-opencode',
     locale: 'es',
-    title: 'Historial de conversaciones de OpenCode: cómo encontrarlo y retomarlo',
-    metaTitle: 'Historial de OpenCode: retomar sesiones y buscar (2026)',
-    metaDescription: 'opencode resume session en dos comandos: --continue para la última y --session para una concreta. Y búsqueda por palabra clave en todo tu historial.',
-    intro: `opencode guarda un historial de tus sesiones. Cada conversación se almacena en local mientras trabajas, y puedes retomar una anterior para continuar donde lo dejaste. Retoma la sesión más reciente con \`opencode --continue\`, o salta directamente a una concreta con \`opencode --session <id>\`. Solo eso ya te ahorra tener que explicarle el mismo módulo a opencode una y otra vez.
+    title: 'Cómo listar, buscar y retomar sesiones de OpenCode',
+    metaTitle: 'Historial de OpenCode | Listar, buscar y retomar sesiones',
+    metaDescription: 'Recupera una conversación con opencode session list, --continue o --session. Comprueba el proyecto y el worktree o busca una sesión por nombre de archivo.',
+    intro: `Ejecuta <code>opencode --continue</code> en tu proyecto para retomar la última sesión. Para recuperar una anterior, usa <code>opencode session list</code>, copia su identificador y ejecuta <code>opencode --session ID</code>. Si ya tienes OpenCode abierto, escribe <code>/sessions</code>.
 
-La limitación aparece cuando acumulas decenas de sesiones de opencode repartidas en varios proyectos. El historial nativo está bien para continuar tu última conversación, pero no tiene búsqueda por contenido, no muestra de qué iba realmente cada sesión y te obliga a recordar ids de sesión para llegar a cualquier cosa más allá de la última.
-
-En resumen: tu historial de opencode ya está en tu máquina y puedes retomarlo. CodeAgentSwarm convierte ese historial en una memoria buscable y multiproyecto que puedes retomar desde cualquier terminal, aunque la conversación pertenezca a otra sesión de opencode, a otro proyecto o incluso a otro agente.`,
-    ctaText: 'Deja de revisar tus sesiones de opencode una por una. Busca todo tu historial de opencode por palabra clave y retoma la conversación correcta desde cualquier terminal en CodeAgentSwarm.',
+Si trabajas con varias copias del repositorio, confirma la carpeta antes de pedirle cambios al agente.`,
+    ctaText: 'Si recuerdas el archivo pero has olvidado en qué sesión lo cambiaste, búscalo en CodeAgentSwarm. Filtra por proyecto y lee la conversación antes de abrirla de nuevo.',
     ctaAgent: 'opencode',
-    highlightedWords: ['historial', 'OpenCode', 'retomar'],
+    highlightedWords: ['OpenCode', 'sesiones'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-09-01',
+    updatedAt: '2026-12-14',
     alternateSlug: 'opencode-conversation-history',
+    relatedSlug: 'ejecutar-multiples-sesiones-opencode',
   },
   sections: [
     {
       id: 'que-es-historial-opencode',
-      title: 'Qué es el historial de conversaciones de opencode',
+      title: 'Qué comando abre la conversación que buscas',
       content: [
+        {
+          type: 'table',
+          headers: ['Qué recuerdas', 'Qué usar'],
+          rows: [
+            ['La última sesión', '<code>opencode --continue</code> u <code>opencode -c</code>'],
+            ['El título de la sesión', '<code>opencode session list -n 10</code> en el proyecto'],
+            ['El identificador exacto', '<code>opencode --session ID</code> u <code>opencode -s ID</code>'],
+            [
+              'Ya tienes la interfaz de terminal abierta',
+              '<code>/sessions</code> en la <a href="https://opencode.ai/docs/cli/tui/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">interfaz de OpenCode</a>',
+            ],
+            [
+              'Un archivo que aparece en un mensaje',
+              '<a href="#historial-buscable-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Busca en el texto de la conversación</a> con CodeAgentSwarm.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'historial-nativo-opencode',
+      title: 'Lista las sesiones del proyecto actual',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Ejecuta estos comandos en la carpeta del proyecto. La lista muestra primero las sesiones principales con cambios más recientes. OpenCode 2 devuelve hasta 100 por defecto. Cambia el límite con <code>-n</code> o usa <code>--format json</code> para ver los identificadores fuera de la tabla.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `opencode session list -n 10
+opencode session list -n 10 --format json`,
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'opencode-resume-session',
+          text: 'Retoma una sesión de OpenCode por su identificador',
+        },
+        {
+          type: 'paragraph',
+          text: 'Sustituye <code>ID</code> por el valor que acabas de copiar. Abre la misma carpeta que usaste en la sesión original. Si el identificador es nuevo, la CLI puede iniciar otra conversación con él. Si aparece vacía, revisa el identificador.',
+        },
+        { type: 'code', language: 'bash', code: 'opencode --session ID' },
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Respuesta rápida: opencode guarda tus sesiones en local mientras trabajas. Retoma la última con <code>opencode --continue</code> o una concreta con <code>opencode --session &lt;id&gt;</code>. El resto de la guía muestra cómo retomar de forma nativa y cómo hacer buscable cada conversación de opencode en todos tus proyectos.',
+          content: 'Consulta las opciones de tu versión con <code>opencode --help</code> y <code>opencode session list --help</code>. Para empezar otra tarea, escribe <code>/new</code> dentro de OpenCode.',
+        },
+      ],
+    },
+    {
+      id: 'el-problema',
+      title: 'Por qué puede faltar una sesión en la lista',
+      content: [
+        {
+          type: 'list',
+          items: [
+            '<strong>Otro proyecto.</strong> Vuelve al repositorio donde empezaste. En Git, <code>git rev-parse --show-toplevel</code> muestra la raíz de tu copia de trabajo.',
+            '<strong>Otro entorno.</strong> Windows y WSL pueden usar carpetas personales distintas. Vuelve al entorno en el que trabajabas.',
+            '<strong>Una sesión antigua.</strong> Amplía la lista con <code>opencode session list -n 200</code>.',
+            '<strong>Una sesión hija.</strong> La lista muestra las sesiones principales. Busca la conversación que encargó el trabajo al <a href="/es/guias/enjambre-de-agentes-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">subagente</a>.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'historial-buscable-codeagentswarm',
+      title: 'Busca en el historial de OpenCode con CodeAgentSwarm',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Imagina que el total de una compra se redondeaba dos veces. Hay tres conversaciones con títulos parecidos y solo recuerdas que hablaste de <code>roundTotal</code>. Empieza por ese término.',
         },
         {
           type: 'image',
@@ -36,155 +104,35 @@ En resumen: tu historial de opencode ya está en tu máquina y puedes retomarlo.
           caption: 'Conversaciones de ejemplo de varios proyectos, agrupadas por fecha con indicadores de agente y proyecto.',
           size: 'full',
         },
+        { type: 'heading', level: 3, id: 'busqueda-por-contenido', text: 'Busca una frase concreta' },
         {
           type: 'paragraph',
-          text: 'El historial de conversaciones de opencode es el registro de tus sesiones pasadas con el agente: lo que pediste, lo que hizo opencode y el contexto que se fue acumulando por el camino. Como cada sesión de opencode es su propia conversación, ese historial es justo lo que te permite volver a un trabajo más tarde en lugar de explicarlo todo desde cero.',
+          text: 'Escribe el nombre de la función, un archivo o parte de un error en el historial. Una frase del mensaje puede localizar la conversación aunque el título solo diga «Fallo en el pago».',
         },
+        { type: 'heading', level: 3, id: 'filtra-por-proyecto', text: 'Filtra por proyecto' },
         {
           type: 'paragraph',
-          text: 'Si ya usas <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode</a>, el agente de terminal de código abierto de SST, seguramente has retomado una sesión anterior alguna vez. Ese resume nativo es muy útil, pero está pensado para el caso simple: volver a una conversación reciente. En cuanto acumulas muchas sesiones de opencode en varios proyectos, necesitas una forma de encontrar la correcta, y ahí es donde sigue esta guía.',
+          text: 'Selecciona el proyecto que contiene el código de pago. Compara la ruta y la fecha con la rama en la que querías trabajar.',
         },
-      ],
-    },
-    {
-      id: 'historial-nativo-opencode',
-      title: 'Historial y resume nativo de opencode',
-      content: [
-        {
-          type: 'heading',
-          level: 3,
-          text: 'opencode resume session: los dos comandos',
-          id: 'opencode-resume-session',
-        },
+        { type: 'heading', level: 3, id: 'entre-agentes', text: 'Comprueba con qué agente hablaste' },
         {
           type: 'paragraph',
-          text: 'Retomas una sesión de opencode con uno de dos comandos. Para retomar la última sesión, ejecuta <code>opencode --continue</code> (forma corta <code>-c</code>), que recupera tu conversación más reciente justo donde paraste. Para retomar una más antigua, ejecuta <code>opencode --session &lt;session-id&gt;</code> (forma corta <code>-s</code>) con su id.',
+          text: 'Filtra primero por OpenCode. Si también usaste <a href="/es/guias/historial-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a> o Codex para este fallo, quita el filtro de agente y busca la misma frase entre sus conversaciones indexadas.',
         },
-        {
-          type: 'code',
-          language: 'bash',
-          code: `# Retoma tu sesión de opencode más reciente
-opencode --continue    # forma corta: -c
-
-# Retoma una sesión concreta por su id
-opencode --session <session-id>    # forma corta: -s`,
-        },
+        { type: 'heading', level: 3, id: 'retoma-cualquier-terminal', text: 'Lee los últimos mensajes' },
         {
           type: 'paragraph',
-          text: 'opencode almacena tus sesiones en tu máquina mientras trabajas, así que una conversación no se pierde en cuanto cierras el terminal. A diferencia de otros agentes, opencode incluye comandos de resume claros, así que no tienes que adivinar flags: continúa tu sesión más reciente o abre una concreta por su id.',
-        },
-        {
-          type: 'paragraph',
-          text: 'En la práctica, esto significa que puedes:',
-        },
-        {
-          type: 'list',
-          items: [
-            'Volver a tu última sesión con <code>opencode --continue</code> y seguir donde paraste',
-            'Elegir una sesión concreta con <code>opencode --session &lt;id&gt;</code> si conoces su id',
-            'Conservar el contexto que construyó una sesión: decisiones, explicaciones y la forma del código que discutisteis',
-          ],
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          content: 'opencode es agnóstico de proveedor y se configura desde <code>~/.config/opencode/opencode.json</code>. Dónde se guardan exactamente las sesiones en disco, y cualquier herramienta extra de historial, están en la documentación oficial de opencode. Los comandos de resume de arriba son la parte que usas en el día a día.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Es la misma idea que retomar una conversación de Claude Code, pero para opencode. Si también usas Claude Code, la guía hermana sobre el <a href="/es/guias/historial-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">historial de conversaciones de Claude Code</a> cubre el flujo equivalente para ese agente.',
-        },
-      ],
-    },
-    {
-      id: 'el-problema',
-      title: 'Dónde empieza a molestar el historial nativo de opencode',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'El resume nativo es perfecto cuando la conversación que quieres es la última. <code>opencode --continue</code> clava ese caso. La fricción empieza cuando no lo es. En cuanto usas opencode en serio, en varios proyectos y con muchas sesiones, las limitaciones se acumulan rápido:',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Sin búsqueda por contenido.</strong> No puedes buscar "esa sesión de migración de base de datos de la semana pasada" en tu historial de opencode. Te toca recordar qué sesión era.',
-            '<strong>Necesitas el id de la sesión.</strong> Retomar una sesión concreta implica pasar <code>--session &lt;id&gt;</code>, y los ids de sesión no se memorizan. Más allá de la última conversación, primero tienes que cazar el id antes de poder retomar.',
-            '<strong>Sin vista previa del contenido.</strong> Un id o una lista pelada dicen poco de lo que contenía una sesión, así que abres la equivocada y vuelves atrás más de una vez.',
-            '<strong>Sin vista multiproyecto.</strong> El historial queda anclado a donde corrió la sesión. Encontrar trabajo de otro proyecto implica ir allí primero.',
-            '<strong>Sin vista entre agentes.</strong> Si además usas Claude Code o Codex, cada agente guarda su propio historial en su propio sitio, así que no hay un único lugar donde mirar.',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'Si usas opencode en un proyecto de vez en cuando, nada de esto importa. Si opencode forma parte de tu día a día en muchos repositorios, empiezas a perder tiempo de verdad solo intentando encontrar la conversación que quieres retomar.',
-        },
-      ],
-    },
-    {
-      id: 'historial-buscable-codeagentswarm',
-      title: 'Historial de opencode buscable entre agentes con CodeAgentSwarm',
-      content: [
-        {
-          type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> ejecuta tus agentes de opencode en un escritorio y lee las sesiones que opencode ya guarda en local: lo que escribiste, lo que hizo opencode, en qué proyecto estabas y cuándo ocurrió. Ese registro se convierte en un historial buscable que funciona en todos los proyectos y, lo importante, entre todos los agentes. La misma vista reúne tus conversaciones de opencode, Claude Code y Codex.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Búsqueda por contenido en cada conversación de opencode',
-          id: 'busqueda-por-contenido',
-        },
-        {
-          type: 'paragraph',
-          text: 'Escribe lo que recuerdes - el nombre de un módulo, un bug, una tecnología - y CodeAgentSwarm busca dentro del contenido de todas tus conversaciones, no solo en los títulos. Los resultados muestran el título, el proyecto, la fecha y los mensajes que coinciden, para que confirmes que es la sesión de opencode correcta antes de abrirla. Sin necesidad de ningún id de sesión.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Filtra por proyecto',
-          id: 'filtra-por-proyecto',
-        },
-        {
-          type: 'paragraph',
-          text: 'Las conversaciones se organizan por proyecto, cada uno con su color, así que un historial largo sigue siendo legible. Cuando trabajas en varios repositorios a la vez, puedes filtrar por un único proyecto y ver solo las sesiones de opencode que le pertenecen, en lugar de una lista plana gigante.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Funciona entre agentes, no solo con opencode',
-          id: 'entre-agentes',
-        },
-        {
-          type: 'paragraph',
-          text: 'Como CodeAgentSwarm te deja elegir el agente por terminal, tu historial no queda aislado por herramienta. Busca "refactor de auth" y verás la sesión de opencode donde lo empezaste y la de Claude Code donde lo terminaste, una al lado de la otra. Para la visión completa de ejecutar agentes mezclados, mira el resumen del <a href="/es/guias/enjambre-de-agentes-cli-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">enjambre de agentes CLI de IA</a>, y para opencode en concreto la guía del <a href="/es/guias/enjambre-de-agentes-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">enjambre de agentes opencode</a>.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Retoma desde cualquier terminal',
-          id: 'retoma-cualquier-terminal',
-        },
-        {
-          type: 'paragraph',
-          text: '¿Has encontrado la conversación que necesitas? Ábrela y CodeAgentSwarm la recupera con su contexto previo, en cualquier terminal, sin importar en qué proyecto empezó. No tienes que navegar hasta un directorio ni pegar un id de sesión a mano. Buscas, seleccionas y sigues trabajando.',
+          text: 'Comprueba si el agente propuso una solución o si llegó a aplicarla. El siguiente paso depende del estado actual de los archivos.',
         },
       ],
     },
     {
       id: 'como-abrir-historial',
-      title: 'Cómo abrir tu historial de opencode desde cualquier terminal',
+      title: 'Abre el historial desde el espacio de trabajo',
       content: [
         {
           type: 'paragraph',
-          text: 'Estés en el terminal de opencode que estés, el historial está a un clic:',
-        },
-        {
-          type: 'list',
-          items: [
-            'En cualquier terminal, pulsa el botón "Historial".',
-            'Se abre un modal con tus conversaciones recientes de todos los proyectos y agentes.',
-            'Desde ahí puedes buscar por contenido, filtrar por proyecto y abrir cualquier conversación.',
-          ],
+          text: 'Pulsa el botón de historial de la barra superior. Elige el proyecto, localiza la conversación y abre la vista previa. CodeAgentSwarm lee las conversaciones locales compatibles de OpenCode. Empieza en el equipo donde trabajaste.',
         },
         {
           type: 'image',
@@ -197,24 +145,11 @@ opencode --session <session-id>    # forma corta: -s`,
     },
     {
       id: 'retomar-conversacion-opencode',
-      title: 'Cómo retomar una conversación pasada de opencode',
+      title: 'Reabre la sesión en la carpeta correcta',
       content: [
         {
           type: 'paragraph',
-          text: 'Cuando abres un proyecto en CodeAgentSwarm puedes elegir el modo retomar en lugar de empezar una conversación en blanco. En modo retomar ves todas tus conversaciones recientes de ese proyecto y eliges exactamente qué sesión de opencode continuar.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Desde esa vista puedes:',
-        },
-        {
-          type: 'list',
-          items: [
-            'Ver todas tus conversaciones anteriores organizadas por fecha',
-            'Buscar por contenido para encontrar una sesión concreta, no solo recorrer la lista',
-            'Elegir exactamente qué conversación de opencode continuar',
-            'O empezar una conversación nueva si es lo que prefieres',
-          ],
+          text: 'Elige la opción de CLI o Chat que aparezca para esa conversación. Antes de pedir cambios, revisa la ruta. En un repositorio con <a href="/es/guias/ejecutar-multiples-sesiones-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">varios worktrees</a>, dos carpetas pueden contener el mismo archivo en ramas distintas.',
         },
         {
           type: 'image',
@@ -223,93 +158,47 @@ opencode --session <session-id>    # forma corta: -s`,
           caption: 'Después de seleccionar una conversación, elige CLI o Chat si el agente lo permite. La conversación es de ejemplo.',
           size: 'full',
         },
-        {
-          type: 'paragraph',
-          text: 'Si buscaste primero, al seleccionar una conversación se muestran los mensajes donde aparecen tus términos de búsqueda, para que confirmes que es la correcta antes de abrirla. Una vez la eliges, CodeAgentSwarm la reabre con el contexto previo, de modo que opencode recuerda lo que decidisteis y lo que construisteis, y sigues como si no hubiera pasado el tiempo.',
-        },
       ],
     },
     {
       id: 'por-que-importa',
-      title: 'Por qué el historial de opencode cambia tu forma de trabajar',
+      title: 'Revisa los archivos después de retomar el trabajo',
       content: [
         {
-          type: 'paragraph',
-          text: 'Tratar tu historial de opencode como una memoria buscable, y no como un montón de sesiones viejas, tiene un efecto directo en el día a día:',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Deja de reexplicar módulos.</strong> Si dedicaste quince minutos a darle a opencode el contexto de tu capa de auth, retoma esa sesión en vez de explicarla otra vez desde cero.',
-            '<strong>Mantén las decisiones coherentes.</strong> Las decisiones de arquitectura se acumulan entre sesiones. Retomar la correcta evita que contradigas una decisión que tomaste hace días.',
-            '<strong>Ahorra tokens y tiempo.</strong> Reexplicar contexto consume ambos. Continuar una sesión que ya lo tiene es más barato y más rápido.',
-            '<strong>Lleva muchos proyectos con calma.</strong> Cuando puedes buscar y retomar cualquier conversación de opencode de cualquier proyecto, cambiar de repositorio deja de ser un impuesto de contexto.',
-            '<strong>No pierdas nunca un arreglo.</strong> Esa solución ingeniosa de anoche está en tu historial. Búscala, retómala, reúsala.',
-          ],
+          type: 'code',
+          language: 'bash',
+          code: `git status --short --branch
+git diff --stat HEAD`,
         },
         {
           type: 'paragraph',
-          text: 'El historial rinde aún más cuando ejecutas varios agentes de opencode a la vez. Si esa es tu configuración, la guía sobre <a href="/es/guias/ejecutar-multiples-sesiones-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">ejecutar múltiples sesiones de opencode</a> explica cómo mantener un enjambre organizado.',
+          text: 'La conversación cuenta lo que ocurrió entonces. Git muestra la rama y los cambios que hay ahora. Si la rama ha avanzado, pide al agente que lea el archivo actual antes de seguir.',
         },
       ],
     },
     {
       id: 'nativo-vs-codeagentswarm',
-      title: 'Resume nativo de opencode vs historial de CodeAgentSwarm',
+      title: 'Cuándo basta con la CLI',
       content: [
         {
           type: 'paragraph',
-          text: 'Ambos te dejan retomar una conversación pasada de opencode. La diferencia es lo fácil que es encontrar la correcta cuando tienes muchas:',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Retomar tu última sesión:</strong> opencode nativo lo resuelve bien con <code>--continue</code>.',
-            '<strong>Encontrar una sesión antigua por palabra clave:</strong> el nativo te obliga a conocer el id para <code>--session</code>; CodeAgentSwarm busca dentro del contenido.',
-            '<strong>Trabajar entre proyectos:</strong> el historial nativo queda anclado a donde corrió la sesión; CodeAgentSwarm te da una vista única multiproyecto.',
-            '<strong>Trabajar entre agentes:</strong> cada CLI guarda su propio historial; CodeAgentSwarm reúne las conversaciones de opencode, Claude Code y Codex.',
-            '<strong>Retomar desde cualquier sitio:</strong> el nativo implica navegar hasta el lugar correcto; CodeAgentSwarm retoma cualquier conversación desde cualquier terminal.',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'Si solo vuelves a tu sesión de opencode más reciente, el resume nativo es todo lo que necesitas. En cuanto te pones a buscar "¿en qué sesión arreglé eso?", el historial buscable es la mejor respuesta.',
+          text: 'Si conoces el proyecto y el identificador, la <a href="https://opencode.ai/docs/cli/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">CLI de OpenCode</a> te lleva a la sesión. Si recuerdas el fallo y has olvidado el proyecto o el agente, <a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> te permite buscar entre las conversaciones locales antes de abrir una.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: '¿opencode guarda el historial de conversaciones?',
-      answer: 'Sí. opencode conserva tus sesiones en local mientras trabajas, así que una conversación no se pierde al cerrar el terminal. Retoma la más reciente con opencode --continue, o una concreta con opencode --session <id>, para continuarla con su contexto previo.',
+      question: '¿Cómo retomo la última sesión de OpenCode?',
+      answer: 'Ejecuta opencode --continue u opencode -c desde la carpeta del proyecto. Para volver a una conversación anterior, lista las sesiones y copia su identificador.',
     },
     {
-      question: '¿Cómo retomo una sesión anterior de opencode?',
-      answer: 'Ejecuta opencode --continue (forma corta -c) para retomar tu sesión más reciente, o opencode --session <id> (forma corta -s) para retomar una concreta por su id. En CodeAgentSwarm abres la vista de Historial o el modo retomar, encuentras la conversación y la reabres en cualquier terminal con su contexto previo cargado.',
+      question: '¿Dónde guarda OpenCode el historial?',
+      answer: 'En una instalación local habitual, OpenCode usa la base de datos SQLite opencode.db en su directorio de datos. En Linux suele estar en ~/.local/share/opencode/opencode.db, salvo que cambies XDG_DATA_HOME. Usa la CLI para consultar o exportar sesiones.',
     },
     {
-      question: '¿Cómo retomo la última sesión de opencode?',
-      answer: 'Ejecuta opencode --continue, o su forma corta opencode -c, en el proyecto donde corrió la sesión. Reabre tu conversación más reciente con el contexto que acumuló, así que sigues donde paraste en vez de volver a explicar el mismo módulo.',
-    },
-    {
-      question: '¿Cuál es el comando de resume de opencode?',
-      answer: 'Son dos: opencode --continue (-c) retoma tu sesión más reciente, y opencode --session <id> (-s) retoma una concreta por su id. El segundo necesita el id, que es justo la parte incómoda cuando acumulas muchas sesiones en varios proyectos.',
-    },
-    {
-      question: '¿Dónde se guarda el historial de opencode?',
-      answer: 'opencode almacena las sesiones en local en tu máquina, y la ubicación exacta está en la documentación oficial de opencode. CodeAgentSwarm lee esas sesiones para que puedas buscar y retomar entre proyectos y agentes sin tocar rutas de archivos.',
-    },
-    {
-      question: '¿Puedo buscar en todas mis conversaciones de opencode?',
-      answer: 'El historial nativo de opencode no tiene búsqueda por contenido, así que dependes de los ids de sesión o de la memoria. CodeAgentSwarm ofrece búsqueda por contenido instantánea en cada conversación de opencode, en todos los proyectos, con vista previa de los mensajes para confirmar la sesión correcta antes de abrirla.',
-    },
-    {
-      question: '¿El historial de opencode funciona entre distintos proyectos?',
-      answer: 'El historial nativo de opencode queda anclado a donde corrió cada sesión, así que encontrar trabajo de otro proyecto implica ir allí primero. CodeAgentSwarm organiza las conversaciones por proyecto, te deja filtrar por uno y retoma cualquiera desde cualquier terminal.',
-    },
-    {
-      question: '¿Puedo ver juntos el historial de opencode y de Claude Code?',
-      answer: 'Sí, en CodeAgentSwarm. Como eliges el agente por terminal, el historial no queda aislado por herramienta. La misma vista buscable reúne tus conversaciones de opencode, Claude Code y Codex, así que puedes rastrear y retomar el trabajo sin importar qué agente lo hizo.',
+      question: '¿Cómo exporto una sesión?',
+      answer: 'Copia el identificador y sustituye ID en opencode session export ID. La salida en JSON puede incluir mensajes o código privados. Revísala antes de compartirla y consulta las opciones de tu versión con opencode session export --help.',
     },
   ],
 }

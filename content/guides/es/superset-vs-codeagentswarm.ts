@@ -4,21 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'superset-vs-codeagentswarm',
     locale: 'es',
-    title: 'Superset (Paradev) vs CodeAgentSwarm: comparativa honesta 2026',
-    metaTitle: 'Superset (Paradev) vs CodeAgentSwarm: comparativa honesta 2026',
-    metaDescription: 'Superset, ahora Paradev, es un IDE source available para 100+ agentes en paralelo. CodeAgentSwarm supervisa doce agentes CLI. Comparativa honesta.',
-    intro: `Superset ahora se llama Paradev. El equipo anunció el nombre nuevo el 12 de octubre de 2026 y dice que solo ha cambiado el nombre: mismo producto, misma cuenta y mismos workspaces. superset.sh redirige ahora a paradev.com, el repositorio de GitHub pasó a ParadevAI/Paradev y el comando de la CLI sigue siendo superset. Mantenemos el nombre antiguo en el título porque es lo que la mayoría sigue buscando, y abajo decimos Paradev cuando describimos el producto tal y como es hoy.
+    title: 'Paradev (Superset) vs CodeAgentSwarm para agentes en paralelo',
+    metaTitle: 'Paradev (Superset) vs CodeAgentSwarm para agentes en paralelo',
+    metaDescription: 'Paradev, antes Superset, usa la licencia MIT. Compara los agentes compatibles, worktrees de Git, sistemas de escritorio y precios con CodeAgentSwarm.',
+    intro: `Superset ahora se llama Paradev. Tiene licencia MIT y asigna un worktree de Git a cada tarea en paralelo. CodeAgentSwarm agrupa las sesiones por proyecto y te permite seguir cambios, permisos y tareas desde una sola ventana.
 
-Superset (ahora Paradev) es un IDE de escritorio open source (MIT) para ejecutar muchos agentes CLI en paralelo, cada tarea en su propio worktree de git, con revisión de código, pull requests, navegador integrado, automatizaciones y app para iPhone. CodeAgentSwarm es una app de escritorio de código cerrado para supervisar doce agentes CLI compatibles, con notificaciones del sistema, historial buscable entre agentes y un tablero kanban que los propios agentes actualizan por MCP.
-
-Transparencia por delante: CodeAgentSwarm lo hacemos nosotros. Por eso esta página dice dónde Paradev es mejor en vez de disimularlo, y por eso nuestras limitaciones (código cerrado, Mobile Connect aún en alpha, todavía en beta) están en la misma tabla que el resto. Todos los datos de terceros se verificaron el 23 de noviembre de 2026 en paradev.com, docs.paradev.com y el repositorio público ParadevAI/Paradev, y lo que no pudimos comprobar está marcado como tal. La disponibilidad y los agentes compatibles de CodeAgentSwarm se actualizaron el 5 de octubre de 2026.
-
-Resumen rápido: elige Paradev si quieres un entorno con forma de IDE, código que puedas leer, planes para equipos o una app de iPhone ya. Elige CodeAgentSwarm si necesitas Windows hoy, historial buscable entre agentes y permisos graduados, con Pro incluido gratis durante la beta.`,
-    ctaText: 'Las dos se empiezan gratis, así que pruébalas una semana sobre el mismo repositorio. CodeAgentSwarm es gratis durante la beta, con Pro incluido, para macOS, Windows y Linux.',
+Somos el equipo de CodeAgentSwarm. Empieza por comprobar si cada herramienta admite tu sistema operativo y tus agentes.`,
+    ctaText: 'Si trabajas en Windows, macOS o Linux, abre un proyecto en CodeAgentSwarm. Elige el agente que ya usas y revisa su primer cambio.',
     ctaAgent: 'comparison',
     highlightedWords: ['Superset', 'Paradev', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'superset-vs-codeagentswarm',
   },
   sections: [
@@ -37,7 +33,7 @@ Resumen rápido: elige Paradev si quieres un entorno con forma de IDE, código q
         {
           type: 'callout',
           variant: 'info',
-          content: 'Aviso: CodeAgentSwarm es nuestro producto. Todo lo que se afirma aquí sobre Superset (ahora Paradev) se verificó el 23 de noviembre de 2026 en su propia web (paradev.com), en su documentación (docs.paradev.com) y en los datos públicos de GitHub del repositorio ParadevAI/Paradev, antes superset-sh/superset. Cuando algo no está documentado públicamente, lo decimos así en lugar de afirmar que Paradev no lo tiene.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Paradev</a> el 14 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -51,7 +47,7 @@ Resumen rápido: elige Paradev si quieres un entorno con forma de IDE, código q
         },
         {
           type: 'paragraph',
-          text: 'La licencia merece precisión, porque ha cambiado hace poco. Paradev fue source available bajo la Elastic License 2.0 hasta el 4 de noviembre de 2026, cuando pasó a la licencia MIT. Ahora es código abierto en el sentido habitual de la OSI: puedes inspeccionarlo, modificarlo, hacer un fork y autoalojarlo, y cualquiera puede abrir issues o pull requests. Su README dice que el plan Free incluye workspaces locales, la app de escritorio y la CLI, sin tarjeta de crédito. El 23 de noviembre de 2026 el repositorio tenía unas 16.500 estrellas, su último commit público ese mismo día y la versión de escritorio v2.0.11 del 20 de noviembre de 2026. Es público desde el 21 de octubre de 2025.',
+          text: 'Paradev pasó de Elastic License 2.0 a MIT el 4 de noviembre de 2026. El 14 de diciembre el <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público</a> tenía unas 17.400 estrellas y un commit de ese día. El equipo publicó la <a href="https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.16" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">versión de escritorio v2.0.16</a> el 8 de diciembre.',
         },
         {
           type: 'list',
@@ -119,9 +115,9 @@ Resumen rápido: elige Paradev si quieres un entorno con forma de IDE, código q
             ['Gestión de tareas', 'Vista Tasks con lista y tablero kanban (Linear, issues de GitHub, tareas propias), herramientas de tareas en su servidor MCP alojado y automatizaciones en planes de pago', 'Kanban que los agentes actualizan por MCP. Sin botón de PR con un clic'],
             ['Código abierto', 'Sí. MIT desde el 4 de noviembre de 2026 (antes, Elastic License 2.0, source available)', 'No. Código cerrado, sin repositorio público'],
             ['Precio', 'Free: 0 $ para 1 usuario con workspaces locales, app de escritorio y CLI. Pro 20 $ por usuario y mes (16 $ con pago anual), Team 60 $ (54 $ anual), Ultra 200 $, Enterprise a medida', 'Gratis durante la beta con Pro incluido. Pones tus suscripciones CLI'],
-            ['Actividad del repo público (verificado el 23 nov 2026)', 'ParadevAI/Paradev: último commit el 23 de noviembre de 2026, unas 16.500 estrellas, público desde el 21 de octubre de 2025', 'Código cerrado, sin repositorio público'],
+            ['Actividad del repo público (verificado el 14 dic 2026)', 'ParadevAI/Paradev: último commit el 14 de diciembre de 2026, unas 17.400 estrellas, público desde el 21 de octubre de 2025', 'Código cerrado, sin repositorio público'],
           ],
-          caption: 'Datos de producto, precios y GitHub verificados el 23 de noviembre de 2026 en paradev.com, docs.paradev.com y github.com/ParadevAI/Paradev.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 14 de diciembre de 2026.',
         },
       ],
     },
@@ -192,7 +188,7 @@ Resumen rápido: elige Paradev si quieres un entorno con forma de IDE, código q
     },
     {
       question: '¿Cuál se mantiene de forma más activa?',
-      answer: 'Las dos están activas y esta fila no la gana nadie. El 23 de noviembre de 2026 el repositorio público ParadevAI/Paradev (antes superset-sh/superset) tenía su último commit ese mismo día, unas 16.500 estrellas, la versión de escritorio v2.0.11 del 20 de noviembre de 2026 y un historial público desde el 21 de octubre de 2025. CodeAgentSwarm es de código cerrado, así que no hay historial que consultar: nuestro ritmo te lo tienes que creer.',
+      answer: 'Paradev publicó la versión de escritorio v2.0.16 el 8 de diciembre de 2026 y su rama principal recibió un commit el día 14. CodeAgentSwarm publica versiones y mantiene privado el repositorio de la aplicación. Compara los cambios que afectan a las funciones que necesitas.',
     },
     {
       question: '¿Puedo probar las dos gratis?',

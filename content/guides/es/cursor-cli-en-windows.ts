@@ -15,6 +15,7 @@ Ese nombre de comando importa. En un equipo Windows que también tenga Grok, <co
     highlightedWords: ['Cursor CLI', 'Windows'],
     publishedAt: '2026-08-16',
     updatedAt: '2026-08-16',
+    relatedSlug: 'cursor-cli-en-linux',
     alternateSlug: 'cursor-cli-on-windows',
   },
   sections: [

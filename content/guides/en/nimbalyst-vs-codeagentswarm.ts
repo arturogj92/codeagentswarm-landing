@@ -4,19 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'nimbalyst-vs-codeagentswarm',
     locale: 'en',
-    title: 'Nimbalyst vs CodeAgentSwarm: An Honest Comparison (2026)',
-    metaTitle: 'Nimbalyst (Crystal) vs CodeAgentSwarm: Honest Comparison 2026',
-    metaDescription: 'Nimbalyst, formerly Crystal, is a visual editor for what Claude Code and Codex produce. CodeAgentSwarm supervises twelve agent CLIs. Honest comparison, verified in 2026.',
-    intro: `Nimbalyst, the project formerly known as Crystal, is an open-source visual workspace for Claude Code, Codex and other coding agents, built around editing what they produce. CodeAgentSwarm is a supervision workspace for twelve agent CLIs, built around the terminals rather than around the documents.
+    title: 'Nimbalyst (Crystal) vs CodeAgentSwarm for coding agents',
+    metaTitle: 'Nimbalyst (Crystal) vs CodeAgentSwarm for coding agents',
+    metaDescription: 'Compare Nimbalyst, formerly Crystal, with CodeAgentSwarm for visual editing, parallel coding sessions, task tracking and reviewing file changes.',
+    intro: `Nimbalyst, formerly Crystal, lets you edit documents, diagrams and mockups alongside code. CodeAgentSwarm helps you see which agent changed a file, find the conversation and follow the task across projects.
 
-We make CodeAgentSwarm, so this is an interested comparison and you should check it. That is also why this page is generous where Nimbalyst deserves it (it is open source, it runs on Linux, it has an iOS app and desktop notifications, and it had a public commit two days before we verified) and why our own limits are on the page: closed source, Mobile Connect still in alpha, still in beta, and you bring your own agent subscriptions. Every third-party fact here was verified on November 23, 2026 against nimbalyst.com (home, pricing, download, mobile and docs pages), the public Nimbalyst README and public GitHub data.
-
-Pick Nimbalyst if the work you care about is the artefact: markdown, mockups, diagrams, documents you want to edit alongside the agent. Pick CodeAgentSwarm if the work you care about is the sessions: several agent CLIs running at once and you needing to know what each one is doing.`,
-    ctaText: 'If you want to supervise twelve different agent CLIs at once, with notifications, live per-terminal diffs and one searchable history, download CodeAgentSwarm and see how it feels next to Nimbalyst.',
+We build CodeAgentSwarm. The comparison starts with what you need to do after an agent finishes.`,
+    ctaText: 'Try reviewing a change in CodeAgentSwarm. Find the session by project, inspect its diff and reopen the conversation that explains the edit.',
     ctaAgent: 'comparison',
     highlightedWords: ['Nimbalyst', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'nimbalyst-vs-codeagentswarm',
   },
   sections: [
@@ -35,7 +33,7 @@ Pick Nimbalyst if the work you care about is the artefact: markdown, mockups, di
         {
           type: 'callout',
           variant: 'info',
-          content: 'Disclosure: CodeAgentSwarm is our product. All third-party facts on this page were verified on November 23, 2026 against nimbalyst.com, their docs, the public nimbalyst/nimbalyst README and public GitHub data, including the Crystal rename. Where their documentation does not mention something, we say it is not documented rather than claiming it is absent.',
+          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Nimbalyst repository</a> on December 14, 2026. Other product details retain their original review date unless a newer source is cited.',
         },
       ],
     },
@@ -49,7 +47,7 @@ Pick Nimbalyst if the work you care about is the artefact: markdown, mockups, di
         },
         {
           type: 'paragraph',
-          text: 'This is the project formerly called Crystal. The old repository, <a href="https://github.com/stravu/crystal" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">stravu/crystal</a>, still says in its own description that Crystal is now Nimbalyst and points at nimbalyst.com. That repository is MIT with about 3,100 stars and its last public commit was February 26, 2026. Development moved to <a href="https://github.com/nimbalyst/nimbalyst" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">nimbalyst/nimbalyst</a>, also MIT, with about 2,100 stars on November 23, 2026, a public commit on November 21 and a latest release, v0.84.3, from that same day. So if you remember Crystal, the star count looks like it dropped: it did not, the project changed address.',
+          text: 'Crystal became Nimbalyst. The <a href="https://github.com/stravu/crystal" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Crystal repository</a> points to the new project. Development continues in <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">nimbalyst/nimbalyst</a>, which had about 2,200 stars on December 14, 2026. The two repositories have separate star counts.',
         },
         {
           type: 'list',
@@ -108,11 +106,11 @@ Pick Nimbalyst if the work you care about is the artefact: markdown, mockups, di
             ['Notifications', 'Desktop notifications when a session completes, optional completion sounds, and push notifications in their iOS app, per their docs', 'Desktop notifications when an agent finishes or needs input'],
             ['Conversation history', 'Search and resume sessions, with sessions linked to the files they touched', 'Searchable history across all twelve agents and capability-aware resume'],
             ['Task management', 'Task tracking plus a kanban view of sessions, editable by you and by the agent', 'Kanban board that the agents update over MCP'],
-            ['Open source', 'Yes, MIT, about 2,100 stars on the current repository', 'No, closed source with no public app repository'],
+            ['Open source', 'Yes, MIT, about 2,200 stars on the current repository', 'No, closed source with no public app repository'],
             ['Price', 'App and personal wiki free. Wiki Teams is $20 per user per month or $200 per user per year, free during beta. You bring your own subscription or API key', 'Free during beta with Pro included, and you bring your own agent subscriptions'],
-            ['Last public commit (verified Nov 23, 2026)', 'November 21, 2026 on nimbalyst/nimbalyst (latest release v0.84.3, same day); February 26, 2026 on the old stravu/crystal repository', 'Closed source, no public repo'],
+            ['Last public commit (verified Dec 14, 2026)', 'December 14, 2026 on nimbalyst/nimbalyst (latest release v0.85.2, December 7); February 26, 2026 on the old stravu/crystal repository', 'Closed source, no public repo'],
           ],
-          caption: 'All Nimbalyst facts and repository data were verified on November 23, 2026 against nimbalyst.com, their docs and public GitHub data.',
+          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 14, 2026.',
         },
       ],
     },
@@ -175,15 +173,15 @@ Pick Nimbalyst if the work you care about is the artefact: markdown, mockups, di
   faq: [
     {
       question: 'Is Nimbalyst the same as Crystal?',
-      answer: 'Yes, it is the same project renamed. The old repository stravu/crystal states in its own description that Crystal is now Nimbalyst and links to nimbalyst.com. Crystal is MIT with about 3,100 stars and its last public commit was February 26, 2026, while development continues at nimbalyst/nimbalyst, also MIT, with about 2,100 stars and a public commit on November 21, 2026. All of this was verified on November 23, 2026.',
+      answer: 'Yes. The project moved from stravu/crystal to nimbalyst/nimbalyst. Use the current repository to check activity and downloads.',
     },
     {
       question: 'Is Nimbalyst open source?',
-      answer: 'Yes. The nimbalyst/nimbalyst repository is published under the MIT license, with about 2,100 stars (exactly 2,100 when checked on November 23, 2026). Their README notes that the collaboration sync server behind their team features is a separate project. CodeAgentSwarm is closed source with no public application repository, so if open source is a requirement, Nimbalyst wins that point.',
+      answer: 'Yes. Nimbalyst publishes its desktop code under the MIT license. The server used for team synchronization is a separate project. CodeAgentSwarm is proprietary.',
     },
     {
       question: 'Is Nimbalyst actively maintained?',
-      answer: 'When checked on November 23, 2026, the nimbalyst/nimbalyst repository had a public commit from November 21 and its latest release, v0.84.3, was from that same day, so it was very active at the time of verification. The predecessor repository, stravu/crystal, last saw a public commit on February 26, 2026, which is expected after the rename. Check the repository yourself before committing a workflow to any tool.',
+      answer: 'The default branch had a commit on December 14, 2026. The most recent release when we checked was v0.85.2, published December 7.',
     },
     {
       question: 'Does Nimbalyst support Antigravity CLI or Kimi Code?',

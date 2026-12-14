@@ -154,6 +154,10 @@ Hay una pega que conviene conocer antes de montar un flujo de trabajo encima, y 
           type: 'paragraph',
           text: 'La misma arquitectura hace que leer la cuota dependa de la plataforma: el mecanismo de descubrimiento que localiza el servidor local es distinto en macOS, Linux y Windows, y cualquier herramienta que asuma utilidades de proceso de Unix simplemente no informará de nada en Windows en vez de fallar de forma ruidosa. Si la cuota aparece en una de tus máquinas y en otra no, esa suele ser la razón y no un problema de cuenta.',
         },
+        {
+          type: 'paragraph',
+          text: 'Si el propio comando falla en Ubuntu o Fedora, revisa <a href="/es/guias/antigravity-cli-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">cómo instalar e iniciar agy en Linux</a> antes de cambiar de plan.',
+        },
       ],
     },
     {

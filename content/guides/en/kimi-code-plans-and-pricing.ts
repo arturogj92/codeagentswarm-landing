@@ -49,6 +49,10 @@ This guide separates those two billing systems and links every changing number t
           variant: 'warning',
           content: 'The official Help Center labels these as the current China plans and publishes them in Chinese yuan. Kimi can localise checkout pricing by market, so confirm the currency, taxes and annual discount shown in your own account before paying.',
         },
+        {
+          type: 'paragraph',
+          text: 'Before paying for a second account, confirm which one the CLI is using. The <a href="/en/guides/kimi-code-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a> and <a href="/en/guides/kimi-code-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows</a> guides cover installation and sign-in.',
+        },
       ],
     },
     {

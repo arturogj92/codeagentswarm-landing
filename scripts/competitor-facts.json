@@ -1,44 +1,44 @@
 {
-  "verified_at": "2026-11-23",
+  "verified_at": "2026-12-14",
   "note": "Canonical verified competitor facts used by the comparison guides. Re-verify with competitor-refresh.mjs and update the guides plus this file together.",
   "competitors": [
     {
       "name": "T3 Code",
       "site": "https://t3.codes",
       "repo": "pingdotgg/t3code",
-      "stars": 72845,
-      "pushed_at": "2026-11-23",
+      "stars": 99690,
+      "pushed_at": "2026-12-14",
       "license": "MIT"
     },
     {
       "name": "Paradev (formerly Superset)",
       "site": "https://paradev.com",
       "repo": "ParadevAI/Paradev",
-      "stars": 16497,
-      "pushed_at": "2026-11-23",
+      "stars": 17406,
+      "pushed_at": "2026-12-14",
       "license": "MIT"
     },
     {
       "name": "Paseo",
       "site": "https://paseo.sh",
       "repo": "getpaseo/paseo",
-      "stars": 24739,
-      "pushed_at": "2026-11-23",
+      "stars": 28015,
+      "pushed_at": "2026-12-14",
       "license": "Apache-2.0"
     },
     {
       "name": "Vibe Kanban",
       "site": "https://www.vibekanban.com",
       "repo": "BloopAI/vibe-kanban",
-      "stars": 28794,
-      "pushed_at": "2026-11-15",
+      "stars": 28989,
+      "pushed_at": "2026-12-05",
       "license": "Apache-2.0"
     },
     {
       "name": "opcode",
       "site": "https://opcode.sh",
       "repo": "winfunc/opcode",
-      "stars": 22461,
+      "stars": 22497,
       "pushed_at": "2026-11-06",
       "license": "AGPL-3.0"
     },
@@ -46,7 +46,7 @@
       "name": "Claude Squad",
       "site": "https://github.com/smtg-ai/claude-squad",
       "repo": "smtg-ai/claude-squad",
-      "stars": 8851,
+      "stars": 8972,
       "pushed_at": "2026-11-13",
       "license": "AGPL-3.0"
     },
@@ -54,24 +54,24 @@
       "name": "Nimbalyst",
       "site": "https://nimbalyst.com",
       "repo": "nimbalyst/nimbalyst",
-      "stars": 2100,
-      "pushed_at": "2026-11-21",
+      "stars": 2183,
+      "pushed_at": "2026-12-14",
       "license": "MIT"
     },
     {
       "name": "Pane",
       "site": "https://runpane.com",
       "repo": "greenfield-inc/Pane",
-      "stars": 674,
-      "pushed_at": "2026-11-23",
+      "stars": 729,
+      "pushed_at": "2026-12-14",
       "license": "AGPL-3.0"
     },
     {
       "name": "Parallel Code",
       "site": "https://parallelcode.app",
       "repo": "johannesjo/parallel-code",
-      "stars": 1105,
-      "pushed_at": "2026-11-21",
+      "stars": 1122,
+      "pushed_at": "2026-12-12",
       "license": "MIT"
     },
     {

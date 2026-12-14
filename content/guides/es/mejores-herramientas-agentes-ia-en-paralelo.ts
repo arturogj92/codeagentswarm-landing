@@ -5,14 +5,16 @@ export const guide: Guide = {
     slug: 'mejores-herramientas-agentes-ia-en-paralelo',
     locale: 'es',
     title: 'Las mejores herramientas para ejecutar varios agentes de IA en paralelo (2026)',
-    metaTitle: 'Mejores herramientas para agentes de IA en paralelo (2026)',
-    metaDescription: 'CodeAgentSwarm, T3 Code, Superset (Paradev), Paseo, Conductor, Claude Squad y más: estrellas, último commit y licencia. Datos verificados el 31 de octubre de 2026.',
-    intro: 'Si quieres ejecutar varios agentes de programación con IA a la vez y seguir sabiendo qué hace cada uno, las herramientas hechas para eso son CodeAgentSwarm, T3 Code, Superset, Paseo, Conductor, Vibe Kanban, Claude Squad y Nimbalyst. Son aplicaciones que lanzan y supervisan CLIs de programación como Claude Code, Codex CLI y OpenCode. No son lo mismo que LangGraph, CrewAI o AutoGen, que son librerías para construir sistemas de agentes escribiendo código y no abren un terminal por ti.\n\nAntes de nada, transparencia: nosotros hacemos CodeAgentSwarm, así que somos una de las herramientas de la lista. Justo por eso los criterios son idénticos para todas y nuestras limitaciones están escritas en la misma sección que nuestras ventajas. Los datos de producto, licencia, agentes soportados y GitHub se verificaron el 23 de noviembre de 2026 contra la web, la documentación y el repositorio de cada proyecto. Nada de lo que leas aquí viene de la página de marketing de un competidor sin decirlo. La disponibilidad y los agentes compatibles de CodeAgentSwarm se actualizaron el 5 de octubre de 2026.\n\nQué ha cambiado desde agosto: Superset ahora se llama Paradev, Paseo pasó de AGPL-3.0 a Apache 2.0, Conductor y Paradev sacaron app para iPhone, y Vibe Kanban anunció su cierre aunque sigue recibiendo commits de la comunidad.',
-    ctaText: 'Si quieres sesiones en paralelo supervisadas con Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline en macOS, Windows o Linux, con notificaciones, historial compartido y un kanban que actualizan los propios agentes, CodeAgentSwarm es gratis durante la beta. Descárgalo y júzgalo con la tabla de arriba delante.',
+    metaTitle: 'Apps para gestionar varios agentes de IA en paralelo',
+    metaDescription: 'Compara CodeAgentSwarm, T3 Code, Paseo, Paradev, Conductor y otras apps por sistema operativo, agentes compatibles, worktrees y acceso móvil.',
+    intro: `Para ver las sesiones de varios proyectos en el escritorio, prueba CodeAgentSwarm. Si buscas una interfaz de código abierto para revisar cambios y abrir pull requests, mira <a href="/es/guias/t3-code-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">T3 Code</a>. Si prefieres alojar tu propio servicio y acceder desde el móvil, empieza por Paseo. Claude Squad encaja si trabajas en terminal con tmux.
+
+Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-cyan hover:text-neon-purple transition-colors">Compara sistemas y agentes</a> antes de instalar nada.`,
+    ctaText: 'Prueba dos tareas pendientes en CodeAgentSwarm. Abre un agente para cada una y comprueba cuánto tardas en localizar un cambio o una petición sin responder.',
     ctaAgent: 'comparison',
     highlightedWords: ['agentes de IA', 'paralelo'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'best-tools-to-run-multiple-ai-coding-agents',
   },
   sections: [
@@ -28,19 +30,19 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'Todas las herramientas de esta guía hacen el mismo trabajo. Lanzan CLIs de programación que ya pagas, ejecutan varios a la vez y te dan un sitio desde el que mirarlos, revisarlos y dirigirlos. Unas se llaman orquestadores, otras planos de control, otras espacios de trabajo o editores. La definición práctica no cambia: el agente sigue siendo Claude Code, Codex CLI u OpenCode, y la herramienta es la capa de alrededor que hace que tener siete funcionando a la vez sea algo que una persona pueda seguir.',
+          text: 'Elige dos tareas de un repositorio. Por ejemplo, un fallo que sepas reproducir y una función pequeña en otra rama. Prueba el mismo modelo en cada aplicación y asigna <a href="/es/guias/git-worktrees-para-agentes-de-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">un worktree de Git</a> a cada tarea.',
         },
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm es una app de escritorio para ejecutar y supervisar varios agentes de programación con IA en paralelo. Todas las demás son variaciones de esa frase. T3 Code se define como el plano de control open source para agentes de programación. Superset se define como un editor de código para la era de los agentes. Paseo orquesta agentes desde el escritorio y el móvil. Formas distintas, un solo problema: hoy mismo puedes arrancar diez agentes en diez pestañas de terminal, y a la hora de comer ya habrás perdido el hilo de la mitad.',
+          text: 'Primero comprueba los sistemas de escritorio y los agentes de la tabla. Después busca el archivo que cambió cada agente. Cuenta los pasos que necesitas para revisar el diff, responder a una petición y recuperar la conversación al reabrir el proyecto.',
         },
         {
           type: 'paragraph',
-          text: 'Y ahora lo que las listas genéricas se equivocan. Pregúntale a una IA generalista qué herramientas ejecutan varios agentes de programación y te responderá muchas veces con LangGraph, CrewAI y AutoGen. Eso son frameworks para construir sistemas de agentes escribiendo código: los importas, defines grafos o equipos y publicas una aplicación. No abren un terminal, no ejecutan Claude Code dentro, no te enseñan el diff que ha generado ni te avisan cuando se para a pedirte un permiso. Los dos mundos usan las palabras "varios agentes", por eso se mezclan, y la mezcla no te sirve de nada si lo que buscas es algo que instalar para supervisar tus sesiones de CLI.',
+          text: 'Para probar una interfaz gráfica de <a href="/es/guias/interfaz-grafica-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a> o <a href="/es/guias/interfaz-grafica-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex</a>, abre dos sesiones y comprueba si puedes reconocer cuál espera tu respuesta. Con OpenCode, prueba este <a href="/es/guias/ejecutar-multiples-sesiones-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">ejercicio con dos sesiones</a>.',
         },
         {
           type: 'paragraph',
-          text: 'Las herramientas que sí pertenecen a esta categoría comparten unas cuantas piezas: un proceso por agente, un git worktree o una rama por sesión para que no se pisen, una vista de diffs para revisar lo que ha tocado cada uno y alguna forma de avisarte de que un agente se ha parado. Si prefieres entender el concepto antes de comparar productos, la guía de <a href="/es/guias/enjambre-de-agentes-cli-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">enjambre de agentes CLI</a> lo explica desde cero, y la de <a href="/es/guias/git-worktrees-para-agentes-de-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">git worktrees para agentes de IA</a> cubre el mecanismo de aislamiento en el que casi todas se apoyan.',
+          text: 'Esta guía compara aplicaciones para supervisar el trabajo de los agentes. Si quieres incorporar un agente a tu propio programa, te conviene evaluar un framework o un SDK.',
         },
       ],
     },
@@ -59,12 +61,12 @@ export const guide: Guide = {
         {
           type: 'list',
           items: [
-            '<strong>Quieres un plano de control open source y sin instalar nada</strong>: T3 Code. Lo puedes probar con <code>npx t3@latest</code> en una máquina donde no está instalado, y su licencia es MIT.',
+            '<strong>Revisar cambios y abrir una pull request en un hilo.</strong> <a href="/es/guias/t3-code-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">T3 Code</a> permite hacer ambas cosas y publica su código con licencia MIT.',
             '<strong>Trabajas con doce agentes o más y quieres un espacio con forma de IDE</strong>: Superset, que ahora se llama Paradev. Su propuesta es ejecutar muchos agentes en paralelo, un git worktree por tarea, con revisión, un tablero de tareas y planes de pago para equipos.',
             '<strong>Quieres supervisar desde el móvil o alojarlo tú mismo</strong>: Paseo. Funciona con un demonio autoalojado y clientes de escritorio, móvil, web y CLI, tiene apps en la App Store de iOS y en Google Play, y su licencia es Apache 2.0.',
             '<strong>Quieres sandboxes cloud gestionados y colaboración multiplayer</strong>: Conductor. Su app local es solo para macOS, pero sus workspaces cloud siguen ejecutando agentes después de cerrarla.',
             '<strong>Vives en el terminal y quieres tmux y SSH, no una interfaz gráfica</strong>: Claude Squad. Gestiona los agentes como sesiones de tmux, así que funciona por SSH en una máquina sin escritorio.',
-            '<strong>Quieres organizar el trabajo en un kanban</strong>: evalúa Vibe Kanban sabiendo que se está cerrando oficialmente y que ahora lo mantiene la comunidad. A finales de octubre de 2026 seguía recibiendo commits.',
+            '<strong>Organizar incidencias en un tablero.</strong> Consulta la versión de diciembre y el estado de mantenimiento de <a href="/es/guias/vibe-kanban-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Vibe Kanban</a> antes de adoptarlo.',
             '<strong>Quieres editar visualmente lo que producen los agentes</strong>: Nimbalyst. Se posiciona como editor visual para Claude Code y Codex, tanto para markdown, mockups y diagramas como para código.',
             '<strong>Quieres un escritorio supervisado con varios proveedores, notificaciones, historial compartido y un kanban que actualizan los propios agentes</strong>: CodeAgentSwarm. Doce CLIs en macOS, Windows y Linux, a cambio de ser código cerrado.',
           ],
@@ -85,7 +87,7 @@ export const guide: Guide = {
         },
         {
           type: 'table',
-          headers: ['Herramienta', 'Estrellas en GitHub (23 nov 2026)', 'Último commit público', 'Plataformas', 'Agentes soportados', 'Open source'],
+          headers: ['Herramienta', 'Estrellas en GitHub (14 dic 2026)', 'Último commit público', 'Plataformas', 'Agentes soportados', 'Open source'],
           rows: [
             [
               'CodeAgentSwarm',
@@ -97,32 +99,32 @@ export const guide: Guide = {
             ],
             [
               'T3 Code',
-              'Unas 72.800',
-              '23 de noviembre de 2026',
+              'Unas 99.700',
+              '14 de diciembre de 2026',
               'Escritorio para macOS, Windows y Linux; web; iOS y Android',
-              'Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code y fx, además de cualquier agente ACP',
+              'Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code y fx, además de agentes por ACP',
               'Sí, MIT',
             ],
             [
               'Superset (ahora Paradev)',
-              'Unas 16.500 (repo ParadevAI/Paradev)',
-              '23 de noviembre de 2026',
+              'Unas 17.400 (repo ParadevAI/Paradev)',
+              '14 de diciembre de 2026',
               'macOS; AppImage experimental para Linux; Windows previsto; app para iPhone y iPad con Pro',
               '21 integrados, entre ellos Claude Code, Codex, Antigravity, OpenCode, Kimi Code, Grok, Cursor Agent y Gemini CLI, más cualquier CLI',
               'Sí, MIT desde el 4 de noviembre de 2026 (antes Elastic License 2.0)',
             ],
             [
               'Paseo',
-              'Unas 24.700',
-              '23 de noviembre de 2026',
+              'Unas 28.000',
+              '14 de diciembre de 2026',
               'Demonio autoalojado con escritorio para macOS, Windows y Linux, apps para iOS y Android, web y CLI',
               'Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity y Muse Code de forma nativa, y decenas más por ACP (Cursor, Kimi, Grok, Devin, Cline)',
               'Sí, Apache 2.0 desde el 27 de agosto de 2026',
             ],
             [
               'Vibe Kanban',
-              'Unas 28.800',
-              '15 de noviembre de 2026',
+              'Unas 29.000',
+              '5 de diciembre de 2026',
               'Se ejecuta en local en el navegador (npx), su documentación cubre macOS, Windows y Linux; autoalojable con Docker',
               'Más de diez, entre ellos Claude Code, Codex, GitHub Copilot, Gemini CLI, Amp, Cursor, OpenCode, Droid y Qwen Code',
               'Sí, Apache-2.0',
@@ -137,7 +139,7 @@ export const guide: Guide = {
             ],
             [
               'Claude Squad',
-              'Unas 8.900',
+              'Unas 9.000',
               '13 de noviembre de 2026 (última versión del 20 de agosto de 2026)',
               'Terminal, basado en tmux, sin interfaz gráfica; macOS y Linux, Windows mediante WSL',
               'Claude Code, Codex, Gemini, Aider y cualquier comando local',
@@ -145,10 +147,10 @@ export const guide: Guide = {
             ],
             [
               'Nimbalyst',
-              'Unas 2.100',
-              '21 de noviembre de 2026',
+              'Unas 2.200',
+              '14 de diciembre de 2026',
               'macOS, Windows y Linux; app para iOS',
-              'Claude Code y Codex; OpenCode, Copilot, Grok Build y Cursor Agent en alpha',
+              'Codex y Claude Code, con OpenCode y GitHub Copilot en alfa',
               'Sí, MIT',
             ],
             [
@@ -160,12 +162,12 @@ export const guide: Guide = {
               'No, propietaria',
             ],
           ],
-          caption: 'Los datos de producto, licencias y agentes soportados se leyeron de la web, la documentación o el repositorio de cada proyecto el 23 de noviembre de 2026. Las estrellas y el último commit de GitHub se comprobaron el mismo día.',
+          caption: 'Comprobamos las estrellas, los commits de las ramas principales y los repositorios públicos el 14 de diciembre de 2026. Los demás datos de plataformas y planes corresponden a la revisión del 23 de noviembre salvo que se indique otra fecha.',
         },
         {
           type: 'callout',
           variant: 'info',
-          content: 'Todos los datos de esta tabla se verificaron el 23 de noviembre de 2026. Las estrellas se mueven, los repos cambian de nombre o se archivan, los productos cambian de nombre o de licencia y una herramienta parada durante un año puede publicar una corrección en noviembre. Si una fila está desfasada o mal, dínoslo: la corregimos y ponemos la fecha del cambio.',
+          content: 'Un commit público puede cambiar la documentación o el instalador. Consulta las notas de la versión para tu sistema operativo y tu agente antes de elegir.',
         },
         {
           type: 'paragraph',
@@ -179,11 +181,11 @@ export const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: 'Las estrellas miden interés acumulado, no el estado del software. Dos ejemplos de la revisión del 23 de noviembre. Vibe Kanban tiene unas 28.800 estrellas y un commit y una versión del 15 de noviembre de 2026, pero su README y su web dicen que el proyecto se está cerrando y que seguirá como open source mantenido por la comunidad, como explican en su <a href="https://www.vibekanban.com/blog/shutdown" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">anuncio de cierre</a>. opcode tiene unas 22.500 estrellas, pero entre el 16 de octubre de 2025 y el 6 de noviembre de 2026 no tuvo cambios de código; la <a href="https://github.com/winfunc/opcode/commit/c24004d3bbc910bd30b49d402daec254dac26ab2" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">corrección</a> que llegó el 6 de noviembre es la primera en casi un año, y su última versión, v0.2.0, es del 31 de agosto de 2025.',
+          text: '<a href="https://www.vibekanban.com/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Vibe Kanban</a> tenía unas 29.000 estrellas y una versión del 5 de diciembre. Su web seguía anunciando el paso al mantenimiento comunitario. <a href="https://github.com/winfunc/opcode" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">opcode</a> tenía unas 22.500 estrellas y un commit del 6 de noviembre. Su última versión seguía siendo de agosto de 2025.',
         },
         {
           type: 'paragraph',
-          text: 'Las estrellas y las fechas de la tabla se leyeron el 23 de noviembre de 2026. Antes de elegir, revisa los cambios recientes, las versiones y las incidencias relevantes para tu flujo de trabajo. La cifra de hoy tampoco será actual el mes que viene.',
+          text: 'Comprueba que la herramienta resuelve tu caso. Si dependes de OpenCode 2, por ejemplo, revisa qué versión admite la aplicación y prueba a retomar una sesión después de cerrarla.',
         },
         {
           type: 'paragraph',
@@ -274,15 +276,15 @@ export const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: 'T3 Code se define como el plano de control open source para agentes de programación. El repositorio pingdotgg/t3code se creó el 8 de febrero de 2026 y tenía unas 72.800 estrellas el 23 de noviembre de 2026, frente a unas 33.800 el 31 de octubre y unas 21.100 el 31 de agosto. Tuvo commits ese mismo día y una versión (v0.1.11) el 20 de noviembre de 2026.',
+          text: 'Con <a href="https://t3.codes/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">T3 Code</a> puedes ejecutar agentes en tu equipo, revisar cambios y abrir una pull request desde un hilo. Su repositorio tenía unas 99.700 estrellas y un commit del 14 de diciembre de 2026. El equipo publicó la <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.16" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.1.16</a> el 12 de diciembre.',
         },
         {
           type: 'paragraph',
-          text: 'La distribución es la más flexible de todas: npx t3@latest en una máquina sin nada instalado, o la app de escritorio, con winget y Scoop en Windows, un cask de Homebrew en macOS, AUR y Nix en Linux, además de una app web y apps móviles. Según su README a 23 de noviembre de 2026 controla Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code y fx, además de cualquier agente ACP. Ofrece git worktrees, un panel de diffs, terminal y navegador integrados, modo plan, acceso remoto y un camino de Commit, Push y Create PR al terminar una sesión.',
+          text: 'La <a href="https://github.com/pingdotgg/t3code#install" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">guía de instalación</a> incluye descargas de escritorio y gestores de paquetes para Windows, macOS y Linux. Puedes conectarte desde un navegador o el móvil. Admite OpenCode, Claude Code, Codex, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx y agentes por ACP.',
         },
         {
           type: 'paragraph',
-          text: 'Su licencia es MIT y es gratis, sin plan de pago; usas tus propias suscripciones. Su acceso remoto T3 Connect es gratis por ahora para hasta tres máquinas. Si estás eligiendo entre las dos, la diferencia honesta es licencia y facilidad de instalación frente a funciones de supervisión, y lo explicamos con calma en <a href="/es/guias/t3-code-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">nuestra comparativa detallada con T3 Code</a>.',
+          text: 'T3 Code usa la licencia MIT y se conecta a tus cuentas de proveedor. Para probarlo con un repositorio existente, consulta <a href="/es/guias/t3-code-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">T3 Code frente a CodeAgentSwarm</a>.',
         },
         {
           type: 'paragraph',
@@ -292,10 +294,10 @@ export const guide: Guide = {
           type: 'list',
           items: [
             'Licencia MIT y gratis de verdad, con tus propias suscripciones',
-            'Se ejecuta con npx sin instalar nada, algo que no ofrece ninguna otra de la lista',
+            'Cada hilo puede usar un worktree de Git independiente.',
             'Empaquetada para macOS, Windows y Linux, con apps web y móviles',
             'Commit, Push y Create PR en un clic al terminar una sesión',
-            'Unas 39.000 estrellas nuevas entre el 31 de octubre y el 23 de noviembre de 2026, y commits a diario',
+            'Avisos en el móvil para permisos y preguntas a través de T3 Connect.',
           ],
         },
         {
@@ -321,7 +323,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'El repositorio, ahora ParadevAI/Paradev, tenía unas 16.500 estrellas y un commit del 23 de noviembre de 2026. Su README da 21 agentes integrados como totalmente soportados, entre ellos Claude Code, Codex, Antigravity, OpenCode, Kimi Code, Grok, Cursor Agent y Gemini CLI, y se puede añadir cualquier CLI como agente propio. La app de escritorio es gratis; Pro cuesta 20 $ por usuario al mes, Team 60 $ y Ultra 200 $. La licencia ha cambiado hace poco: Paradev pasó de la Elastic License 2.0, que es de código disponible, a la licencia MIT el 4 de noviembre de 2026, así que ahora es open source en el sentido de la OSI. Si tu empresa tiene política de licencias, esa es la distinción que saldrá en la revisión.',
+          text: '<a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paradev</a> tenía unas 17.400 estrellas y un commit del 14 de diciembre de 2026. Su README enumera 21 agentes integrados y permite añadir otras CLI. El proyecto adoptó la licencia MIT el 4 de noviembre de 2026. La <a href="https://paradev.com/pricing" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">página de precios</a> muestra el plan gratuito y los planes Pro a 20 dólares por usuario al mes, Team a 60 y Ultra a 200 con facturación mensual.',
         },
         {
           type: 'paragraph',
@@ -347,7 +349,7 @@ export const guide: Guide = {
         {
           type: 'list',
           items: [
-            'Todavía no hay versión para Windows; Linux es un AppImage experimental, según su README a 23 de noviembre de 2026',
+            'Todavía no hay versión para Windows; Linux es un AppImage experimental, según su README a 14 de diciembre de 2026',
             'Las funciones de equipo y las automatizaciones van en planes de pago, desde 20 $ por usuario al mes',
           ],
         },
@@ -363,7 +365,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'El repositorio getpaseo/paseo tenía unas 24.700 estrellas y un commit del 23 de noviembre de 2026, y desde el 27 de agosto de 2026 su código propio usa licencia <a href="https://github.com/getpaseo/paseo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Apache 2.0</a>, en lugar de AGPL-3.0. Ejecuta Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity y Muse Code de forma nativa y decenas más a través de ACP, como Cursor, Kimi, Grok, Devin y Cline, la lista de agentes publicada más amplia de esta guía. Te da git worktrees, revisión de diffs, salida de los agentes en directo y entrada por voz local, y dice claramente que no tiene telemetría ni login obligatorio.',
+          text: 'El repositorio getpaseo/paseo tenía unas 28.000 estrellas y un commit del 14 de diciembre de 2026, y desde el 27 de agosto de 2026 su código propio usa licencia <a href="https://github.com/getpaseo/paseo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Apache 2.0</a>, en lugar de AGPL-3.0. Ejecuta Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity y Muse Code de forma nativa y decenas más a través de ACP, como Cursor, Kimi, Grok, Devin y Cline, la lista de agentes publicada más amplia de esta guía. Te da git worktrees, revisión de diffs, salida de los agentes en directo y entrada por voz local, y dice claramente que no tiene telemetría ni login obligatorio.',
         },
         {
           type: 'paragraph',
@@ -423,7 +425,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'Claude Squad gestiona varios agentes de terminal, como Claude Code, Codex, Gemini y Aider, como sesiones de tmux, y puede lanzar un comando local cualquiera. Tiene licencia AGPL-3.0 y unas 8.900 estrellas a 23 de noviembre de 2026. Su última versión, v1.0.20, es del 20 de agosto de 2026, y su último commit, del 13 de noviembre de 2026. No tiene interfaz gráfica, lo que es una ventaja si quieres usarlo en una máquina remota por SSH y un problema si buscabas diffs y notificaciones en el escritorio. Para los puristas del terminal es la opción más natural. Comparamos los dos enfoques en <a href="/es/guias/claude-squad-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Squad vs CodeAgentSwarm</a>.',
+          text: 'Claude Squad gestiona varios agentes de terminal, como Claude Code, Codex, Gemini y Aider, como sesiones de tmux, y puede lanzar un comando local cualquiera. Tiene licencia AGPL-3.0 y unas 9.000 estrellas a 14 de diciembre de 2026. Su última versión, v1.0.20, es del 20 de agosto de 2026, y su último commit, del 13 de noviembre de 2026. No tiene interfaz gráfica, lo que es una ventaja si quieres usarlo en una máquina remota por SSH y un problema si buscabas diffs y notificaciones en el escritorio. Para los puristas del terminal es la opción más natural. Comparamos los dos enfoques en <a href="/es/guias/claude-squad-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Squad vs CodeAgentSwarm</a>.',
         },
         {
           type: 'heading',
@@ -433,7 +435,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'Vibe Kanban ofrece un flujo de tareas tipo kanban y publica su código con licencia Apache-2.0. Su README y su web dicen que se está cerrando tras el cierre de bloop en abril de 2026 y que seguirá como open source mantenido por la comunidad (<a href="https://www.vibekanban.com/blog/shutdown" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">anuncio</a>). El 15 de noviembre de 2026 recibió un commit y una versión en GitHub, la v0.1.46, la primera desde la v0.1.44 del 24 de abril. Revisa las versiones y las incidencias actuales antes de adoptarlo. Más detalle en <a href="/es/guias/vibe-kanban-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Vibe Kanban vs CodeAgentSwarm</a>.',
+          text: '<a href="https://www.vibekanban.com/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Vibe Kanban</a> organiza el trabajo en un tablero de incidencias. Su web anuncia que la comunidad asume el mantenimiento. GitHub muestra una <a href="https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">versión del 5 de diciembre</a>. Compara el flujo de trabajo en <a href="/es/guias/vibe-kanban-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Vibe Kanban frente a CodeAgentSwarm</a>.',
         },
         {
           type: 'heading',
@@ -443,7 +445,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'Nimbalyst es un espacio de trabajo visual open source para Claude Code y Codex: sesiones en paralelo, revisión de diffs de IA, un kanban de sesiones y edición de markdown, mockups, diagramas y código, con OpenCode, Copilot, Grok Build y Cursor Agent en alpha. La app es MIT y gratuita; el plan de pago Wiki Teams cuesta 20 $ por usuario al mes. El repositorio tenía unas 2.100 estrellas y un commit del 21 de noviembre de 2026. Tiene pocas estrellas porque el repositorio es nuevo, no el proyecto: es la herramienta que antes se llamaba Crystal, y el repo antiguo tiene unas 3.100 estrellas. Si tu trabajo con agentes produce documentos y diagramas tan a menudo como código, es la que está pensada para eso. Más en <a href="/es/guias/nimbalyst-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Nimbalyst vs CodeAgentSwarm</a>.',
+          text: 'Nimbalyst reúne sesiones de agentes y editores de documentos, diagramas, bocetos y código. Su <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio MIT</a> tenía unas 2.200 estrellas y un commit del 14 de diciembre de 2026. <a href="https://nimbalyst.com/pricing" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Wiki Teams</a> es gratis durante la beta y anuncia un precio de 20 dólares por usuario al mes. Consulta <a href="/es/guias/nimbalyst-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Nimbalyst frente a CodeAgentSwarm</a>.',
         },
         {
           type: 'heading',
@@ -453,7 +455,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'opcode es una interfaz de escritorio y toolkit para Claude Code con licencia AGPL-3.0, con builds para macOS y Linux en su última versión, v0.2.0, del 31 de agosto de 2025. Comprobado el 23 de noviembre de 2026, su último commit en la rama principal es una <a href="https://github.com/winfunc/opcode/commit/c24004d3bbc910bd30b49d402daec254dac26ab2" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">corrección del 6 de noviembre</a> para la salida del chat y las rutas de proyecto, el primer cambio de código desde el 16 de octubre de 2025. Una corrección tras casi un año no demuestra que su integración con Claude Code haya seguido el ritmo de un año de versiones de Claude Code. Revisa las versiones y los cambios funcionales antes de decidir si te encaja.',
+          text: 'opcode es una interfaz de escritorio y toolkit para Claude Code con licencia AGPL-3.0, con builds para macOS y Linux en su última versión, v0.2.0, del 31 de agosto de 2025. Comprobado el 14 de diciembre de 2026, su último commit en la rama principal es una <a href="https://github.com/winfunc/opcode/commit/c24004d3bbc910bd30b49d402daec254dac26ab2" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">corrección del 6 de noviembre</a> para la salida del chat y las rutas de proyecto, el primer cambio de código desde el 16 de octubre de 2025. Una corrección tras casi un año no demuestra que su integración con Claude Code haya seguido el ritmo de un año de versiones de Claude Code. Revisa las versiones y los cambios funcionales antes de decidir si te encaja.',
         },
       ],
     },
@@ -463,11 +465,11 @@ export const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: '<strong>Pane</strong> (runpane.com, ahora publicado por Greenfield, antes Dcouple; repo greenfield-inc/Pane) es un gestor de agentes orientado al terminal, con licencia AGPL-3.0, para Claude Code, Codex, Cursor Agent, Aider o cualquier agente CLI, en macOS, Windows y Linux, con un modo Remote Pane para el móvil. Tenía unas 670 estrellas y una versión (v2.4.252) del 23 de noviembre de 2026. Pequeño y con trabajo activo. La combinación de cualquier agente y cualquier sistema operativo es más rara de lo que parece.',
+          text: '<a href="https://github.com/greenfield-inc/Pane" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Pane</a> ejecuta agentes de terminal en macOS, Windows y Linux. Usa la licencia AGPL-3.0 y permite asignar una rama a cada función. El repositorio tenía unas 730 estrellas el 14 de diciembre de 2026 y publicó la v2.4.282 el 11 de diciembre.',
         },
         {
           type: 'paragraph',
-          text: '<strong>Parallel Code</strong> (parallelcode.app, repo johannesjo/parallel-code) se describe como el espacio de trabajo open source para programar en paralelo con IA, dando a cada agente su propio git worktree. Es MIT, ejecuta Claude Code, Codex CLI, OpenCode, Copilot CLI y Antigravity CLI, está para macOS y Linux sin versión para Windows todavía, y tenía unas 1.100 estrellas y una versión v5.1.0 del 29 de octubre de 2026. También mantiene una página comparativa de la categoría, que es por donde llega mucha gente a estas herramientas, y por eso importa que los datos de esas páginas sean correctos.',
+          text: '<a href="https://parallelcode.app/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Parallel Code</a> da a cada tarea un worktree y ejecuta Claude Code, Codex, OpenCode, Copilot y Antigravity. Está disponible para macOS y Linux. El <a href="https://github.com/johannesjo/parallel-code" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio</a> tenía unas 1.100 estrellas el 14 de diciembre de 2026. La versión 6.0.1 salió el 7 de diciembre.',
         },
         {
           type: 'paragraph',
@@ -513,7 +515,7 @@ export const guide: Guide = {
     },
     {
       question: '¿Cuáles de estas herramientas se mantienen activamente en 2026?',
-      answer: 'Comprobado el 23 de noviembre de 2026: T3 Code, Paradev (antes Superset), Paseo, Nimbalyst, Pane y Parallel Code tuvieron commits en la última semana. Vibe Kanban tuvo un commit y una versión el 15 de noviembre, pero anunció oficialmente su cierre y ahora lo mantiene la comunidad. El último commit de Claude Squad es del 13 de noviembre de 2026 y su última versión, del 20 de agosto de 2026. opcode tuvo el 6 de noviembre de 2026 su primer cambio de código en casi un año, y no publica versión desde el 31 de agosto de 2025. CodeAgentSwarm y Conductor no tienen historial público de commits de la aplicación para esta comparativa.',
+      answer: 'El 14 de diciembre de 2026 encontramos commits de la última semana en la rama principal de T3 Code, Paradev, Paseo, Nimbalyst, Pane y Parallel Code. Vibe Kanban publicó una versión el 5 de diciembre y anunció que la comunidad asume el mantenimiento. Los últimos commits de Claude Squad y opcode eran del 13 y del 6 de noviembre respectivamente.',
     },
     {
       question: '¿LangGraph, CrewAI o AutoGen son alternativas a estas herramientas?',
@@ -521,7 +523,7 @@ export const guide: Guide = {
     },
     {
       question: '¿Qué ha pasado con Crystal?',
-      answer: 'Crystal pasó a llamarse Nimbalyst. El repositorio antiguo stravu/crystal dice que Crystal ahora es Nimbalyst y enlaza a nimbalyst.com. El repositorio actual es nimbalyst/nimbalyst, con licencia MIT, unas 2.100 estrellas y un commit del 21 de noviembre de 2026. Los artículos antiguos que recomiendan Crystal hablan del mismo producto con su nombre anterior.',
+      answer: 'Crystal pasó a llamarse Nimbalyst. Para consultar la actividad actual, busca nimbalyst/nimbalyst en GitHub. El antiguo repositorio stravu/crystal remite al proyecto nuevo.',
     },
     {
       question: '¿Terragon sigue disponible?',

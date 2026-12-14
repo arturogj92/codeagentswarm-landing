@@ -110,6 +110,10 @@ Kimi Code se mueve rápido, con versiones nuevas cada pocos días, así que dond
           variant: 'tip',
           content: 'En Windows, instala Git for Windows antes del primer arranque: Kimi Code usa Git Bash como su entorno de shell. La <a href="/es/guias/kimi-code-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de Kimi Code en Windows</a> cubre ese requisito, los problemas de renderizado actuales y la vía WSL en detalle.',
         },
+        {
+          type: 'paragraph',
+          text: 'Si la terminal sigue sin encontrar kimi, consulta la <a href="/es/guias/kimi-code-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">instalación de Kimi Code en Linux</a> para comprobar qué ejecutable carga tu shell.',
+        },
       ],
     },
     {

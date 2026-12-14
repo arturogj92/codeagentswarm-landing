@@ -4,19 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'paseo-vs-codeagentswarm',
     locale: 'es',
-    title: 'Paseo vs CodeAgentSwarm: comparativa honesta (2026)',
-    metaTitle: 'Paseo vs CodeAgentSwarm: comparativa honesta (2026)',
-    metaDescription: 'Paseo es un orquestador open source autoalojado que controlas desde el móvil. CodeAgentSwarm es una app de escritorio para macOS, Windows y Linux con doce CLIs de agentes.',
-    intro: `Paseo es un entorno de desarrollo agéntico open source que montas tú mismo y que puedes supervisar desde el móvil; CodeAgentSwarm es una app de escritorio para macOS, Windows y Linux que ejecuta doce CLIs de agentes en terminales paralelos. Ahí está la diferencia en una frase, y casi toda la decisión sale de ahí.
+    title: 'Paseo vs CodeAgentSwarm en Windows, macOS y Linux',
+    metaTitle: 'Paseo vs CodeAgentSwarm en Windows, macOS y Linux',
+    metaDescription: 'Compara Paseo y CodeAgentSwarm para el acceso remoto, los permisos, los worktrees de Git y el uso de varios agentes en Windows, macOS o Linux.',
+    intro: `Paseo ejecuta los agentes en un equipo que controlas y permite seguirlos desde el escritorio, la web, el móvil o la CLI. CodeAgentSwarm agrupa en el escritorio las sesiones, los cambios y las tareas de cada proyecto. Con ambos puedes responder desde el móvil.
 
-Aviso: CodeAgentSwarm lo hacemos nosotros. Precisamente por eso esta página dice sin rodeos en qué gana Paseo, en vez de fingir que nos llevamos todas las filas. Los dos se miden con los mismos criterios, nuestras limitaciones están junto a nuestras funciones, y todos los datos de terceros se comprobaron el 23 de noviembre de 2026 en paseo.sh, en su documentación, en el repositorio público getpaseo/paseo y en los datos públicos de GitHub. La disponibilidad y los agentes compatibles de CodeAgentSwarm se actualizaron el 5 de octubre de 2026.
-
-Resumen rápido: si quieres lanzar una tarea en el escritorio y revisarla desde el tren, o necesitas software que puedas alojar y auditar tú, Paseo encaja mejor. Si trabajas delante del ordenador en Mac, Windows o Linux y quieres tus CLIs de agentes una al lado de otra en terminales paralelos, un tablero que mantienen los propios agentes y un historial buscable de todas ellas, ahí es donde CodeAgentSwarm tiene sentido.`,
-    ctaText: 'Si tu trabajo pasa delante del ordenador, en macOS, Windows o Linux, y quieres doce CLIs de agentes, diffs en vivo y un tablero compartido en una sola ventana, descarga CodeAgentSwarm y lanza tu próxima tanda de agentes en paralelo.',
+Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los agentes y cómo accederás a ese ordenador.`,
+    ctaText: 'Abre un proyecto en CodeAgentSwarm e inicia dos sesiones. Cuando una pida ayuda, revisa sus archivos y responde desde la misma ventana.',
     ctaAgent: 'comparison',
     highlightedWords: ['Paseo', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'paseo-vs-codeagentswarm',
   },
   sections: [
@@ -35,7 +33,7 @@ Resumen rápido: si quieres lanzar una tarea en el escritorio y revisarla desde 
         {
           type: 'callout',
           variant: 'info',
-          content: 'Transparencia: CodeAgentSwarm es nuestro, así que léelo como lo que es, una comparativa escrita por parte interesada. Todo lo que se afirma aquí sobre Paseo se verificó el 23 de noviembre de 2026 en paseo.sh, en su documentación, en su repositorio público y en los datos públicos de GitHub. Cuando algo no está documentado en abierto, lo decimos en vez de inventarlo.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Paseo</a> el 14 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -49,7 +47,7 @@ Resumen rápido: si quieres lanzar una tarea en el escritorio y revisarla desde 
         },
         {
           type: 'paragraph',
-          text: 'El repositorio público es <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">getpaseo/paseo</a>. Tenía unas 24.700 estrellas el 23 de noviembre de 2026, su último commit público era de ese mismo día y la última versión publicada era la v0.17.3, del 22 de noviembre. Desde el 27 de agosto de 2026 el fichero LICENSE sitúa el código propio de Paseo bajo Apache 2.0, en lugar de la AGPLv3 anterior, y los componentes de terceros mantienen sus propias licencias.',
+          text: 'El 14 de diciembre de 2026 el <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio de Paseo</a> tenía unas 28.000 estrellas y un commit de ese día en la rama principal. La versión <a href="https://github.com/getpaseo/paseo/releases/tag/v0.21.3" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.21.3</a> salió el 13 de diciembre. Paseo publica su código con licencia Apache 2.0.',
         },
         {
           type: 'list',
@@ -159,11 +157,11 @@ Resumen rápido: si quieres lanzar una tarea en el escritorio y revisarla desde 
             ],
             [
               '<strong>Último commit público</strong>',
-              '23 de noviembre de 2026, en un repo con unas 24.700 estrellas ese día. Última versión v0.17.3, del 22 de noviembre',
+              '14 de diciembre de 2026. Unas 28.000 estrellas. La versión v0.21.3 salió el 13 de diciembre.',
               'Código cerrado, sin repositorio público',
             ],
           ],
-          caption: 'Datos de Paseo comprobados el 23 de noviembre de 2026 en paseo.sh, su documentación y el repositorio público getpaseo/paseo, incluidas las estrellas y la actividad de GitHub. Las filas marcadas como "no documentado" significan que no lo hemos encontrado publicado, no que la función no exista.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 14 de diciembre de 2026.',
         },
       ],
     },
@@ -235,7 +233,7 @@ Resumen rápido: si quieres lanzar una tarea en el escritorio y revisarla desde 
   faq: [
     {
       question: '¿Paseo es open source?',
-      answer: 'Sí. Paseo se desarrolla en abierto en github.com/getpaseo/paseo. Desde el 27 de agosto de 2026 su fichero LICENSE sitúa el código propio de Paseo bajo Apache 2.0, en lugar de la AGPLv3 anterior, y los componentes de terceros mantienen sus licencias originales. El repositorio tenía unas 24.700 estrellas el 23 de noviembre de 2026. CodeAgentSwarm, en cambio, es de código cerrado y no tiene repositorio público de la aplicación.',
+      answer: 'Sí. El repositorio de Paseo usa la licencia Apache 2.0 para su código. CodeAgentSwarm es una aplicación propietaria.',
     },
     {
       question: '¿Puedo supervisar CodeAgentSwarm desde el móvil?',
@@ -247,7 +245,7 @@ Resumen rápido: si quieres lanzar una tarea en el escritorio y revisarla desde 
     },
     {
       question: '¿Están los dos proyectos mantenidos?',
-      answer: 'Paseo lo está de forma verificable: su último commit público es del 23 de noviembre de 2026 y la v0.17.3 salió el 22 de noviembre. Su web dice que lo mantiene una sola persona a tiempo completo. CodeAgentSwarm también está en desarrollo activo, pero al ser de código cerrado no hay historial público que puedas inspeccionar para confirmarlo por tu cuenta. Esa asimetría cuenta.',
+      answer: 'Paseo publicó la v0.21.3 el 13 de diciembre de 2026 y recibió un commit el día 14. Puedes consultar su repositorio público. El código de escritorio de CodeAgentSwarm es privado. Para compararlo, revisa las versiones publicadas.',
     },
   ],
 }

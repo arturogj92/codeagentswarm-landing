@@ -27,11 +27,11 @@ En esta guía te explico los tres métodos principales, los comparo de forma hon
       content: [
         {
           type: 'paragraph',
-          text: 'Las sesiones de <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a> son procesos independientes. Cuando abres un terminal y ejecutas <code>claude</code>, esa sesión tiene su propio hilo de conversación, su propia ventana de contexto y su propio estado. No comparte nada con otras sesiones.',
+          text: 'Cada sesión de <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a> es un proceso independiente. Cuando abres un terminal y ejecutas <code>claude</code>, esa sesión tiene su propia conversación y su propio contexto. Dos sesiones en la misma carpeta comparten los archivos y, si usas la misma cuenta, también pueden compartir sus límites de uso.',
         },
         {
           type: 'paragraph',
-          text: 'Eso significa que puedes abrir un segundo terminal, ejecutar <code>claude</code> otra vez, y ya tienes dos sesiones de IA completamente separadas funcionando en paralelo. Una puede estar refactorizando tu módulo de autenticación mientras la otra escribe tests para tu capa de API. No saben nada la una de la otra.',
+          text: 'Abre otro terminal y vuelve a ejecutar <code>claude</code>. Una sesión puede revisar el inicio de sesión mientras la otra escribe pruebas para la API. Si usas claude.ai en el navegador, también puedes <a href="/es/guias/varios-chats-de-claude-a-la-vez" class="text-neon-cyan hover:text-neon-purple transition-colors">abrir varios chats de Claude en distintas pestañas</a>.',
         },
         {
           type: 'paragraph',
@@ -340,7 +340,7 @@ En esta guía te explico los tres métodos principales, los comparo de forma hon
           items: [
             '<strong>Pestañas de terminal:</strong> Posible pero desorganizado',
             '<strong>tmux/screen:</strong> Posible con sesiones con nombre',
-            '<strong>CodeAgentSwarm:</strong> Espacios de trabajo con gestión por proyecto y seguimiento de archivos por proyecto',
+            '<strong>CodeAgentSwarm:</strong> <a href="/es/guias/cambio-rapido-de-proyecto-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Cambia de proyecto en Claude Code</a> y consulta qué archivos han cambiado en cada uno.',
           ],
         },
         {

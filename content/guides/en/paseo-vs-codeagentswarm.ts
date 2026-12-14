@@ -4,19 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'paseo-vs-codeagentswarm',
     locale: 'en',
-    title: 'Paseo vs CodeAgentSwarm: An Honest Comparison (2026)',
-    metaTitle: 'Paseo vs CodeAgentSwarm: An Honest Comparison (2026)',
-    metaDescription: 'Paseo is a self-hosted, open source agent orchestrator you can drive from your phone. CodeAgentSwarm is a macOS, Windows and Linux desktop workspace for twelve agent CLIs.',
-    intro: `Paseo is an open source, self-hosted agentic development environment you can supervise from your phone, while CodeAgentSwarm is a macOS, Windows and Linux desktop workspace that runs twelve agent CLIs in parallel terminals. That is the difference in one line, and most of the decision follows from it.
+    title: 'Paseo vs CodeAgentSwarm on Windows, macOS and Linux',
+    metaTitle: 'Paseo vs CodeAgentSwarm on Windows, macOS and Linux',
+    metaDescription: 'Compare Paseo and CodeAgentSwarm for remote access, desktop approvals, Git worktrees and running multiple coding agents on Windows, macOS or Linux.',
+    intro: `Paseo runs agents on a machine you control and lets you follow them from desktop, web, mobile or the CLI. CodeAgentSwarm groups active sessions, file changes and a task board by project on your desktop. Both have a way to reply from a phone.
 
-Full disclosure: we build CodeAgentSwarm. That is exactly why this page says out loud where Paseo is the better tool instead of pretending we win every row. Both products are judged on the same criteria, our limitations sit next to our features, and every third-party fact below was checked on November 23, 2026 against paseo.sh, its docs, the public getpaseo/paseo repository and public GitHub data. CodeAgentSwarm availability and supported agents were updated on October 5, 2026.
-
-Short version: if you want to start a job at your desk and check on it from a train, or you need software you can host and audit yourself, Paseo fits better. If you work at a desk on macOS, Windows or Linux and want your agent CLIs side by side in parallel terminals, a task board the agents keep updated and one searchable history across all of them, that is where CodeAgentSwarm earns its place.`,
-    ctaText: 'If your work happens at a desk on macOS, Windows or Linux and you want twelve agent CLIs, live diffs and a shared task board in one window, download CodeAgentSwarm and run your next batch of agents in parallel.',
+We build CodeAgentSwarm. The first question to ask is where you want the agents to run and how you will reach that computer.`,
+    ctaText: 'Open a project in CodeAgentSwarm and start two sessions. When one asks for input, check its files and reply from the same workspace.',
     ctaAgent: 'comparison',
     highlightedWords: ['Paseo', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'paseo-vs-codeagentswarm',
   },
   sections: [
@@ -35,7 +33,7 @@ Short version: if you want to start a job at your desk and check on it from a tr
         {
           type: 'callout',
           variant: 'info',
-          content: 'Disclosure: we build CodeAgentSwarm, so treat this as a comparison written by an interested party. Everything stated about Paseo was verified on November 23, 2026 against paseo.sh, its docs, its public repository and public GitHub data. Where something is not documented publicly, this page says so instead of guessing.',
+          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paseo repository</a> on December 14, 2026. Other product details retain their original review date unless a newer source is cited.',
         },
       ],
     },
@@ -49,7 +47,7 @@ Short version: if you want to start a job at your desk and check on it from a tr
         },
         {
           type: 'paragraph',
-          text: 'The public repository is <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">getpaseo/paseo</a>. It had about 24,700 stars on November 23, 2026, its most recent public commit landed that same day, and the latest release was v0.17.3 on November 22. Since August 27, 2026 the LICENSE file places Paseo\'s own code under Apache 2.0, replacing the earlier AGPLv3, while third-party components keep their own licenses.',
+          text: 'On December 14, 2026 the <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paseo repository</a> had about 28,000 stars and a commit on its default branch that day. Version <a href="https://github.com/getpaseo/paseo/releases/tag/v0.21.3" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.21.3</a> shipped on December 13. Paseo publishes its own code under Apache 2.0.',
         },
         {
           type: 'list',
@@ -159,11 +157,11 @@ Short version: if you want to start a job at your desk and check on it from a tr
             ],
             [
               '<strong>Last public commit</strong>',
-              'November 23, 2026, on a repo with about 24,700 stars that day. Latest release v0.17.3 on November 22',
+              'December 14, 2026. About 28,000 stars. Version v0.21.3 shipped on December 13.',
               'Closed source, no public repo',
             ],
           ],
-          caption: 'Paseo facts checked on November 23, 2026 against paseo.sh, its docs and the public getpaseo/paseo repository, including GitHub stars and activity. Rows marked as not documented mean we could not find them published, not that the feature is missing.',
+          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 14, 2026.',
         },
       ],
     },
@@ -235,7 +233,7 @@ Short version: if you want to start a job at your desk and check on it from a tr
   faq: [
     {
       question: 'Is Paseo open source?',
-      answer: 'Yes. Paseo is developed in public at github.com/getpaseo/paseo. Since August 27, 2026 its LICENSE file places Paseo\'s own code under Apache 2.0, replacing the earlier AGPLv3, and third-party components keep their original licenses. The repository had about 24,700 stars on November 23, 2026. CodeAgentSwarm, by contrast, is closed source with no public application repository.',
+      answer: 'Yes. The Paseo repository uses the Apache 2.0 license for its own code. CodeAgentSwarm is proprietary.',
     },
     {
       question: 'Can I supervise CodeAgentSwarm from my phone?',
@@ -247,7 +245,7 @@ Short version: if you want to start a job at your desk and check on it from a tr
     },
     {
       question: 'Are both projects actively maintained?',
-      answer: 'Paseo is verifiably active: its most recent public commit was on November 23, 2026, and v0.17.3 shipped on November 22. Its site says it is maintained full time by one person. CodeAgentSwarm is under active development too, but it is closed source, so there is no public commit history you can inspect to confirm that yourself. That asymmetry is worth weighing.',
+      answer: 'Paseo released v0.21.3 on December 13, 2026 and had a commit on December 14. You can check its public repository. The CodeAgentSwarm desktop code is private, so compare its published releases.',
     },
   ],
 }

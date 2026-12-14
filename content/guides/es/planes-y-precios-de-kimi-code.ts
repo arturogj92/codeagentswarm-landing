@@ -49,6 +49,10 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
           variant: 'warning',
           content: 'El centro de ayuda oficial presenta estos como los planes actuales para China y los publica en yuanes. Kimi puede adaptar el checkout al mercado, así que confirma en tu cuenta la moneda, los impuestos y el descuento anual antes de pagar.',
         },
+        {
+          type: 'paragraph',
+          text: 'Antes de pagar otra cuenta, confirma cuál está usando la CLI. Las guías para <a href="/es/guias/kimi-code-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a> y <a href="/es/guias/kimi-code-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows</a> explican la instalación y el inicio de sesión.',
+        },
       ],
     },
     {

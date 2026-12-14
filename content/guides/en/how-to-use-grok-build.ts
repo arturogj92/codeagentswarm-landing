@@ -26,6 +26,7 @@ This guide covers install, first login, the flags you will actually use, session
       content: [
         { type: 'paragraph', text: 'Grok Build is the official coding CLI from <a href="https://x.ai" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">xAI</a>. It runs as an interactive TUI, as a headless one-shot command with <code>grok -p</code>, or as an ACP agent process for editor integrations. Its default model is <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Grok 4.7</a>, and <code>grok models</code> lists the others your account can use. As of October 2026 releases are on the 1.0.x line, so <code>grok --version</code> prints a 1.0.x number.' },
         { type: 'paragraph', text: 'Data lives under <code>~/.grok/</code> by default (config, auth, sessions, skills, rules). You can relocate the whole tree with the <code>GROK_HOME</code> environment variable. Skills follow the agentskills.io layout under <code>~/.grok/skills/</code>, and MCP servers are configured in <code>~/.grok/config.toml</code>.' },
+        { type: 'paragraph', text: '<a href="/en/guides/grok-build-vs-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Compare Grok Build and Claude Code</a> for model access, pricing and how each handles a coding task.' },
         { type: 'callout', variant: 'info', content: 'Grok Build moves quickly. Install and auth details can change; when something disagrees with this page, prefer the official xAI CLI docs and <code>grok --help</code> on your machine.' },
       ],
     },
@@ -38,6 +39,10 @@ This guide covers install, first login, the flags you will actually use, session
         { type: 'code', language: 'powershell', code: '# Windows PowerShell\nirm https://x.ai/cli/install.ps1 | iex' },
         { type: 'paragraph', text: 'The installer places the binary under <code>~/.grok/bin</code> (or <code>%USERPROFILE%\\.grok\\bin</code> on Windows) and adds it to your PATH. Update later with <code>grok update</code>. xAI also publishes a WinGet package (<code>xAI.GrokBuild</code>) and an npm package (<code>@xai-official/grok</code>); if you install through WinGet, update with WinGet instead.' },
         { type: 'callout', variant: 'tip', content: 'After install, run <code>grok doctor</code> to check terminal, clipboard and color support before your first long session.' },
+        {
+          type: 'paragraph',
+          text: 'For a machine without a browser, see <a href="/en/guides/grok-build-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Grok Build on Linux</a> for the sign-in options. On a PC with PowerShell, follow the <a href="/en/guides/grok-build-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows setup</a>.',
+        },
       ],
     },
     {

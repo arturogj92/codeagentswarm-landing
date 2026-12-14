@@ -154,6 +154,10 @@ There is a catch worth knowing before you build a workflow around it, and it is 
           type: 'paragraph',
           text: 'The same architecture makes quota reading platform-sensitive: the discovery mechanism that finds the local server differs between macOS, Linux and Windows, and tooling that assumes Unix process utilities will simply report nothing on Windows rather than failing loudly. If quota shows on one of your machines and not another, that is usually the reason rather than an account problem.',
         },
+        {
+          type: 'paragraph',
+          text: 'If the command itself fails on Ubuntu or Fedora, check <a href="/en/guides/antigravity-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">how to install and start agy on Linux</a> before changing your plan.',
+        },
       ],
     },
     {

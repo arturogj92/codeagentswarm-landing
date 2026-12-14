@@ -92,6 +92,10 @@ Las fuentes vigentes son la <a href="https://x.ai/build" target="_blank" rel="no
           language: 'bash',
           code: '# Interactivo: login por navegador en el primer arranque\ngrok\n\n# Headless / CI\nexport XAI_API_KEY=...\ngrok -p "ejecuta la migración y dime qué ha cambiado"',
         },
+        {
+          type: 'paragraph',
+          text: 'Si trabajas en un equipo remoto, la <a href="/es/guias/grok-build-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de Grok Build en Linux</a> explica cómo iniciar sesión y qué revisar si la CLI no detecta tu cuenta.',
+        },
       ],
     },
     {

@@ -4,21 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'superset-vs-codeagentswarm',
     locale: 'en',
-    title: 'Superset (Paradev) vs CodeAgentSwarm: Honest Comparison 2026',
-    metaTitle: 'Superset (Paradev) vs CodeAgentSwarm: Honest Comparison 2026',
-    metaDescription: 'Superset, now Paradev, is a source available IDE for running 100+ parallel coding agents. CodeAgentSwarm is a supervision workspace for twelve agent CLIs. Honest comparison.',
-    intro: `Superset is now called Paradev. The team announced the new name on October 12, 2026, and says only the name changed: same product, account and workspaces. superset.sh now redirects to paradev.com, the GitHub repository moved to ParadevAI/Paradev, and the CLI command is still superset. We kept the old name in the title because that is what most people still search for, and we say Paradev below when we describe the product as it is today.
+    title: 'Paradev (Superset) vs CodeAgentSwarm for parallel agents',
+    metaTitle: 'Paradev (Superset) vs CodeAgentSwarm for parallel agents',
+    metaDescription: 'Paradev, formerly Superset, uses the MIT license. Compare supported agents, Git worktrees, desktop platforms and pricing with CodeAgentSwarm.',
+    intro: `Superset is now Paradev. It is an MIT-licensed workspace that gives parallel tasks their own Git worktrees. CodeAgentSwarm groups sessions by project and lets you follow their changes, approvals and tasks from one desktop window.
 
-Superset (now Paradev) is an open source (MIT) desktop IDE for running many CLI coding agents in parallel, each task in its own git worktree, with code review, pull requests, an in-app browser, automations and an iPhone app. CodeAgentSwarm is a closed source desktop workspace for supervising twelve supported agent CLIs, with desktop notifications, searchable cross-agent history and a kanban board the agents update themselves over MCP.
-
-Disclosure up front: we build CodeAgentSwarm. That is the reason this page states where Paradev is better instead of pretending otherwise, and why our own limitations (closed source, Mobile Connect still in alpha, still in beta) sit in the same table as everything else. Every third-party fact was verified on November 23, 2026 against paradev.com, docs.paradev.com and the public ParadevAI/Paradev repository, and anything we could not verify is labelled rather than guessed. CodeAgentSwarm availability and supported agents were updated on October 5, 2026.
-
-Short version: pick Paradev if you want an IDE-shaped environment, source you can inspect, team plans or an iPhone app today. Pick CodeAgentSwarm if you need Windows today, searchable cross-agent history and graded permissions, with Pro included free during the beta.`,
-    ctaText: 'Both are free to start, so run them on the same repository for a week. CodeAgentSwarm is free during beta, with Pro included, for macOS, Windows and Linux.',
+We build CodeAgentSwarm. Check your operating system and agents first. They narrow the choice quickly.`,
+    ctaText: 'If you work on Windows, macOS or Linux, try one project in CodeAgentSwarm. Open the agent you already use and review its first change.',
     ctaAgent: 'comparison',
     highlightedWords: ['Superset', 'Paradev', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'superset-vs-codeagentswarm',
   },
   sections: [
@@ -37,7 +33,7 @@ Short version: pick Paradev if you want an IDE-shaped environment, source you ca
         {
           type: 'callout',
           variant: 'info',
-          content: 'Disclosure: CodeAgentSwarm is our product. Everything stated here about Superset (now Paradev) was verified on November 23, 2026 against their own site (paradev.com), their documentation (docs.paradev.com) and public GitHub data for ParadevAI/Paradev, formerly superset-sh/superset. Where something is not documented publicly, this page says so rather than claiming Paradev lacks it.',
+          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paradev repository</a> on December 14, 2026. Other product details retain their original review date unless a newer source is cited.',
         },
       ],
     },
@@ -51,7 +47,7 @@ Short version: pick Paradev if you want an IDE-shaped environment, source you ca
         },
         {
           type: 'paragraph',
-          text: 'The licensing deserves precision, because it changed recently. Paradev was source available under the Elastic License 2.0 until November 4, 2026, when it was relicensed under the MIT License. It is now open source in the usual OSI sense: you can inspect, modify, fork and self-host it, and anyone can file issues or open pull requests. Their README says the Free plan covers local workspaces, the desktop app and the CLI, with no credit card required. On November 23, 2026 the repository had about 16,500 stars, its last public commit that same day and desktop release v2.0.11 from November 20, 2026. It has been public since October 21, 2025.',
+          text: 'Paradev switched from Elastic License 2.0 to MIT on November 4, 2026. On December 14 the <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">public repository</a> had about 17,400 stars and a commit that day. The team released <a href="https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.16" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">desktop v2.0.16</a> on December 8.',
         },
         {
           type: 'list',
@@ -119,9 +115,9 @@ Short version: pick Paradev if you want an IDE-shaped environment, source you ca
             ['Task management', 'Tasks view with list and kanban board (Linear, GitHub issues, native tasks), MCP task tools on their hosted server, and automations on paid plans', 'Kanban board the agents update themselves over MCP. No one-click PR button'],
             ['Open source', 'Yes. MIT since November 4, 2026 (Elastic License 2.0, source available, before that)', 'No. Closed source, no public app repository'],
             ['Price', 'Free: $0 for 1 user with local workspaces, the desktop app and the CLI. Pro $20 per user per month ($16 billed yearly), Team $60 ($54 yearly), Ultra $200, Enterprise custom', 'Free during beta with Pro included. You bring your own CLI subscriptions'],
-            ['Public repo activity (verified Nov 23, 2026)', 'ParadevAI/Paradev: last commit November 23, 2026, about 16,500 stars, public since October 21, 2025', 'Closed source, no public repo'],
+            ['Public repo activity (verified Dec 14, 2026)', 'ParadevAI/Paradev: last commit December 14, 2026, about 17,400 stars, public since October 21, 2025', 'Closed source, no public repo'],
           ],
-          caption: 'Product, pricing and GitHub facts verified on November 23, 2026 against paradev.com, docs.paradev.com and github.com/ParadevAI/Paradev.',
+          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 14, 2026.',
         },
       ],
     },
@@ -192,7 +188,7 @@ Short version: pick Paradev if you want an IDE-shaped environment, source you ca
     },
     {
       question: 'Which one is more actively maintained?',
-      answer: 'Both are actively developed, and neither side wins this row. On November 23, 2026 the public ParadevAI/Paradev repository (formerly superset-sh/superset) had its last commit that same day, about 16,500 stars, desktop release v2.0.11 from November 20, 2026 and a public history going back to October 21, 2025. CodeAgentSwarm is closed source, so there is no public commit history to check: our cadence has to be taken on trust, which is a fair point against us.',
+      answer: 'Paradev published desktop v2.0.16 on December 8, 2026 and its default branch had a commit on December 14. CodeAgentSwarm publishes releases but keeps the application repository private. Compare release notes for the features you need.',
     },
     {
       question: 'Can I try both for free?',

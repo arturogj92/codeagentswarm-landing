@@ -17,6 +17,7 @@ Esta guía cubre lo que cuesta de verdad cada vía, los modelos gratuitos que ll
     highlightedWords: ['OpenCode', 'Planes', 'precios'],
     publishedAt: '2026-08-05',
     updatedAt: '2026-11-23',
+    relatedSlug: 'opencode-vs-cursor',
     alternateSlug: 'opencode-plans-and-pricing',
   },
   sections: [
@@ -54,6 +55,10 @@ Esta guía cubre lo que cuesta de verdad cada vía, los modelos gratuitos que ll
           type: 'callout',
           variant: 'tip',
           content: 'Si ya pagas una clave de API de Anthropic o de OpenAI para otra cosa, BYOK no te cuesta nada extra por probar. Eso convierte a OpenCode en el agente más barato de evaluar de toda la categoría: puedes tenerlo funcionando en minutos sin crear una relación de facturación nueva.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Puedes probar la CLI antes de elegir un plan. Instala OpenCode en <a href="/es/guias/opencode-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows o WSL</a> o en <a href="/es/guias/opencode-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a> y comprueba qué modelos ofrece tu proveedor actual.',
         },
       ],
     },

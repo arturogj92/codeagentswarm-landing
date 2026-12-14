@@ -4,19 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'nimbalyst-vs-codeagentswarm',
     locale: 'es',
-    title: 'Nimbalyst vs CodeAgentSwarm: comparativa honesta (2026)',
-    metaTitle: 'Nimbalyst (Crystal) vs CodeAgentSwarm: comparativa honesta',
-    metaDescription: 'Nimbalyst, antes Crystal, es un editor visual de lo que producen Claude Code y Codex. CodeAgentSwarm supervisa doce CLI de agentes. Comparativa verificada en 2026.',
-    intro: `Nimbalyst, el proyecto que antes se llamaba Crystal, es un espacio de trabajo visual y de código abierto para Claude Code, Codex y otros agentes de programación, pensado para editar lo que producen. CodeAgentSwarm es un espacio de supervisión para doce CLI de agentes, montado alrededor de las terminales y no de los documentos.
+    title: 'Nimbalyst (Crystal) vs CodeAgentSwarm para varios agentes',
+    metaTitle: 'Nimbalyst (Crystal) vs CodeAgentSwarm para varios agentes',
+    metaDescription: 'Compara Nimbalyst, antes Crystal, con CodeAgentSwarm para la edición visual, las sesiones en paralelo, las tareas y la revisión de cambios.',
+    intro: `Nimbalyst, antes Crystal, te permite editar documentos, diagramas y bocetos junto al código. Con CodeAgentSwarm puedes ver qué agente cambió un archivo, recuperar la conversación y seguir la tarea entre proyectos.
 
-CodeAgentSwarm lo hacemos nosotros, así que esta comparativa tiene parte interesada y conviene que la contrastes. También por eso somos generosos donde Nimbalyst lo merece (es código abierto, funciona en Linux, tiene app para iOS y notificaciones de escritorio, y recibió un commit público dos días antes de que lo verificáramos) y por eso nuestros límites están en la página: código cerrado, Mobile Connect aún en alpha, todavía en beta, y tú pones tus suscripciones de agentes. Cada dato de terceros se verificó el 23 de noviembre de 2026 en nimbalyst.com (portada, precios, descargas, página móvil y documentación), el README público de Nimbalyst y los datos públicos de GitHub.
-
-Elige Nimbalyst si lo que te importa es el artefacto: markdown, mockups, diagramas, documentos que quieres editar junto al agente. Elige CodeAgentSwarm si lo que te importa son las sesiones: varias CLI de agentes a la vez y tú necesitando saber qué hace cada una.`,
-    ctaText: 'Si quieres supervisar doce CLI de agentes distintas a la vez, con notificaciones, diffs en vivo por terminal y un único historial buscable, descarga CodeAgentSwarm y compáralo con Nimbalyst en tu día a día.',
+Somos el equipo de CodeAgentSwarm. La comparación parte de lo que necesitas hacer cuando termina un agente.`,
+    ctaText: 'Prueba a revisar un cambio en CodeAgentSwarm. Localiza la sesión por proyecto, consulta el diff y abre la conversación que explica el cambio.',
     ctaAgent: 'comparison',
     highlightedWords: ['Nimbalyst', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'nimbalyst-vs-codeagentswarm',
   },
   sections: [
@@ -35,7 +33,7 @@ Elige Nimbalyst si lo que te importa es el artefacto: markdown, mockups, diagram
         {
           type: 'callout',
           variant: 'info',
-          content: 'Aviso: CodeAgentSwarm es nuestro producto. Todos los datos de terceros de esta página se verificaron el 23 de noviembre de 2026 en nimbalyst.com, su documentación, el README público de nimbalyst/nimbalyst y los datos públicos de GitHub, incluido el cambio de nombre desde Crystal. Cuando su documentación no menciona algo, decimos que no está documentado en vez de afirmar que no existe.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Nimbalyst</a> el 14 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -49,7 +47,7 @@ Elige Nimbalyst si lo que te importa es el artefacto: markdown, mockups, diagram
         },
         {
           type: 'paragraph',
-          text: 'Es el proyecto que antes se llamaba Crystal. El repositorio antiguo, <a href="https://github.com/stravu/crystal" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">stravu/crystal</a>, sigue diciendo en su propia descripción que Crystal ahora es Nimbalyst y apunta a nimbalyst.com. Ese repositorio es MIT, tiene unas 3.100 estrellas y su último commit público fue el 26 de febrero de 2026. El desarrollo se movió a <a href="https://github.com/nimbalyst/nimbalyst" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">nimbalyst/nimbalyst</a>, también MIT, con unas 2.100 estrellas a 23 de noviembre de 2026, un commit público el 21 de noviembre y una última versión, la v0.84.3, de ese mismo día. Si te acuerdas de Crystal, parece que el número de estrellas ha bajado: no ha bajado, el proyecto cambió de dirección.',
+          text: 'Crystal pasó a llamarse Nimbalyst. El <a href="https://github.com/stravu/crystal" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio de Crystal</a> remite al proyecto actual. El desarrollo continúa en <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">nimbalyst/nimbalyst</a>, que tenía unas 2.200 estrellas el 14 de diciembre de 2026. Cada repositorio tiene su propio contador.',
         },
         {
           type: 'list',
@@ -108,11 +106,11 @@ Elige Nimbalyst si lo que te importa es el artefacto: markdown, mockups, diagram
             ['Notificaciones', 'Notificaciones de escritorio cuando termina una sesión, sonidos opcionales al terminar y notificaciones push en su app para iOS, según su documentación', 'Notificaciones de escritorio cuando un agente termina o necesita respuesta'],
             ['Historial de conversaciones', 'Búsqueda y reanudación de sesiones, con las sesiones enlazadas a los archivos que tocaron', 'Historial buscable de los doce agentes, con reanudación cuando el agente la admite'],
             ['Gestión de tareas', 'Seguimiento de tareas más una vista kanban de sesiones, editable por ti y por el agente', 'Tablero kanban que los agentes actualizan por MCP'],
-            ['Código abierto', 'Sí, MIT, unas 2.100 estrellas en el repositorio actual', 'No, código cerrado y sin repositorio público de la app'],
+            ['Código abierto', 'Sí, MIT, unas 2.200 estrellas en el repositorio actual', 'No, código cerrado y sin repositorio público de la app'],
             ['Precio', 'App y wiki personal gratis. Wiki Teams cuesta 20 dólares por usuario al mes o 200 dólares por usuario al año, gratis durante la beta. Tú pones tu suscripción o clave de API', 'Gratis durante la beta con Pro incluido, y tú pones tus suscripciones de agentes'],
-            ['Último commit público (verificado el 23 nov 2026)', '21 de noviembre de 2026 en nimbalyst/nimbalyst (última versión v0.84.3, del mismo día); 26 de febrero de 2026 en el antiguo stravu/crystal', 'Código cerrado, sin repositorio público'],
+            ['Último commit público (verificado el 14 dic 2026)', '14 de diciembre de 2026 en nimbalyst/nimbalyst (última versión v0.85.2, del 7 de diciembre); 26 de febrero de 2026 en el antiguo stravu/crystal', 'Código cerrado, sin repositorio público'],
           ],
-          caption: 'Todos los datos de Nimbalyst y de sus repositorios se verificaron el 23 de noviembre de 2026 en nimbalyst.com, su documentación y los datos públicos de GitHub.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 14 de diciembre de 2026.',
         },
       ],
     },
@@ -175,15 +173,15 @@ Elige Nimbalyst si lo que te importa es el artefacto: markdown, mockups, diagram
   faq: [
     {
       question: '¿Nimbalyst es lo mismo que Crystal?',
-      answer: 'Sí, es el mismo proyecto con otro nombre. El repositorio antiguo stravu/crystal dice en su propia descripción que Crystal ahora es Nimbalyst y enlaza a nimbalyst.com. Crystal es MIT, tiene unas 3.100 estrellas y su último commit público fue el 26 de febrero de 2026, mientras que el desarrollo continúa en nimbalyst/nimbalyst, también MIT, con unas 2.100 estrellas y un commit público del 21 de noviembre de 2026. Todo esto se verificó el 23 de noviembre de 2026.',
+      answer: 'Sí. El proyecto pasó de stravu/crystal a nimbalyst/nimbalyst. Consulta el repositorio actual para revisar la actividad y las descargas.',
     },
     {
       question: '¿Nimbalyst es código abierto?',
-      answer: 'Sí. El repositorio nimbalyst/nimbalyst se publica con licencia MIT y tiene unas 2.100 estrellas (exactamente 2.100 al comprobarlo el 23 de noviembre de 2026). Su README aclara que el servidor de sincronización que hay detrás de sus funciones de equipo es un proyecto aparte. CodeAgentSwarm es de código cerrado y no tiene repositorio público de la aplicación, así que si el código abierto es un requisito, ese punto lo gana Nimbalyst.',
+      answer: 'Sí. Nimbalyst publica el código de escritorio con licencia MIT. El servidor de sincronización para equipos es un proyecto aparte. CodeAgentSwarm es una aplicación propietaria.',
     },
     {
       question: '¿Nimbalyst se mantiene activamente?',
-      answer: 'Al comprobarlo el 23 de noviembre de 2026, el repositorio nimbalyst/nimbalyst tenía un commit público del 21 de noviembre y su última versión, la v0.84.3, era de ese mismo día, así que estaba muy activo en el momento de la verificación. El repositorio anterior, stravu/crystal, tuvo su último commit público el 26 de febrero de 2026, algo esperable tras el cambio de nombre. Mira el repositorio por tu cuenta antes de montar un flujo de trabajo sobre cualquier herramienta.',
+      answer: 'La rama principal recibió un commit el 14 de diciembre de 2026. Cuando lo comprobamos, la versión más reciente era la v0.85.2, publicada el 7 de diciembre.',
     },
     {
       question: '¿Nimbalyst soporta Antigravity CLI o Kimi Code?',

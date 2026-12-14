@@ -15,6 +15,7 @@ That command name matters. On a Windows machine that also has Grok installed, <c
     highlightedWords: ['Cursor CLI', 'Windows'],
     publishedAt: '2026-08-16',
     updatedAt: '2026-08-16',
+    relatedSlug: 'cursor-cli-on-linux',
     alternateSlug: 'cursor-cli-en-windows',
   },
   sections: [

@@ -107,6 +107,10 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
           text: 'Cuando termine, abre un terminal nuevo y ejecuta <code>agy</code> para confirmar que está en tu PATH. El primer arranque se encarga del inicio de sesión y, si antes tenías Gemini CLI, te ofrece traer tu configuración antigua (lo vemos en la siguiente sección).',
         },
         {
+          type: 'paragraph',
+          text: 'Si trabajas en Ubuntu, Debian, Fedora o un servidor por SSH, consulta la <a href="/es/guias/antigravity-cli-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">instalación de Antigravity CLI en Linux</a> para comprobar el comando agy y el inicio de sesión.',
+        },
+        {
           type: 'heading',
           level: 3,
           text: 'Windows',

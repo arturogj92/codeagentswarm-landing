@@ -4,15 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'vibe-kanban-vs-codeagentswarm',
     locale: 'es',
-    title: 'Vibe Kanban vs CodeAgentSwarm: comparativa honesta (2026)',
-    metaTitle: 'Vibe Kanban vs CodeAgentSwarm: comparativa honesta (2026)',
-    metaDescription: 'Vibe Kanban convierte el trabajo de los agentes en un kanban de issues. CodeAgentSwarm te deja pilotar sus terminales. Comparativa honesta verificada en octubre de 2026.',
-    intro: 'Vibe Kanban convierte el trabajo de los agentes en un kanban de issues para equipos. CodeAgentSwarm te deja mirar y pilotar las propias terminales de los agentes, con el tablero como una función más y no como el producto entero.\n\nCodeAgentSwarm lo hacemos nosotros, y conviene que leas esta página sabiéndolo. Por eso aquí verás nuestros límites (código cerrado, Mobile Connect aún en alpha, todavía en beta, y tú pones tus suscripciones de agentes) y también el crédito que Vibe Kanban merece en lo que hace mejor, empezando por ser código abierto y tener con diferencia la comunidad más grande de esta categoría. Cada dato de terceros se verificó el 23 de noviembre de 2026 en la web del fabricante, su documentación, su README público, npm y los datos públicos de GitHub, incluido un cambio de estado público que contamos entero. La disponibilidad y los agentes compatibles de CodeAgentSwarm se actualizaron el 5 de octubre de 2026.\n\nSi tu cuello de botella es planificar y revisar el trabajo en equipo, una herramienta que arranca por el kanban tiene la forma correcta. Si tu cuello de botella es seguir el ritmo de varias sesiones de agentes a la vez, la forma correcta es un espacio de supervisión.\n\nA 23 de noviembre de 2026, su README y el aviso de su web siguen diciendo "Vibe Kanban is sunsetting", y la web añade que el proyecto continuará como código abierto mantenido por la comunidad. El 15 de noviembre de 2026 el proyecto publicó la v0.1.46, su primera release de GitHub desde la v0.1.44 del 24 de abril de 2026, y esa es también la fecha del último commit en la rama principal.',
-    ctaText: 'Si quieres ver qué está haciendo cada agente ahora mismo, enterarte en el momento en que uno te necesita y tener un tablero que los agentes actualizan solos, descarga CodeAgentSwarm y pruébalo en tu próxima sesión en paralelo.',
+    title: 'Vibe Kanban vs CodeAgentSwarm | Tareas y sesiones de agentes',
+    metaTitle: 'Vibe Kanban vs CodeAgentSwarm | Tareas y sesiones de agentes',
+    metaDescription: 'Vibe Kanban pasa a manos de la comunidad. Compara su tablero, worktrees y alojamiento propio con las sesiones de escritorio de CodeAgentSwarm.',
+    intro: `Vibe Kanban organiza el trabajo de los agentes en un tablero de incidencias. Con CodeAgentSwarm puedes seguir sesiones en directo y vincularlas con tareas. Vibe Kanban ha anunciado que el mantenimiento pasa a la comunidad y su repositorio publicó una versión el 5 de diciembre de 2026.
+
+Somos el equipo de CodeAgentSwarm. Conviene revisar tanto el mantenimiento como las funciones que necesitas.`,
+    ctaText: 'Prueba una tarea del tablero kanban en CodeAgentSwarm. Abre la sesión que se ocupa de ella y revisa qué archivos cambiaron antes de avanzar la tarea.',
     ctaAgent: 'comparison',
     highlightedWords: ['Vibe Kanban', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-14',
     alternateSlug: 'vibe-kanban-vs-codeagentswarm',
   },
   sections: [
@@ -31,7 +33,7 @@ export const guide: Guide = {
         {
           type: 'callout',
           variant: 'info',
-          content: 'Aviso: CodeAgentSwarm es nuestro producto, así que léelo como una comparativa con parte interesada y verifica lo que decimos. Todos los datos de terceros se comprobaron el 23 de noviembre de 2026 en vibekanban.com, su documentación, el README público de BloopAI/vibe-kanban, npm y los datos públicos de GitHub. Cuando su documentación no cubre algo, decimos que no está documentado en vez de afirmar que le falta.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/BloopAI/vibe-kanban" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Vibe Kanban</a> el 14 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -50,23 +52,23 @@ export const guide: Guide = {
         {
           type: 'list',
           items: [
-            'Código abierto con licencia Apache-2.0 y unas 28.800 estrellas en GitHub a 23 de noviembre de 2026, la comunidad más grande de esta comparativa',
+            'Licencia Apache 2.0 y unas 29.000 estrellas en GitHub el 14 de diciembre de 2026',
             'Las issues del kanban como unidad principal de trabajo, pensadas para equipos y no para una sola persona',
             'Revisión de diffs con comentarios en línea que vuelven al agente sin salir de la interfaz',
             'Un navegador integrado con devtools, modo inspección y emulación de dispositivos',
             'Creación y merge de pull requests desde la propia herramienta',
             'Efectos de sonido y notificaciones push del navegador cuando una tarea termina o necesita atención, según su documentación de ajustes',
-            'Último commit público en la rama principal: 15 de noviembre de 2026 (una subida de versión de Codex y un script local para publicar releases). Última release de GitHub: v0.1.46 del 15 de noviembre de 2026, la primera desde la v0.1.44 del 24 de abril de 2026',
+            'El último commit de la rama principal y la <a href="https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">versión v0.1.48</a> llevan fecha del 5 de diciembre de 2026.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Hay un dato más que deberías tener antes de elegirlo, y sale de su propia web. El 10 de abril de 2026, bloop, la empresa detrás de Vibe Kanban, publicó <a href="https://www.vibekanban.com/blog/shutdown" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">un anuncio</a> de cierre en el que explicaba que el proyecto continuaría como código abierto mantenido por la comunidad. El mismo anuncio dice que los servicios remotos seguirían disponibles 30 días y que después Vibe Kanban pasaría a una arquitectura totalmente local, con la retirada de las issues del kanban, los comentarios, los proyectos y las organizaciones en remoto, mientras que los workspaces locales siguen funcionando. A 23 de noviembre de 2026, el README de su rama principal y un aviso en toda la web de vibekanban.com siguen diciendo "Vibe Kanban is sunsetting" y enlazan a ese artículo. El anuncio prometía una hoja de ruta para la edición mantenida por la comunidad en unas semanas; su blog no tiene ninguna entrada posterior. En npm, la versión 0.1.46 se publicó el 15 de noviembre de 2026 y la etiqueta latest ya apunta a ella, así que es la que instala npx vibe-kanban por defecto.',
+          text: 'La <a href="https://www.vibekanban.com/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">web de Vibe Kanban</a> indica que la comunidad se hará cargo del mantenimiento. La versión de diciembre muestra que siguen publicando cambios. Antes de adoptarlo, revisa si se han resuelto las incidencias que afectan a tu equipo.',
         },
         {
           type: 'callout',
           variant: 'warning',
-          content: 'Aquí damos fechas, no veredictos. Un proyecto Apache-2.0 con unas 28.800 estrellas no se evapora, y hay software mantenido por la comunidad que sobrevive a su empresa. Lee el anuncio, mira tú mismo la actividad del repositorio y decide qué significa eso para la forma de trabajar de tu equipo.',
+          content: 'Aquí damos fechas, no veredictos. Un proyecto Apache-2.0 con unas 29.000 estrellas no se evapora, y hay software mantenido por la comunidad que sobrevive a su empresa. Lee el anuncio, mira tú mismo la actividad del repositorio y decide qué significa eso para la forma de trabajar de tu equipo.',
         },
       ],
     },
@@ -109,11 +111,11 @@ export const guide: Guide = {
             ['Notificaciones', 'Efectos de sonido y notificaciones push del navegador cuando una tarea termina o necesita atención, según su documentación de ajustes', 'Notificaciones de escritorio cuando un agente termina o necesita respuesta'],
             ['Historial de conversaciones', 'Sesiones por workspace con interfaz de chat y panel de cambios, documentadas por workspace', 'Historial buscable de los doce agentes, con reanudación cuando el agente la admite'],
             ['Gestión de tareas', 'Es el producto entero: issues de kanban, filtros, personalización del tablero, asignación en equipo. Su anuncio del 10 de abril de 2026 incluye las issues del kanban entre los servicios remotos retirados', 'Una función más del espacio de trabajo: un kanban que los agentes actualizan por MCP'],
-            ['Código abierto', 'Sí, Apache-2.0, unas 28.800 estrellas', 'No, código cerrado y sin repositorio público de la app'],
+            ['Código abierto', 'Sí, Apache-2.0, unas 29.000 estrellas', 'No, código cerrado y sin repositorio público de la app'],
             ['Precio', 'Gratis y de código abierto. Su anuncio del 10 de abril de 2026 dice que las suscripciones de pago se cancelaron, aunque su página de precios sigue mostrando Free, Pro a 30 $ por usuario al mes y Enterprise', 'Gratis durante la beta con Pro incluido, y tú pones tus suscripciones de agentes'],
-            ['Último commit público (verificado el 23 nov 2026)', '15 de noviembre de 2026', 'Código cerrado, sin repositorio público'],
+            ['Último commit público (verificado el 14 dic 2026)', '5 de diciembre de 2026', 'Código cerrado, sin repositorio público'],
           ],
-          caption: 'Verificado el 23 de noviembre de 2026 en vibekanban.com, su README público, su documentación, npm y GitHub.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 14 de diciembre de 2026.',
         },
       ],
     },
@@ -125,7 +127,7 @@ export const guide: Guide = {
           type: 'list',
           items: [
             '<strong>Tu unidad de trabajo es una issue, no una sesión.</strong> Si el trabajo consiste en planificar y repartir tickets y los agentes son la forma de completarlos, una herramienta que arranca por el kanban encaja mejor que un espacio de terminales.',
-            '<strong>Quieres código abierto que puedas hospedar.</strong> Apache-2.0, unas 28.800 estrellas y autohospedaje documentado con Docker Compose. Nuestra app es de código cerrado y no hay nada que hospedar.',
+            '<strong>Quieres código abierto que puedas hospedar.</strong> Apache-2.0, unas 29.000 estrellas y autohospedaje documentado con Docker Compose. Nuestra app es de código cerrado y no hay nada que hospedar.',
             '<strong>Revisas en el navegador.</strong> Los comentarios en línea sobre un diff que vuelven directos al agente, más una previsualización integrada con devtools y emulación de dispositivos, están muy bien y nosotros no tenemos equivalente.',
             '<strong>Usas Gemini CLI, Amp, Droid, CCR o Qwen Code.</strong> Los cinco están en su lista de diez agentes y ninguno en la nuestra. GitHub Copilot está en las dos, como GitHub Copilot CLI desde CodeAgentSwarm 2.5.0. Su lista tiene diez agentes y la nuestra doce, con elecciones distintas.',
             '<strong>Quieres gestionar las pull requests dentro de la herramienta.</strong> Abrir una PR con descripción escrita por IA y hacer merge desde la misma interfaz forma parte de su flujo.',
@@ -170,11 +172,11 @@ export const guide: Guide = {
   faq: [
     {
       question: '¿Vibe Kanban es código abierto?',
-      answer: 'Sí. Vibe Kanban se publica en github.com/BloopAI/vibe-kanban con licencia Apache-2.0 y unas 28.800 estrellas al verificarlo el 23 de noviembre de 2026, la comunidad más grande de todas las herramientas comparadas aquí. CodeAgentSwarm es de código cerrado y no tiene repositorio público de la aplicación.',
+      answer: 'Sí. Vibe Kanban publica su código con licencia Apache 2.0. CodeAgentSwarm es una aplicación propietaria.',
     },
     {
       question: '¿Vibe Kanban sigue mantenido?',
-      answer: 'bloop, la empresa que lo creó, cerró el 10 de abril de 2026, y a 23 de noviembre de 2026 el README y el aviso de la web siguen diciendo que Vibe Kanban está en cierre y que continuará como código abierto mantenido por la comunidad. El código sigue moviéndose: los commits de noviembre de 2026 añaden el inicio de sesión en GitHub Copilot y la instalación de agentes desde el registro ACP, y el 15 de noviembre de 2026 el proyecto publicó la v0.1.46, su primera release de GitHub desde la v0.1.44 del 24 de abril de 2026. La etiqueta latest de npm también apunta ya a la 0.1.46.',
+      answer: 'A 14 de diciembre de 2026, la web y el README siguen indicando que el mantenimiento pasa a la comunidad. El repositorio publicó una versión el 5 de diciembre. Revisa las incidencias y commits que afectan a las funciones que utilizas.',
     },
     {
       question: '¿Puedo seguir usando la nube y las funciones de equipo de Vibe Kanban?',

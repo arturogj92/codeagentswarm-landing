@@ -17,6 +17,7 @@ Y cuando lo tengas funcionando, también te enseñamos cómo pasar de un termina
     highlightedWords: ['Claude Code', 'Windows'],
     publishedAt: '2026-06-12',
     updatedAt: '2026-10-31',
+    relatedSlug: 'mejor-setup-claude-code-windows',
     alternateSlug: 'claude-code-on-windows',
   },
   sections: [
