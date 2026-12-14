@@ -1,8 +1,49 @@
 # SEO status
 
-Last updated: 2026-12-09
+Last updated: 2026-12-14
 
-Release state: the August 31 conversion, comparison and media changes passed production validation. Start post-release measurement only after the master deployment reports success.
+## December 14 guide and download updates
+
+The site kept its 304 public URLs. Each of the 290 guides now has a link from another guide in the same language. Run `node scripts/check-seo-editorial.mjs` after the production build to verify the rendered links, including the saved bookmarks to the OpenCode cost and shared services sections.
+
+### Guide coverage
+
+| Reader's task | English guide | Scope |
+| --- | --- | --- |
+| Install OpenCode on Windows | opencode-on-windows | PowerShell, WSL and PATH troubleshooting |
+| Install OpenCode on Linux | opencode-on-linux | Ubuntu, Fedora and Arch packages |
+| Find or resume a conversation | opencode-conversation-history | List sessions and reopen a specific conversation |
+| Delegate a review | opencode-agent-swarm | Configure a reviewer and check its permissions |
+| Run two independent sessions | run-multiple-opencode-sessions | Separate Git worktrees and review both branches |
+| Compare T3 Code, OpenCode and CodeAgentSwarm | t3-code-vs-codeagentswarm | Review the same two changes in each app |
+
+The Spanish guides cover the same tasks. Check the [OpenCode migration guide](https://opencode.ai/docs/migrate-v1/), [CLI reference](https://opencode.ai/docs/cli/) and [T3 Code provider documentation](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-opencode.md) when commands or compatibility change. Use `node scripts/competitor-refresh.mjs --check` to flag changes in the public repositories. Verify features and license terms against the project sources separately.
+
+### Check the impact after deployment
+
+Use the first complete UTC day after deployment as day one. Record the deployment time, releases, promotions and changes to download buttons. In Search Console, wait for the corresponding dates to be final. Keep the pre-deployment baseline alongside the adjacent periods, since the earlier one can include deployment day.
+
+| When | Checks |
+| --- | --- |
+| First week | Inspect the canonical and indexed URL for each language. Check the source on the installer redirect for each button. Check desktop links, the archive and `mobile_email` separately. |
+| Two weeks | Compare the same weekdays by country, device and page. Inspect impressions, average position and click-through rate. Separate brand searches from discovery searches. Look for overlap between agent roles, parallel sessions and history. |
+| Four weeks | Compare Google guide download clicks, clicks per 100 views and server requests. Check Windows, macOS and Linux separately. Direct Linux downloads in guides became available on November 14. |
+| Eight to twelve weeks | Check whether any gains last for two full windows. Where impressions rise at stable positions but click rates fall, test one title per intent. If clicks rise without more installer requests, inspect the platform chooser and package availability. |
+
+Use the existing Umami credentials in the environment. These commands read aggregates and print JSON. Replace the date with the last completed UTC day of the period to compare. Keep the results outside the repository.
+
+```sh
+node scripts/seo-downloads.mjs 2026-12-12
+node scripts/seo-downloads.mjs 2026-12-12 \
+  /en/guides/opencode-on-windows /es/guias/opencode-en-windows \
+  /en/guides/opencode-on-linux /es/guias/opencode-en-linux
+```
+
+Umami counts views on canonical article paths and direct download clicks with the exact `google.com` referrer. Search Console uses a different time zone and different attribution rules. The guide index header now uses the index event family. Previously, guide totals could also include index header clicks.
+
+The first command also shows site-wide server requests by platform. The daily API reports a rolling 90-day window. Older periods display `null` if coverage is incomplete. A page filter returns only the Umami segment. Server totals include all channels, retries and automated requests. Neither clicks nor requests measure completed installs.
+
+The source on a redirect identifies a button such as `guide_header` or `home_hero`. Use Umami for the guide and position, and Search Console for aggregate queries by landing page. There is no link from an individual search query to an installer request.
 
 ## December 9 review, macOS install guides and pricing date
 

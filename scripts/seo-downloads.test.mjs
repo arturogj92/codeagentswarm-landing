@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { comparisonWindows, guideDownloads, installerRequests } from './seo-downloads.mjs'
+
+const now = Date.parse('2026-03-04T10:20:00Z')
+const [previous, current] = comparisonWindows('2026-03-03', now)
+const linux = '/en/guides/opencode-on-linux'
+const win = '/es/guias/opencode-en-windows'
+
+test('compare adjacent complete UTC weeks, rejecting future, incomplete and normalized dates', () => {
+  assert.equal(previous.startAt, Date.parse('2026-01-07T00:00:00Z'))
+  assert.equal(previous.endAt + 1, current.startAt)
+  assert.equal(current.endAt, Date.parse('2026-03-03T23:59:59.999Z'))
+  assert.equal(current.endAt - current.startAt + 1, 28 * 86400000)
+  for (const date of ['2026-03-04', '2026-03-05', '2026-02-30', '2026/02/23']) {
+    assert.throws(() => comparisonWindows(date, now))
+  }
+})
+
+test('Google guide report uses views, counts only direct clicks and keeps each OS separate', async () => {
+  const result = await guideDownloads(current, [], async path => {
+    const url = new URL(path, 'https://example.invalid')
+    assert.equal(url.searchParams.get('referrer'), 'google.com')
+    assert.equal(Number(url.searchParams.get('startAt')), current.startAt)
+    assert.equal(Number(url.searchParams.get('endAt')), current.endAt)
+    if (url.pathname.endsWith('/expanded')) return [
+      { name: linux, pageviews: '120', visitors: 12 }, { name: win, pageviews: 80 },
+      { name: '/en/guides', pageviews: 20 }, { name: win + '#a', pageviews: 18 },
+    ]
+    assert.equal(url.searchParams.get('path'), null)
+    return [
+      { x: 'download_app_guide_linux_arm64_deb', y: 1 }, { x: 'download_app_guide_windows_x64', y: 3 },
+      { x: 'download_app_guide_intel', y: 2 }, { x: 'download_app_guide_silicon', y: 1 },
+      { x: 'download_app_guide_linux_x64_appimage', y: 2 }, { x: 'guide_cta_click', y: 20 },
+      { x: 'download_app_guides_index_windows_x64', y: 3 }, { x: 'download_app_home_silicon', y: 8 },
+    ]
+  })
+  assert.deepEqual(result, { from: '2026-02-04', through: '2026-03-03', views: 200, windows: 3,
+    mac: 3, linux: 3, total: 9, clicksPer100Views: 4.5 })
+})
+
+test('duplicate path filters count once and zero views leave the rate unknown', async () => {
+  const hits = []
+  const result = await guideDownloads(current, [linux, linux], async path => {
+    const url = new URL(path, 'https://example.invalid')
+    if (url.pathname.endsWith('/expanded')) return [{ name: win, pageviews: 10 }]
+    hits.push(url.searchParams.get('path'))
+    return []
+  })
+  assert.deepEqual(hits, [linux])
+  assert.equal(result.views, 0)
+  assert.equal(result.clicksPer100Views, null)
+  await assert.rejects(guideDownloads(current, ['/en'], async () => []), /canonical/)
+  await assert.rejects(guideDownloads(current, [], async () => [{ name: win, pageviews: null }]), /invalid/)
+  await assert.rejects(guideDownloads(current, [], async () => Array(10000).fill({ name: win, pageviews: 3 })), /Incomplete/)
+})
+
+test('installer requests keep all channels separate from Google clicks and skip partial days', () => {
+  const daily = [
+    { date: '2026-02-03', count: 8, by_platform: { intel: 8 } },
+    { date: '2026-02-04', count: 6, by_platform: { 'windows-arm64': 2, intel: 1, silicon: 2, universal: 1 } },
+    { date: '2026-03-03', count: 3, by_platform: { 'linux-arm64-appimage': 1, 'linux-x64-deb': 2 } },
+    { date: '2026-03-04', count: 42, by_platform: { silicon: 42 } },
+  ]
+  assert.deepEqual(installerRequests(current, daily, now), { windows: 2, mac: 3, linux: 3, other: 1, total: 9 })
+  assert.equal(installerRequests(previous, daily, now).total, 8)
+  assert.equal(installerRequests(previous, daily, previous.startAt + 90 * 86400000 + 1), null)
+  assert.throws(() => installerRequests(current, [...daily, daily[1]], now), /Duplicate/)
+  assert.throws(() => installerRequests(current, [{ ...daily[1], count: 0 }], now), /match/)
+  assert.throws(() => installerRequests(current, [{ ...daily[1], by_platform: { intel: -1 } }], now), /Invalid/)
+})

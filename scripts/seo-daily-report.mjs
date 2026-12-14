@@ -2,10 +2,9 @@
 // Daily acquisition report. Only completed UTC days; clicks and installer requests
 // are separate measures. Importing this file never fetches data or sends messages.
 import { pathToFileURL } from 'node:url'
-import { collectAiTraffic, formatAiTraffic, DOWNLOAD_EVENT } from './ai-traffic-report.mjs'
+import { collectAiTraffic, formatAiTraffic, DOWNLOAD_EVENT, SITE as UMAMI_WEBSITE_ID } from './ai-traffic-report.mjs'
 
 const UMAMI_BASE = 'https://umami-codeagentswarm-production.up.railway.app'
-const UMAMI_WEBSITE_ID = 'a6cf83f7-4ba1-47af-87b3-4fdbd2d537d9'
 const BACKEND_BASE = 'https://codeagentswarm-backend-production.up.railway.app'
 const DAY_MS = 86_400_000
 const METRIC_LIMIT = 10000
@@ -30,8 +29,16 @@ async function getJson(url, options = {}) {
   return res.json()
 }
 
+export async function installerStats(days) {
+  const downloads = await getJson(`${BACKEND_BASE}/api/releases/download-stats?days=${days}`)
+  if (!Array.isArray(downloads.daily) || downloads.daily.some(
+    (day) => !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || !Number.isSafeInteger(day.count) || day.count < 0
+  )) throw new Error('Invalid installer statistics')
+  return downloads.daily
+}
+
 // Fail on malformed/truncated metrics rather than inventing a conversion rate.
-function metricRows(rows) {
+export function metricRows(rows) {
   if (!Array.isArray(rows) || rows.length >= METRIC_LIMIT || rows.some(
     (row) => typeof row.x !== 'string' || !Number.isFinite(row.y) || row.y < 0
   )) throw new Error('Incomplete or invalid Umami metrics')
@@ -103,13 +110,10 @@ export async function buildReport(now = new Date()) {
   } catch (error) { umamiError = error.message }
 
   try {
-    const downloads = await getJson(`${BACKEND_BASE}/api/releases/download-stats?days=9`)
-    if (!Array.isArray(downloads.daily) || downloads.daily.some(
-      (day) => !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || !Number.isFinite(day.count) || day.count < 0
-    )) throw new Error('Invalid installer statistics')
+    const daily = await installerStats(9)
     // The endpoint omits empty dates. Never substitute the last nonempty date.
-    const today = downloads.daily.find((day) => day.date === date)
-    const before = downloads.daily.find((day) => day.date === previousDate)
+    const today = daily.find((day) => day.date === date)
+    const before = daily.find((day) => day.date === previousDate)
     lines.push(`Solicitudes de instalador: ${today?.count ?? 0}. ${delta(today?.count ?? 0, before?.count ?? 0)}`)
     const platforms = Object.entries(today?.by_platform ?? {}).map(([p, n]) => `${p} ${n}`).join(', ')
     if (platforms) lines.push(`Por plataforma: ${platforms}`)

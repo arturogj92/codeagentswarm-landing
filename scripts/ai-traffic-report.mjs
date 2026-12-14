@@ -3,7 +3,7 @@
 import { pathToFileURL } from 'node:url'
 
 const BASE = 'https://umami-codeagentswarm-production.up.railway.app'
-const SITE = 'a6cf83f7-4ba1-47af-87b3-4fdbd2d537d9'
+export const SITE = 'a6cf83f7-4ba1-47af-87b3-4fdbd2d537d9'
 const DAY = 86_400_000
 const LIMIT = 10000
 const SOURCES = {
