@@ -71,6 +71,21 @@ async function waitForGuideForm(page) {
     return !header && field && field.top > 64 && field.bottom < innerHeight
   })
 }
+async function checkContact(page, scope) {
+  const contact = page.locator(`${scope} a[href="mailto:hello@codeagentswarm.com"]`)
+  await contact.waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  // The download section hides overflow, so document.scrollWidth can pass even
+  // when part of the address is clipped on a narrow phone.
+  const fits = await contact.evaluate(link => {
+    const box = link.getBoundingClientRect()
+    const address = link.querySelector('span')
+    return box.left >= 0 && box.right <= innerWidth &&
+      box.width <= link.parentElement.clientWidth + 1 &&
+      link.scrollWidth <= link.clientWidth && address.scrollWidth <= address.clientWidth
+  })
+  assert.ok(fits, `Contact clipped in ${scope} at ${page.viewportSize().width}px on ${page.url()}`)
+}
 async function submit(page) {
   await page.locator('[data-guide-product-block]').getByRole('button', { name: /Email me the download link/ }).click()
   await page.getByRole('button', { name: 'Sending...' }).waitFor()
@@ -176,6 +191,22 @@ async function submit(page) {
     await page.getByRole('button', { name: 'Email me the link', exact: true }).click()
     await page.getByText('Done, check your inbox', { exact: true }).waitFor()
     await context.close()
+    for (const [locale, guide, menu] of [
+      ['en', 'guides/opencode-on-windows', 'Menu'],
+      ['es', 'guias/opencode-en-windows', 'Menú'],
+    ]) {
+      const { context, page } = await prepare(browser, iphone, 320)
+      await page.goto(`${base}/${locale}#download`)
+      await page.locator('#download input[type=email]').waitFor()
+      await checkContact(page, '#download')
+      await page.locator('#download a[href^="mailto:"]').screenshot({ path: path.join(output, `contact-${locale}-320.png`) })
+      await page.locator('header').getByRole('button', { name: menu, exact: true }).tap()
+      await checkContact(page, 'header nav')
+      await page.goto(`${base}/${locale}/${guide}`)
+      await page.locator('header').getByRole('button', { name: menu, exact: true }).tap()
+      await checkContact(page, 'header nav')
+      await context.close()
+    }
     for (const [route, source, position] of [
       ['/en', 'home', 'feature_videos'],
       ['/en/guides', 'guides_index', 'after_first_group'],
@@ -285,7 +316,7 @@ async function submit(page) {
     assert.deepEqual(errors, [])
     const result = {
       ok: true, platforms, placements: ['home:feature_videos', 'guides_index:after_first_group', 'guide:final'],
-      mobile: ['menu', 'inline', 'validation', 'sending', 'success', 'reset', 'rate-limit', 'error', 'email-not-sent', 'Spanish', 'home reuse'],
+      mobile: ['menu', 'inline', 'validation', 'sending', 'success', 'reset', 'rate-limit', 'error', 'email-not-sent', 'Spanish', 'home reuse', 'contact at 320px'],
       emailRequests: emailRequests.length, screenshots: fs.readdirSync(output).filter(f => f.endsWith('.png')), errors,
     }
     fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify(result, null, 2))
