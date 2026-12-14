@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'ai-cli-agent-swarm',
     locale: 'en',
     title: 'AI CLI Agent Swarm: Run Multiple AI Coding Agents in Parallel',
-    metaTitle: 'AI CLI Agent Swarm: Run 11 Coding Agents Together (2026)',
-    metaDescription: 'Run twelve coding agents in parallel with CodeAgentSwarm, including Claude Code, Codex, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline. One workspace for every session.',
+    metaTitle: 'AI CLI Agent Swarm: Run Claude Code and Codex Together',
+    metaDescription: 'Use Git worktrees to run Claude Code and Codex in parallel. Compare terminal tabs, tmux and CodeAgentSwarm, a desktop app that supports 12 coding agents.',
     intro: `An AI CLI agent swarm is what you get when you stop thinking of one coding agent in one terminal and start running several of them at once. Claude Code in one terminal, Codex CLI in another, Grok Build or OpenCode in a third, all working on the same project at the same time.
 
 The idea sounds chaotic, and done badly it is. The point of this guide is to show you how to do it well: how to actually run multiple AI coding agents in parallel, how to decide which agent handles what, and how to keep visibility over a workspace where three or four agents are editing files at the same time.

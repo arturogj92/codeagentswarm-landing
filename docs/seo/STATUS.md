@@ -6,6 +6,8 @@ Last updated: 2026-12-14
 
 The site kept its 304 public URLs. Each of the 290 guides now has a link from another guide in the same language. Run `node scripts/check-seo-editorial.mjs` after the production build to verify the rendered links, including the saved bookmarks to the OpenCode cost and shared services sections.
 
+The AI CLI agent swarm guides had different agent counts in the search title, description and `llms.txt`. Both titles now describe the Claude Code and Codex example. The descriptions reflect the 12 supported agents. The guide list in `llms.txt` now includes the 12 missing Spanish scheduling guides. The editorial check compares each guide URL and title against the catalog.
+
 ### Guide coverage
 
 | Reader's task | English guide | Scope |

@@ -17,6 +17,15 @@ for (const locale of ['en', 'es']) {
 }
 const pathOf = meta => `/${meta.locale}/${meta.locale === 'es' ? 'guias' : 'guides'}/${meta.slug}`
 const paths = new Map(catalog.map(g => [pathOf(g.meta), g]))
+const llms = await read('public/llms.txt')
+const entries = /^- \[(.+)\]\(https:\/\/www\.codeagentswarm\.com(\/(?:en\/guides|es\/guias)\/[a-z0-9-]+)\)$/gm
+const listed = new Set()
+for (const [, title, path] of llms.matchAll(entries)) {
+  assert.ok(!listed.has(path), `Duplicate guide in llms.txt: ${path}`)
+  assert.equal(title, paths.get(path)?.meta.metaTitle, `Unknown guide or stale title in llms.txt: ${path}`)
+  listed.add(path)
+}
+assert.deepEqual([...paths.keys()].filter(path => !listed.has(path)), [], 'Missing guide in llms.txt')
 const linkedFromArticle = new Set()
 let editorialCount = 0
 for (const guide of catalog) {
@@ -96,4 +105,4 @@ for (const guide of catalog.filter(g => corrected.includes(g.meta.slug))) {
     if (/history|historial/.test(guide.meta.slug)) assert.ok(body.includes('opencode session list'))
   }
 }
-console.log(`${catalog.length} guides: reciprocal alternates, internal links/fragments, ${editorialCount} editorial next steps, FAQ/schema parity and canonical URLs passed.`)
+console.log(`${catalog.length} guides: llms.txt links and titles, reciprocal alternates, internal links/fragments, ${editorialCount} editorial next steps, FAQ/schema parity and canonical URLs passed.`)

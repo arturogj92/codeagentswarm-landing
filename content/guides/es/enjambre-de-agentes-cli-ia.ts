@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'enjambre-de-agentes-cli-ia',
     locale: 'es',
     title: 'Enjambre de agentes CLI de IA: ejecuta varios agentes de código en paralelo',
-    metaTitle: 'Enjambre de agentes CLI IA: 11 agentes en paralelo (2026)',
-    metaDescription: 'Ejecuta doce agentes en paralelo con CodeAgentSwarm, incluidos Claude Code, Codex, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline. Un espacio para supervisar cada sesión.',
+    metaTitle: 'Enjambre de agentes de IA: Claude Code y Codex en paralelo',
+    metaDescription: 'Usa Git worktrees para ejecutar Claude Code y Codex a la vez. Compara las pestañas del terminal, tmux y CodeAgentSwarm, una app compatible con 12 agentes.',
     intro: `Un enjambre de agentes CLI de IA es lo que tienes cuando dejas de pensar en un solo agente de código en un terminal y empiezas a ejecutar varios a la vez. Claude Code en un terminal, Codex CLI en otro, Grok Build u OpenCode en un tercero, todos trabajando en el mismo proyecto al mismo tiempo.
 
 La idea suena caótica, y mal hecha lo es. El objetivo de esta guía es enseñarte a hacerlo bien: cómo ejecutar de verdad varios agentes de código en paralelo, cómo decidir qué agente se encarga de qué, y cómo no perder la visibilidad de un workspace donde tres o cuatro agentes editan archivos a la vez.
