@@ -2,9 +2,10 @@ import { NextResponse } from 'next/server'
 import { resendPost } from '@/lib/resend-client'
 import {
   renderDownloadLinkEmail,
-  DownloadLinkEntry,
+  buildDownloadLinkEmailOptions,
   DownloadLinkLocale,
 } from '@/lib/download-link-email'
+import type { Release } from '@/lib/releases'
 
 // POST /api/download-link  { email, locale }
 //
@@ -27,18 +28,6 @@ const BACKEND_URL =
   'https://codeagentswarm-backend-production.up.railway.app'
 const MAX_SENDS_PER_DAY = 3
 const MAX_EMAIL_LENGTH = 254
-
-interface DownloadAsset {
-  fileName: string
-  fileUrl: string
-  fileSize: number
-}
-
-interface BackendRelease {
-  version: string
-  releaseDate: string
-  downloads?: Record<string, DownloadAsset>
-}
 
 function getSupabaseConfig(): { url: string; key: string } {
   const url = process.env.SUPABASE_URL
@@ -133,65 +122,14 @@ async function markEmailSent(id: string): Promise<void> {
 async function resolveDownloadLinks(
   locale: DownloadLinkLocale,
   requestId: string | null
-): Promise<{ version: string; links: DownloadLinkEntry[] } | null> {
+) {
   const response = await fetch(`${BACKEND_URL}/api/releases/latest?limit=5`, {
     cache: 'no-store',
   })
   if (!response.ok) return null
 
-  const data: { releases?: BackendRelease[] } = await response.json()
-  const releases = data.releases || []
-  if (releases.length === 0) return null
-
-  const macRelease = releases.find(
-    (r) => r.downloads?.['darwin-arm64'] || r.downloads?.['darwin-x64']
-  )
-  const winRelease = releases.find(
-    (r) => r.downloads?.['win32-x64'] || r.downloads?.['win32-arm64']
-  )
-
-  // source/rid attribute the download to this email so the backend can close
-  // the mobile funnel (mark the request as downloaded + Telegram notification)
-  const attribution = `?source=mobile_email${requestId ? `&rid=${requestId}` : ''}`
-  const trackedUrl = (version: string, platform: string) =>
-    `${BACKEND_URL}/api/releases/download/${version}/${platform}${attribution}`
-
-  const es = locale === 'es'
-  const links: DownloadLinkEntry[] = []
-
-  if (macRelease?.downloads?.['darwin-arm64']) {
-    links.push({
-      label: 'macOS Apple Silicon',
-      description: 'M1, M2, M3, M4',
-      url: trackedUrl(macRelease.version, 'silicon'),
-    })
-  }
-  if (macRelease?.downloads?.['darwin-x64']) {
-    links.push({
-      label: 'macOS Intel',
-      description: es ? 'Procesadores Intel' : 'Intel processors',
-      url: trackedUrl(macRelease.version, 'intel'),
-    })
-  }
-  if (winRelease?.downloads?.['win32-x64']) {
-    links.push({
-      label: 'Windows x64',
-      description: 'Intel / AMD 64-bit',
-      url: trackedUrl(winRelease.version, 'windows-x64'),
-    })
-  }
-  if (winRelease?.downloads?.['win32-arm64']) {
-    links.push({
-      label: 'Windows ARM64',
-      description: es ? 'Dispositivos ARM' : 'ARM devices',
-      url: trackedUrl(winRelease.version, 'windows-arm64'),
-    })
-  }
-
-  if (links.length === 0) return null
-
-  const version = macRelease?.version || winRelease?.version || releases[0].version
-  return { version, links }
+  const data: { releases?: Pick<Release, 'downloads' | 'version'>[] } = await response.json()
+  return buildDownloadLinkEmailOptions(data.releases || [], locale, BACKEND_URL, requestId)
 }
 
 /** Best-effort Telegram ping so demand is visible; never fails the request. */
@@ -269,11 +207,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const { subject, html, text } = renderDownloadLinkEmail({
-      locale,
-      version: resolved.version,
-      links: resolved.links,
-    })
+    const { subject, html, text } = renderDownloadLinkEmail(resolved)
 
     // Awaited send (Vercel serverless kills pending promises after respond).
     const result = await resendPost<ResendSendResponse>({

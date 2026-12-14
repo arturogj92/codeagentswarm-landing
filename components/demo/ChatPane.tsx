@@ -455,7 +455,7 @@ export default function ChatPane({ terminal, onAnswer }: Props) {
                 <img className="cas-empty-brand-flat" src="/isotipo.png" alt="" />
               </span>
               <div className="cas-empty-eyebrow">Chat Mode</div>
-              <h1 className="cas-empty-title">What should we work on?</h1>
+              <h3 className="cas-empty-title">What should we work on?</h3>
               <div className="cas-empty-sub">
                 Bring an idea, a problem, or a task. Your agent is ready to build alongside you.
               </div>

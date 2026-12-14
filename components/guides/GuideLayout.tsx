@@ -68,7 +68,7 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
   return (
     <div className="min-h-screen bg-black">
       {/* Header */}
-      <GuidesHeader />
+      <GuidesHeader slug={meta.slug} />
 
       {/* Background effects */}
       <div className="fixed inset-0 bg-gradient-to-b from-dark-900 via-black to-dark-900 pointer-events-none" />

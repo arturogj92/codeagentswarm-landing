@@ -11,11 +11,12 @@ import LogoText from '../LogoText'
 import { useGuideDownload } from '@/hooks/useGuideDownload'
 import { trackAppDownload } from '@/lib/releases'
 
-export default function GuidesHeader() {
-  const tCommon = useTranslations('common')
+export default function GuidesHeader({ slug }: { slug?: string }) {
+  const tDownload = useTranslations('guides.downloadCta')
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const locale = useLocale() === 'es' ? 'es' : 'en'
-  const download = useGuideDownload(locale)
+  const source = slug ? 'guide' : 'guides_index'
+  const download = useGuideDownload(locale, `${source}_header`)
 
   return (
     <header className="fixed left-0 right-0 top-0 z-40 py-3 bg-black/95 border-b border-white/5">
@@ -79,13 +80,14 @@ export default function GuidesHeader() {
           <a
             href={download.href}
             onClick={() => {
-              window.umami?.track('nav_download_guides', { position: 'header' })
-              if (download.direct && download.target) trackAppDownload('guide', download.target, download.version, { source: 'guide', position: 'header' })
+              const attribution = { source, position: 'header', ...(slug ? { guide: slug } : {}) }
+              window.umami?.track('nav_download_guides', attribution)
+              if (download.direct && download.target) trackAppDownload(source, download.target, download.version, attribution)
             }}
             className="relative group px-5 py-2 rounded-full bg-white hover:bg-neutral-200 transition-all duration-300"
           >
             <span className="relative text-sm font-semibold text-black">
-              {tCommon('downloadFree')}
+              {tDownload('inlineButton')}
             </span>
           </a>
         </motion.div>
@@ -95,7 +97,8 @@ export default function GuidesHeader() {
           <button
             className="p-2 text-white/70 hover:text-white transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={locale === 'es' ? 'Menú' : 'Menu'}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -130,19 +133,19 @@ export default function GuidesHeader() {
                 <LocaleSwitcher />
               </div>
 
-              {/* Download Free */}
-              <Link
-                href="/#download"
+              {/* Guide readers can request the link without losing their place. */}
+              <a
+                href={slug ? '#get-codeagentswarm' : `/${locale}#download`}
                 className="mt-4 py-3 px-6 text-center text-black font-semibold rounded-full bg-white hover:bg-neutral-200 transition-colors"
                 onClick={() => {
                   setIsMobileMenuOpen(false)
                   if (typeof window !== 'undefined') {
-                    window.umami?.track('nav_download_guides', { position: 'mobile_menu' })
+                    window.umami?.track('nav_download_guides', { source, position: 'mobile_menu', ...(slug ? { guide: slug } : {}) })
                   }
                 }}
               >
-                {tCommon('downloadFree')}
-              </Link>
+                {tDownload('inlineButton')}
+              </a>
             </nav>
           </motion.div>
         )}

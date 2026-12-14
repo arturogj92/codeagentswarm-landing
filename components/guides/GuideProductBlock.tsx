@@ -138,15 +138,16 @@ export default function GuideProductBlock({ locale, slug, videoKey = 'guide-term
   return (
     <aside
       ref={containerRef}
+      id={source === 'guide' && position === 'product_block' ? 'get-codeagentswarm' : undefined}
       aria-labelledby={headingId}
       data-guide-product-block={source === 'guide' && position === 'product_block' ? '' : undefined}
       data-download-cta={`${source}:${position}`}
-      className={`mb-10 grid ${compact ? 'md:grid-cols-[minmax(0,1fr)_auto]' : 'md:grid-cols-2'} gap-6 items-center p-5 md:p-7 rounded-[20px] border border-neon-cyan/25 bg-[#0a0a0a] bg-[linear-gradient(130deg,rgba(251,191,36,0.055),transparent_65%)]`}
+      className={`scroll-mt-24 mb-10 grid ${compact ? 'md:grid-cols-[minmax(0,1fr)_auto]' : 'md:grid-cols-2'} gap-6 items-center p-5 md:p-7 rounded-[20px] border border-neon-cyan/25 bg-[#0a0a0a] bg-[linear-gradient(130deg,rgba(251,191,36,0.055),transparent_65%)]`}
     >
       <div>
         <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] text-neon-cyan mb-3">
           <span aria-hidden="true" className="w-[5px] h-[5px] rounded-full bg-neon-cyan" />
-          {agent ? `${agent}${/windows/.test(slug ?? '') ? ' · Windows' : ''}` : t('workspaceLabel')}
+          {source === 'guide' ? 'CodeAgentSwarm' : t('workspaceLabel')}
         </p>
         <h2 id={headingId} className="text-[28px] font-bold text-white leading-[1.15] tracking-[-0.035em] mb-3">
           {compact ? t('compactTitle') : message ? t(`${message}.title`) : agent ? t('agentTitle', { agent }) : t('parallel.title')}

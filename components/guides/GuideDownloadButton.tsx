@@ -29,7 +29,7 @@ interface GuideDownloadButtonProps {
 
 export default function GuideDownloadButton({ locale, slug, position, source = 'guide', prominent = position === 'product_block', size = 'md', align = 'start' }: GuideDownloadButtonProps) {
   const t = useTranslations('guides.downloadCta')
-  const download = useGuideDownload(locale)
+  const download = useGuideDownload(locale, `${source}_${position}`)
 
   const productBlock = prominent
   const os = download.target ? osOf(download.target) : null

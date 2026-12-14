@@ -11,7 +11,8 @@ const asset = { fileName: 'installer', fileUrl: 'https://example.invalid/install
 const releases = [
   { version: '2.3.1', formattedDownloads: { macArm: null, macIntel: null }, downloads: { 'win32-x64': asset, 'win32-arm64': asset, 'linux-x64-deb': asset, 'linux-x64-appimage': asset, 'linux-arm64-deb': asset, 'linux-arm64-appimage': asset } },
   { version: '2.3.0', formattedDownloads: { macArm: asset, macIntel: asset } },
-]
+  { version: '2.2.9', formattedDownloads: { macArm: asset, macIntel: asset }, downloads: { 'win32-x64': asset, 'win32-arm64': asset } },
+].map(release => ({ ...release, releaseDate: '2026-07-26T12:00:00Z' }))
 const windows = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36'
 const linux = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36'
 const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15'
@@ -19,7 +20,10 @@ const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebK
 let emailReply = { status: 200, body: { queued: true, emailSent: true } }
 const emailRequests = [], notifications = [], errors = []
 async function prepare(browser, userAgent, width = 1440, architecture) {
-  const context = await browser.newContext({ userAgent, viewport: { width, height: 1050 } })
+  const mobile = width < 768
+  const context = await browser.newContext({
+    userAgent, viewport: { width, height: mobile ? 844 : 1050 }, hasTouch: mobile, isMobile: mobile,
+  })
   await context.addInitScript(({ architecture }) => {
     window.guideEvents = []
     window.umami = { track: (name, data) => window.guideEvents.push({ name, data }) }
@@ -59,6 +63,14 @@ async function screenshot(page, name, selector = '[data-guide-product-block]') {
   }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No horizontal overflow')
 }
+async function waitForGuideForm(page) {
+  // A hash change alone can leave a touch browser at the top of the guide.
+  await page.waitForFunction(() => {
+    const field = document.querySelector('#get-codeagentswarm input[type=email]')?.getBoundingClientRect()
+    const header = document.querySelector('header nav')
+    return !header && field && field.top > 64 && field.bottom < innerHeight
+  })
+}
 async function submit(page) {
   await page.locator('[data-guide-product-block]').getByRole('button', { name: /Email me the download link/ }).click()
   await page.getByRole('button', { name: 'Sending...' }).waitFor()
@@ -67,10 +79,13 @@ async function submit(page) {
   fs.mkdirSync(output, { recursive: true })
   const browser = await chromium.launch({ headless: true })
   try {
+    const platforms = []
     for (const [name, ua, arch, target] of [
       ['windows', windows, 'x86', 'windows-x64'], ['windows-arm', windows, 'arm', 'windows-arm64'],
       ['mac-silicon', mac, undefined, 'arm64'], ['mac-intel', mac, 'x86', 'x64'],
       ['linux', linux, 'x86', 'linux-x64-deb'], ['linux-arm', linux, 'arm', 'linux-arm64-deb'],
+      ['linux-fedora', linux.replace('Linux', 'Fedora Linux'), 'x86', 'linux-x64-appimage'],
+      ['linux-fedora-arm', linux.replace('Linux', 'Fedora Linux'), 'arm', 'linux-arm64-appimage'],
     ]) {
       const os = name.startsWith('mac') ? 'Mac' : name.startsWith('linux') ? 'Linux' : 'Windows'
       const { context, page } = await prepare(browser, ua, 1440, arch)
@@ -78,7 +93,13 @@ async function submit(page) {
       const block = page.locator('[data-guide-product-block]')
       const link = block.getByRole('link', { name: `Download for ${os}`, exact: true })
       await link.waitFor()
-      assert.ok((await link.getAttribute('href')).endsWith(`/${target}`))
+      const installer = new URL(await link.getAttribute('href'))
+      assert.ok(installer.pathname.endsWith(`/${target}`))
+      assert.equal(installer.searchParams.get('source'), 'guide_product_block')
+      assert.equal(await page.locator('header a[href*="/api/releases/download"]').count(), 1)
+      const header = page.locator('header a[href*="/api/releases/download"]')
+      assert.equal(new URL(await header.getAttribute('href')).searchParams.get('source'), 'guide_header')
+      assert.equal(new URL(await page.locator('article > aside:not([data-download-cta]) a').first().getAttribute('href')).searchParams.get('source'), 'guide_inline')
       assert.ok((await link.getAttribute('href')).includes(name.startsWith('mac') ? '2.3.0' : '2.3.1'), 'Resolve platform-specific latest release')
       assert.equal(await block.getByRole('textbox').isVisible(), false)
       await screenshot(page, name)
@@ -86,8 +107,12 @@ async function submit(page) {
       assert.equal(await block.locator('details a').count(), 7)
       const alternate = block.locator('details a').first()
       // On Linux the first alternative is the other package format, not another system.
-      if (os === 'Linux') assert.match(await alternate.textContent(), /^Linux .*AppImage/)
+      if (os === 'Linux') {
+        const format = target.endsWith('-deb') ? 'appimage' : 'deb'
+        assert.ok(new URL(await alternate.getAttribute('href')).pathname.endsWith(target.replace(/[^-]+$/, format)))
+      }
       const alternateUrl = await alternate.getAttribute('href')
+      assert.equal(new URL(alternateUrl).searchParams.get('source'), 'guide_product_block')
       const downloaded = page.waitForEvent('download')
       await alternate.click()
       await downloaded
@@ -98,12 +123,23 @@ async function submit(page) {
       await page.keyboard.press('Escape')
       assert.equal(await block.locator('dialog').evaluate(el => el.open), false)
       assert.ok(alternateUrl)
+      platforms.push(target)
       await context.close()
     }
     const { context, page } = await prepare(browser, iphone, 390)
     await page.goto(`${base}/en/guides/opencode-on-windows`)
     const block = page.locator('[data-guide-product-block]')
+    await page.getByRole('button', { name: 'Menu', exact: true }).tap()
+    await page.locator('header nav').getByRole('link', { name: 'Download CodeAgentSwarm' }).tap()
+    await page.waitForURL('**/en/guides/opencode-on-windows#get-codeagentswarm')
+    await waitForGuideForm(page)
+    assert.ok(await page.evaluate(() => window.guideEvents.some(e => e.name === 'nav_download_guides' && e.data.position === 'mobile_menu' && e.data.guide === 'opencode-on-windows')))
     await screenshot(page, 'mobile')
+    const inline = page.locator('article > aside:not([data-download-cta]) a').first()
+    assert.equal(await inline.getAttribute('href'), '#get-codeagentswarm')
+    await inline.tap()
+    await waitForGuideForm(page)
+    assert.ok(await page.evaluate(() => window.guideEvents.some(e => e.name === 'guide_cta_click' && e.data.position === 'inline')))
     const input = block.getByRole('textbox', { name: 'Email address' })
     await input.fill('invalid')
     await block.getByRole('button', { name: /Email me the download link/ }).click()
@@ -126,6 +162,10 @@ async function submit(page) {
       assert.equal(await block.getByText('Done, check your inbox', { exact: true }).count(), 0)
     }
     await page.goto(`${base}/es/guias/${'opencode-en-windows'}`)
+    await page.getByRole('button', { name: 'Menú', exact: true }).tap()
+    await page.locator('header nav').getByRole('link', { name: 'Descargar CodeAgentSwarm' }).tap()
+    await page.waitForURL('**/es/guias/opencode-en-windows#get-codeagentswarm')
+    await waitForGuideForm(page)
     await page.locator('[data-guide-product-block]').getByRole('button', { name: /Enviarme el enlace/ }).waitFor()
     await screenshot(page, 'mobile-es')
     await page.goto(`${base}/en#download`)
@@ -156,8 +196,25 @@ async function submit(page) {
         }
         await screenshot(page, `${source}-${position}-${width}`, selector)
         if (width === 1440) {
+          const header = page.locator('header a[href*="/api/releases/download"]')
+          await header.waitFor({ state: 'attached' })
+          assert.equal(new URL(await header.getAttribute('href')).searchParams.get('source'), `${source}_header`)
+          const headerDownload = page.waitForEvent('download')
+          await header.click()
+          await headerDownload
+          const headerEvent = await page.evaluate(() => window.guideEvents.filter(e => e.name.startsWith('download_app_')).at(-1))
+          assert.equal(headerEvent.name, `download_app_${source}_windows_x64`)
+          assert.equal(headerEvent.data.position, 'header')
+          assert.equal(headerEvent.data.guide, source === 'guide' ? 'opencode-on-windows' : undefined)
+          if (source === 'home') {
+            assert.equal(await page.locator('a[href$="?source=home_hero"]').count(), 1)
+            assert.equal(await page.locator('h1').count(), 1, 'Demo keeps the homepage heading unique')
+            assert.equal(await page.locator('#download a[href$="?source=home_download_section"]').count(), 8)
+            assert.equal(await page.locator('#download a[href$="?source=home_archive"]').count(), 4)
+          }
           const link = cta.getByRole('link', { name: 'Download for Windows', exact: true })
           await link.waitFor()
+          assert.equal(new URL(await link.getAttribute('href')).searchParams.get('source'), `${source}_${position}`)
           const downloaded = page.waitForEvent('download')
           await link.click()
           await downloaded
@@ -181,6 +238,39 @@ async function submit(page) {
         await context.close()
       }
     }
+    {
+      const { context, page } = await prepare(browser, windows, 1440, 'x86')
+      // Only ARM gets this patch. Windows x64 and Mac Intel remain downloadable.
+      const patch = {
+        version: '2.3.2', releaseDate: '2026-07-27T12:00:00Z', formattedDownloads: { macArm: asset, macIntel: null }, downloads: { 'win32-arm64': asset },
+      }
+      await page.route('**/api/releases?*', route => route.fulfill({ json: { releases: [patch, ...releases] } }))
+      await page.goto(base + '/en')
+      for (const [arch, version] of [['arm64', '2.3.2'], ['x64', '2.3.0'], ['windows-arm64', '2.3.2'], ['windows-x64', '2.3.1']]) {
+        const installer = page.locator(`#download a[href$="/${version}/${arch}?source=home_download_section"]`)
+        await installer.waitFor({ state: 'attached' })
+        assert.ok((await installer.innerText()).includes(`v${version}`))
+      }
+      const hero = page.locator('a[href$="/2.3.1/windows-x64?source=home_hero"]')
+      await hero.waitFor({ state: 'attached' })
+      await context.close()
+    }
+    {
+      const { context, page } = await prepare(browser, windows, 1440, 'x86')
+      await page.goto(base + '/es/beta')
+      const current = page.locator('#download a[href$="?source=beta_download_section"]')
+      await current.first().waitFor({ state: 'attached' })
+      const chooser = await page.locator('#download').innerText()
+      assert.match(chooser, /Versión 2\.3\.1/)
+      assert.match(chooser, /Publicada el/)
+      assert.match(chooser, /Acerca de este Mac/)
+      assert.match(chooser, /Tipo de sistema/)
+      assert.doesNotMatch(chooser, /Invalid Date|Released|bypass Gatekeeper/i)
+      assert.equal(await current.count(), 8)
+      assert.equal(await page.locator('#download a[href$="?source=beta_archive"]').count(), 4)
+      assert.equal(await page.locator('a[href="#beta-what-is"]').count(), 0)
+      await context.close()
+    }
     for (const [route, text] of [
       ['/en/guides/how-to-use-pi-coding-agent', 'Use Pi in CodeAgentSwarm for macOS, Windows and Linux.'],
       ['/en/guides/how-to-use-devin-cli', 'Use Devin CLI in CodeAgentSwarm for macOS, Windows and Linux.'],
@@ -193,7 +283,11 @@ async function submit(page) {
       await context.close()
     }
     assert.deepEqual(errors, [])
-    const result = { ok: true, placements: ['home:feature_videos', 'guides_index:after_first_group', 'guide:final'], platforms: ['windows-x64', 'windows-arm64', 'mac-silicon', 'mac-intel', 'linux-x64', 'linux-arm64'], mobile: ['validation', 'sending', 'success', 'reset', 'rate-limit', 'error', 'email-not-sent', 'Spanish', 'home reuse'], emailRequests: emailRequests.length, screenshots: fs.readdirSync(output).filter(f => f.endsWith('.png')), errors }
+    const result = {
+      ok: true, platforms, placements: ['home:feature_videos', 'guides_index:after_first_group', 'guide:final'],
+      mobile: ['menu', 'inline', 'validation', 'sending', 'success', 'reset', 'rate-limit', 'error', 'email-not-sent', 'Spanish', 'home reuse'],
+      emailRequests: emailRequests.length, screenshots: fs.readdirSync(output).filter(f => f.endsWith('.png')), errors,
+    }
     fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify(result, null, 2))
     console.log(JSON.stringify(result, null, 2))
   } finally { await browser.close() }

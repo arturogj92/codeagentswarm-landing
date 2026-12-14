@@ -79,7 +79,11 @@ for (const pair of pairs) {
     const faq = schemas.find(s => s['@type'] === 'FAQPage')
     assert.deepEqual(faq.mainEntity.map(q => q.name), guide.faq.map(q => q.question))
     assert.deepEqual(faq.mainEntity.map(q => q.acceptedAnswer.text), guide.faq.map(q => q.answer))
-    assert.doesNotMatch(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''), /<video[ >]|data-guide-product-block|Sáltate el montaje manual|Skip the manual setup/, 'unrelated product footage')
+    const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+    // The compact block gives Devin readers the download without another agent's demo.
+    assert.match(visible, /data-guide-product-block/, 'missing compact download')
+    assert.match(visible, /id="get-codeagentswarm"/, 'missing mobile download target')
+    assert.doesNotMatch(visible, /<video\b|\.mp4\b|Sáltate el montaje manual|Skip the manual setup/, 'unrelated product footage')
     for (const match of JSON.stringify(guide).matchAll(/href=\\"(\/[^"\\#]+)(?:#[^"\\]*)?\\"/g)) {
       await access(new URL('../.next/server/app' + match[1] + '.html', import.meta.url))
     }

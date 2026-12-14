@@ -30,6 +30,13 @@ html {
   font-size: clamp(16px, calc(11.2px + 0.333vw), 24px);
 }
 
+/* Closing the mobile menu can interrupt a smooth anchor scroll after a tap. */
+@media (max-width: 1023px) {
+  html:has(#get-codeagentswarm:target) {
+    scroll-behavior: auto;
+  }
+}
+
 section[id] {
   scroll-margin-top: 5rem;
 }

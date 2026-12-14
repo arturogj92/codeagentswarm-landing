@@ -30,7 +30,6 @@ const socialLinks = [
 
 export default function Footer() {
   const t = useTranslations('footer')
-  const tBeta = useTranslations('beta')
   const pathname = usePathname()
   const locale = useLocale()
   const currentYear = new Date().getFullYear()
@@ -44,8 +43,8 @@ export default function Footer() {
   const footerLinks = {
     product: isBetaPage
       ? [
-          { name: 'Features', href: '#beta-what-is' },
-          { name: 'How to Join', href: '#beta-how-to-join' },
+          { name: t('links.features'), href: '#features' },
+          { name: locale === 'es' ? 'Cómo participar' : 'How to join', href: '#beta-how-to-join' },
           { name: 'FAQ', href: '#beta-faq' },
           { name: t('links.guides'), href: guidesHref },
         ]

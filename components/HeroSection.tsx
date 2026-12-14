@@ -348,7 +348,7 @@ export default function HeroSection() {
   const tCta = useTranslations('guides.downloadCta')
   // Starts the installer for the detected OS; phones and unknown systems keep
   // the old jump to the #download chooser.
-  const download = useGuideDownload(locale === 'es' ? 'es' : 'en')
+  const download = useGuideDownload(locale === 'es' ? 'es' : 'en', 'home_hero')
   const os = download.direct && download.target ? osOfTarget(download.target) : null
 
   return (

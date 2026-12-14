@@ -573,18 +573,17 @@
     }
   },
   "cta": {
-    "titleLine1": "Ready to",
-    "titleHighlight": "Transform",
-    "titleLine2": "Your Development?",
-    "subtitle": "Run all your AI coding agents from one visual command center, with live status, notifications and searchable conversation history.",
-    "instantSetup": "Already using Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI or Cline? It just works. Install and open.",
+    "titleLine1": "Download",
+    "titleHighlight": "CodeAgentSwarm",
+    "subtitle": "Choose the installer for your operating system and processor.",
+    "instantSetup": "Pro is free during the beta. Your AI provider’s rates still apply.",
     "version": "Version",
     "released": "Released",
     "loading": "Loading releases...",
-    "noReleases": "No releases available. Check console for errors.",
+    "noReleases": "We couldn’t load the installers. Please try again in a few minutes.",
     "downloadFor": "Download for",
     "downloadDmg": "Download DMG",
-    "downloadExe": "Download installer",
+    "downloadExe": "Download .exe",
     "windowsSmartScreenTitle": "Seeing a warning when downloading or opening?",
     "windowsSmartScreenBody": "Your browser or Microsoft Defender SmartScreen may show “not commonly downloaded” or “unknown publisher” because this version is new and not yet signed. We are working on the Windows signing certificate. Only continue with an installer downloaded from codeagentswarm.com.",
     "mobileEmail": {
@@ -600,7 +599,7 @@
     },
     "platforms": {
       "appleSilicon": "Apple Silicon",
-      "appleSiliconChips": "M1, M2, M3, M4",
+      "appleSiliconChips": "M-series chips",
       "intel": "Intel",
       "intelProcessors": "Intel processors",
       "windows": "Windows",
@@ -612,7 +611,9 @@
       "linuxSoon": "Linux (Soon)",
       "linuxDebDesc": "Ubuntu, Debian and derivatives",
       "linuxAppImageDesc": "Fedora and most other distros",
-      "notify": "Notify me"
+      "notify": "Notify me",
+      "macHelp": "Open About This Mac in the Apple menu. Choose Apple Silicon if you see Chip, or Intel if you see an Intel processor.",
+      "windowsHelp": "Open Settings, then System and About. Check System type for an x64 or ARM-based processor."
     },
     "olderVersions": {
       "show": "Show older versions",
@@ -628,8 +629,7 @@
       "memory": "4GB RAM minimum",
       "storageLabel": "Storage",
       "storage": "500MB available",
-      "claudeCode": "Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI or Cline",
-      "gatekeeper": "First time installing? You might need to right-click and select \"Open\" to bypass Gatekeeper."
+      "claudeCode": "Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI or Cline"
     }
   },
   "footer": {
@@ -801,22 +801,22 @@
     }
   },
   "guides": {
-    "sectionTitle": "Learn to Master",
+    "sectionTitle": "Get started with",
     "sectionHighlight": "CodeAgentSwarm",
-    "sectionSubtitle": "Practical guides to get the most out of it",
+    "sectionSubtitle": "Choose a guide for the agent you already use.",
     "readGuide": "Read guide",
     "featured": {
       "0": {
-        "title": "Run Multiple Claude Chats at Once",
-        "description": "Yes, you can: several Claude agents working in parallel, each with its own context and all supervised from one window"
+        "title": "Claude Code GUI",
+        "description": "See which sessions need your approval and review file changes by project."
       },
       "1": {
-        "title": "See Changes in Real Time",
-        "description": "Discover how to see what Claude is changing in your code while it works"
+        "title": "Codex GUI",
+        "description": "Open Codex in a chat or terminal and check its changes before you commit."
       },
       "2": {
-        "title": "Safe Turbo Mode",
-        "description": "Speed up your workflow by skipping confirmations without losing control"
+        "title": "Parallel OpenCode sessions",
+        "description": "Give two tasks separate Git worktrees and review each branch."
       }
     },
     "productBlock": {
@@ -857,7 +857,7 @@
       "context": {
         "claudeCode": "Run multiple Claude Code agents with searchable history and real-time change tracking in a single app.",
         "codex": "Run multiple Codex CLI agents with searchable history and real-time change tracking in a single app.",
-        "opencode": "Run multiple opencode agents with searchable history and real-time change tracking in a single app.",
+        "opencode": "Run OpenCode sessions side by side in CodeAgentSwarm. Search past conversations and check file changes by project.",
         "kimiCode": "Run multiple Kimi Code agents with searchable history and real-time change tracking in a single app.",
         "grokBuild": "Run multiple Grok Build agents with searchable history and real-time change tracking in a single app.",
         "cursorAgent": "Run Cursor Agent CLI through ACP with streaming Chat, visible permissions and project history in a single app.",
@@ -868,7 +868,7 @@
         "cline": "Use Cline in CodeAgentSwarm for macOS, Windows and Linux, in beta. Your model provider or Cline account is billed separately.",
         "antigravity": "Run multiple Antigravity CLI agents with searchable history and real-time change tracking in a single app.",
         "multi": "CodeAgentSwarm runs your AI coding agents side by side: Claude Code, Codex, opencode, Kimi Code, Antigravity, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline, with searchable history and one supervision surface.",
-        "comparison": "The fastest way to decide is to try it yourself: CodeAgentSwarm is free, installs in a minute and runs Claude Code, Codex, opencode, Kimi Code, Antigravity, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline side by side."
+        "comparison": "Try CodeAgentSwarm with two tasks in the same project. Compare file changes, approvals and conversation history. Pro is free during beta."
       },
       "platform": {
         "silicon": "macOS · Apple Silicon",

@@ -573,18 +573,17 @@
     }
   },
   "cta": {
-    "titleLine1": "Listo para",
-    "titleHighlight": "Transformar",
-    "titleLine2": "Tu Desarrollo?",
-    "subtitle": "Ejecuta todos tus agentes de programación con IA desde un centro de mando visual, con estado en vivo, notificaciones e historial buscable.",
-    "instantSetup": "Si ya usas Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI o Cline, funciona al instante. Solo instala y abre.",
-    "version": "Version",
-    "released": "Released",
-    "loading": "Cargando releases...",
-    "noReleases": "No hay releases disponibles.",
+    "titleLine1": "Descarga",
+    "titleHighlight": "CodeAgentSwarm",
+    "subtitle": "Elige el instalador para tu sistema operativo y procesador.",
+    "instantSetup": "La beta incluye Pro gratis. Tu proveedor de IA aplica sus propias tarifas.",
+    "version": "Versión",
+    "released": "Publicada el",
+    "loading": "Cargando instaladores…",
+    "noReleases": "No se han podido cargar los instaladores. Vuelve a intentarlo en unos minutos.",
     "downloadFor": "Descargar para",
     "downloadDmg": "Descargar DMG",
-    "downloadExe": "Descargar instalador",
+    "downloadExe": "Descargar .exe",
     "windowsSmartScreenTitle": "¿Aparece un aviso al descargar o abrir?",
     "windowsSmartScreenBody": "Tu navegador o Microsoft Defender SmartScreen pueden mostrar “no se descarga habitualmente” o “editor desconocido” porque esta versión es nueva y aún no está firmada. Estamos trabajando en el certificado de firma para Windows. Continúa solo con el instalador descargado desde codeagentswarm.com.",
     "mobileEmail": {
@@ -600,7 +599,7 @@
     },
     "platforms": {
       "appleSilicon": "Apple Silicon",
-      "appleSiliconChips": "M1, M2, M3, M4",
+      "appleSiliconChips": "Chips de la serie M",
       "intel": "Intel",
       "intelProcessors": "Procesadores Intel",
       "windows": "Windows",
@@ -612,7 +611,9 @@
       "linuxSoon": "Linux (Proximamente)",
       "linuxDebDesc": "Ubuntu, Debian y derivadas",
       "linuxAppImageDesc": "Fedora y casi cualquier otra distro",
-      "notify": "Avisarme"
+      "notify": "Avisarme",
+      "macHelp": "Abre «Acerca de este Mac» en el menú Apple. Si aparece «Chip», elige Apple Silicon. Si aparece «Procesador» con el nombre Intel, elige Intel.",
+      "windowsHelp": "En Configuración, abre Sistema y luego Acerca de. Busca «Tipo de sistema» para saber si tu procesador es x64 o ARM64."
     },
     "olderVersions": {
       "show": "Ver versiones anteriores",
@@ -620,16 +621,15 @@
     },
     "availableFor": "Disponible para",
     "requirements": {
-      "title": "Requisitos del Sistema",
+      "title": "Requisitos del sistema",
       "osLabel": "SO",
       "os": "macOS 12+ / Windows 10/11 / Linux",
       "agentLabel": "Agente",
       "memoryLabel": "RAM",
-      "memory": "4GB minimo",
+      "memory": "4 GB como mínimo",
       "storageLabel": "Disco",
-      "storage": "500MB",
-      "claudeCode": "Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI o Cline",
-      "gatekeeper": "Primera vez? Haz clic derecho - \"Abrir\" para bypass Gatekeeper."
+      "storage": "500 MB",
+      "claudeCode": "Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI o Cline"
     }
   },
   "footer": {
@@ -801,22 +801,22 @@
     }
   },
   "guides": {
-    "sectionTitle": "Aprende a Dominar",
+    "sectionTitle": "Primeros pasos con",
     "sectionHighlight": "CodeAgentSwarm",
-    "sectionSubtitle": "Guías prácticas para sacarle el máximo provecho",
+    "sectionSubtitle": "Elige una guía para el agente que ya usas.",
     "readGuide": "Leer guía",
     "featured": {
       "0": {
-        "title": "Varios Chats de Claude a la Vez",
-        "description": "Sí se puede: varios agentes de Claude trabajando en paralelo, cada uno con su propio contexto y todos supervisados desde una sola ventana"
+        "title": "Interfaz de Claude Code",
+        "description": "Localiza las sesiones que piden permiso y revisa los cambios por proyecto."
       },
       "1": {
-        "title": "Ver Cambios en Tiempo Real",
-        "description": "Descubre cómo ver qué está cambiando Claude en tu código mientras trabaja"
+        "title": "Interfaz de Codex",
+        "description": "Abre Codex en un chat o una terminal y revisa los cambios antes del commit."
       },
       "2": {
-        "title": "Turbo Mode Seguro",
-        "description": "Acelera tu flujo de trabajo saltando confirmaciones sin perder el control"
+        "title": "OpenCode en paralelo",
+        "description": "Separa dos tareas con worktrees de Git y revisa cada rama."
       }
     },
     "productBlock": {
@@ -857,7 +857,7 @@
       "context": {
         "claudeCode": "Ejecuta varios agentes de Claude Code con historial buscable y cambios en tiempo real en una sola app.",
         "codex": "Ejecuta varios agentes de Codex CLI con historial buscable y cambios en tiempo real en una sola app.",
-        "opencode": "Ejecuta varios agentes de opencode con historial buscable y cambios en tiempo real en una sola app.",
+        "opencode": "Abre sesiones de OpenCode en paralelo en CodeAgentSwarm. Busca conversaciones anteriores y revisa los cambios por proyecto.",
         "kimiCode": "Ejecuta varios agentes de Kimi Code con historial buscable y cambios en tiempo real en una sola app.",
         "grokBuild": "Ejecuta varios agentes de Grok Build con historial buscable y cambios en tiempo real en una sola app.",
         "cursorAgent": "Ejecuta Cursor Agent CLI por ACP con Chat en streaming, permisos visibles e historial por proyecto en una sola app.",
@@ -868,7 +868,7 @@
         "cline": "Usa Cline en CodeAgentSwarm para macOS, Windows y Linux, en beta. Tu proveedor de modelos o tu cuenta de Cline se facturan aparte.",
         "antigravity": "Ejecuta varios agentes de Antigravity CLI con historial buscable y cambios en tiempo real en una sola app.",
         "multi": "CodeAgentSwarm ejecuta tus agentes de código en paralelo: Claude Code, Codex, opencode, Kimi Code, Antigravity, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline, con historial buscable y una sola superficie de supervisión.",
-        "comparison": "La forma más rápida de decidir es probarlo: CodeAgentSwarm es gratis, se instala en un minuto y ejecuta Claude Code, Codex, opencode, Kimi Code, Antigravity, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline en paralelo."
+        "comparison": "Prueba CodeAgentSwarm con dos tareas del mismo proyecto. Compara los cambios, los permisos y el historial de conversaciones. Pro es gratis durante la beta."
       },
       "platform": {
         "silicon": "macOS · Apple Silicon",

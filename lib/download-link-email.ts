@@ -6,6 +6,8 @@
 // #111111 card, amber #fbbf24 accent, logo header, Arturo signature, footer).
 // Copy rules: bilingual (en/es), short, founder voice, and NO em dashes.
 
+import { getLinuxDownloads, type Release } from './releases.ts'
+
 export type DownloadLinkLocale = 'en' | 'es'
 
 export interface DownloadLinkEntry {
@@ -19,9 +21,48 @@ export interface DownloadLinkEntry {
 
 export interface RenderDownloadLinkEmailOptions {
   locale: DownloadLinkLocale
-  /** App version the links point to, e.g. "1.9.0" */
-  version: string
+  /** Shared version, or null when the version appears on each button. */
+  version: string | null
   links: DownloadLinkEntry[]
+}
+
+// Pick the newest available installer for each CPU and package. A release
+// can update just one platform, so a single "latest" version can mislead.
+export function buildDownloadLinkEmailOptions(
+  releases: Pick<Release, 'downloads' | 'version'>[],
+  locale: DownloadLinkLocale,
+  backendUrl: string,
+  requestId: string | null,
+): RenderDownloadLinkEmailOptions | null {
+  const query = new URLSearchParams({ source: 'mobile_email' })
+  if (requestId) query.set('rid', requestId)
+  const links: (DownloadLinkEntry & { version: string })[] = []
+  function add(version: string, platform: string, label: string, description: string) {
+    const url = `${backendUrl}/api/releases/download/${version}/${platform}?${query}`
+    links.push({ version, label, description, url })
+  }
+
+  const es = locale === 'es'
+  for (const [asset, platform, label, description] of [
+    ['darwin-arm64', 'silicon', 'macOS Apple Silicon', es ? 'Chips de la serie M' : 'M-series chips'],
+    ['darwin-x64', 'intel', 'macOS Intel', es ? 'Procesadores Intel' : 'Intel processors'],
+    ['win32-x64', 'windows-x64', 'Windows x64', 'Intel / AMD 64-bit'],
+    ['win32-arm64', 'windows-arm64', 'Windows ARM64', es ? 'Dispositivos ARM' : 'ARM devices'],
+  ]) {
+    const release = releases.find(r => r.downloads?.[asset])
+    if (release) add(release.version, platform, label, description)
+  }
+  for (const { version, target, arch, format } of getLinuxDownloads(releases)) {
+    const cpu = arch === 'x64' ? 'x64' : 'ARM64'
+    if (format === 'deb') add(version, target, `Linux ${cpu} · .deb`, 'Ubuntu / Debian')
+    else add(version, target, `Linux ${cpu} · AppImage`, es ? 'Archivo ejecutable' : 'Standalone executable')
+  }
+  if (!links.length) return null
+  const version = links.every(link => link.version === links[0].version) ? links[0].version : null
+  if (!version) {
+    for (const link of links) link.description += ` · v${link.version}`
+  }
+  return { locale, version, links }
 }
 
 export interface RenderedDownloadLinkEmail {
@@ -104,8 +145,7 @@ export function renderDownloadLinkEmail(
     '',
     ...links.map((link) => `${link.label} (${link.description}): ${link.url}`),
     '',
-    `${copy.versionLabel} ${version}`,
-    '',
+    ...(version ? [`${copy.versionLabel} ${version}`, ''] : []),
     copy.farewell,
     '',
     `${copy.discordLine} ${DISCORD_URL}`,
@@ -193,9 +233,9 @@ export function renderDownloadLinkEmail(
 
 ${buttonsHtml}
 
-                    <p style="margin: 14px 0 0 0; font-size: 12px; line-height: 18px; color: #888888; font-family: ${FONT_STACK};">
+                    ${version ? `<p style="margin: 14px 0 0 0; font-size: 12px; line-height: 18px; color: #888888; font-family: ${FONT_STACK};">
                       ${escapeHtml(copy.versionLabel)} ${escapeHtml(version)}
-                    </p>
+                    </p>` : ''}
 
                     <p class="body-txt" style="margin: 22px 0 0 0; font-size: 16px; line-height: 26px; color: #d4d4d4; font-family: ${FONT_STACK};">
                       ${escapeHtml(copy.farewell)}

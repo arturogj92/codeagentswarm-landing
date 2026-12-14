@@ -64,7 +64,7 @@ export default function BetaPage() {
         <BetaWhatYouGet />
         <BetaPricingSection />
         <BetaFAQ />
-        <CTASection />
+        <CTASection source="beta" />
       </main>
 
       <Footer />

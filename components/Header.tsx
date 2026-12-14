@@ -27,7 +27,7 @@ export default function Header() {
   const homeSectionHref = (section: string) => isHomePage ? `#${section}` : `/${locale}#${section}`
   const downloadHref = isBetaPage || isHomePage ? '#download' : `/${locale}#download`
   // On the home page the desktop pill starts the detected installer directly.
-  const download = useGuideDownload(locale === 'es' ? 'es' : 'en')
+  const download = useGuideDownload(locale === 'es' ? 'es' : 'en', 'home_header')
   const directHome = isHomePage && download.direct && download.target
 
   // When scrolled, banner hides so header moves to top
@@ -40,7 +40,7 @@ export default function Header() {
 
   const navLinks = isBetaPage
     ? [
-        { name: 'How to Join', href: '#beta-how-to-join' },
+        { name: locale === 'es' ? 'Cómo participar' : 'How to join', href: '#beta-how-to-join' },
         { name: t('pricing'), href: '#beta-pricing' },
         { name: 'FAQ', href: '#beta-faq' },
       ]

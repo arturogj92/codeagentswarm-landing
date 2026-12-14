@@ -27,11 +27,11 @@ export default function DemoBooting({
     <div className={`cas-demo demo-root demo-${variant}`} data-theme="dark">
       <div className="terminal-loader demo-loader" role="status" aria-live="polite">
         <div style={{ textAlign: 'center' }}>
-          <h1 className="terminal-loader-title logo-text">
+          <p className="terminal-loader-title logo-text">
             <span className="logo-text-code">CODE</span>
             <span className="logo-text-agent">AGENT</span>
             <span className="logo-text-swarm">SWARM</span>
-          </h1>
+          </p>
           <div className="loader-spinner">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/isotipo.png" alt="" aria-hidden="true" className="loader-spinner-icon" />

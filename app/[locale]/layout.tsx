@@ -39,12 +39,12 @@ export async function generateMetadata({
   const isSpanish = locale === 'es'
 
   const title = isSpanish
-    ? 'CodeAgentSwarm | Entorno de Desarrollo Agéntico (ADE)'
-    : 'CodeAgentSwarm | Agentic Development Environment (ADE)'
+    ? 'CodeAgentSwarm | Agentes de programación en paralelo'
+    : 'CodeAgentSwarm | Run AI coding agents in parallel'
 
   const description = isSpanish
-    ? 'Ejecuta Claude Code, Codex, GitHub Copilot CLI, Cline, Pi y más agentes en paralelo. Supervisa tareas, permisos e historial en CodeAgentSwarm para macOS, Windows y Linux.'
-    : 'Run Claude Code, Codex, GitHub Copilot CLI, Cline, Pi and more agents in parallel. Supervise tasks, permissions and history in CodeAgentSwarm for macOS, Windows and Linux.'
+    ? 'Usa Claude Code, Codex y OpenCode en una ventana. Revisa cambios y aprueba tareas por proyecto. Descarga la beta gratis para Windows, macOS y Linux.'
+    : 'Run Claude Code, Codex and OpenCode in one window. Review changes and approve requests by project. Download the free beta for Windows, macOS and Linux.'
 
   return {
     metadataBase: new URL(baseUrl),

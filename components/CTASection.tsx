@@ -5,13 +5,12 @@ import { useRef, useState, useEffect } from 'react'
 import { Download, ChevronDown, Calendar, X, Mail, Rocket, Bell, ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
 import MobileEmailPanel from './MobileEmailPanel'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import {
   getDirectDownloadUrl,
   getTrackedDownloadUrl,
   notifyLandingEvent,
-  pickMacRelease,
-  pickWinRelease,
+  resolveDownloadForTarget,
   getLinuxDownloads,
   type Release,
 } from '@/lib/releases'
@@ -181,8 +180,11 @@ function FOMOPopup({
   )
 }
 
-export default function CTASection() {
+export default function CTASection({ source = 'home' }: { source?: 'home' | 'beta' }) {
+  const downloadSource = `${source}_download_section` as const
+  const archiveSource = `${source}_archive` as const
   const t = useTranslations('cta')
+  const locale = useLocale()
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' })
   const [latestRelease, setLatestRelease] = useState<Release | null>(null)
@@ -233,26 +235,27 @@ export default function CTASection() {
     }
   }
 
+  const formatDate = (date: string) => new Date(date).toLocaleDateString(locale, {
+    dateStyle: 'medium', timeZone: 'UTC',
+  })
+
   const formatFileSize = (bytes: number) => {
     if (!bytes) return ''
     const mb = bytes / (1024 * 1024)
-    return `${mb.toFixed(1)} MB`
+    return `${mb.toLocaleString(locale, { maximumFractionDigits: 1 })}\u00a0MB`
   }
 
-  // The newest version may be platform-specific (e.g. a Windows-only patch), so
-  // pick the latest release that actually has builds for each platform.
   const allReleases = latestRelease ? [latestRelease, ...olderReleases] : []
-  const macRelease = pickMacRelease(allReleases)
-  const winRelease = pickWinRelease(allReleases)
-  const linuxDownloads = getLinuxDownloads(allReleases)
-  const winX64 = winRelease?.downloads?.['win32-x64'] || null
-  const winArm = winRelease?.downloads?.['win32-arm64'] || null
-  // Keep the historical cards anchored to macOS releases (excluding the one
-  // featured above); Windows is added to each card only when its build exists.
+  const macArm = resolveDownloadForTarget(allReleases, 'silicon', downloadSource)
+  const macIntel = resolveDownloadForTarget(allReleases, 'intel', downloadSource)
+  const winX64 = resolveDownloadForTarget(allReleases, 'windows_x64', downloadSource)
+  const winArm = resolveDownloadForTarget(allReleases, 'windows_arm64', downloadSource)
+  const linuxDownloads = getLinuxDownloads(allReleases, downloadSource)
+  // Keep each historical card that still has an older macOS installer.
   const olderReleasesWithMac = allReleases.filter(
     (r) =>
-      (r.formattedDownloads?.macArm || r.formattedDownloads?.macIntel) &&
-      r.version !== macRelease?.version
+      (r.formattedDownloads?.macArm && r.version !== macArm?.version) ||
+      (r.formattedDownloads?.macIntel && r.version !== macIntel?.version)
   )
 
   return (
@@ -272,18 +275,15 @@ export default function CTASection() {
           transition={{ duration: 0.8 }}
           className="text-center"
         >
-          <h2 className="heading-lg mb-6">
+          <h2 className="heading-lg mb-6 max-sm:!text-[clamp(1.625rem,8.5vw,2rem)]">
             <span className="text-white">{t('titleLine1')}</span>{' '}
-            <span className="gradient-text italic">{t('titleHighlight')}</span>
-            <br />
-            <span className="text-white">{t('titleLine2')}</span>
+            <span className="gradient-text">{t('titleHighlight')}</span>
           </h2>
 
           <p className="text-lg text-neutral-400 mb-6 max-w-2xl mx-auto leading-relaxed">
             {t('subtitle')}
           </p>
 
-          {/* Zero Friction Message */}
           <p className="text-sm text-amber-400/80 mb-8">
             {t('instantSetup')}
           </p>
@@ -297,12 +297,11 @@ export default function CTASection() {
             >
               <Calendar className="w-4 h-4" />
               {t('version')} {latestRelease.version} • {t('released')}{' '}
-              {new Date(latestRelease.releaseDate).toLocaleDateString()}
+              {formatDate(latestRelease.releaseDate)}
             </motion.p>
           )}
         </motion.div>
 
-        {/* Debug Info - Remove this later */}
         {loading && (
           <div className="text-white/50 text-center mb-8">
             {t('loading')}
@@ -328,10 +327,10 @@ export default function CTASection() {
             <div className="relative rounded-3xl overflow-hidden border border-white/10">
               <div className="relative bg-neutral-950 rounded-3xl p-8">
                 {/* macOS */}
-                {macRelease && (
+                {(macArm || macIntel) && (
                 <>
                 {/* Platform Header */}
-                <div className="flex items-center justify-center gap-3 mb-8">
+                <div className="flex items-center justify-center gap-3 mb-3">
                   <Image
                     src="/icons/apple-logo.png"
                     alt="Apple"
@@ -343,17 +342,18 @@ export default function CTASection() {
                     {t('downloadFor')} macOS
                   </span>
                 </div>
+                <p className="mx-auto mb-6 max-w-xl text-center text-sm text-neutral-400">{t('platforms.macHelp')}</p>
 
                 {/* Download Cards */}
                 <div className="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
                   {/* Apple Silicon */}
-                  {macRelease.formattedDownloads.macArm && (
+                  {macArm && (
                     <motion.a
-                      href={getDirectDownloadUrl(macRelease.version, 'arm64')}
+                      href={macArm.href}
                       onClick={() => {
                         if (typeof window !== 'undefined') {
                           window.umami?.track('download_app_home_silicon')
-                          notifyLandingEvent('download_app', { architecture: 'silicon', version: macRelease?.version || '' })
+                          notifyLandingEvent('download_app', { architecture: 'silicon', version: macArm.version })
                         }
                       }}
                       whileHover={{ scale: 1.02, y: -4 }}
@@ -380,8 +380,8 @@ export default function CTASection() {
                         </div>
 
                         <div className="flex items-center justify-between">
-                          <span className="text-neutral-600 text-sm">
-                            {formatFileSize(macRelease.formattedDownloads.macArm.fileSize)}
+                          <span className="text-neutral-400 text-xs tabular-nums">
+                            v{macArm.version} · {formatFileSize(macArm.asset.fileSize)}
                           </span>
                           <div className="flex items-center gap-2 text-white">
                             <Download className="w-4 h-4" />
@@ -393,13 +393,13 @@ export default function CTASection() {
                   )}
 
                   {/* Intel */}
-                  {macRelease.formattedDownloads.macIntel && (
+                  {macIntel && (
                     <motion.a
-                      href={getDirectDownloadUrl(macRelease.version, 'x64')}
+                      href={macIntel.href}
                       onClick={() => {
                         if (typeof window !== 'undefined') {
                           window.umami?.track('download_app_home_intel')
-                          notifyLandingEvent('download_app', { architecture: 'intel', version: macRelease?.version || '' })
+                          notifyLandingEvent('download_app', { architecture: 'intel', version: macIntel.version })
                         }
                       }}
                       whileHover={{ scale: 1.02, y: -4 }}
@@ -426,8 +426,8 @@ export default function CTASection() {
                         </div>
 
                         <div className="flex items-center justify-between">
-                          <span className="text-neutral-600 text-sm">
-                            {formatFileSize(macRelease.formattedDownloads.macIntel.fileSize)}
+                          <span className="text-neutral-400 text-xs tabular-nums">
+                            v{macIntel.version} · {formatFileSize(macIntel.asset.fileSize)}
                           </span>
                           <div className="flex items-center gap-2 text-white">
                             <Download className="w-4 h-4" />
@@ -442,9 +442,9 @@ export default function CTASection() {
                 )}
 
                 {/* Windows */}
-                {winRelease && (
+                {(winX64 || winArm) && (
                 <>
-                <div className="flex items-center justify-center gap-3 mb-8 mt-14">
+                <div className="flex items-center justify-center gap-3 mb-3 mt-14">
                   <Image
                     src="/icons/windows-logo.png"
                     alt="Windows"
@@ -456,16 +456,17 @@ export default function CTASection() {
                     {t('downloadFor')} Windows
                   </span>
                 </div>
+                <p className="mx-auto mb-6 max-w-xl text-center text-sm text-neutral-400">{t('platforms.windowsHelp')}</p>
 
                 <div className="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
                   {/* Windows x64 */}
                   {winX64 && (
                     <motion.a
-                      href={winRelease?.version ? getTrackedDownloadUrl(winRelease.version, 'windows-x64') : winX64.fileUrl}
+                      href={winX64.href}
                       onClick={() => {
                         if (typeof window !== 'undefined') {
                           window.umami?.track('download_app_home_windows_x64')
-                          notifyLandingEvent('download_app', { architecture: 'windows-x64', version: winRelease?.version || '' })
+                          notifyLandingEvent('download_app', { architecture: 'windows-x64', version: winX64.version })
                         }
                       }}
                       whileHover={{ scale: 1.02, y: -4 }}
@@ -492,8 +493,8 @@ export default function CTASection() {
                         </div>
 
                         <div className="flex items-center justify-between">
-                          <span className="text-neutral-600 text-sm">
-                            {formatFileSize(winX64.fileSize)}
+                          <span className="text-neutral-400 text-xs tabular-nums">
+                            v{winX64.version} · {formatFileSize(winX64.asset.fileSize)}
                           </span>
                           <div className="flex items-center gap-2 text-white">
                             <Download className="w-4 h-4" />
@@ -507,11 +508,11 @@ export default function CTASection() {
                   {/* Windows ARM64 */}
                   {winArm && (
                     <motion.a
-                      href={winRelease?.version ? getTrackedDownloadUrl(winRelease.version, 'windows-arm64') : winArm.fileUrl}
+                      href={winArm.href}
                       onClick={() => {
                         if (typeof window !== 'undefined') {
                           window.umami?.track('download_app_home_windows_arm64')
-                          notifyLandingEvent('download_app', { architecture: 'windows-arm64', version: winRelease?.version || '' })
+                          notifyLandingEvent('download_app', { architecture: 'windows-arm64', version: winArm.version })
                         }
                       }}
                       whileHover={{ scale: 1.02, y: -4 }}
@@ -538,8 +539,8 @@ export default function CTASection() {
                         </div>
 
                         <div className="flex items-center justify-between">
-                          <span className="text-neutral-600 text-sm">
-                            {formatFileSize(winArm.fileSize)}
+                          <span className="text-neutral-400 text-xs tabular-nums">
+                            v{winArm.version} · {formatFileSize(winArm.asset.fileSize)}
                           </span>
                           <div className="flex items-center gap-2 text-white">
                             <Download className="w-4 h-4" />
@@ -599,7 +600,7 @@ export default function CTASection() {
                               </div>
                             </div>
                             <div className="flex items-center justify-between">
-                              <span className="text-neutral-600 text-sm">
+                              <span className="text-neutral-400 text-xs tabular-nums">
                                 v{download.version} · {formatFileSize(download.asset.fileSize)}
                               </span>
                               <div className="flex items-center gap-2 text-white">
@@ -651,7 +652,7 @@ export default function CTASection() {
                                   {t('version')} {release.version}
                                 </span>
                                 <span className="text-neutral-500 text-sm ml-3">
-                                  {new Date(release.releaseDate).toLocaleDateString()}
+                                  {formatDate(release.releaseDate)}
                                 </span>
                               </div>
                             </div>
@@ -659,7 +660,7 @@ export default function CTASection() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                               {release.formattedDownloads.macArm && (
                                 <a
-                                  href={getDirectDownloadUrl(release.version, 'arm64')}
+                                  href={getDirectDownloadUrl(release.version, 'arm64', archiveSource)}
                                   className="flex items-center justify-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors text-sm"
                                 >
                                   <Image
@@ -675,7 +676,7 @@ export default function CTASection() {
                               )}
                               {release.formattedDownloads.macIntel && (
                                 <a
-                                  href={getDirectDownloadUrl(release.version, 'x64')}
+                                  href={getDirectDownloadUrl(release.version, 'x64', archiveSource)}
                                   className="flex items-center justify-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors text-sm"
                                 >
                                   <Image
@@ -691,7 +692,7 @@ export default function CTASection() {
                               )}
                               {release.downloads?.['win32-x64'] && (
                                 <a
-                                  href={getTrackedDownloadUrl(release.version, 'windows-x64')}
+                                  href={getTrackedDownloadUrl(release.version, 'windows-x64', archiveSource)}
                                   className="flex items-center justify-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors text-sm"
                                 >
                                   <Image
@@ -707,7 +708,7 @@ export default function CTASection() {
                               )}
                               {release.downloads?.['win32-arm64'] && (
                                 <a
-                                  href={getTrackedDownloadUrl(release.version, 'windows-arm64')}
+                                  href={getTrackedDownloadUrl(release.version, 'windows-arm64', archiveSource)}
                                   className="flex items-center justify-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors text-sm"
                                 >
                                   <Image
@@ -839,9 +840,6 @@ export default function CTASection() {
               <span className="text-neutral-400 font-medium">{t('requirements.agentLabel')}:</span> {t('requirements.claudeCode')}
             </div>
           </div>
-          <p className="text-neutral-600 text-xs pt-4 border-t border-white/10">
-            {t('requirements.gatekeeper')}
-          </p>
         </motion.div>
       </div>
 

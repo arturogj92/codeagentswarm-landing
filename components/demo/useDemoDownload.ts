@@ -28,12 +28,12 @@ const LEGACY_EVENT: Record<DemoDownloadPosition, string> = {
  *
  * Now they behave exactly like the guide CTAs: direct download when the
  * platform is known, reported as `download_app_demo_*` and counted server-side
- * with `source: 'demo'`. When the platform cannot be detected the href falls
+ * with `source: 'demo_section'`. When the platform cannot be detected the href falls
  * back to `#download`, so nobody is ever left without a way through.
  */
 export function useDemoDownload(position: DemoDownloadPosition) {
   const locale = useLocale() as 'en' | 'es'
-  const download = useGuideDownload(locale)
+  const download = useGuideDownload(locale, `demo_${position}`)
 
   const onClick = useCallback(() => {
     window.umami?.track(LEGACY_EVENT[position])
@@ -42,8 +42,7 @@ export function useDemoDownload(position: DemoDownloadPosition) {
       position,
       version: download.version ?? '',
     })
-    // The server-side counter, which is the number that does not depend on the
-    // visitor having ad blocking switched off.
+    // Keep the legacy notification separate from the counted installer redirect.
     notifyLandingEvent('download_app', {
       architecture: ARCHITECTURE_BY_TARGET[download.target],
       version: download.version ?? '',

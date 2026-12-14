@@ -25,6 +25,7 @@ const copy = {
     fit: 'Use CodeAgentSwarm when you want to supervise several coding sessions, mix agents from different providers, or keep project tasks, conversations and file changes together. You assign the work, answer approval requests and review the result. Each provider keeps its own account requirements and usage limits.',
     limits: 'For one session, your existing CLI or the provider’s own app may be enough. Parallel sessions do not automatically isolate file changes: use separate Git worktrees when agents need independent copies of the same repository, and review changes before merging.',
     workflows: [
+      { label: 'Join the free desktop beta', href: '/en/beta' },
       { label: 'Manage Claude Code sessions', href: '/en/guides/claude-code-dashboard' },
       { label: 'Use Codex in a shared workspace', href: '/en/guides/codex-gui' },
       { label: 'Check Git worktree isolation', href: '/en/guides/git-worktrees-for-ai-coding-agents' },
@@ -56,6 +57,7 @@ const copy = {
     fit: 'Usa CodeAgentSwarm cuando quieras supervisar varias sesiones de programación, combinar agentes de distintos proveedores o reunir tareas, conversaciones y cambios de archivos por proyecto. Tú asignas el trabajo, respondes a las solicitudes de permisos y revisas el resultado. Cada proveedor mantiene sus requisitos de cuenta y sus límites de uso.',
     limits: 'Para una sola sesión, tu CLI habitual o la app del proveedor pueden ser suficientes. Las sesiones en paralelo no aíslan automáticamente los cambios: usa Git worktrees separados cuando los agentes necesiten copias independientes del mismo repositorio y revisa los cambios antes de integrarlos.',
     workflows: [
+      { label: 'Accede a la beta gratuita de escritorio', href: '/es/beta' },
       { label: 'Gestionar sesiones de Claude Code', href: '/es/guias/panel-de-control-claude-code' },
       { label: 'Usar Codex en un espacio compartido', href: '/es/guias/interfaz-grafica-codex' },
       { label: 'Comprobar el aislamiento con Git worktrees', href: '/es/guias/git-worktrees-para-agentes-de-ia' },

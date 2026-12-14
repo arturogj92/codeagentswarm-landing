@@ -131,8 +131,10 @@ test('guide and homepage videos avoid downloading obsolete media eagerly', async
 
   assert.doesNotMatch(content, /case 'video':[\s\S]*?autoPlay[\s\S]*?case 'callout':/)
   assert.match(content, /case 'video':[\s\S]*?preload="metadata"[\s\S]*?case 'callout':/)
-  assert.match(hero, /cdnVideo\('guide-terminals\.mp4'\)/)
-  assert.doesNotMatch(hero, /cdnVideo\('terminals\.mp4'\)/)
+  assert.match(hero, /cdnVideo\(locale === 'es' \? 'promo-es\.mp4' : 'promo-en\.mp4'\)/)
+  assert.match(hero, /preload="metadata"/)
+  assert.match(hero, /isPlaying=\{isPlaying && inView\}/)
+  assert.doesNotMatch(hero, /cdnVideo\('(?:guide-)?terminals\.mp4'\)/)
 })
 
 test('guide prerenders include both segments without depending on a parent locale', async () => {
@@ -278,7 +280,9 @@ test('home and guide header CTAs start the detected installer, and videos come b
   assert.match(hero, /trackAppDownload\('home', download\.target, download\.version, \{ source: 'home', position: 'hero' \}\)/)
   assert.doesNotMatch(hero, /delay: 0\.5/)
   assert.match(header, /trackAppDownload\('home', download\.target, download\.version, \{ source: 'home', position: 'header' \}\)/)
-  assert.match(guidesHeader, /trackAppDownload\('guide', download\.target, download\.version, \{ source: 'guide', position: 'header' \}\)/)
+  assert.match(guidesHeader, /const source = slug \? 'guide' : 'guides_index'/)
+  assert.match(guidesHeader, /const attribution = \{ source, position: 'header'.*guide: slug/)
+  assert.match(guidesHeader, /trackAppDownload\(source, download\.target, download\.version, attribution\)/)
   assert.ok(page.indexOf('<FeatureVideosSection />') < page.indexOf('<InteractiveDemoSection />'))
   assert.ok(page.indexOf('<HeroSection />') < page.indexOf('<FeatureVideosSection />'))
 })

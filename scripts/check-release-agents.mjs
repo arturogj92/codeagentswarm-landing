@@ -36,6 +36,17 @@ for (const locale of ['en', 'es']) {
   assert.match(html, /name="twitter:card" content="summary_large_image"/)
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]))
   const app = schemas.find(s => s['@type'] === 'SoftwareApplication')
+  assert.equal(app.url, `${base}/${locale}`)
+  assert.equal(app.downloadUrl, `${base}/${locale}#download`)
+  assert.ok(visible.includes('id="download"'))
+  const featured = locale === 'en'
+    ? ['claude-code-gui', 'codex-gui', 'run-multiple-opencode-sessions']
+    : ['interfaz-grafica-claude-code', 'interfaz-grafica-codex', 'ejecutar-multiples-sesiones-opencode']
+  for (const slug of featured) {
+    const link = `/${locale}/${locale === 'en' ? 'guides' : 'guias'}/${slug}`
+    assert.ok(visible.includes(`href="${link}"`), `Missing homepage link ${link}`)
+    await read(`.next/server/app${link}.html`)
+  }
   for (const [, name] of pairs) assert.ok(app.description.includes(name))
   assert.ok(schemas.some(s => s['@type'] === 'FAQPage'))
 }

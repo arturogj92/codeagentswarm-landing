@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { detectDownloadTarget } from '@/lib/platform'
-import { DOWNLOAD_TARGETS, resolveDownloadForTarget, type DownloadTarget, type Release } from '@/lib/releases'
+import { DOWNLOAD_TARGETS, resolveDownloadForTarget, type DownloadTarget, type InstallerSource, type Release } from '@/lib/releases'
 
 export interface GuideDownloadState {
   href: string
@@ -31,7 +31,7 @@ function fetchReleases(): Promise<Release[]> {
 // SSR and the first client render always return the home-#download fallback so
 // the crawled HTML is stable; the href upgrades to a direct download after
 // hydration when the platform is detected and a matching build exists.
-export function useGuideDownload(locale: 'en' | 'es'): GuideDownloadState {
+export function useGuideDownload(locale: 'en' | 'es', source: InstallerSource): GuideDownloadState {
   const [state, setState] = useState<GuideDownloadState>({
     href: `/${locale}#download`,
     direct: false,
@@ -45,12 +45,15 @@ export function useGuideDownload(locale: 'en' | 'es'): GuideDownloadState {
     Promise.all([fetchReleases(), detectDownloadTarget()]).then(([releases, target]) => {
       if (cancelled) return
       const options = DOWNLOAD_TARGETS.flatMap((target) => {
-        const resolved = resolveDownloadForTarget(releases, target)
+        const resolved = resolveDownloadForTarget(releases, target, source)
         return resolved ? [{ target, ...resolved }] : []
       })
       const resolved = options.find((option) => option.target === target)
+      // On phones the same article already has an email form. Desktop users
+      // without a matching build still need the full platform chooser.
+      const inlineForm = source === 'guide_inline' && !target && window.matchMedia('(max-width: 767px)').matches
       setState({
-        href: resolved?.href ?? `/${locale}#download`,
+        href: resolved?.href ?? (inlineForm ? '#get-codeagentswarm' : `/${locale}#download`),
         direct: Boolean(resolved),
         target: resolved?.target ?? null,
         version: resolved?.version ?? null,
@@ -60,7 +63,7 @@ export function useGuideDownload(locale: 'en' | 'es'): GuideDownloadState {
     return () => {
       cancelled = true
     }
-  }, [locale])
+  }, [locale, source])
 
   return state
 }

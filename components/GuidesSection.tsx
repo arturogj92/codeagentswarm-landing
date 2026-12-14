@@ -2,7 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { Users, Eye, Zap, ArrowRight } from 'lucide-react'
+import { PanelsTopLeft, FileDiff, GitBranch, ArrowRight } from 'lucide-react'
 import { useTranslations, useLocale } from 'next-intl'
 import Link from 'next/link'
 import LogoText from './LogoText'
@@ -15,16 +15,16 @@ export default function GuidesSection() {
 
   const guides = [
     {
-      icon: Users,
-      slug: locale === 'es' ? 'varios-chats-de-claude-a-la-vez' : 'run-multiple-claude-chats',
+      icon: PanelsTopLeft,
+      slug: locale === 'es' ? 'interfaz-grafica-claude-code' : 'claude-code-gui',
     },
     {
-      icon: Eye,
-      slug: locale === 'es' ? 'ver-cambios-claude-code-tiempo-real' : 'view-claude-code-changes-real-time',
+      icon: FileDiff,
+      slug: locale === 'es' ? 'interfaz-grafica-codex' : 'codex-gui',
     },
     {
-      icon: Zap,
-      slug: locale === 'es' ? 'modo-yolo-claude-code-explicado' : 'claude-code-yolo-mode-explained',
+      icon: GitBranch,
+      slug: locale === 'es' ? 'ejecutar-multiples-sesiones-opencode' : 'run-multiple-opencode-sessions',
     },
   ]
 
@@ -68,6 +68,7 @@ export default function GuidesSection() {
             >
               <Link
                 href={`/${locale}/${guideBasePath}/${guide.slug}`}
+                onClick={() => window.umami?.track('home_featured_guide_click', { guide: guide.slug, locale })}
                 className="relative group block h-full"
               >
                 {/* Card with glass effect */}
