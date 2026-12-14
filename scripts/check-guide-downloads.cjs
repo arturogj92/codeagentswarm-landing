@@ -19,16 +19,19 @@ const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.1
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1'
 let emailReply = { status: 200, body: { queued: true, emailSent: true } }
 const emailRequests = [], notifications = [], errors = []
-async function prepare(browser, userAgent, width = 1440, architecture) {
+async function prepare(browser, userAgent, width = 1440, architecture, touchPoints = width < 768 ? 5 : 0) {
   const mobile = width < 768
   const context = await browser.newContext({
-    userAgent, viewport: { width, height: mobile ? 844 : 1050 }, hasTouch: mobile, isMobile: mobile,
+    userAgent, viewport: { width, height: mobile ? 844 : 1050 }, hasTouch: touchPoints > 0, isMobile: mobile,
   })
-  await context.addInitScript(({ architecture }) => {
+  await context.addInitScript(({ architecture, touchPoints }) => {
     window.guideEvents = []
     window.umami = { track: (name, data) => window.guideEvents.push({ name, data }) }
+    // On Windows, Chromium can expose host touch points even with hasTouch off.
+    // Model the simulated device so a desktop Mac is distinct from iPadOS.
+    Object.defineProperty(navigator, 'maxTouchPoints', { value: touchPoints })
     Object.defineProperty(navigator, 'userAgentData', { value: architecture ? { getHighEntropyValues: async () => ({ architecture }) } : undefined })
-  }, { architecture })
+  }, { architecture, touchPoints })
   await context.route('**/*', async route => {
     const req = route.request(), url = new URL(req.url())
     if (url.pathname === '/api/releases') return route.fulfill({ json: { releases } })
@@ -141,6 +144,17 @@ async function submit(page) {
       platforms.push(target)
       await context.close()
     }
+    {
+      // iPadOS can use exactly the same user agent as desktop Safari.
+      const { context, page } = await prepare(browser, mac, 1024, undefined, 5)
+      await page.goto(base + '/en/guides/how-to-use-kimi-code')
+      const block = page.locator('[data-guide-product-block]')
+      await block.locator('summary').waitFor() // The release list has loaded.
+      assert.equal(await block.locator('a[href="/en#download"]').count(), 1)
+      assert.equal(await block.locator('details a').count(), 8)
+      assert.equal(await page.locator('header a[href*="/api/releases/download"]').count(), 0)
+      await context.close()
+    }
     const { context, page } = await prepare(browser, iphone, 390)
     await page.goto(`${base}/en/guides/opencode-on-windows`)
     const block = page.locator('[data-guide-product-block]')
@@ -191,20 +205,30 @@ async function submit(page) {
     await page.getByRole('button', { name: 'Email me the link', exact: true }).click()
     await page.getByText('Done, check your inbox', { exact: true }).waitFor()
     await context.close()
-    for (const [locale, guide, menu] of [
-      ['en', 'guides/opencode-on-windows', 'Menu'],
-      ['es', 'guias/opencode-en-windows', 'Menú'],
+    for (const [locale, guide, menu, discord, contactLabel] of [
+      ['en', 'guides/opencode-on-windows', 'Menu', 'Join our Discord', 'Contact'],
+      ['es', 'guias/opencode-en-windows', 'Menú', 'Únete a nuestro Discord', 'Contacto'],
     ]) {
       const { context, page } = await prepare(browser, iphone, 320)
       await page.goto(`${base}/${locale}#download`)
       await page.locator('#download input[type=email]').waitFor()
       await checkContact(page, '#download')
-      await page.locator('#download a[href^="mailto:"]').screenshot({ path: path.join(output, `contact-${locale}-320.png`) })
+      const contact = page.locator('#download a[href^="mailto:"]')
+      await contact.scrollIntoViewIfNeeded()
+      // The parent fades in after the download section enters the viewport.
+      await page.waitForFunction(() => {
+        const row = document.querySelector('#download a[href^="mailto:"]')?.parentElement
+        return row && Number(getComputedStyle(row).opacity) >= 0.99
+      })
+      await contact.screenshot({ path: path.join(output, `contact-${locale}-320.png`) })
       await page.locator('header').getByRole('button', { name: menu, exact: true }).tap()
       await checkContact(page, 'header nav')
+      assert.equal((await page.locator('header nav a[href="/discord"]').innerText()).trim(), discord)
+      assert.equal(await page.locator('header a[href^="mailto:"][title]').getAttribute('title'), contactLabel)
       await page.goto(`${base}/${locale}/${guide}`)
       await page.locator('header').getByRole('button', { name: menu, exact: true }).tap()
       await checkContact(page, 'header nav')
+      assert.equal(await page.locator('header a[href^="mailto:"][title]').getAttribute('title'), contactLabel)
       await context.close()
     }
     for (const [route, source, position] of [
@@ -316,7 +340,7 @@ async function submit(page) {
     assert.deepEqual(errors, [])
     const result = {
       ok: true, platforms, placements: ['home:feature_videos', 'guides_index:after_first_group', 'guide:final'],
-      mobile: ['menu', 'inline', 'validation', 'sending', 'success', 'reset', 'rate-limit', 'error', 'email-not-sent', 'Spanish', 'home reuse', 'contact at 320px'],
+      mobile: ['iPad desktop mode', 'menu', 'inline', 'validation', 'sending', 'success', 'reset', 'rate-limit', 'error', 'email-not-sent', 'Spanish', 'home reuse', 'contact at 320px'],
       emailRequests: emailRequests.length, screenshots: fs.readdirSync(output).filter(f => f.endsWith('.png')), errors,
     }
     fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify(result, null, 2))

@@ -12,6 +12,7 @@ import { useGuideDownload } from '@/hooks/useGuideDownload'
 import { trackAppDownload } from '@/lib/releases'
 
 export default function GuidesHeader({ slug }: { slug?: string }) {
+  const t = useTranslations('header')
   const tDownload = useTranslations('guides.downloadCta')
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const locale = useLocale() === 'es' ? 'es' : 'en'
@@ -53,7 +54,7 @@ export default function GuidesHeader({ slug }: { slug?: string }) {
           <a
             href="mailto:hello@codeagentswarm.com"
             className="flex items-center gap-2 px-3 py-2 rounded-full glass border border-white/10 hover:border-neon-cyan/50 hover:bg-neon-cyan/10 transition-all duration-300 group"
-            title="Contact us"
+            title={t('contact')}
           >
             <svg
               className="w-5 h-5 text-white/70 group-hover:text-neon-cyan transition-colors"
@@ -68,7 +69,7 @@ export default function GuidesHeader({ slug }: { slug?: string }) {
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
             <span className="text-sm text-white/70 group-hover:text-white transition-colors hidden xl:block">
-              Contact
+              {t('contact')}
             </span>
           </a>
 
