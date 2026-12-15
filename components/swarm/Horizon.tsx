@@ -160,8 +160,24 @@ export default function Horizon({ pauseDemo }: { pauseDemo: () => void }) {
             <track kind="captions" src={`/images/swarm/core-${locale}.vtt`} srcLang={locale} label={es ? 'Español' : 'English'} />
           </video>
           {panel === 'film' && (loading || failed) && <div className={styles.status} role="status">
-            {failed ? <button type="button" onClick={() => play()}>{es ? 'Error de reproducción. Reintentar' : 'Playback failed. Try again'}</button>
-              : es ? 'Cargando vídeo…' : 'Loading video…'}
+            {failed ? (
+              <div className={styles.failure}>
+                <p>{es ? 'No se ha podido reproducir el vídeo.' : 'The video could not play.'}</p>
+                <button type="button" onClick={() => play()}>{es ? 'Reintentar' : 'Try again'}</button>
+                {offerEmail ? (
+                  <button type="button" onClick={() => {
+                    track('fallback', { action: 'email' })
+                    setPanel('email')
+                    closeButton.current?.focus({ preventScroll: true })
+                  }}>{email}</button>
+                ) : (
+                  <a href="#download" onClick={() => {
+                    track('fallback', { action: 'download' })
+                    close()
+                  }}>{es ? 'Ir a descargas' : 'Go to downloads'}</a>
+                )}
+              </div>
+            ) : es ? 'Cargando vídeo…' : 'Loading video…'}
           </div>}
           {(panel === 'end' || panel === 'email') && (
             <div className={styles.outro}>

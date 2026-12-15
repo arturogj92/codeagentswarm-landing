@@ -133,8 +133,23 @@ async function check(browser, locale, width, height, options = {}) {
     await watch.click()
     await dialog.waitFor()
     if (options.retry) {
-      await dialog.getByRole('button', { name: /Reintentar|Try again/ }).click()
       await wait('horizon_error')
+      const retry = dialog.getByRole('button', { name: /Reintentar|Try again/ })
+      await retry.waitFor()
+      await record('unavailable')
+      if (mobile) {
+        await dialog.getByRole('button', { name: /por correo|Email me/ }).click()
+        await dialog.locator('input[type=email]').waitFor()
+        await wait('horizon_fallback')
+        assert.equal(mail.length, 0)
+        assert.equal((await events('horizon_complete')).length, 0)
+        await page.keyboard.press('Escape')
+        await dialog.waitFor({ state: 'hidden' })
+        await watch.click()
+      } else {
+        assert.ok(await dialog.locator('a[href="#download"]').isVisible())
+        await retry.click()
+      }
     }
     await wait('horizon_play')
     const aspect = mobile ? 'vertical' : 'horizontal'
@@ -199,8 +214,14 @@ async function main() {
   if (evidence) fs.mkdirSync(evidence, { recursive: true })
   const browser = await chromium.launch({ headless: true })
   try {
+    if (expected === 'swarm') {
+      const probe = await browser.newPage()
+      const supported = await probe.evaluate(() => document.createElement('video').canPlayType('video/mp4; codecs="avc1.640029"'))
+      await probe.close()
+      assert.ok(supported, 'Horizon requires H.264 High 4.1. Select a compatible Chromium via PLAYWRIGHT_MODULE before checking playback.')
+    }
     for (const locale of ['es', 'en']) {
-      await check(browser, locale, 1440, 900, { late: locale === 'en' })
+      await check(browser, locale, 1440, 900, { late: locale === 'en', retry: locale === 'es' })
       await check(browser, locale, 390, 844, { retry: locale === 'es' })
     }
     for (const [width, height] of [[320, 568], [1024, 768]]) {

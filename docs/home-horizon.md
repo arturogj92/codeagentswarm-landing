@@ -10,7 +10,7 @@ Keep the four 1080p H.264/AAC files outside Git. Only enable the new home on a p
 
 ## Browser checks
 
-Use a local production build and an existing Playwright Chromium installation. The home checks intercept outbound traffic, including analytics, email, installer requests and notifications. Set `HORIZON_MEDIA_DIR` to the folder containing the four original web deliveries to check the actual media. Otherwise a short local clip exercises loading, playback and actions. The fixture cannot certify delivery, quality or the soundtrack.
+Use a local production build and an existing Playwright Chromium installation. Some Chromium distributions omit H.264 and time out while waiting for the first play event. The home check probes H.264 High 4.1 before opening the landing. If it fails, choose a compatible browser (Playwright 1.61.0 and Chromium 1228 were verified on Windows) via `PLAYWRIGHT_MODULE`. A simulated media failure also checks that the email and download options stay available. The home checks intercept outbound traffic, including analytics, email, installer requests and notifications. Set `HORIZON_MEDIA_DIR` to the folder containing the four original web deliveries to check the actual media. Otherwise a short local clip exercises loading, playback and actions. The fixture cannot certify delivery, quality or the soundtrack.
 
 ```sh
 npm run test:horizon

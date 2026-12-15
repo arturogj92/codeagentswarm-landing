@@ -221,6 +221,11 @@
 .close:hover { background: #343435; }
 .stage video, .outro { border-radius: inherit; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #030304; }
 .status { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #161617ec; border: 1px solid #ffffff35; padding: 15px 20px; border-radius: 9px; font-size: 14px; text-align: center; min-width: 190px; }
+.failure { width: min(250px, 70vw); }
+.failure p { margin: 4px 0 10px; text-wrap: balance; }
+.failure :is(button, a) { width: 100%; min-height: 44px; }
+.failure button:first-of-type { border: 1px solid #ffffff36; border-radius: 6px; margin-bottom: 4px; }
+.failure :last-child { color: var(--gold); }
 .outro {
   background: radial-gradient(ellipse at 50% 30%, #4217123d, transparent 58%), #0a080b;
   overflow-y: auto;

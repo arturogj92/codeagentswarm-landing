@@ -58,7 +58,7 @@ function difference(a, b, field) {
 function row() {
   return {
     sessions: 0, homeClicks: 0, demoClicks: 0, installerClicks: 0, emailSent: 0,
-    filmOpen: 0, filmPlay: 0, filmComplete: 0, filmError: 0, filmEndClick: 0, filmEndEmail: 0, featureDemo: 0,
+    filmOpen: 0, filmPlay: 0, filmComplete: 0, filmError: 0, filmFallback: 0, filmEndClick: 0, filmEndEmail: 0, featureDemo: 0,
   }
 }
 
@@ -94,6 +94,7 @@ export function summarize(events, baseline = false) {
     if (names.has('horizon_play')) metrics.filmPlay++
     if (names.has('horizon_complete') && names.has('horizon_play')) metrics.filmComplete++
     if (names.has('horizon_error')) metrics.filmError++
+    if (names.has('horizon_fallback')) metrics.filmFallback++
     if (names.has('horizon_end_download')) metrics.filmEndClick++
     if (names.has('horizon_end_email') && names.has('mobile_link_submit')) metrics.filmEndEmail++
     if (names.has('video_thumbnail_click')) metrics.featureDemo++

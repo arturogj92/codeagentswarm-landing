@@ -63,7 +63,7 @@ test('opening, playing, completing, errors and postroll clicks are separate outc
     ...[swarm, 'horizon_open', 'horizon_play', 'horizon_complete', 'horizon_replay',
       'horizon_play', 'horizon_complete', 'horizon_end_download', download,
       'video_thumbnail_click'].map((name, i) => event('a', name, i)),
-    event('b', swarm), event('b', 'horizon_open'), event('b', 'horizon_error'),
+    event('b', swarm), event('b', 'horizon_open'), event('b', 'horizon_error'), event('b', 'horizon_fallback'),
     event('b', 'horizon_complete'), event('c', swarm), event('c', 'horizon_play', 2),
   ]
   const { desktop } = summarize(events).result.swarm
@@ -72,6 +72,7 @@ test('opening, playing, completing, errors and postroll clicks are separate outc
   assert.equal(desktop.filmPlay, 2)
   assert.equal(desktop.filmComplete, 1)
   assert.equal(desktop.filmError, 1)
+  assert.equal(desktop.filmFallback, 1)
   assert.equal(desktop.completionPctOfPlayers, 50)
   assert.equal(desktop.filmEndClick, 1)
   assert.equal(desktop.installerClicks, 1)
