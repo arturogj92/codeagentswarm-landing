@@ -7,6 +7,7 @@ const DAY = 86_400_000
 const home = new Set(['/en', '/es'])
 const hosts = new Set(['www.codeagentswarm.com', 'codeagentswarm.com'])
 const exposure = /^home_horizon_v1_(classic|swarm)$/
+const isInstaller = name => DOWNLOAD_EVENT.exec(name)?.[1] === 'home'
 const pct = (n, d) => d ? Number((100 * n / d).toFixed(2)) : null
 const channel = device => {
   if (['desktop', 'laptop'].includes(device)) return 'desktop'
@@ -71,7 +72,7 @@ export function summarize(events, baseline = false) {
   }
   const arms = baseline ? ['baseline'] : ['classic', 'swarm']
   const result = Object.fromEntries(arms.map(arm => [arm, { desktop: row(), mobile: row(), other: row() }]))
-  let missingExposure = 0, multipleVariants = 0
+  let missingExposure = 0, multipleVariants = 0, repeatHomeViews = 0
   for (const list of sessions.values()) {
     list.sort((a, b) => a.time - b.time)
     const first = list.find(e => baseline ? e.name === 'view' : exposure.test(e.name))
@@ -79,11 +80,12 @@ export function summarize(events, baseline = false) {
     const arm = baseline ? 'baseline' : exposure.exec(first.name)[1]
     const metrics = result[arm][first.device]
     metrics.sessions++
+    if (list.filter(e => e.name === 'view').length > 1) repeatHomeViews++
     // Intention to treat. A second page load cannot create a new opportunity to convert.
     const names = new Set(list.filter(e => e.time >= first.time).map(e => e.name))
     if (names.has('home_horizon_v1_classic') && names.has('home_horizon_v1_swarm')) multipleVariants++
-    const direct = [...names].some(name => DOWNLOAD_EVENT.exec(name)?.[1] === 'home')
-    const demo = [...names].some(name => name?.startsWith('download_app_demo_') && DOWNLOAD_EVENT.test(name.replace('demo_', 'home_')))
+    const direct = [...names].some(isInstaller)
+    const demo = [...names].some(name => name?.startsWith('download_app_demo_') && isInstaller(name.replace('demo_', 'home_')))
     if (direct) metrics.homeClicks++
     if (demo) metrics.demoClicks++
     if (direct || demo) metrics.installerClicks++
@@ -109,7 +111,7 @@ export function summarize(events, baseline = false) {
     desktopInstaller: difference(result.classic.desktop, result.swarm.desktop, 'installerClicks'),
     mobileEmail: difference(result.classic.mobile, result.swarm.mobile, 'emailSent'),
   }
-  return { observedSessions: sessions.size, missingExposure, multipleVariants, result, comparison }
+  return { observedSessions: sessions.size, missingExposure, multipleVariants, repeatHomeViews, result, comparison }
 }
 
 async function main([from, through, mode, ...rest]) {

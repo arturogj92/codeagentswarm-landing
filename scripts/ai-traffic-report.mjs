@@ -130,7 +130,9 @@ export function umamiEvents(read, startAt, endAt) {
       all.push(...rows)
       if (all.length > 100000) throw new Error('Excessive Umami event window')
     }
-    if (!all.length) throw new Error('Umami event detail is empty; refresh authentication and rerun')
+    // A requested locale can genuinely be empty. Filters from AI metrics already
+    // have a positive count and must return matching event details.
+    if (!all.length && !filter.path) throw new Error('Umami event detail is empty; refresh authentication and rerun')
     return all
   }
 }

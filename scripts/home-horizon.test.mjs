@@ -43,7 +43,7 @@ test('exclude previews, guide actions and other versions, count successful email
     event('1', swarm, 1, { device: 'mobile', hostname: 'codeagentswarm.com' }),
     event('1', 'mobile_link_error', 2), event('1', email, 0),
     event('1', email, 2, { urlPath: '/es/guias' }),
-    event('2', swarm, 1, { device: 'tablet' }), event('2', email, 3), event('2', email, 4),
+    event('2', swarm, 1, { device: 'tablet' }), event('2', email, 3), event('2', email, 4), event('2', 'horizon_end_email', 4),
     event('3', classic, 1, { hostname: 'preview.example' }),
     event('4', 'home_horizon_v2_swarm'), event('4', download),
     event('5', classic, 1, { device: 'smarttv' }),
@@ -52,6 +52,7 @@ test('exclude previews, guide actions and other versions, count successful email
   assert.equal(report.observedSessions, 4)
   assert.equal(report.missingExposure, 1)
   assert.equal(report.result.swarm.mobile.emailPct, 50)
+  assert.equal(report.result.swarm.mobile.filmEndEmail, 1)
   assert.equal(report.result.classic.other.sessions, 1)
   assert.equal(report.result.classic.desktop.installerPct, null)
   assert.equal(report.result.swarm.mobile.installerPct, 0)
@@ -79,12 +80,13 @@ test('opening, playing, completing, errors and postroll clicks are separate outc
 
 test('historical analysis requires a pageview and never returns individual identifiers', () => {
   const report = summarize([
-    event('private-id', null), event('private-id', download, 2), event('b', null),
+    event('private-id', null), event('private-id', null, 2), event('private-id', download, 2), event('b', null),
     event('c', download), event('d', null, 1, { urlPath: '/en/beta' }),
   ], true)
   assert.equal(report.result.baseline.desktop.installerPct, 50)
   assert.equal(report.missingExposure, 1)
   assert.equal(report.comparison, null)
+  assert.equal(report.repeatHomeViews, 1)
   assert.doesNotMatch(JSON.stringify(report), /private-id|www\.codeagentswarm\.com/)
 })
 
@@ -104,4 +106,7 @@ test('a report cannot silently include another path or a repeated page of result
   await assert.rejects(query(1)({ path: '/es' }), /ignored/)
   await assert.rejects(query(2)({ path: '/en' }), /duplicate/)
   assert.deepEqual(await query(1)({ path: '/en' }), [row])
+  const empty = umamiEvents(async () => ({ count: 0, data: [] }), start, end)
+  assert.deepEqual(await empty({ path: '/es' }), [])
+  await assert.rejects(empty({ event: download }), /empty/)
 })

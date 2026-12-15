@@ -67,7 +67,7 @@ test('beta conversion links point to the real download section', async () => {
 })
 
 test('the home validates the free beta instead of selling future plans', async () => {
-  const home = await readFile(new URL('../app/[locale]/page.tsx', import.meta.url), 'utf8')
+  const home = await readFile(new URL('../app/[locale]/HomeContent.tsx', import.meta.url), 'utf8')
   const betaAccess = await readFile(new URL('./BetaPricingSection.tsx', import.meta.url), 'utf8')
 
   assert.match(home, /<BetaPricingSection sectionId="pricing" \/>/)
@@ -275,7 +275,7 @@ test('home and guide header CTAs start the detected installer, and videos come b
   const hero = await readFile(new URL('./HeroSection.tsx', import.meta.url), 'utf8')
   const header = await readFile(new URL('./Header.tsx', import.meta.url), 'utf8')
   const guidesHeader = await readFile(new URL('./guides/GuidesHeader.tsx', import.meta.url), 'utf8')
-  const page = await readFile(new URL('../app/[locale]/page.tsx', import.meta.url), 'utf8')
+  const page = await readFile(new URL('../app/[locale]/HomeContent.tsx', import.meta.url), 'utf8')
 
   assert.match(hero, /trackAppDownload\('home', download\.target, download\.version, \{ source: 'home', position: 'hero' \}\)/)
   assert.doesNotMatch(hero, /delay: 0\.5/)

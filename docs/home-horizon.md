@@ -2,7 +2,9 @@
 
 ## Preview and rollback
 
-Both locales share a build-time switch. Leave `NEXT_PUBLIC_HOME_HERO` unset or set it to `classic` for the established home. Set it to `swarm` for the new home. Rebuild when changing the value. The switch leaves guides, pricing and the download service in place. It does not randomly assign traffic.
+Both locales share a build-time switch. Leave `NEXT_PUBLIC_HOME_HERO` unset or set it to `classic` for the established home. Set it to `swarm` for the new home. Rebuild when changing the value. The switch leaves guides, pricing and the download service in place.
+
+Only `split` enables an experiment. It makes the two localized home pages dynamic for the duration of the test. Each home request gets one randomly selected server-rendered version with equal probability. Neither campaign URLs nor language alternates change. Check the deployment cache headers and that repeated requests produce both versions. All other values use static rendering. Users returning to the home page can see both versions. The report attributes conversions to the first observed version, flags crossovers and never counts a session twice.
 
 Keep the four 1080p H.264/AAC files outside Git. Only enable the new home on a public host once all four objects are available in the existing `landing-assets/videos` bucket. Names match `core-horizon-{es,en}-{horizontal,vertical}-v1.mp4`. Check content type, partial requests, 33.3 s duration and playback with the appropriate captions in each locale. Keep the 4K masters for future encodes.
 
@@ -20,6 +22,8 @@ GUIDE_TEST_URL=http://127.0.0.1:3016 node scripts/check-guide-downloads.cjs
 ```
 
 Set `GUIDE_EVIDENCE_DIR` for screenshots and `PLAYWRIGHT_MODULE` for an external Playwright module. Check a classic build with `HORIZON_EXPECT=classic`.
+
+For a `split` build, run `node scripts/check-home-split.mjs` against the local server. Then set `HORIZON_SPLIT=1` for `scripts/check-home-horizon.cjs` and check each `HORIZON_EXPECT` value. These switches only affect the local test scripts.
 
 ## Measurement
 

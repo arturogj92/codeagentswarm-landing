@@ -74,7 +74,13 @@ async function check(browser, locale, width, height, options = {}) {
   const events = name => page.evaluate(name => window.records.filter(e => e.name === name), name)
   const wait = name => page.waitForFunction(name => window.records.some(e => e.name === name), name)
   try {
-    await page.goto(origin.origin + '/' + locale, { waitUntil: 'domcontentloaded' })
+    const tries = process.env.HORIZON_SPLIT === '1' ? 20 : 1
+    for (let i = 0; i < tries; i++) {
+      await page.goto(origin.origin + '/' + locale, { waitUntil: 'domcontentloaded' })
+      if (await page.locator('[data-home-hero]').getAttribute('data-home-hero') === expected) break
+      assert.equal(films.length, 0)
+      clips.length = 0
+    }
     await page.locator('[data-home-hero="' + expected + '"]').waitFor()
     if (options.late) {
       await page.locator('a[href$="?source=home_hero"]').waitFor({ state: 'attached' })
@@ -96,6 +102,7 @@ async function check(browser, locale, width, height, options = {}) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No horizontal overflow')
     if (expected === 'classic') {
       assert.equal(await page.locator('#swarm-title').count(), 0)
+      assert.deepEqual(errors, [])
       return
     }
     assert.deepEqual(clips, [], 'No automatic demo playback')
@@ -112,7 +119,10 @@ async function check(browser, locale, width, height, options = {}) {
     assert.ok(await watch.isVisible())
     assert.equal(await demo.locator('button[aria-pressed]').count(), 7)
     if (options.reduced) assert.equal(await hero.getByRole('button', { name: /animation|animación/ }).count(), 0)
-    if (options.layoutOnly) return
+    if (options.layoutOnly) {
+      assert.deepEqual(errors, [])
+      return
+    }
     if (mobile) {
       await email.click()
       await dialog.locator('input[type=email]').waitFor()

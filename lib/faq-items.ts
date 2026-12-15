@@ -2,7 +2,7 @@
 //
 // La lista vivía duplicada a mano en dos sitios: el acordeón visible
 // (components/FAQSection.tsx) y el schema FAQPage de JSON-LD
-// (app/[locale]/page.tsx). Al añadir la pregunta de Kimi Code se actualizó solo
+// (app/[locale]/HomeContent.tsx). Al añadir la pregunta de Kimi Code se actualizó solo
 // el acordeón, así que la pregunta salía en pantalla pero no en los datos
 // estructurados que lee Google. Importa `buildFaqItems` en los dos sitios para
 // que no puedan volver a desincronizarse.

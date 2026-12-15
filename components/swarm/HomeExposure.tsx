@@ -1,17 +1,20 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { useLocale } from 'next-intl'
 
 export default function HomeExposure({ variant }: { variant: 'classic' | 'swarm' }) {
-  const reported = useRef(false)
+  const locale = useLocale()
+  const visit = locale + ':' + variant
+  const reported = useRef<string | null>(null)
   useEffect(() => {
     // The tracker loads after hydration. It can arrive before or after this effect.
     // Count the visible page once, including visits that never interact with the film.
     const report = () => {
-      if (reported.current || document.visibilityState !== 'visible' || !window.umami) return
-      reported.current = true
+      if (reported.current === visit || document.visibilityState !== 'visible' || !window.umami) return
+      reported.current = visit
       window.umami.track(`home_horizon_v1_${variant}`, {
-        locale: document.documentElement.lang,
+        locale,
         entry: window.location.hash === '#download' ? 'download' : 'home',
       })
       stop()
@@ -24,6 +27,6 @@ export default function HomeExposure({ variant }: { variant: 'classic' | 'swarm'
     document.addEventListener('load', report, true)
     report()
     return stop
-  }, [variant])
+  }, [variant, locale, visit])
   return null
 }
