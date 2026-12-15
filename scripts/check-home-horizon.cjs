@@ -17,6 +17,28 @@ const installer = { fileName: 'installer', fileUrl: 'https://example.invalid/ins
 const releases = [{ version: '2.5.0', releaseDate: '2026-10-01T10:00:00Z', formattedDownloads: { macArm: null, macIntel: null }, downloads: { 'win32-x64': installer } }]
 const standIn = path.resolve(__dirname, '../public/videos/list-mode-demo.mp4')
 
+// Fetch HTML only until the real server assigns this case. Navigating away from
+// the opposite version while it hydrates can abort its pending /api/releases.
+// Keep a single browser navigation and retain every error from that document.
+async function selectHome(page, url) {
+  if (process.env.HORIZON_SPLIT === '1') {
+    for (let attempt = 1; attempt <= 24; attempt++) {
+      const response = await page.request.get(url, { maxRedirects: 0 })
+      assert.equal(response.status(), 200)
+      const html = await response.text()
+      const assigned = html.match(/data-home-hero="(classic|swarm)"/)?.[1]
+      assert.ok(assigned, 'Missing server-rendered variant')
+      if (assigned === expected) {
+        await page.route(url, route => route.fulfill({ response }), { times: 1 })
+        break
+      }
+      await response.dispose()
+      assert.ok(attempt < 24, 'Expected version was never served: ' + expected)
+    }
+  }
+  await page.goto(url, { waitUntil: 'domcontentloaded' })
+}
+
 async function check(browser, locale, width, height, options = {}) {
   const mobile = width < 768
   const context = await browser.newContext({
@@ -67,6 +89,19 @@ async function check(browser, locale, width, height, options = {}) {
   })
   const page = await context.newPage()
   page.setDefaultTimeout(12000)
+  const isRelease = req => new URL(req.url()).pathname === '/api/releases'
+  let requested = 0, finished = 0, documents = 0
+  page.on('request', req => {
+    if (isRelease(req)) requested++
+    if (req.isNavigationRequest() && req.frame() === page.mainFrame()) documents++
+  })
+  page.on('requestfinished', req => { if (isRelease(req)) finished++ })
+  page.on('requestfailed', req => {
+    if (isRelease(req)) errors.push('Release request failed: ' + req.failure()?.errorText)
+  })
+  page.on('response', response => {
+    if (isRelease(response.request()) && !response.ok()) errors.push('Release HTTP ' + response.status())
+  })
   page.on('pageerror', e => errors.push(e.message))
   page.on('console', e => {
     if (e.type() === 'error' && !/Failed to load resource/.test(e.text())) errors.push(e.text().slice(0, 200))
@@ -74,13 +109,7 @@ async function check(browser, locale, width, height, options = {}) {
   const events = name => page.evaluate(name => window.records.filter(e => e.name === name), name)
   const wait = name => page.waitForFunction(name => window.records.some(e => e.name === name), name)
   try {
-    const tries = process.env.HORIZON_SPLIT === '1' ? 20 : 1
-    for (let i = 0; i < tries; i++) {
-      await page.goto(origin.origin + '/' + locale, { waitUntil: 'domcontentloaded' })
-      if (await page.locator('[data-home-hero]').getAttribute('data-home-hero') === expected) break
-      assert.equal(films.length, 0)
-      clips.length = 0
-    }
+    await selectHome(page, origin.origin + '/' + locale)
     await page.locator('[data-home-hero="' + expected + '"]').waitFor()
     if (options.late) {
       await page.locator('a[href$="?source=home_hero"]').waitFor({ state: 'attached' })
@@ -96,6 +125,10 @@ async function check(browser, locale, width, height, options = {}) {
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(850)
     await record('home')
+    assert.equal(documents, 1, 'Only the selected document was opened')
+    assert.ok(requested > 0, 'The installer list was requested')
+    assert.equal(finished, requested, 'All installer requests must finish')
+    console.log('Home requests', { expected, locale, width, documents, requested, finished })
     assert.deepEqual(films, [], 'No film request on page load')
     assert.equal(await page.locator('h1').count(), 1)
     assert.equal(await page.locator('#feature-videos').count(), 1)
@@ -205,7 +238,7 @@ async function check(browser, locale, width, height, options = {}) {
     console.log('PASS', { locale, width, aspect, film: media ? 'real' : 'fixture' })
   } catch (error) {
     await record('error')
-    console.error({ locale, width, errors, films, clips, events: await page.evaluate(() => window.records?.map(e => e.name)) })
+    console.error({ locale, width, documents, requested, finished, errors, films, clips, events: await page.evaluate(() => window.records?.map(e => e.name)) })
     throw error
   } finally { await context.close() }
 }

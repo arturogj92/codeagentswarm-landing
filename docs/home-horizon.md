@@ -23,7 +23,7 @@ GUIDE_TEST_URL=http://127.0.0.1:3016 node scripts/check-guide-downloads.cjs
 
 Set `GUIDE_EVIDENCE_DIR` for screenshots and `PLAYWRIGHT_MODULE` for an external Playwright module. Check a classic build with `HORIZON_EXPECT=classic`.
 
-For a `split` build, run `node scripts/check-home-split.mjs` against the local server. Then set `HORIZON_SPLIT=1` for `scripts/check-home-horizon.cjs` and check each `HORIZON_EXPECT` value. These switches only affect the local test scripts.
+For a `split` build, run `node scripts/check-home-split.mjs` against the local server. Then set `HORIZON_SPLIT=1` for `scripts/check-home-horizon.cjs` and check each `HORIZON_EXPECT` value. These switches only affect the local test scripts. Repeated browser navigation while selecting the matching version can interrupt installer requests during hydration. Select the matching raw HTML first. Each browser case must then open exactly one document and finish every installer-list request with a successful response.
 
 ## Measurement
 
