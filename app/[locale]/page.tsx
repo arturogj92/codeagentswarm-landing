@@ -4,8 +4,8 @@ import { useEffect } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import Header from '@/components/Header'
 import BetaBanner from '@/components/BetaBanner'
-// HeroPromoSection is gone from the flow: master moved its six videos into
-// FeatureVideosSection, so rendering both would show the same reel twice.
+import SwarmHero from '@/components/swarm/SwarmHero'
+import HomeExposure from '@/components/swarm/HomeExposure'
 import HeroSection from '@/components/HeroSection'
 import FeatureVideosSection from '@/components/FeatureVideosSection'
 import ProblemSection from '@/components/ProblemSection'
@@ -34,6 +34,7 @@ import Footer from '@/components/Footer'
 import { buildFaqItems } from '@/lib/faq-items'
 
 export default function Home() {
+  const swarm = process.env.NEXT_PUBLIC_HOME_HERO === 'swarm'
   const locale = useLocale()
   const t = useTranslations('faq')
   const baseUrl = 'https://www.codeagentswarm.com'
@@ -152,7 +153,8 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-black">
+    <div className="relative min-h-screen bg-black" data-home-hero={swarm ? 'swarm' : 'classic'}>
+      <HomeExposure variant={swarm ? 'swarm' : 'classic'} />
       {/* Structured Data */}
       <script
         type="application/ld+json"
@@ -170,21 +172,17 @@ export default function Home() {
       <div className="fixed top-0 left-0 w-[800px] h-[800px] bg-gradient-radial from-neon-purple/5 via-transparent to-transparent blur-2xl pointer-events-none will-change-auto" />
       <div className="fixed bottom-0 right-0 w-[600px] h-[600px] bg-gradient-radial from-neon-cyan/5 via-transparent to-transparent blur-2xl pointer-events-none will-change-auto" />
 
-      {/* Beta Banner */}
-      <BetaBanner />
-
-      {/* Content */}
-      <Header />
-
-      {/* Spacer for beta banner - only visible on non-beta pages */}
-      <div className="h-9" />
+      {!swarm && <BetaBanner />}
+      <Header swarm={swarm} />
+      {!swarm && <div className="h-9" />}
 
       <main>
-        <HeroSection />
-        {/* Real-app proof first, with a download right under it: the feature
-            videos drew 751 clicks in a month against 83 touches on the
-            simulator (Umami, Nov-Dec 2026). */}
-        <FeatureVideosSection />
+        {swarm ? <SwarmHero /> : (
+          <>
+            <HeroSection />
+            <FeatureVideosSection />
+          </>
+        )}
         <div className="relative max-w-5xl mx-auto px-6 pb-8">
           <GuideProductBlock locale={locale === 'es' ? 'es' : 'en'} source="home" position="feature_videos" />
         </div>

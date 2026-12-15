@@ -2,7 +2,8 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Play, Zap, Grid3X3, Bell, Terminal, Monitor, Layout, GitBranch, Pause, History, Layers, Volume2, VolumeX, Smartphone, Network } from 'lucide-react'
+import { Play, Zap, Pause, Volume2, VolumeX } from 'lucide-react'
+import { featureClips } from './featureClips'
 import { useEffect, useState, useRef } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import VideoWithProgress from './VideoWithProgress'
@@ -121,58 +122,11 @@ function HeroPromo() {
 export function VideoShowcase() {
   const t = useTranslations('hero.videos')
 
-  // Real-app recordings (Dec 2026): 1920x1080, 60 fps, optimized for fast start.
-  const videos = [
-    {
-      id: 1,
-      src: cdnVideo('feature-overview-2612b.mp4'),
-      title: t('multiTerminal.title'),
-      icon: Monitor,
-      description: t('multiTerminal.description')
-    },
-    {
-      id: 2,
-      src: cdnVideo('feature-mobile-2612.mp4'),
-      title: t('mobile.title'),
-      icon: Smartphone,
-      description: t('mobile.description')
-    },
-    {
-      id: 3,
-      src: cdnVideo('feature-coordinator-2612.mp4'),
-      title: t('coordinator.title'),
-      icon: Network,
-      description: t('coordinator.description')
-    },
-    {
-      id: 4,
-      src: cdnVideo('feature-kanban-2612.mp4'),
-      title: t('kanban.title'),
-      icon: Layout,
-      description: t('kanban.description')
-    },
-    {
-      id: 5,
-      src: cdnVideo('feature-history-2612.mp4'),
-      title: t('conversationHistory.title'),
-      icon: History,
-      description: t('conversationHistory.description')
-    },
-    {
-      id: 6,
-      src: cdnVideo('feature-notifications-2612.mp4'),
-      title: t('notifications.title'),
-      icon: Bell,
-      description: t('notifications.description')
-    },
-    {
-      id: 7,
-      src: cdnVideo('feature-git-2612.mp4'),
-      title: t('git.title'),
-      icon: GitBranch,
-      description: t('git.description')
-    }
-  ]
+  const videos = featureClips.map(clip => ({
+    ...clip,
+    title: t(`${clip.key}.title`),
+    description: t(`${clip.key}.description`),
+  }))
 
   const [currentVideo, setCurrentVideo] = useState(0)
   const [isPlaying, setIsPlaying] = useState(true)

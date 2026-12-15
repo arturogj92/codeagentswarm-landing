@@ -77,10 +77,10 @@ export async function umamiLogin() {
   return result.token
 }
 
-export async function collectAiTraffic(token, startAt, endAt, request = umamiJson) {
+export function umamiReader(token, request = umamiJson) {
   let tokenTime = Date.now()
   let refresh
-  const read = async path => {
+  return async path => {
     // This instance has short-lived auth. Renew between requests in long reports.
     if (request === umamiJson && Date.now() - tokenTime > 60000) {
       refresh ??= umamiLogin().then(value => { token = value; tokenTime = Date.now() })
@@ -89,6 +89,55 @@ export async function collectAiTraffic(token, startAt, endAt, request = umamiJso
     }
     return request(path, token)
   }
+}
+
+export function umamiEvents(read, startAt, endAt) {
+  const base = `websites/${SITE}`
+  return async function readEvents(filter) {
+    const all = []
+    const ids = new Set()
+    // Bound the database scan as well as response size. Monthly event queries
+    // on this instance time out even when the matching source has few sessions.
+    for (let from = startAt; from <= endAt; from += 7 * DAY) {
+      const to = Math.min(endAt, from + 7 * DAY - 1)
+      const rows = []
+      let expected
+      for (let page = 1; ; page++) {
+        const qs = new URLSearchParams({ startAt: from, endAt: to, page, pageSize: 1000, ...filter })
+        const result = await read(`${base}/events?${qs}`)
+        if (!Number.isSafeInteger(result.count) || result.count < 0 || result.count > 100000 || !Array.isArray(result.data)) {
+          throw new Error('Invalid or excessive Umami events result')
+        }
+        expected ??= result.count
+        if (result.count !== expected) throw new Error('Umami event count changed during pagination; rerun a complete window')
+        for (const event of result.data) {
+          if (!event.id || !event.sessionId || !Number.isFinite(Date.parse(event.createdAt)) ||
+            ![1, 2].includes(event.eventType) || typeof event.urlPath !== 'string' || ids.has(event.id)) {
+            throw new Error('Invalid or duplicate Umami event page')
+          }
+          if (Date.parse(event.createdAt) < from || Date.parse(event.createdAt) > to) {
+            throw new Error('Umami ignored the event date range')
+          }
+          if (Object.entries(filter).some(([key, value]) => event[{
+            referrer: 'referrerDomain', query: 'urlQuery', event: 'eventName', path: 'urlPath',
+          }[key]] !== value)) throw new Error('Umami ignored an event filter')
+          ids.add(event.id)
+          rows.push(event)
+        }
+        if (rows.length === expected) break
+        if (!result.data.length || rows.length > expected) throw new Error('Incomplete Umami event pagination')
+      }
+      all.push(...rows)
+      if (all.length > 100000) throw new Error('Excessive Umami event window')
+    }
+    if (!all.length) throw new Error('Umami event detail is empty; refresh authentication and rerun')
+    return all
+  }
+}
+
+export async function collectAiTraffic(token, startAt, endAt, request = umamiJson) {
+  const read = umamiReader(token, request)
+  const readEvents = umamiEvents(read, startAt, endAt)
   const base = `websites/${SITE}`
   const query = new URLSearchParams({ startAt, endAt, limit: LIMIT })
   const metrics = async type => {
@@ -104,46 +153,6 @@ export async function collectAiTraffic(token, startAt, endAt, request = umamiJso
     ...queries.filter(r => sourceInQuery(r.x)).map(r => ({ query: r.x })),
   ]
   const eventFilters = events.filter(r => DOWNLOAD_EVENT.test(r.x)).map(r => ({ event: r.x }))
-  async function readEvents(filter) {
-    const all = []
-    const ids = new Set()
-    // Bound the database scan as well as response size. Monthly event queries
-    // on this instance time out even when the matching source has few sessions.
-    for (let from = startAt; from <= endAt; from += 7 * DAY) {
-      const to = Math.min(endAt, from + 7 * DAY - 1)
-      const rows = []
-      let expected
-      for (let page = 1; ; page++) {
-        const qs = new URLSearchParams({ startAt: from, endAt: to, page, pageSize: 1000, ...filter })
-        const result = await read(`${base}/events?${qs}`)
-        if (!Number.isSafeInteger(result.count) || result.count < 0 || result.count > 100000 || !Array.isArray(result.data)) {
-          throw new Error('Invalid or excessive AI events result')
-        }
-        expected ??= result.count
-        if (result.count !== expected) throw new Error('AI event count changed during pagination; rerun a complete window')
-        for (const event of result.data) {
-          if (!event.id || !event.sessionId || !Number.isFinite(Date.parse(event.createdAt)) ||
-            ![1, 2].includes(event.eventType) || typeof event.urlPath !== 'string' || ids.has(event.id)) {
-            throw new Error('Invalid or duplicate AI event page')
-          }
-          if (Date.parse(event.createdAt) < from || Date.parse(event.createdAt) > to) {
-            throw new Error('Umami ignored the AI event date range')
-          }
-          if (Object.entries(filter).some(([key, value]) => event[{
-            referrer: 'referrerDomain', query: 'urlQuery', event: 'eventName',
-          }[key]] !== value)) throw new Error('Umami ignored an AI event filter')
-          ids.add(event.id)
-          rows.push(event)
-        }
-        if (rows.length === expected) break
-        if (!result.data.length || rows.length > expected) throw new Error('Incomplete AI event pagination')
-      }
-      all.push(...rows)
-      if (all.length > 100000) throw new Error('Excessive AI event window')
-    }
-    if (!all.length) throw new Error('AI metrics reported activity but event detail is empty; refresh authentication and rerun')
-    return all
-  }
   // Bound API concurrency. Only exact query values discovered from Umami are used.
   async function batches(items) {
     const result = []

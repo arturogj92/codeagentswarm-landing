@@ -139,7 +139,7 @@ export default function WorksWithSection() {
   const umbrellaHref = guidePath('ai-cli-agent-swarm', 'enjambre-de-agentes-cli-ia')
 
   return (
-    <section ref={ref} className="relative py-20 md:py-28 px-6 overflow-hidden">
+    <section id="agents" ref={ref} className="relative py-20 md:py-28 px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

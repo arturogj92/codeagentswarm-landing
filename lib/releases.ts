@@ -19,7 +19,7 @@ export interface Release {
 }
 
 export type DownloadSource = 'guide' | 'home' | 'guides_index'
-export type DownloadPosition = 'inline' | 'product_block' | 'final' | 'feature_videos' | 'after_first_group' | 'download_section' | 'hero' | 'header'
+export type DownloadPosition = 'inline' | 'product_block' | 'final' | 'feature_videos' | 'after_first_group' | 'download_section' | 'hero' | 'header' | 'film_end'
 export type InstallerSource = `${DownloadSource}_${DownloadPosition}` | 'demo_section' | 'beta_download_section' | 'home_archive' | 'beta_archive'
 
 export const LINUX_TARGETS = ['linux_x64_deb', 'linux_x64_appimage', 'linux_arm64_deb', 'linux_arm64_appimage'] as const

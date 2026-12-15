@@ -13,7 +13,7 @@ import LogoText from './LogoText'
 import { useGuideDownload } from '@/hooks/useGuideDownload'
 import { trackAppDownload } from '@/lib/releases'
 
-export default function Header() {
+export default function Header({ swarm = false }: { swarm?: boolean }) {
   const t = useTranslations('header')
   const tCommon = useTranslations('common')
   const locale = useLocale()
@@ -32,13 +32,20 @@ export default function Header() {
 
   // When scrolled, banner hides so header moves to top
   // When not scrolled, header is below banner
-  const topOffset = isBetaPage || !isHomePage
+  const topOffset = swarm || isBetaPage || !isHomePage
     ? 'top-0'
     : isScrolled
       ? 'top-0'
       : 'top-7 sm:top-9'
 
-  const navLinks = isBetaPage
+  const navLinks = swarm
+    ? [
+        { name: locale === 'es' ? 'Funciones' : 'Features', href: '#feature-videos' },
+        { name: locale === 'es' ? 'Agentes' : 'Agents', href: '#agents' },
+        { name: t('guides'), href: locale === 'es' ? '/es/guias' : '/en/guides' },
+        { name: t('faq'), href: '#faq' },
+      ]
+    : isBetaPage
     ? [
         { name: locale === 'es' ? 'Cómo participar' : 'How to join', href: '#beta-how-to-join' },
         { name: t('pricing'), href: '#beta-pricing' },
@@ -75,13 +82,15 @@ export default function Header() {
       className={cn(
         'fixed left-0 right-0 z-40 transition-all duration-300',
         topOffset,
-        isScrolled
+        swarm
+          ? 'bg-[#090908]/95 border-b border-white/10 py-2.5 md:py-4'
+          : isScrolled
           ? 'py-2 sm:py-3 bg-black/95 border-b border-white/5'
           : 'py-4 sm:py-6 bg-transparent'
       )}
       style={{ willChange: 'background-color', transform: 'translateZ(0)' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <div className={cn('mx-auto flex items-center justify-between', swarm ? 'w-[92%] max-w-[1390px] h-10 md:h-[38px]' : 'max-w-7xl px-4 sm:px-6')}>
         {/* Logo - Always links to main landing */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -96,22 +105,22 @@ export default function Header() {
               <Image
                 src="/isotipo.png"
                 alt="CodeAgentSwarm Logo"
-                width={isScrolled ? 32 : 38}
-                height={isScrolled ? 32 : 38}
+                width={swarm ? 34 : isScrolled ? 32 : 38}
+                height={swarm ? 34 : isScrolled ? 32 : 38}
                 className="drop-shadow-lg transition-all duration-300"
                 priority
               />
             </div>
             <LogoText className={cn(
               "transition-all duration-300",
-              isScrolled ? "text-sm sm:text-base lg:text-lg" : "text-base sm:text-lg lg:text-xl"
+              swarm ? "text-[13px] min-[370px]:text-[15px] md:text-[17px]" : isScrolled ? "text-sm sm:text-base lg:text-lg" : "text-base sm:text-lg lg:text-xl"
             )} />
           </Link>
         </motion.div>
 
         {/* Desktop Navigation */}
         <motion.nav
-          className="hidden lg:flex items-center gap-1"
+          className={cn('hidden lg:flex items-center', swarm ? 'gap-2' : 'gap-1')}
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
@@ -181,7 +190,7 @@ export default function Header() {
               window.umami?.track('nav_download_header')
               if (directHome && download.target) trackAppDownload('home', download.target, download.version, { source: 'home', position: 'header' })
             }}
-            className="relative group px-5 py-2 rounded-full overflow-hidden bg-white hover:bg-neutral-200 transition-all duration-300"
+            className={cn('relative group px-5 py-2 overflow-hidden bg-white hover:bg-neutral-200 transition-all duration-300', swarm ? 'rounded-md' : 'rounded-full')}
           >
             <span className="relative text-sm font-semibold text-black">
               {tCommon('downloadFree')}
@@ -191,6 +200,7 @@ export default function Header() {
 
         {/* Mobile Right Side - Menu */}
         <div className="flex lg:hidden items-center gap-2">
+          {swarm && <a className="text-sm text-white/80 p-2" href={locale === 'es' ? '/en' : '/es'} hrefLang={locale === 'es' ? 'en' : 'es'}>{locale === 'es' ? 'EN' : 'ES'}</a>}
           <button
             className="p-2 text-white/70 hover:text-white transition-colors"
             onClick={() => {

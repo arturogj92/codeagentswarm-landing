@@ -378,3 +378,9 @@ header {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+
+/* The native dialog makes the rest of the page inert, but can leave it scrollable. */
+html:has(dialog[data-horizon][open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-home-hero="swarm"]) { scroll-behavior: auto; }
+}

@@ -7,7 +7,7 @@ import type { DownloadSource, DownloadPosition } from '@/lib/releases'
 
 // Shown only on mobile viewports (max-width 767px): visitors on a phone can't
 // install a desktop app, so we offer to email them the download link instead.
-export default function MobileEmailPanel({ guide, source = guide ? 'guide' : 'home', position = guide ? 'product_block' : 'download_section', compact = Boolean(guide) }: { guide?: string; source?: DownloadSource; position?: DownloadPosition; compact?: boolean }) {
+export default function MobileEmailPanel({ guide, source = guide ? 'guide' : 'home', position = guide ? 'product_block' : 'download_section', compact = Boolean(guide), film = false }: { guide?: string; source?: DownloadSource; position?: DownloadPosition; compact?: boolean; film?: boolean }) {
   const t = useTranslations('cta.mobileEmail')
   const locale = useLocale()
   const g = useTranslations('guides.productBlock')
@@ -52,7 +52,8 @@ export default function MobileEmailPanel({ guide, source = guide ? 'guide' : 'ho
       const result = response.ok ? await response.json() : null
       if (response.ok && result?.emailSent === true) {
         setStatus('success')
-        window.umami?.track('mobile_link_submit', { ...tracking, domain: email.split('@')[1] || '' })
+        window.umami?.track('mobile_link_submit', tracking)
+        if (film && position === 'film_end') window.umami?.track('horizon_end_email', { locale })
       } else if (response.status === 429) {
         setStatus('rateLimited')
         window.umami?.track('mobile_link_error', { ...tracking, reason: 'rate_limited' })
@@ -71,7 +72,7 @@ export default function MobileEmailPanel({ guide, source = guide ? 'guide' : 'ho
       ref={panelRef}
       className={compact ? '' : 'mb-8 rounded-2xl bg-neutral-950 border border-neon-cyan/30 p-5'}
     >
-      {compact ? <p className="text-[13px] text-neutral-300 mb-3 leading-relaxed">{g('mobilePrompt')}</p> : <div className="flex items-start gap-3 mb-4">
+      {film ? null : compact ? <p className="text-[13px] text-neutral-300 mb-3 leading-relaxed">{g('mobilePrompt')}</p> : <div className="flex items-start gap-3 mb-4">
         <div className="w-10 h-10 shrink-0 rounded-xl bg-neon-cyan/10 border border-neon-cyan/30 flex items-center justify-center">
           <Smartphone className="w-5 h-5 text-neon-cyan" aria-hidden="true" />
         </div>
@@ -113,8 +114,8 @@ export default function MobileEmailPanel({ guide, source = guide ? 'guide' : 'ho
               disabled={status === 'sending'}
               className={`w-full py-3 min-h-[46px] bg-neon-cyan text-black font-semibold hover:bg-amber-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-cyan ${compact ? 'rounded-[9px] text-[13px] text-left px-3.5' : 'rounded-xl'}`}
             >
-              {status === 'sending' ? t('sending') : compact ? g('emailButton') : t('button')}
-              {compact && status !== 'sending' && <span aria-hidden="true" className="ml-2">↗</span>}
+              {status === 'sending' ? t('sending') : film ? (locale === 'es' ? 'Enviarme el enlace' : 'Email me the link') : compact ? g('emailButton') : t('button')}
+              {compact && !film && status !== 'sending' && <span aria-hidden="true" className="ml-2">↗</span>}
             </button>
           </form>
 

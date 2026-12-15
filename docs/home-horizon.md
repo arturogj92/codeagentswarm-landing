@@ -1,0 +1,40 @@
+# Swarm home and Core · Horizon
+
+## Preview and rollback
+
+Both locales share a build-time switch. Leave `NEXT_PUBLIC_HOME_HERO` unset or set it to `classic` for the established home. Set it to `swarm` for the new home. Rebuild when changing the value. The switch leaves guides, pricing and the download service in place. It does not randomly assign traffic.
+
+Keep the four 1080p H.264/AAC files outside Git. Only enable the new home on a public host once all four objects are available in the existing `landing-assets/videos` bucket. Names match `core-horizon-{es,en}-{horizontal,vertical}-v1.mp4`. Check content type, partial requests, 33.3 s duration and playback with the appropriate captions in each locale. Keep the 4K masters for future encodes.
+
+## Browser checks
+
+Use a local production build and an existing Playwright Chromium installation. The home checks intercept outbound traffic, including analytics, email, installer requests and notifications. Set `HORIZON_MEDIA_DIR` to the folder containing the four original web deliveries to check the actual media. Otherwise a short local clip exercises loading, playback and actions. The fixture cannot certify delivery, quality or the soundtrack.
+
+```sh
+npm run test:horizon
+NEXT_PUBLIC_HOME_HERO=swarm npm run build
+npm run start -- -H 127.0.0.1 -p 3016
+# In another shell
+GUIDE_TEST_URL=http://127.0.0.1:3016 node scripts/check-home-horizon.cjs
+GUIDE_TEST_URL=http://127.0.0.1:3016 node scripts/check-guide-downloads.cjs
+```
+
+Set `GUIDE_EVIDENCE_DIR` for screenshots and `PLAYWRIGHT_MODULE` for an external Playwright module. Check a classic build with `HORIZON_EXPECT=classic`.
+
+## Measurement
+
+Supply Umami credentials privately through the existing environment. Use complete UTC dates, inclusive, for up to 90 days.
+
+```sh
+npm run report:horizon -- 2026-11-17 2026-12-14 --baseline
+npm run report:horizon -- <first-complete-day> <last-complete-day>
+```
+
+A baseline counts a session from its first home pageview. The new report starts at its first visible `home_horizon_v1_classic` or `home_horizon_v1_swarm` event. Both require production hosts and the exact localized home paths. Each session counts once per metric across languages. Check missing exposures and sessions that saw both versions. If both groups exist, differences are Swarm minus classic in percentage points with a 95% Newcombe interval. Only interpret these as treatment effects for a randomized simultaneous test. Historical comparisons can reflect channel, season and product changes.
+
+- **Desktop and laptop** — share of sessions with a recognized home or simulator installer click. The report also shows each placement group separately. A click does not establish a successful download or install.
+- **Phone and tablet** — share with `mobile_link_submit` after the API confirms `emailSent`. A failed request and an accepted but unsent request do not count.
+- **Film diagnostics** — opens, playback starts, playback reaching the end (including seeks), playback errors, replay, and the download or email action on the end screen. Progress events are milestones, not verified time watched. The denominator for completion is sessions with playback. Feature demo selections stay separate.
+- **Guardrails** — check delivery errors, web vitals by hero, demo selection, and exposure balance before acting on changes. Use 28 full days as the initial comparison window. If uncertainty is large, keep observing. A small mobile sample should not determine the desktop result.
+
+No experiment identifier is stored in the browser. The report uses Umami session keys in memory and prints aggregates. Never include credentials, user addresses or raw event exports in Git.
