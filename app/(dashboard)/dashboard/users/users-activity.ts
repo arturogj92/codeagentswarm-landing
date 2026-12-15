@@ -35,6 +35,17 @@ export interface UserActivityOverview {
   generated_at: string
 }
 
+export function parseUserActivityOverview(payload: unknown): UserActivityOverview {
+  if (!payload || typeof payload !== 'object' || !('users' in payload) || !Array.isArray(payload.users)) {
+    throw new Error('Invalid user activity response')
+  }
+  const generated = 'generated_at' in payload ? payload.generated_at : null
+  return {
+    users: payload.users,
+    generated_at: typeof generated === 'string' && generated ? generated : new Date().toISOString(),
+  }
+}
+
 export interface UserActivityCharts {
   generated_at: string
   window_days: number

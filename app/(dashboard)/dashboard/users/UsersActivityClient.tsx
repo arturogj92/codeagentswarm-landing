@@ -21,6 +21,7 @@ import {
   getLifecycle,
   mainButtonUsage,
   parseExcludedUserIds,
+  parseUserActivityOverview,
   primaryAgentSignal,
   summarizeCohortHealth,
   summarizeUsers,
@@ -36,6 +37,7 @@ import {
   type UserGlobalMetrics,
 } from './users-activity'
 
+const EMPTY_USERS: UserActivityRow[] = []
 const PAGE_SIZE = 25
 const DETAIL_DAYS = 180
 const DAY_MS = 86_400_000
@@ -194,10 +196,10 @@ function unique(values: Array<string | null | undefined>): string[] {
 }
 
 export default function UsersActivityClient() {
-  const [users, setUsers] = useState<UserActivityRow[]>([])
+  const [overview, setOverview] = useState<UserActivityOverview | null>(null)
+  const users = overview?.users ?? EMPTY_USERS
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [generatedAt, setGeneratedAt] = useState<string | null>(null)
+  const [usersFailed, setUsersFailed] = useState(false)
   const [globalMetrics, setGlobalMetrics] = useState<UserGlobalMetrics | null>(null)
   const [globalLoading, setGlobalLoading] = useState(true)
   const [globalError, setGlobalError] = useState<string | null>(null)
@@ -233,21 +235,16 @@ export default function UsersActivityClient() {
     const controller = new AbortController()
     usersAbortRef.current = controller
     setLoading(true)
-    setError(null)
+    setUsersFailed(false)
     try {
       const response = await fetch('/api/dashboard/users/overview', {
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(50_000)]),
       })
       const payload = await response.json()
-      if (!response.ok) throw new Error(payload?.error || 'Failed to load users')
-      const overview = payload as UserActivityOverview
-      if (controller.signal.aborted) return
-      setUsers(Array.isArray(overview.users) ? overview.users : [])
-      setGeneratedAt(overview.generated_at || new Date().toISOString())
-    } catch (caught) {
-      if (!controller.signal.aborted) {
-        setError(caught instanceof Error ? caught.message : 'Failed to load users')
-      }
+      if (!response.ok) throw new Error('Failed to load users')
+      if (!controller.signal.aborted) setOverview(parseUserActivityOverview(payload))
+    } catch {
+      if (!controller.signal.aborted) setUsersFailed(true)
     } finally {
       if (usersAbortRef.current === controller) setLoading(false)
     }
@@ -413,7 +410,7 @@ export default function UsersActivityClient() {
     setPage(1)
   }, [filters, segment, sortKey, sortDirection])
 
-  const summary = useMemo(() => summarizeUsers(users), [users])
+  const summary = useMemo(() => overview && summarizeUsers(overview.users), [overview])
   const filteredUsers = useMemo(() => {
     const direction = sortDirection === 'asc' ? 1 : -1
     const filtered = filterUsers(users.filter((user) => matchesSegment(user, segment)), filters)
@@ -540,7 +537,7 @@ export default function UsersActivityClient() {
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-white/55 sm:inline">
-              {generatedAt ? `Updated ${relativeDate(generatedAt)}` : 'Waiting for data'}
+              {overview ? `Updated ${relativeDate(overview.generated_at)}` : loading ? 'Loading users…' : 'Users unavailable'}
             </span>
             <button
               type="button"
@@ -553,22 +550,37 @@ export default function UsersActivityClient() {
           </div>
         </header>
 
-        <section aria-label="User activity summary" className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
-          <MetricCard label="Registered users" value={summary.total} note={`+${summary.new30} in 30d`} active={segment === 'all'} onClick={() => selectSegment('all')} />
-          <MetricCard label="Active in 7d" value={summary.active7} note="Recorded activity" tone="green" active={segment === 'active'} onClick={() => selectSegment('active')} />
-          <MetricCard label="Active in 30d" value={summary.active30} note="Includes active 7d" tone="green" active={segment === 'active30'} onClick={() => selectSegment('active30')} />
-          <MetricCard label="Activated" value={summary.activated} note="Tracked launch signal" tone="amber" active={segment === 'activated'} onClick={() => selectSegment('activated')} />
-          <MetricCard label="Inactive 7–30d" value={summary.inactive} note="Follow-up window" tone="amber" active={segment === 'inactive'} onClick={() => selectSegment('inactive')} />
-          <MetricCard label="No tracked activity" value={summary.noTracked} note="Telemetry may be off" active={segment === 'no-tracked'} onClick={() => selectSegment('no-tracked')} />
+        {usersFailed && (
+          <LoadError
+            message={overview ? 'Couldn’t refresh users. Showing the last results.' : 'Couldn’t load users.'}
+            label="Retry users"
+            onRetry={loadUsers}
+          />
+        )}
+        {globalError && (
+          <LoadError
+            message={globalMetrics ? 'Couldn’t refresh usage metrics. Showing the last results.' : 'Couldn’t load usage metrics.'}
+            label="Retry metrics"
+            onRetry={() => loadGlobalMetrics(excludedUserIds, globalWindowDays, featureWindowDays)}
+          />
+        )}
+
+        <section aria-label="User activity summary" aria-busy={loading} className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
+          <MetricCard label="Registered users" value={summary?.total} note={summary ? `+${summary.new30} in 30d` : 'New in 30d'} active={segment === 'all'} onClick={() => selectSegment('all')} />
+          <MetricCard label="Active in 7d" value={summary?.active7} note="Recorded activity" tone="green" active={segment === 'active'} onClick={() => selectSegment('active')} />
+          <MetricCard label="Active in 30d" value={summary?.active30} note="Includes active 7d" tone="green" active={segment === 'active30'} onClick={() => selectSegment('active30')} />
+          <MetricCard label="Activated" value={summary?.activated} note="Tracked launch signal" tone="amber" active={segment === 'activated'} onClick={() => selectSegment('activated')} />
+          <MetricCard label="Inactive 7–30d" value={summary?.inactive} note="Follow-up window" tone="amber" active={segment === 'inactive'} onClick={() => selectSegment('inactive')} />
+          <MetricCard label="No tracked activity" value={summary?.noTracked} note="Telemetry may be off" active={segment === 'no-tracked'} onClick={() => selectSegment('no-tracked')} />
         </section>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-white/[0.07] py-3">
           <div aria-label="Lifecycle segments" className="flex flex-wrap gap-1.5">
-            <SegmentButton active={segment === 'all'} onClick={() => selectSegment('all')}>All {summary.total}</SegmentButton>
-            <SegmentButton active={segment === 'active'} onClick={() => selectSegment('active')} dot="bg-emerald-400">Active {summary.active7}</SegmentButton>
-            <SegmentButton active={segment === 'inactive'} onClick={() => selectSegment('inactive')} dot="bg-amber-400">Inactive {summary.inactive}</SegmentButton>
-            <SegmentButton active={segment === 'dormant'} onClick={() => selectSegment('dormant')} dot="bg-rose-400">Dormant {summary.dormant}</SegmentButton>
-            <SegmentButton active={segment === 'no-tracked'} onClick={() => selectSegment('no-tracked')} dot="bg-white/30">No tracked {summary.noTracked}</SegmentButton>
+            <SegmentButton active={segment === 'all'} onClick={() => selectSegment('all')}>All {summary?.total ?? '—'}</SegmentButton>
+            <SegmentButton active={segment === 'active'} onClick={() => selectSegment('active')} dot="bg-emerald-400">Active {summary?.active7 ?? '—'}</SegmentButton>
+            <SegmentButton active={segment === 'inactive'} onClick={() => selectSegment('inactive')} dot="bg-amber-400">Inactive {summary?.inactive ?? '—'}</SegmentButton>
+            <SegmentButton active={segment === 'dormant'} onClick={() => selectSegment('dormant')} dot="bg-rose-400">Dormant {summary?.dormant ?? '—'}</SegmentButton>
+            <SegmentButton active={segment === 'no-tracked'} onClick={() => selectSegment('no-tracked')} dot="bg-white/30">No tracked {summary?.noTracked ?? '—'}</SegmentButton>
           </div>
           <p className="text-[11px] text-white/55">Exclusive lifecycle groups · based on last recorded event</p>
         </div>
@@ -663,7 +675,7 @@ export default function UsersActivityClient() {
 
           <div className="mt-3 flex min-h-6 items-center justify-between gap-3 text-xs">
             <p className="text-white/55">
-              {filteredUsers.length.toLocaleString('en-US')} of {users.length.toLocaleString('en-US')} users
+              {overview ? `${filteredUsers.length.toLocaleString('en-US')} of ${users.length.toLocaleString('en-US')} users` : '— users'}
             </p>
             {hasFilters && (
               <button type="button" onClick={clearFilters} className="font-medium text-amber-300/80 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
@@ -673,17 +685,10 @@ export default function UsersActivityClient() {
           </div>
         </section>
 
-        {error && (
-          <div role="alert" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/25 bg-rose-400/[0.07] px-4 py-3 text-sm text-rose-200">
-            <span>We couldn’t load user activity. {error}</span>
-            <button type="button" onClick={() => void loadUsers()} className="font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300">Retry</button>
-          </div>
-        )}
-
         <section aria-label="Users list" className="mt-4">
-          {loading && users.length === 0 ? (
+          {loading && !overview ? (
             <UsersSkeleton />
-          ) : error && users.length === 0 ? null : users.length === 0 ? (
+          ) : !overview ? null : users.length === 0 ? (
             <EmptyState title="No registered users yet" copy="New accounts will appear here after registration." />
           ) : filteredUsers.length === 0 ? (
             <EmptyState title="No users match these filters" copy="Clear one or more filters to widen the audience." action={<button type="button" onClick={clearFilters} className="mt-4 rounded-lg bg-amber-400 px-3 py-2 text-xs font-semibold text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200">Clear filters</button>} />
@@ -1347,9 +1352,18 @@ function WorkspaceModePanel({ metrics }: { metrics: UserGlobalMetrics | null }) 
   )
 }
 
+function LoadError({ message, label, onRetry }: { message: string; label: string; onRetry: () => void }) {
+  return (
+    <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/25 bg-rose-400/[0.07] p-3 text-sm text-rose-200">
+      <span>{message}</span>
+      <button type="button" onClick={onRetry} className="font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300">{label}</button>
+    </div>
+  )
+}
+
 function MetricCard({ label, value, note, tone = 'neutral', active, onClick }: {
   label: string
-  value: number
+  value: number | undefined
   note: string
   tone?: 'neutral' | 'green' | 'amber'
   active: boolean
@@ -1364,7 +1378,7 @@ function MetricCard({ label, value, note, tone = 'neutral', active, onClick }: {
       className={`min-h-28 rounded-xl border p-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${active ? 'border-amber-400/45 bg-amber-400/[0.07]' : 'border-white/[0.09] bg-[#111111] hover:border-white/20 hover:bg-white/[0.035]'}`}
     >
       <span className="block text-[11px] font-medium text-white/55">{label}</span>
-      <span className={`mt-2 block font-mono text-3xl font-semibold tracking-[-0.04em] ${valueTone}`}>{value.toLocaleString('en-US')}</span>
+      <span className={`mt-2 block font-mono text-3xl font-semibold tracking-[-0.04em] ${valueTone}`}>{value?.toLocaleString('en-US') ?? '—'}</span>
       <span className="mt-1.5 block text-[10px] text-white/55">{note}</span>
     </button>
   )

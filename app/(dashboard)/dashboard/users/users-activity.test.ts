@@ -14,6 +14,7 @@ import {
   mainButtonUsage,
   normalizeAgent,
   parseExcludedUserIds,
+  parseUserActivityOverview,
   parseFeatureWindowDays,
   parseGlobalWindowDays,
   parseRealtimeWindowHours,
@@ -27,6 +28,15 @@ import {
   type UserCohortHealth,
   type UserActivityCharts,
 } from './users-activity.ts'
+
+test('only an explicit empty user list can produce an empty dashboard', () => {
+  for (const payload of [null, {}, { users: null }, { users: 'unavailable' }]) {
+    assert.throws(() => parseUserActivityOverview(payload), /Invalid user activity/)
+  }
+  const snapshot = { users: [], generated_at: '2026-12-15T12:00:00Z' }
+  assert.deepEqual(parseUserActivityOverview(snapshot), snapshot)
+  assert.equal(summarizeUsers(parseUserActivityOverview(snapshot).users).total, 0)
+})
 
 test('Pi, Devin and Muse have distinct identities and daily series', () => {
   const agents = ['pi', 'devin', 'muse']
