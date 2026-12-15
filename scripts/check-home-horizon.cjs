@@ -39,6 +39,22 @@ async function selectHome(page, url) {
   await page.goto(url, { waitUntil: 'domcontentloaded' })
 }
 
+// Media players may ask for a byte range. Mirror the public bucket for the
+// local copies instead of answering every range with an unseekable 200.
+function serveClip(route, fixture) {
+  const headers = { 'Access-Control-Allow-Origin': '*', 'Accept-Ranges': 'bytes' }
+  const range = route.request().headers().range
+  if (!range) return route.fulfill({ path: fixture, contentType: 'video/mp4', headers })
+  const size = fs.statSync(fixture).size
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range)
+  if (!match || (!match[1] && !match[2])) return route.fulfill({ status: 416, headers: { ...headers, 'Content-Range': 'bytes */' + size } })
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]))
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1
+  if (end < start) return route.fulfill({ status: 416, headers: { ...headers, 'Content-Range': 'bytes */' + size } })
+  headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + size
+  return route.fulfill({ status: 206, contentType: 'video/mp4', headers, body: fs.readFileSync(fixture).subarray(start, end + 1) })
+}
+
 async function check(browser, locale, width, height, options = {}) {
   const mobile = width < 768
   const context = await browser.newContext({
@@ -81,7 +97,7 @@ async function check(browser, locale, width, height, options = {}) {
         return route.fulfill({ status: 404, body: '' })
       }
       const fixture = film && media ? path.join(media, file) : standIn
-      return route.fulfill({ path: fixture, contentType: 'video/mp4', headers: { 'Access-Control-Allow-Origin': '*' } })
+      return serveClip(route, fixture)
     }
     if (url.hostname.startsWith('umami-')) return route.fulfill({ contentType: 'application/javascript', body: '' })
     if (req.method() !== 'GET' || url.origin !== origin.origin) return route.fulfill({ json: {} })
@@ -194,8 +210,22 @@ async function check(browser, locale, width, height, options = {}) {
       assert.deepEqual(dimensions, mobile ? [1080, 1920, 333] : [1920, 1080, 333])
       await record('player')
     }
-    await player.evaluate(v => { v.currentTime = v.duration - 0.35 })
-    await wait('horizon_complete')
+    // Always observe full playback of the web deliveries. Only the small
+    // stand-in skips to the end. A real 33.3 s film needs its own timeout.
+    const finish = async count => {
+      if (!media) await player.evaluate(v => { v.currentTime = v.duration - 0.35 })
+      await page.waitForFunction(
+        count => window.records.filter(e => e.name === 'horizon_complete').length >= count,
+        count, { timeout: media ? 90000 : 12000 },
+      )
+    }
+    await finish(1)
+    if (media) {
+      const milestones = (await events('horizon_progress')).map(e => e.data.pct)
+      assert.deepEqual(milestones, [25, 50, 75])
+      assert.ok(await player.evaluate(v => v.ended && v.currentTime >= 33))
+      console.log('Full playback completed', { locale, aspect, milestones })
+    }
     await dialog.locator('h2').waitFor()
     await record('end')
     if (mobile) {
@@ -220,7 +250,7 @@ async function check(browser, locale, width, height, options = {}) {
       await dialog.waitFor({ state: 'hidden' })
       await watch.click()
       await page.waitForFunction(() => window.records.filter(e => e.name === 'horizon_play').length >= 2)
-      await player.evaluate(v => { v.currentTime = v.duration - 0.35 })
+      await finish(2)
       await dialog.locator('h2').waitFor()
     }
     await dialog.getByRole('button', { name: /Volver a ver|Replay/ }).click()
@@ -237,6 +267,13 @@ async function check(browser, locale, width, height, options = {}) {
     assert.deepEqual(errors, [])
     console.log('PASS', { locale, width, aspect, film: media ? 'real' : 'fixture' })
   } catch (error) {
+    const state = await page.evaluate(() => {
+      const v = document.querySelector('dialog[data-horizon] video')
+      if (!v) return null
+      return { seconds: v.currentTime, duration: v.duration, paused: v.paused, ended: v.ended, seeking: v.seeking,
+        ready: v.readyState, errorCode: v.error?.code, bufferedTo: v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0 }
+    }).catch(() => null)
+    console.error('Media state at failure', state)
     await record('error')
     console.error({ locale, width, documents, requested, finished, errors, films, clips, events: await page.evaluate(() => window.records?.map(e => e.name)) })
     throw error
@@ -253,13 +290,19 @@ async function main() {
       await probe.close()
       assert.ok(supported, 'Horizon requires H.264 High 4.1. Select a compatible Chromium via PLAYWRIGHT_MODULE before checking playback.')
     }
+    const failures = []
+    const exercise = async (...args) => {
+      try { await check(browser, ...args) }
+      catch (error) { console.error(error); failures.push(error) }
+    }
     for (const locale of ['es', 'en']) {
-      await check(browser, locale, 1440, 900, { late: locale === 'en', retry: locale === 'es' })
-      await check(browser, locale, 390, 844, { retry: locale === 'es' })
+      await exercise(locale, 1440, 900, { late: locale === 'en', retry: locale === 'es' })
+      await exercise(locale, 390, 844, { retry: locale === 'es' })
     }
     for (const [width, height] of [[320, 568], [1024, 768]]) {
-      await check(browser, 'es', width, height, { layoutOnly: true, reduced: true })
+      await exercise('es', width, height, { layoutOnly: true, reduced: true })
     }
+    if (failures.length) throw new AggregateError(failures, 'Home checks failed: ' + failures.length)
     console.log('Home checks complete:', expected)
   } finally { await browser.close() }
 }
