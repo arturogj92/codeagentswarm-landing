@@ -563,6 +563,18 @@ export function compareAppVersions(left: string | null, right: string | null, di
   return left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' }) * direction
 }
 
+export type UserActivitySummary = ReturnType<typeof summarizeUsers>
+
+export function parseUserActivitySummary(data: unknown): UserActivitySummary | null {
+  if (!data || typeof data !== 'object') return null
+  const counts = data as UserActivitySummary
+  if (!Object.keys(summarizeUsers([])).every(key => {
+    const value = counts[key as keyof UserActivitySummary]
+    return Number.isSafeInteger(value) && value >= 0
+  })) return null
+  return counts
+}
+
 export function summarizeUsers(users: UserActivityRow[], now = new Date()) {
   const cutoff = now.getTime() - 30 * 86_400_000
   let new30 = 0

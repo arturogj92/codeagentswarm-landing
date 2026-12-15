@@ -15,9 +15,8 @@ interface OperationalRpcRow {
   agent_launches: number | string
 }
 
-// No unstable_cache: it serves the last snapshot on the first visit after a gap, and the
-// lifecycle counts compare that old last_active with the browser clock (85 instead of 102
-// active in 7d on 2026-11-14). Both RPCs answer in ~2 s.
+// The list supplies the final counters. Caching it would compare stale last_active
+// values with the browser clock and replace the fresh summary with older data.
 async function loadOverview() {
   const [baseUsers, operationalRows] = await Promise.all([
     supabaseRpc<Omit<UserActivityRow,

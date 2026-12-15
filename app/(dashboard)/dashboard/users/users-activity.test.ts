@@ -15,6 +15,7 @@ import {
   normalizeAgent,
   parseExcludedUserIds,
   parseUserActivityOverview,
+  parseUserActivitySummary,
   parseFeatureWindowDays,
   parseGlobalWindowDays,
   parseRealtimeWindowHours,
@@ -28,6 +29,14 @@ import {
   type UserCohortHealth,
   type UserActivityCharts,
 } from './users-activity.ts'
+
+test('the early summary accepts real zeros and ignores missing or invalid counts', () => {
+  const empty = summarizeUsers([])
+  assert.deepEqual(parseUserActivitySummary(empty), empty)
+  assert.equal(parseUserActivitySummary({ total: 0 }), null)
+  assert.equal(parseUserActivitySummary({ ...empty, active7: -1 }), null)
+  assert.equal(parseUserActivitySummary({ ...empty, new30: '1' }), null)
+})
 
 test('only an explicit empty user list can produce an empty dashboard', () => {
   for (const payload of [null, {}, { users: null }, { users: 'unavailable' }]) {

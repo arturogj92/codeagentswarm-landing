@@ -22,6 +22,7 @@ import {
   mainButtonUsage,
   parseExcludedUserIds,
   parseUserActivityOverview,
+  parseUserActivitySummary,
   primaryAgentSignal,
   summarizeCohortHealth,
   summarizeUsers,
@@ -31,6 +32,7 @@ import {
   type GlobalWindowDays,
   type UserActivityDetail,
   type UserActivityOverview,
+  type UserActivitySummary,
   type UserActivityRow,
   type UserBehaviorMetric,
   type UserFilters,
@@ -197,6 +199,7 @@ function unique(values: Array<string | null | undefined>): string[] {
 
 export default function UsersActivityClient() {
   const [overview, setOverview] = useState<UserActivityOverview | null>(null)
+  const [initialSummary, setInitialSummary] = useState<UserActivitySummary | null>(null)
   const users = overview?.users ?? EMPTY_USERS
   const [loading, setLoading] = useState(true)
   const [usersFailed, setUsersFailed] = useState(false)
@@ -251,8 +254,20 @@ export default function UsersActivityClient() {
   }, [])
 
   useEffect(() => {
+    // The full list remains authoritative, even if the counters arrive last.
+    const controller = new AbortController()
+    void fetch('/api/dashboard/users/summary', {
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(6_000)]),
+    }).then(async response => {
+      if (!response.ok) return
+      const data = await response.json()
+      if (!controller.signal.aborted) setInitialSummary(parseUserActivitySummary(data))
+    }).catch(() => { /* The full overview also supplies these counters. */ })
     void loadUsers()
-    return () => usersAbortRef.current?.abort()
+    return () => {
+      controller.abort()
+      usersAbortRef.current?.abort()
+    }
   }, [loadUsers])
 
   const loadGlobalMetrics = useCallback(async (
@@ -410,7 +425,7 @@ export default function UsersActivityClient() {
     setPage(1)
   }, [filters, segment, sortKey, sortDirection])
 
-  const summary = useMemo(() => overview && summarizeUsers(overview.users), [overview])
+  const summary = useMemo(() => overview ? summarizeUsers(overview.users) : initialSummary, [overview, initialSummary])
   const filteredUsers = useMemo(() => {
     const direction = sortDirection === 'asc' ? 1 : -1
     const filtered = filterUsers(users.filter((user) => matchesSegment(user, segment)), filters)
@@ -537,7 +552,7 @@ export default function UsersActivityClient() {
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-white/55 sm:inline">
-              {overview ? `Updated ${relativeDate(overview.generated_at)}` : loading ? 'Loading users…' : 'Users unavailable'}
+              {overview ? `Updated ${relativeDate(overview.generated_at)}` : loading ? (summary ? 'Loading details…' : 'Loading users…') : 'User list unavailable'}
             </span>
             <button
               type="button"
@@ -552,7 +567,7 @@ export default function UsersActivityClient() {
 
         {usersFailed && (
           <LoadError
-            message={overview ? 'Couldn’t refresh users. Showing the last results.' : 'Couldn’t load users.'}
+            message={overview ? 'Couldn’t refresh users. Showing the last results.' : 'Couldn’t load the user list.'}
             label="Retry users"
             onRetry={loadUsers}
           />
@@ -565,7 +580,7 @@ export default function UsersActivityClient() {
           />
         )}
 
-        <section aria-label="User activity summary" aria-busy={loading} className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
+        <section aria-label="User activity summary" aria-busy={loading && !summary} className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
           <MetricCard label="Registered users" value={summary?.total} note={summary ? `+${summary.new30} in 30d` : 'New in 30d'} active={segment === 'all'} onClick={() => selectSegment('all')} />
           <MetricCard label="Active in 7d" value={summary?.active7} note="Recorded activity" tone="green" active={segment === 'active'} onClick={() => selectSegment('active')} />
           <MetricCard label="Active in 30d" value={summary?.active30} note="Includes active 7d" tone="green" active={segment === 'active30'} onClick={() => selectSegment('active30')} />
