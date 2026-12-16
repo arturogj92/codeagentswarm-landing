@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { dates, summarize } from './home-horizon.mjs'
+import { dates, readHomeEvents, summarize } from './home-horizon.mjs'
 import { umamiEvents } from './ai-traffic-report.mjs'
 
 const classic = 'home_horizon_v1_classic'
@@ -36,6 +36,54 @@ test('one conversion per session across clicks, languages, devices and repeat ex
   assert.equal(comparison.desktopInstaller.deltaPp, -100)
   assert.ok(comparison.desktopInstaller.interval95Pp[1] > 0)
   assert.equal(comparison.mobileEmail, null)
+})
+
+test('section links stay on the home across locales, without admitting guide or preview visits', () => {
+  const rows = [
+    event('1', swarm, 1, { urlPath: '/en#feature-videos' }),
+    event('1', download, 2, { urlPath: '/es/#download' }),
+    event('1', classic, 3), event('1', download, 4),
+    event('2', classic, 1, { urlPath: '/es?ref=test#features' }),
+    event('2', download, 2, { urlPath: '/es/guias#download' }),
+    event('3', swarm, 1, { urlPath: '/english#download' }),
+    event('4', swarm, 1, { urlPath: '/es#download', hostname: 'preview.example' }),
+    event('5', null, 1, { urlPath: '/en/#download' }), event('5', download, 2),
+  ]
+  const report = summarize(rows)
+  assert.equal(report.observedSessions, 3)
+  assert.equal(report.multipleVariants, 1)
+  assert.equal(report.result.swarm.desktop.installerClicks, 1)
+  assert.equal(report.result.classic.desktop.installerClicks, 0)
+  assert.equal(summarize(rows, true).result.baseline.desktop.installerClicks, 1)
+})
+
+test('discover actual home URLs and request each once with the hash intact', async () => {
+  const [start, end] = dates('2026-10-01', '2026-10-01', Date.UTC(2026, 10, 2))
+  const paths = []
+  const rows = await readHomeEvents(async endpoint => {
+    const url = new URL(endpoint, 'https://umami.example/')
+    assert.equal(url.searchParams.get('startAt'), String(start))
+    assert.equal(url.searchParams.get('endAt'), String(end))
+    if (url.pathname.endsWith('/metrics')) {
+      assert.equal(url.searchParams.get('type'), 'path')
+      return ['/en', '/en#feature-videos', '/es#download', '/es#community', '/es#community', '/en/guides#download', '/enough']
+        .map(x => ({ x, y: 1 }))
+    }
+    const path = url.searchParams.get('path')
+    paths.push(path)
+    if (path === '/en#feature-videos') return { count: 1, data: [event('1', swarm, 1, { id: 'a', urlPath: path })] }
+    if (path === '/es#download') return { count: 1, data: [event('1', download, 2, { id: 'b', urlPath: path })] }
+    // Section changes can emit events without a pageview or a matching path metric.
+    if (path === '/es#pricing') return { count: 1, data: [event('2', 'demo_seen', 2, { id: 'c', urlPath: path })] }
+    return { count: 0, data: [] }
+  }, start, end)
+  assert.equal(paths.length, new Set(paths).size)
+  assert.ok(paths.includes('/es#community') && paths.includes('/es'))
+  assert.ok(!paths.includes('/en/guides#download') && !paths.includes('/enough'))
+  const report = summarize(rows)
+  assert.equal(report.result.swarm.desktop.installerClicks, 1)
+  assert.equal(report.missingExposure, 1)
+  await assert.rejects(readHomeEvents(async () => [{ x: '/en', y: null }], start, end), /invalid Umami metrics/)
 })
 
 test('exclude previews, guide actions and other versions, count successful emails only after exposure', () => {

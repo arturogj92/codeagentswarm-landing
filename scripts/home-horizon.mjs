@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Read-only Umami report. Keep session IDs, URLs with queries and individual events in memory.
 import { pathToFileURL } from 'node:url'
-import { DOWNLOAD_EVENT, umamiEvents, umamiLogin, umamiReader } from './ai-traffic-report.mjs'
+import { DOWNLOAD_EVENT, SITE, umamiEvents, umamiLogin, umamiReader } from './ai-traffic-report.mjs'
+import { metricRows } from './seo-daily-report.mjs'
 
 const DAY = 86_400_000
-const home = new Set(['/en', '/es'])
+const isHome = path => /^\/(?:en|es)\/?(?:[?#]|$)/.test(path)
 const hosts = new Set(['www.codeagentswarm.com', 'codeagentswarm.com'])
 const exposure = /^home_horizon_v1_(classic|swarm)$/
 const isInstaller = name => DOWNLOAD_EVENT.exec(name)?.[1] === 'home'
@@ -62,10 +63,28 @@ function row() {
   }
 }
 
+// Umami stores some section links as distinct paths, e.g. /en#feature-videos.
+// The events API matches paths exactly. Header, footer and demo links can also
+// generate custom events without a pageview, so they may be absent from path metrics.
+export async function readHomeEvents(read, startAt, endAt) {
+  const query = new URLSearchParams({ startAt, endAt, type: 'path', limit: 10000 })
+  const sections = ['', '#feature-videos', '#agents', '#features', '#pricing', '#faq', '#roadmap', '#demo', '#download']
+  const paths = new Set(['/en', '/es'].flatMap(base => sections.map(section => base + section)))
+  for (const { x } of metricRows(await read(`websites/${SITE}/metrics?${query}`))) {
+    if (isHome(x)) paths.add(x)
+  }
+  const readEvents = umamiEvents(read, startAt, endAt)
+  const events = []
+  for (const path of paths) {
+    for (const event of await readEvents({ path })) events.push(event)
+  }
+  return events
+}
+
 export function summarize(events, baseline = false) {
   const sessions = new Map()
   for (const e of events) {
-    if (!home.has(e.urlPath) || !hosts.has(e.hostname)) continue
+    if (!isHome(e.urlPath) || !hosts.has(e.hostname)) continue
     const list = sessions.get(e.sessionId) ?? []
     list.push({ name: e.eventType === 1 ? 'view' : e.eventName, time: Date.parse(e.createdAt), device: channel(e.device) })
     sessions.set(e.sessionId, list)
@@ -118,8 +137,8 @@ export function summarize(events, baseline = false) {
 async function main([from, through, mode, ...rest]) {
   if (rest.length || (mode !== undefined && mode !== '--baseline')) throw new Error('Use FROM THROUGH [--baseline]')
   const [start, end] = dates(from, through)
-  const read = umamiEvents(umamiReader(await umamiLogin()), start, end)
-  const totals = summarize([...(await read({ path: '/en' })), ...(await read({ path: '/es' }))], mode === '--baseline')
+  const events = await readHomeEvents(umamiReader(await umamiLogin()), start, end)
+  const totals = summarize(events, mode === '--baseline')
   if (totals.observedSessions === totals.missingExposure) throw new Error('No matching home exposures in this window')
   console.log(JSON.stringify({ from, through, timeZone: 'UTC', ...totals }, null, 2))
 }
