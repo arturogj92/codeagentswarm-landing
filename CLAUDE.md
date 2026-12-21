@@ -60,8 +60,8 @@ const guide: Guide = {
     metaTitle: 'SEO Title (appears in browser tab)',
     metaDescription: 'SEO description for search results',
     intro: 'Introductory paragraph(s)',
-    ctaText: 'MANDATORY: Specific CTA text for this guide', // Must be specific to the guide, not generic
-    ctaAgent: 'claude-code', // MANDATORY: which agent the CTAs speak to (see below)
+    ctaText: 'Specific CTA text for this guide', // Its own pitch, not a generic one (see below)
+    ctaAgent: 'claude-code', // Which agent the CTAs speak to (see below)
     alternateSlug: 'mi-guia-slug', // Spanish equivalent
   },
   sections: [
@@ -115,9 +115,9 @@ Use markdown-like syntax with `#` as src for placeholders:
 
 The system renders a styled placeholder that indicates where an image should go.
 
-### 🚨 MANDATORY: ctaText Field
+### ctaText field
 
-**Every guide MUST include a custom `ctaText` in the metadata:**
+Give every guide its own `ctaText` in the metadata:
 
 ```typescript
 meta: {
@@ -127,27 +127,21 @@ meta: {
 }
 ```
 
-**Why this is mandatory:**
-- The `ctaText` appears at the bottom of each guide as a final call-to-action before the "Probar CodeAgentSwarm" button
-- If omitted, the system shows a generic default text about "conversation history" which is irrelevant to most guides
-- Each guide should have a specific, relevant CTA that connects to its content
+It is the pitch of the product block shown right below the guide's introduction. Without it, that block shows generic copy.
+The inline and final CTAs use the copy of the `ctaAgent` instead, so the page does not repeat the pitch.
 
 **Good examples:**
 - ✅ "Activa Turbo Mode con permisos configurados y trabaja con Claude Code a máxima velocidad sin sacrificar seguridad."
 - ✅ "Activa las notificaciones de CodeAgentSwarm y deja de estar pendiente del terminal."
 - ✅ "La próxima vez que ejecutes Claude Code en un proyecto, vas a saber exactamente qué ha cambiado."
 
-**Bad examples:**
-- ❌ Generic text about conversation history (default fallback - means you forgot to add ctaText)
-- ❌ Empty or missing ctaText field
+### ctaAgent field
 
-### 🚨 MANDATORY: ctaAgent Field
+Set `ctaAgent` in the metadata of every guide. It drives the agent-aware copy of the inline and final CTAs (type `GuideCtaAgent` in `content/guides/types.ts`; the build fails if it is missing).
 
-Every guide MUST set `ctaAgent` in the metadata. It drives the agent-aware copy of the inline and final CTAs (type `GuideCtaAgent` in `content/guides/types.ts`; the build fails if it is missing).
-
-Allowed values and how to choose:
-- `claude-code`, `codex`, `opencode`, `kimi-code`, `antigravity`: the guide teaches THAT agent.
-- `multi`: cross-agent guides (worktrees, MCP, skills, notifications), guides comparing two supported agents, and guides about retired agents (Gemini). The CTA then names all five supported agents.
+How to choose (`GuideCtaAgent` has the full list of values):
+- An agent value, such as `claude-code` or `codex`: the guide teaches THAT agent.
+- `multi`: cross-agent guides (worktrees, MCP, skills, notifications), guides comparing two supported agents, and guides about retired agents (Gemini). The CTA then names the supported agents.
 - `comparison`: "X vs CodeAgentSwarm" pages and tool listicles. The reader is choosing a tool, so the CTA invites them to try it instead of pitching features.
 
 Both language versions of a guide MUST use the same value.
@@ -162,9 +156,9 @@ Guide CTAs download the app directly when the platform can be detected (see `hoo
 - Keep the tone natural, human, and conversational
 - Avoid robotic or overly formal language
 
-### 🚨 CRITICAL: Bilingual Content Rule
+### Bilingual content
 
-**ALL content changes MUST be made in BOTH languages (English AND Spanish).**
+Make every content change in both languages, English and Spanish.
 
 When modifying any guide or content:
 1. **Always update both versions** - EN and ES files must stay synchronized
@@ -185,7 +179,7 @@ Example:
 The homepage displays **3 featured guides** in `/components/GuidesSection.tsx`. When adding a particularly important new guide:
 
 1. **Decide if it should replace one of the current featured guides:**
-   - Current featured guides: Multiple Terminals, View Changes, Turbo Mode
+   - The `guides` array in that file lists the current ones
    - Only replace if the new guide is more important for user onboarding/conversion
 
 2. **If replacing, update the `guides` array in GuidesSection.tsx:**
@@ -194,7 +188,6 @@ The homepage displays **3 featured guides** in `/components/GuidesSection.tsx`. 
      {
        icon: Users, // Choose appropriate Lucide icon
        slug: locale === 'es' ? 'nuevo-slug-es' : 'new-slug-en',
-       gradient: 'from-neon-purple/30 to-neon-cyan/20' // Choose gradient
      },
      // ... other guides
    ]
