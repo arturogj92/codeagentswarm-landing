@@ -1,6 +1,18 @@
 # SEO status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-21
+
+## December 21 weekly data refresh
+
+Data and visible review dates refreshed in 21 EN/ES guide pairs; titles, snippets, slugs, anchors, CTAs and shared UI stay unchanged.
+
+- Competitors: refreshed stars, pushes and default-branch commits from GitHub API snapshots, READMEs and vendor sites. T3 Code 99,690 to 106,954 stars, Paradev 17,406 to 17,587, Paseo 28,015 to 28,533; the other six public repositories were checked too. Releases: T3 v0.1.17, Paradev desktop v2.0.21, Paseo v0.22.2, Nimbalyst v0.86.4 and Pane v2.4.290. Licences unchanged. Repository review dates move from December 14 to December 21; older product reviews keep their dates.
+- [Antigravity](https://antigravity.google/pricing/): current individual ladder is Free, Pro $19.99 and Ultra from $99.99. Free models are Helium and Hydrogen; paid Pro adds Neon, Carbon and Claude 5.5. Updated the identical shared table in all 14 pricing guides. [OpenCode Go](https://opencode.ai/docs/console/go/) Teams now starts with one member, previously two.
+- [Cline](https://cline.bot/): new accounts closed December 16; existing credits and ClinePass work until January 15, 2027 without renewal. [Muse](https://dev.meta.ai/docs/pricing-rate-limits.md): Contributor API variants and token rates were removed December 16; subscriptions retain Contributor mode. [Devin](https://docs.devin.ai/desktop/models): SWE-2 is free without an end date on Pro, Max and Teams in Desktop/CLI; trial plans have separate rates. [Codex](https://learn.chatgpt.com/docs/pricing): current Plus models include GPT-6.3 Astra and GPT-6.2 Sol; Astra replaces 6.2 as the flagship reference in the Sol guide.
+- Unchanged prices rechecked today: [Claude plans](https://claude.com/pricing) and [API](https://platform.claude.com/docs/en/about-claude/pricing), [Kimi membership](https://www.kimi.com/en/help/membership/membership-overview), [OpenCode Console](https://opencode.ai/docs/console/models/), [Grok/Cursor](https://grok.com/pricing), [Copilot credits](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing), Muse Standard/Wonder and GPT-6.1 Sol API rates. Their visible verification dates and guide updatedAt move to December 21. Pi provider/subscription docs were read; no price or dated verification statement changed.
+- Unverified, dates retained: Kimi API rates (current pricing page exposes no readable K3 price table), Kimi CLI reference (404), Muse regional monthly prices, Nimbalyst Wiki Teams price (pricing redirects to the open-source page), Codex CLI eligibility on Free/Go, and undocumented Antigravity unlimited command requests. Commands outside the consulted references were not recertified. Cursor/xAI sources now redirect to Grok; a wider naming/title revision is outside this refresh. Antigravity and Devin metaDescriptions still contain superseded facts and need separate editorial authorization.
+
+Data guards enforce identical shared tables and preserve the historical October 31 K2 registration cutoff when review dates change. Both guards reject deliberately corrupted temporary fixtures. Validation passed with Node 22.23.2: TypeScript, normal production build, nine static check scripts, competitor refresh and 27 node tests. The additional split-only HTML check passed in EN/ES with its documented local split build; static checks were rerun on the normal build. Existing image/lint and browser-data warnings remain outside scope. Scope review: 45 files, all allowed, with no rewritten editorial sections.
 
 ## December 14 guide and download updates
 

@@ -14,7 +14,7 @@ We build CodeAgentSwarm. Check the current maintenance status alongside the feat
     ctaAgent: 'comparison',
     highlightedWords: ['Vibe Kanban', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-21',
     alternateSlug: 'vibe-kanban-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ We build CodeAgentSwarm. Check the current maintenance status alongside the feat
         {
           type: 'callout',
           variant: 'info',
-          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/BloopAI/vibe-kanban" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Vibe Kanban repository</a> on December 14, 2026. Other product details retain their original review date unless a newer source is cited.',
+          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/BloopAI/vibe-kanban" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Vibe Kanban repository</a> on December 21, 2026. Other product details retain their original review date unless a newer source is cited.',
         },
       ],
     },
@@ -52,7 +52,7 @@ We build CodeAgentSwarm. Check the current maintenance status alongside the feat
         {
           type: 'list',
           items: [
-            'Apache 2.0 license and about 29,000 stars on GitHub on December 14, 2026',
+            'Apache 2.0 license and about 29,100 stars on GitHub on December 21, 2026',
             'Kanban issues as the primary unit of work, built for teams rather than one developer',
             'Diff review with inline comments sent back to the agent without leaving the UI',
             'A built-in browser preview with devtools, inspect mode and device emulation',
@@ -68,7 +68,7 @@ We build CodeAgentSwarm. Check the current maintenance status alongside the feat
         {
           type: 'callout',
           variant: 'warning',
-          content: 'We are stating dates, not delivering a verdict. Apache-2.0 code with about 29,000 stars does not evaporate, and community-maintained projects can outlive their companies. Read the announcement, check the repository activity yourself, and decide what that means for the way your team works.',
+          content: 'We are stating dates, not delivering a verdict. Apache-2.0 code with about 29,100 stars does not evaporate, and community-maintained projects can outlive their companies. Read the announcement, check the repository activity yourself, and decide what that means for the way your team works.',
         },
       ],
     },
@@ -111,11 +111,11 @@ We build CodeAgentSwarm. Check the current maintenance status alongside the feat
             ['Notifications', 'Sound effects and browser push notifications when tasks complete or need attention, per their settings docs', 'Desktop notifications when an agent finishes or needs input'],
             ['Conversation history', 'Sessions per workspace with a chat interface and a changes panel, documented per workspace', 'Searchable history across all twelve agents and capability-aware resume'],
             ['Task management', 'The whole product: kanban issues, filtering, board customisation, team assignment. Their April 10, 2026 announcement lists kanban issues among the remote services removed', 'One feature of the workspace: a kanban the agents update over MCP'],
-            ['Open source', 'Yes, Apache-2.0, about 29,000 stars', 'No, closed source with no public app repository'],
+            ['Open source', 'Yes, Apache-2.0, about 29,100 stars', 'No, closed source with no public app repository'],
             ['Price', 'Free and open source. Their April 10, 2026 announcement says paid subscriptions were terminated, though the pricing page still lists Free, Pro at $30 per user per month and Enterprise', 'Free during beta with Pro included, and you bring your own agent subscriptions'],
-            ['Last public commit (verified Dec 14, 2026)', 'December 5, 2026', 'Closed source, no public repo'],
+            ['Last public commit (verified Dec 21, 2026)', 'December 5, 2026', 'Closed source, no public repo'],
           ],
-          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 14, 2026.',
+          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 21, 2026.',
         },
       ],
     },
@@ -127,7 +127,7 @@ We build CodeAgentSwarm. Check the current maintenance status alongside the feat
           type: 'list',
           items: [
             '<strong>Your unit of work is an issue, not a session.</strong> If planning and assigning tickets is the job and agents are how the tickets get done, a kanban-first tool matches that model better than a terminal workspace.',
-            '<strong>You want open source you can host.</strong> Apache-2.0, about 29,000 stars, and documented Docker Compose self-hosting. Our app is closed source and there is nothing to self-host.',
+            '<strong>You want open source you can host.</strong> Apache-2.0, about 29,100 stars, and documented Docker Compose self-hosting. Our app is closed source and there is nothing to self-host.',
             '<strong>You review in the browser.</strong> Inline comments on a diff that go straight back to the agent, plus a built-in preview with devtools and device emulation, are genuinely nice and we do not have an equivalent.',
             '<strong>You use Gemini CLI, Amp, Droid, CCR or Qwen Code.</strong> All five are on their list of ten agents and none is on ours. GitHub Copilot is on both lists, as GitHub Copilot CLI in CodeAgentSwarm 2.5.0. Their list has ten agents and ours twelve, with different picks.',
             '<strong>You want pull requests handled in the tool.</strong> Opening a PR with an AI-written description and merging from the same UI is part of their flow.',
@@ -176,7 +176,7 @@ We build CodeAgentSwarm. Check the current maintenance status alongside the feat
     },
     {
       question: 'Is Vibe Kanban still maintained?',
-      answer: 'As of December 14, 2026 the project site and README still describe a transition to community maintenance. The repository has a December 5 release. Check recent issues and commits for the features you rely on.',
+      answer: 'As of December 21, 2026 the project site and README still describe a transition to community maintenance. The repository has a December 5 release. Check recent issues and commits for the features you rely on.',
     },
     {
       question: 'Can I still use the Vibe Kanban cloud and team features?',

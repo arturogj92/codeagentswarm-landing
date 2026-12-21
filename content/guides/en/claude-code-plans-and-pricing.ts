@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Claude Code Pricing: Every Plan, and Which One You Need for Parallel Agents',
     metaTitle: 'Claude Code Pricing 2026: Plans, Limits, Parallel Agent Cost',
     metaDescription: 'Pro $20, Max $100, Ultra $200, Team seats, API tokens. Plus what the official page skips: which plan survives 3 or 4 Claude Code agents at once.',
-    intro: `Claude Code comes with a Claude subscription. As of December 9, 2026, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic's pricing page</a> lists: Free (no Claude Code), Pro at $20/month, Max at $100/month, Ultra at $200/month, Team from $20/seat and Enterprise. There is also a pay-per-token path through the Anthropic API if you would rather not subscribe.
+    intro: `Claude Code comes with a Claude subscription. As of December 21, 2026, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic's pricing page</a> lists: Free (no Claude Code), Pro at $20/month, Max at $100/month, Ultra at $200/month, Team from $20/seat and Enterprise. There is also a pay-per-token path through the Anthropic API if you would rather not subscribe.
 
 That is the one-paragraph answer, and it already contains the change most comparison articles miss: <strong>Max 5x and Max 20x are gone from the page</strong>. Max is now one $100 tier with 5x Pro usage, and the $200 tier is Ultra, which gives 10x Pro usage per week and no 5 hour limit for verified accounts.
 
@@ -18,7 +18,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Plans', 'Pricing'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-09',
+    updatedAt: '2026-12-21',
     alternateSlug: 'planes-y-precios-de-claude-code',
   },
   sections: [
@@ -28,7 +28,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
       content: [
         {
           type: 'paragraph',
-          text: 'As of December 9, 2026, this is the lineup on Anthropic\'s own pricing page. Two columns matter most: Claude Code is not on the free tier at all, and only Ultra drops the 5 hour limit.',
+          text: 'As of December 21, 2026, this is the lineup on Anthropic\'s own pricing page. Two columns matter most: Claude Code is not on the free tier at all, and only Ultra drops the 5 hour limit.',
         },
         {
           type: 'table',
@@ -42,7 +42,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
             ['Team premium seat', '$100/seat annual, $125/seat monthly', 'Yes', '5x a standard seat'],
             ['Enterprise', '$20/seat annual (20 seat minimum) plus usage at API rates', 'Yes', 'Scales with model and task'],
           ],
-          caption: 'Anthropic plan lineup as published on claude.com/pricing, verified December 9, 2026.',
+          caption: 'Anthropic plan lineup as published on claude.com/pricing, verified December 21, 2026.',
         },
         {
           type: 'paragraph',
@@ -124,7 +124,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
       content: [
         {
           type: 'paragraph',
-          text: 'You do not have to subscribe. Claude Code accepts an Anthropic API key and bills per token instead, with no monthly fee and no weekly wall. As of November 23, 2026 the current models cost, per million tokens:',
+          text: 'You do not have to subscribe. Claude Code accepts an Anthropic API key and bills per token instead, with no monthly fee and no weekly wall. As of December 21, 2026 the current models cost, per million tokens:',
         },
         {
           type: 'table',
@@ -136,7 +136,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
             ['Claude Sonnet 5.5', '$2.00', '$10.00'],
             ['Claude Haiku 5.5', '$0.10 ($0.50 above 100K prompt tokens)', '$0.50 ($2.50 above 100K prompt tokens)'],
           ],
-          caption: 'Anthropic first-party API rates from the official pricing docs, verified November 23, 2026. Bedrock and Google Cloud are partner-operated and priced separately.',
+          caption: 'Anthropic first-party API rates from the official pricing docs, verified December 21, 2026. Bedrock and Google Cloud are partner-operated and priced separately.',
         },
         {
           type: 'paragraph',
@@ -169,11 +169,11 @@ This guide lays out what is known, dates every number, and flags the parts you s
             ['Codex CLI', 'Limited', 'Go, $8/month', 'Pro, $500/month', 'ChatGPT plan shared across the CLI, web and IDE; API tokens optional'],
             ['Kimi Code', 'CLI is free, model usage is not', 'Plus, ¥99/month', 'Ultra, ¥1,399/month', 'Membership credits plus a 5 hour Kimi Code limit; API per token'],
             ['OpenCode', 'CLI is free and open source', 'OpenCode Go, $10/month', 'Go Plus, $40/month', 'Your own provider key, prepaid Console credits per token, or a Go subscription'],
-            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Plus, $4.99/month', 'Google AI Ultra 20x, $199.99/month', 'Google AI plan with rate limits and credits'],
+            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Pro, $19.99/month', 'Google AI Ultra, from $99.99/month', 'Google AI plan with rate limits and credits'],
             ['Grok Build', 'Yes, limited usage', 'X Subscription Plus, $8/month', 'X Subscription Ultra, $200/month', 'X Subscription pool shared with Grok and Cursor; API per token'],
             ['Cursor Agent', 'Free, limited usage', 'Plus, $8/month', 'Ultra, $200/month', 'Weekly pool for Cursor models; third-party models billed by usage'],
           ],
-          caption: 'Entry and top tiers per agent CLI, all verified November 23, 2026. Prices change often; each linked guide carries its own verification date.',
+          caption: 'Entry and top tiers per agent CLI, all verified December 21, 2026. Prices change often; each linked guide carries its own verification date.',
         },
         {
           type: 'paragraph',
@@ -225,7 +225,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
     },
     {
       question: 'How much does Claude Code cost per month?',
-      answer: 'As of December 9, 2026: Pro $20 (or $17 billed annually), Max $100, Ultra $200, and Team from $20 per seat billed annually. All of them include Claude Code and all of them share one usage pool with the Claude chat apps.',
+      answer: 'As of December 21, 2026: Pro $20 (or $17 billed annually), Max $100, Ultra $200, and Team from $20 per seat billed annually. All of them include Claude Code and all of them share one usage pool with the Claude chat apps.',
     },
     {
       question: 'What is the difference between Max 5x and Max 20x?',

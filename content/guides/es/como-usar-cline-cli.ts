@@ -14,7 +14,7 @@ const guide: Guide = {
     ctaAgent: 'cline',
     highlightedWords: ['Cline CLI'],
     publishedAt: '2026-10-31',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-21',
     alternateSlug: 'how-to-use-cline-cli',
     relatedSlug: 'cline-vs-claude-code',
     socialImage: '/images/guides/cline-cli-og-es.png',
@@ -176,7 +176,7 @@ const guide: Guide = {
   faq: [
     {
       question: '¿Cline CLI es gratis?',
-      answer: 'La CLI es open source y se instala gratis. Pagas el modelo que uses: con el proveedor de Cline, que cobra la inferencia por uso, con ClinePass, una suscripción opcional de 9,99 $ al mes para modelos de programación abiertos populares, o con tu propia clave de proveedor. CodeAgentSwarm no incluye uso de modelos.',
+      answer: 'La CLI es open source y se instala gratis. Pagas el modelo que uses: con tu propia clave de proveedor. A 21 de diciembre de 2026, las altas de Cline están cerradas; los créditos y ClinePass existentes funcionan hasta el 15 de enero de 2027 sin renovación. CodeAgentSwarm no incluye uso de modelos.',
     },
     {
       question: '¿Cómo se instala Cline CLI?',

@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Codex CLI Pricing: Every Plan, and Which One You Need for Parallel Agents',
     metaTitle: 'Codex CLI Pricing 2026: Plans, Limits, Parallel Agent Cost',
     metaDescription: 'Free tier, Go $8, Plus $20, Pro $100 to $500, Business seats, credits. Plus what OpenAI skips: which plan survives 3 or 4 Codex sessions at once.',
-    intro: `There is no Codex subscription. Codex rides on whatever ChatGPT plan you already have, and as of October 31, 2026 <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenAI's Codex pricing page</a> lists: Free (quick tasks), Go at $8/month, Plus at $20/month, Pro at $100, $200 or $500/month, Business at $25/user/month ($20 billed annually), and Enterprise. If you would rather not subscribe, Codex also accepts an OpenAI API key and bills per token.
+    intro: `There is no Codex subscription. Codex rides on whatever ChatGPT plan you already have, and as of December 21, 2026 <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenAI's Codex pricing page</a> lists: Free (quick tasks), Go at $8/month, Plus at $20/month, Pro at $100, $200 or $500/month, Business at $25/user/month ($20 billed annually), and Enterprise. If you would rather not subscribe, Codex also accepts an OpenAI API key and bills per token.
 
 That is the one-paragraph answer, and it already contains the thing most comparison articles get wrong: <strong>Pro is now three different prices</strong>, and none of them has a 5 hour limit at the moment. Plus still has one, with a published range of messages per model.
 
@@ -16,7 +16,7 @@ The rest of the detail is where people get surprised: Codex on the web, in the C
     ctaAgent: 'codex',
     highlightedWords: ['Codex', 'Plans', 'Pricing'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-21',
     alternateSlug: 'planes-y-precios-de-codex',
   },
   sections: [
@@ -26,7 +26,7 @@ The rest of the detail is where people get surprised: Codex on the web, in the C
       content: [
         {
           type: 'paragraph',
-          text: 'As of October 31, 2026, Codex access maps onto the ChatGPT plans like this. There is no plan you can buy that gives you Codex and nothing else.',
+          text: 'As of December 21, 2026, Codex access maps onto the ChatGPT plans like this. There is no plan you can buy that gives you Codex and nothing else.',
         },
         {
           type: 'table',
@@ -34,14 +34,14 @@ The rest of the detail is where people get surprised: Codex on the web, in the C
           rows: [
             ['Free', '$0', 'Limited', 'Quick coding tasks with GPT-6 Luna'],
             ['Go', '$8/month', 'Yes', 'Lightweight coding tasks with GPT-6 Luna'],
-            ['Plus', '$20/month', 'Yes', 'GPT-6.1 Sol and GPT-6 Luna, with a 5 hour limit and weekly limits'],
+            ['Plus', '$20/month', 'Yes', 'GPT-6.3 Astra, GPT-6.2 Sol and GPT-6 Luna, with a 5 hour limit and weekly limits'],
             ['Pro', '$100/month', 'Yes', 'No 5 hour limit for now; weekly limits may apply'],
             ['Pro', '$200/month', 'Yes', 'No 5 hour limit for now; weekly limits may apply'],
             ['Pro', '$500/month', 'Yes', 'Same, plus Ultrafast mode'],
             ['Business', '$25/user/month ($20 annual, min. 2 users)', 'Yes', 'Team workspace and admin'],
             ['Enterprise and Edu', 'Contact sales', 'Yes', 'Priority processing and enterprise controls'],
           ],
-          caption: 'ChatGPT plan lineup and Codex access from learn.chatgpt.com/docs/pricing, verified October 31, 2026.',
+          caption: 'ChatGPT plan lineup and Codex access from learn.chatgpt.com/docs/pricing, verified December 21, 2026.',
         },
         {
           type: 'callout',
@@ -147,7 +147,7 @@ The rest of the detail is where people get surprised: Codex on the web, in the C
       content: [
         {
           type: 'paragraph',
-          text: 'Codex accepts an OpenAI API key instead of a ChatGPT login, which swaps the whole quota system for per-token billing. As of October 31, 2026, <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenAI\'s API pricing</a> lists <a href="/en/guides/gpt-6-1-sol-for-coding" class="text-neon-cyan hover:text-neon-purple transition-colors">GPT-6.1 Sol</a> at $2.00 per million input tokens, $0.10 for cached input and $10.00 per million output tokens, and GPT-6 Luna at $0.10 input and $0.50 output.',
+          text: 'Codex accepts an OpenAI API key instead of a ChatGPT login, which swaps the whole quota system for per-token billing. As of December 21, 2026, <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenAI\'s API pricing</a> lists <a href="/en/guides/gpt-6-1-sol-for-coding" class="text-neon-cyan hover:text-neon-purple transition-colors">GPT-6.1 Sol</a> at $2.00 per million input tokens, $0.10 for cached input and $10.00 per million output tokens, and GPT-6 Luna at $0.10 input and $0.50 output.',
         },
         {
           type: 'paragraph',
@@ -176,11 +176,11 @@ The rest of the detail is where people get surprised: Codex on the web, in the C
             ['Codex CLI', 'Limited', 'Go, $8/month', 'Pro, $500/month', 'ChatGPT plan shared across the CLI, web and IDE; API tokens optional'],
             ['Kimi Code', 'CLI is free, model usage is not', 'Plus, ¥99/month', 'Ultra, ¥1,399/month', 'Membership credits plus a 5 hour Kimi Code limit; API per token'],
             ['OpenCode', 'CLI is free and open source', 'OpenCode Go, $10/month', 'Go Plus, $40/month', 'Your own provider key, prepaid Console credits per token, or a Go subscription'],
-            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Plus, $4.99/month', 'Google AI Ultra 20x, $199.99/month', 'Google AI plan with rate limits and credits'],
+            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Pro, $19.99/month', 'Google AI Ultra, from $99.99/month', 'Google AI plan with rate limits and credits'],
             ['Grok Build', 'Yes, limited usage', 'X Subscription Plus, $8/month', 'X Subscription Ultra, $200/month', 'X Subscription pool shared with Grok and Cursor; API per token'],
             ['Cursor Agent', 'Free, limited usage', 'Plus, $8/month', 'Ultra, $200/month', 'Weekly pool for Cursor models; third-party models billed by usage'],
           ],
-          caption: 'Entry and top tiers per agent CLI, all verified November 23, 2026. Prices change often; each linked guide carries its own verification date.',
+          caption: 'Entry and top tiers per agent CLI, all verified December 21, 2026. Prices change often; each linked guide carries its own verification date.',
         },
         {
           type: 'paragraph',
@@ -232,7 +232,7 @@ The rest of the detail is where people get surprised: Codex on the web, in the C
     },
     {
       question: 'How much does Codex cost per month?',
-      answer: 'As of October 31, 2026 it depends on your ChatGPT plan: Go $8, Plus $20, Pro $100, $200 or $500, Business $25 per user ($20 billed annually, minimum two users). There is no standalone Codex subscription.',
+      answer: 'As of December 21, 2026 it depends on your ChatGPT plan: Go $8, Plus $20, Pro $100, $200 or $500, Business $25 per user ($20 billed annually, minimum two users). There is no standalone Codex subscription.',
     },
     {
       question: 'What is the difference between ChatGPT Pro at $100 and at $200?',

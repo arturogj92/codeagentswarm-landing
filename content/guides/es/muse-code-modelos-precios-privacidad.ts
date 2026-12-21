@@ -15,7 +15,7 @@ const guide: Guide = {
       "Muse"
     ],
     "publishedAt": "2026-09-22",
-    "updatedAt": "2026-10-31",
+    "updatedAt": "2026-12-21",
     "alternateSlug": "muse-code-models-pricing-privacy"
   },
   "sections": [
@@ -31,7 +31,7 @@ const guide: Guide = {
         },
         {
           "type": "paragraph",
-          "text": "Para una sesión Standard, indica el modelo al arrancar y desactiva el modo Contributor para esa ejecución. El <a href=\"https://dev.meta.ai/docs/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">catálogo oficial</a> recomienda Muse Spark 1.3 para trabajo nuevo e incluye también Muse Wonder (<code>muse-wonder-1.0</code>), un modelo más capaz que sigue en preview. La opción importa porque las suscripciones de Muse Code activan Contributor por defecto, y entonces las peticiones van al modelo <code>-contributor</code> aunque indiques el ID base."
+          "text": "Para una sesión Standard, indica el modelo al arrancar y desactiva el modo Contributor para esa ejecución. El <a href=\"https://dev.meta.ai/docs/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">catálogo oficial</a> recomienda Muse Spark 1.3 para trabajo nuevo e incluye también Muse Wonder (<code>muse-wonder-1.0</code>), un modelo más capaz que sigue en preview. La opción importa porque las suscripciones de Muse Code activan Contributor por defecto, y ahora ese modo solo está disponible con una suscripción. Los ID Contributor de la API se retiraron el 16 de diciembre de 2026."
         },
         {
           "type": "code",
@@ -52,7 +52,7 @@ const guide: Guide = {
               "Peticiones y respuestas excluidas del entrenamiento."
             ],
             [
-              "muse-spark-1.3-contributor",
+              "Modo Contributor (solo suscripción)",
               "Contributor",
               "Permite entrenar con peticiones y respuestas."
             ]
@@ -74,36 +74,36 @@ const guide: Guide = {
       "content": [
         {
           "type": "paragraph",
-          "text": "Las <a href=\"https://dev.meta.ai/docs/pricing-rate-limits\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">tarifas publicadas de la API</a> consultadas el 31 de octubre de 2026 corresponden a Muse Spark y se expresan en dólares estadounidenses por millón de tokens. Son precios de consumo de API, no cuotas mensuales de suscripción. <a href=\"/es/guias/muse-wonder-para-programar\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">Muse Wonder</a> cuesta más y no tiene precio Contributor en pago por uso."
+          "text": "Las <a href=\"https://dev.meta.ai/docs/pricing-rate-limits\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">tarifas publicadas de la API</a> consultadas el 21 de diciembre de 2026 corresponden a Muse Spark y se expresan en dólares estadounidenses por millón de tokens. Son precios de consumo de API, no cuotas mensuales de suscripción. <a href=\"/es/guias/muse-wonder-para-programar\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">Muse Wonder</a> cuesta más y no tiene precio Contributor en pago por uso. Contributor ya no está disponible en Model API ni en el pago por uso de Muse Code desde el 16 de diciembre de 2026."
         },
         {
           "type": "table",
           "headers": [
             "Categoría de tokens",
             "Standard",
-            "Contributor"
+            "API Contributor (retirada)"
           ],
           "rows": [
             [
               "Entrada sin caché",
               "1,25 USD",
-              "0,10 USD"
+              "No disponible"
             ],
             [
               "Entrada en caché",
               "0,15 USD",
-              "0,002 USD"
+              "No disponible"
             ],
             [
               "Salida",
               "4,25 USD",
-              "0,20 USD"
+              "No disponible"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Supongamos una evaluación que consume 200.000 tokens de entrada sin caché y 20.000 de salida. Standard costaría <code>0,2 × 1,25 + 0,02 × 4,25 = 0,335 USD</code> en tokens. Contributor costaría <code>0,2 × 0,10 + 0,02 × 0,20 = 0,024 USD</code>. Es el cálculo de ese consumo concreto, no una predicción de cuánto cuesta corregir un bug."
+          "text": "Supongamos una evaluación que consume 200.000 tokens de entrada sin caché y 20.000 de salida. Standard costaría <code>0,2 × 1,25 + 0,02 × 4,25 = 0,335 USD</code> en tokens. Contributor no tiene tarifa de pago por uso. Es el cálculo de ese consumo concreto, no una predicción de cuánto cuesta corregir un bug."
         },
         {
           "type": "paragraph",

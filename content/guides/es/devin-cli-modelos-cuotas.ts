@@ -7,14 +7,14 @@ const guide: Guide = {
     "title": "Devin Pro: precio, SWE-2 gratis y cuotas de la CLI",
     "metaTitle": "Devin Pro: precio, SWE-2 gratis y límites de uso",
     "metaDescription": "Consulta el precio de Devin Pro y SWE-2 gratis en Desktop y CLI hasta el 30 de noviembre de 2026. Aprende a leer modelos, contexto y cuotas diarias y semanales.",
-    "intro": "¿Buscas SWE-2 ilimitado con Devin Pro? La oferta vigente permite usarlo gratis temporalmente en Desktop y CLI. Comprueba la fecha y el modelo antes de contratar. Revisado el 31 de octubre de 2026.",
+    "intro": "¿Buscas SWE-2 ilimitado con Devin Pro? SWE-2 es gratis sin fecha de fin en Pro, Max y Teams en Desktop y CLI. Comprueba la fecha y el modelo antes de contratar. Revisado el 21 de diciembre de 2026.",
     "ctaText": "El selector de modelos y el panel de cuotas de Devin están disponibles en CodeAgentSwarm 2.4.0; la descarga no incluye una suscripción a Devin.",
     "ctaAgent": "devin",
     "highlightedWords": [
       "Devin"
     ],
     "publishedAt": "2026-09-11",
-    "updatedAt": "2026-11-23",
+    "updatedAt": "2026-12-21",
     "alternateSlug": "devin-cli-models-usage-limits",
     "socialImage": "/images/guides/devin-cli-og-es.png"
   },
@@ -34,7 +34,7 @@ const guide: Guide = {
         {
           "type": "callout",
           "variant": "info",
-          "content": "<a href=\"https://docs.devin.ai/desktop/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">La documentación de modelos</a> indica ahora que SWE-2 es gratis en los planes self-serve de Devin Desktop y Devin CLI hasta el <strong>30 de noviembre de 2026</strong>, y que la oferta no se aplica a las sesiones de Devin Cloud. Confirma las condiciones en el selector y tu cuenta antes de pagar."
+          "content": "<a href=\"https://docs.devin.ai/desktop/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">La documentación de modelos</a> indica ahora que SWE-2 es gratis en Pro, Max y Teams en Devin Desktop y Devin CLI <strong>sin fecha de fin</strong> a 21 de diciembre de 2026, y que la oferta no se aplica a las sesiones de Devin Cloud. Confirma las condiciones en el selector y tu cuenta antes de pagar."
         },
         {
           "type": "paragraph",
@@ -194,7 +194,7 @@ const guide: Guide = {
       "content": [
         {
           "type": "paragraph",
-          "text": "La <a href=\"https://docs.devin.ai/desktop/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">tabla de modelos</a> publica estas tarifas posteriores por millón de tokens: 3 USD de entrada, 15 USD de salida y 0,30 USD de entrada en caché. Comprueba el precio vigente en el selector. Es una tarifa de consumo, separada de la suscripción mensual."
+          "text": "La <a href=\"https://docs.devin.ai/desktop/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">tabla de modelos</a> publica estas tarifas de lista de SWE-2 por millón de tokens para planes de prueba después del 31 de diciembre de 2026: 3 USD de entrada, 15 USD de salida y 0,30 USD de entrada en caché. Comprueba el precio vigente en el selector. Es una tarifa de consumo, separada de la suscripción mensual."
         },
         {
           "type": "paragraph",
@@ -206,7 +206,7 @@ const guide: Guide = {
   "faq": [
     {
       "question": "¿SWE-2 es ilimitado para siempre con Devin Pro?",
-      "answer": "No hay una promesa permanente. Según la documentación de modelos de Devin, SWE-2 es gratis en los planes self-serve de Desktop y CLI hasta el 30 de noviembre de 2026 y después se aplica el precio de lista. Confirma la fecha y la etiqueta de precio en tu cuenta."
+      "answer": "A 21 de diciembre de 2026, la documentación de modelos de Devin indica que SWE-2 es gratis sin fecha de fin en Pro, Max y Teams en Desktop y CLI. Los planes de prueba tienen tarifas por token propias. No se aplica a Devin Cloud; confirma la etiqueta de precio en tu cuenta."
     },
     {
       "question": "¿Los tokens de contexto son la cuota de Devin?",

@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Antigravity Plans and Pricing: Free Tier, Rate Limits and Parallel Agents',
     metaTitle: 'Antigravity Pricing 2026: Free, Pro, Ultra and Rate Limits',
     metaDescription: 'Antigravity pricing: free tier, Plus $4.99, Pro $19.99, Ultra 5x $99.99, 20x $199.99. Plus what several agy sessions at once do to the weekly limit.',
-    intro: `Antigravity does not have its own subscription. Access rides on a Google AI plan, and as of October 31, 2026 that means: a free tier, Google AI Plus at $4.99/month, Google AI Pro at $19.99, Google AI Ultra 5x at $99.99, Google AI Ultra 20x at $199.99, and an organisation route through Google Cloud.
+    intro: `Antigravity does not have its own subscription. Access rides on a Google AI plan, and as of December 21, 2026 that means: a free tier, Google AI Pro at $19.99/month, Google AI Ultra from $99.99, and an organisation route through Google Cloud.
 
 The free tier is the story here. Unlike <a href="/en/guides/claude-code-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a>, which is not on its free tier at all, Antigravity's free plan gives you access to a variety of agent models, unlimited tab completions and unlimited command requests, gated by weekly rate limits rather than by feature. You can do real work on it without paying.
 
@@ -16,7 +16,7 @@ There is a catch worth knowing before you build a workflow around it, and it is 
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity', 'Plans', 'Pricing'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-21',
     alternateSlug: 'planes-y-precios-de-antigravity',
   },
   sections: [
@@ -26,33 +26,31 @@ There is a catch worth knowing before you build a workflow around it, and it is 
       content: [
         {
           type: 'paragraph',
-          text: 'Antigravity access is bundled into Google AI subscriptions rather than sold separately. As of October 31, 2026 the US ladder looks like this:',
+          text: 'Antigravity access is bundled into Google AI subscriptions rather than sold separately. As of December 21, 2026 the US ladder looks like this:',
         },
         {
           type: 'table',
           headers: ['Plan', 'Price', 'What changes'],
           rows: [
-            ['Individual (free)', '$0', 'A variety of agent models, basic weekly rate limits'],
-            ['Google AI Plus', '$4.99/month', 'Limited agent requests, same models as free'],
-            ['Google AI Pro', '$19.99/month', 'Expanded rate limits, Gemini 4 Argon, Claude Opus and Sonnet 5.5, flexible credit pool'],
-            ['Google AI Ultra 5x', '$99.99/month', 'Higher agent requests'],
-            ['Google AI Ultra 20x', '$199.99/month', 'Highest agent requests'],
+            ['Individual (free)', '$0', 'Gemini Helium and Hydrogen, basic weekly rate limits'],
+            ['Google AI Pro', '$19.99/month', 'Expanded rate limits, Gemini Neon and Carbon, Claude Opus and Sonnet 5.5, optional credit overages'],
+            ['Google AI Ultra', 'From $99.99/month', 'Highest agent quotas, with 5 hour and weekly limits'],
             ['Organisation', 'Via Google Cloud', 'Standard or Plus seats from $30/month, or pay as you go with no seat fee'],
           ],
-          caption: 'Antigravity access tiers from antigravity.google/pricing, the Antigravity model docs and Google\'s US AI plans page, verified October 31, 2026.',
+          caption: 'Antigravity access tiers from antigravity.google/pricing, the Antigravity model docs and Google\'s US AI plans page, verified December 21, 2026.',
         },
         {
           type: 'callout',
           variant: 'warning',
-          content: 'Google does not publish the monthly prices on the Antigravity pricing page itself, which lists the tiers and their features but leaves the numbers to the <a href="https://one.google.com/intl/en_us/about/google-ai-plans/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Google AI plans page</a>. The figures above are the US prices shown there on October 31, 2026. Verify them in your own Google account before paying: prices vary by country, and Google has repriced this ladder more than once.',
+          content: 'Google now publishes US monthly prices on the Antigravity pricing page itself, alongside the <a href="https://one.google.com/intl/en_us/about/google-ai-plans/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Google AI plans page</a>. The figures above are the US prices shown on antigravity.google/pricing on December 21, 2026. Verify them in your own Google account before paying: prices vary by country, and Google has repriced this ladder more than once.',
         },
         {
           type: 'paragraph',
-          text: 'The live Google One ladder now names the two top plans Google AI Ultra 5x and Google AI Ultra 20x. Older comparisons may call the $200 tier Ultra Max or quote $250; use the current Google account checkout before buying.',
+          text: 'The live Antigravity pricing page now lists Google AI Pro and Google AI Ultra, with Ultra starting at $99.99/month. Older comparisons may call the $200 tier Ultra Max or quote $250; use the current Google account checkout before buying.',
         },
         {
           type: 'paragraph',
-          text: 'Google now describes Antigravity access as limited, expanded, higher and highest across the ladder. That wording is relative rather than a published request count, so choose a plan from the usage shown in your account instead of converting the 5x and 20x plan names into invented quotas.',
+          text: 'Google now describes Antigravity quotas as baseline, generous and highest across the ladder. That wording is relative rather than a published request count, so choose a plan from the usage shown in your account instead of converting plan names into invented quotas.',
         },
       ],
     },
@@ -62,11 +60,11 @@ There is a catch worth knowing before you build a workflow around it, and it is 
       content: [
         {
           type: 'paragraph',
-          text: 'The free plan is unusually generous on paper. According to the <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity model docs</a>, free and Plus users get <strong>Gemini 3.8 Flash</strong>, plus Claude Sonnet 4.6, Claude Opus 4.6 and GPT-OSS 120B until Google removes those three on November 30, 2026. Tab completions and command requests are unlimited. The gate is weekly rate limits on agent requests, not a feature wall.',
+          text: 'The free plan is unusually generous on paper. According to the <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity model docs</a>, free and Plus users get <strong>Gemini Helium and Gemini Hydrogen</strong>. Claude Sonnet 4.6, Claude Opus 4.6 and GPT-OSS 120B are no longer listed. Tab completions and command requests are unlimited. The gate is weekly rate limits on agent requests, not a feature wall.',
         },
         {
           type: 'paragraph',
-          text: 'That combination is genuinely unusual, at least until November 30. Gemini 4 Argon and the Claude 5.5 models need Google AI Pro or higher, so after the removal the free tier keeps a Flash model only. For evaluating whether an agentic workflow suits you at all, it is still one of the best free options in the category.',
+          text: 'Gemini Neon, Gemini Carbon and the Claude 5.5 models need a paid Google AI Pro plan or higher; the free tier keeps Gemini Helium and Hydrogen. For evaluating whether an agentic workflow suits you at all, it is still one of the best free options in the category.',
         },
         {
           type: 'callout',
@@ -172,7 +170,7 @@ There is a catch worth knowing before you build a workflow around it, and it is 
           type: 'list',
           items: [
             '<strong>Against Claude Code</strong>: Antigravity wins decisively at $0, because Claude Code has no free tier at all. At $20 against $20 the comparison becomes about the models and the agent rather than the price.',
-            '<strong>Against Codex</strong>: similar structure, both metered with a credit top-up. Google AI Plus at $4.99 undercuts Codex Go at $8, but Plus only gets limited agent requests; Antigravity also wins on the free tier.',
+            '<strong>Against Codex</strong>: similar structure, both metered with a credit top-up. Google AI Pro at $19.99 costs more than Codex Go at $8, with different model access; Antigravity also wins on the free tier.',
             '<strong>Against <a href="/en/guides/opencode-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode</a></strong>: different philosophies entirely. Antigravity gives you a bounded free allowance with no bill; OpenCode gives you an unbounded bill with no wall. Bursty work suits OpenCode, predictable work suits Antigravity.',
           ],
         },
@@ -188,11 +186,11 @@ There is a catch worth knowing before you build a workflow around it, and it is 
             ['Codex CLI', 'Limited', 'Go, $8/month', 'Pro, $500/month', 'ChatGPT plan shared across the CLI, web and IDE; API tokens optional'],
             ['Kimi Code', 'CLI is free, model usage is not', 'Plus, ¥99/month', 'Ultra, ¥1,399/month', 'Membership credits plus a 5 hour Kimi Code limit; API per token'],
             ['OpenCode', 'CLI is free and open source', 'OpenCode Go, $10/month', 'Go Plus, $40/month', 'Your own provider key, prepaid Console credits per token, or a Go subscription'],
-            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Plus, $4.99/month', 'Google AI Ultra 20x, $199.99/month', 'Google AI plan with rate limits and credits'],
+            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Pro, $19.99/month', 'Google AI Ultra, from $99.99/month', 'Google AI plan with rate limits and credits'],
             ['Grok Build', 'Yes, limited usage', 'X Subscription Plus, $8/month', 'X Subscription Ultra, $200/month', 'X Subscription pool shared with Grok and Cursor; API per token'],
             ['Cursor Agent', 'Free, limited usage', 'Plus, $8/month', 'Ultra, $200/month', 'Weekly pool for Cursor models; third-party models billed by usage'],
           ],
-          caption: 'Entry and top tiers per agent CLI, all verified November 23, 2026. Prices change often; each linked guide carries its own verification date.',
+          caption: 'Entry and top tiers per agent CLI, all verified December 21, 2026. Prices change often; each linked guide carries its own verification date.',
         },
         {
           type: 'paragraph',
@@ -226,7 +224,7 @@ There is a catch worth knowing before you build a workflow around it, and it is 
     },
     {
       question: 'How much does Antigravity cost per month?',
-      answer: 'There is no Antigravity subscription. Access comes with a Google AI plan. In the US, as of October 31, 2026: free, Plus at $4.99/month, Pro at $19.99, Ultra 5x at $99.99 and Ultra 20x at $199.99. Verify the current price in your Google account before paying.',
+      answer: 'There is no Antigravity subscription. Access comes with a Google AI plan. In the US, as of December 21, 2026: free, Pro at $19.99/month and Ultra from $99.99. Verify the current price in your Google account before paying.',
     },
     {
       question: 'How many requests does the Antigravity free tier allow?',
@@ -246,11 +244,11 @@ There is a catch worth knowing before you build a workflow around it, and it is 
     },
     {
       question: 'What are the Antigravity plans?',
-      answer: 'There is no Antigravity subscription. Access rides on a Google AI plan: free, Plus at $4.99/month, Pro at $19.99, Ultra 5x at $99.99 and Ultra 20x at $199.99 in the US, plus an organisation route through Google Cloud. Google does not publish these prices on the Antigravity page itself, so verify them in your Google account before paying.',
+      answer: 'There is no Antigravity subscription. Access rides on a Google AI plan: free, Pro at $19.99/month and Ultra from $99.99 in the US, plus an organisation route through Google Cloud. Google publishes US prices on the Antigravity page itself; verify them in your Google account before paying.',
     },
     {
       question: 'Do I need Google AI Pro to use Antigravity CLI (agy)?',
-      answer: 'No. The free tier already gives access to agent models, unlimited tab completions and unlimited command requests, gated by weekly rate limits rather than by feature. Pro raises those limits, adds Gemini 4 Argon and the Claude 5.5 models, and adds the credit pool that lets you keep working past the included quota.',
+      answer: 'No. The free tier already gives access to agent models, unlimited tab completions and unlimited command requests, gated by weekly rate limits rather than by feature. Pro raises those limits, adds Gemini Neon, Gemini Carbon and the Claude 5.5 models, and adds the credit pool that lets you keep working past the included quota.',
     },
     {
       question: 'What happens to the rate limit when I run several agy sessions at once?',

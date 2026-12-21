@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Planes y precios de OpenCode: CLI gratis, plan Go opcional y lo que cuestan los agentes en paralelo',
     metaTitle: 'Precios de OpenCode 2026: CLI gratis, Zen, BYOK y coste real',
     metaDescription: 'La CLI de OpenCode es gratis y abierta. Go cuesta 10 o 40 $ al mes y los créditos de Zen se pagan por token. Y lo que hacen varios agentes con tu factura.',
-    intro: `OpenCode es el raro de la categoría, y la respuesta corta es de verdad corta: <strong>la CLI es gratis y la suscripción es opcional</strong>. Puedes traer tu propia clave de API de cualquier proveedor, y entonces ese proveedor te factura directamente y OpenCode no se lleva nada. Puedes comprar créditos prepago en el servicio de pago por uso de OpenCode, que su documentación llama ahora OpenCode Console (la antigua documentación de Zen redirige ahí). O, a 31 de octubre de 2026, puedes suscribirte a <a href="https://opencode.ai/docs/go/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode Go</a> por 10 o 40 $ al mes.
+    intro: `OpenCode es el raro de la categoría, y la respuesta corta es de verdad corta: <strong>la CLI es gratis y la suscripción es opcional</strong>. Puedes traer tu propia clave de API de cualquier proveedor, y entonces ese proveedor te factura directamente y OpenCode no se lleva nada. Puedes comprar créditos prepago en el servicio de pago por uso de OpenCode, que su documentación llama ahora OpenCode Console (la antigua documentación de Zen redirige ahí). O, a 21 de diciembre de 2026, puedes suscribirte a <a href="https://opencode.ai/docs/go/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode Go</a> por 10 o 40 $ al mes.
 
 Con tu propia clave o con créditos de Console no hay ventana de 5 horas, ni tope semanal, ni nivel que se te quede pequeño. Tampoco hay techo: OpenCode nunca te va a parar porque se haya agotado una cuota, solo porque se acabe el saldo. Go es la excepción, con límites de 5 horas, semanales y mensuales sobre una asignación que comparten sus modelos.
 
@@ -16,7 +16,7 @@ Esta guía cubre lo que cuesta de verdad cada vía, los modelos gratuitos que ll
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'Planes', 'precios'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-21',
     relatedSlug: 'opencode-vs-cursor',
     alternateSlug: 'opencode-plans-and-pricing',
   },
@@ -35,9 +35,9 @@ Esta guía cubre lo que cuesta de verdad cada vía, los modelos gratuitos que ll
           rows: [
             ['Tu propia clave (BYOK)', 'Las tarifas de API normales de tu proveedor', 'Anthropic, OpenAI, Google, quien sea', 'Ninguna'],
             ['OpenCode Console (antes Zen)', 'Tarifas por token sobre créditos prepago', 'OpenCode, a precio de coste más una comisión de pago', 'Ninguna'],
-            ['OpenCode Go', 'Go 10 $/mes, Go Plus 40 $/mes, Go Teams 20 $ por miembro (mínimo 2 miembros)', 'OpenCode', 'Sí, con una asignación compartida'],
+            ['OpenCode Go', 'Go 10 $/mes, Go Plus 40 $/mes, Go Teams 20 $ por miembro (mínimo 1 miembro)', 'OpenCode', 'Sí, con una asignación compartida'],
           ],
-          caption: 'Vías de pago de OpenCode según su documentación oficial, verificadas el 31 de octubre de 2026.',
+          caption: 'Vías de pago de OpenCode según su documentación oficial, verificadas el 21 de diciembre de 2026.',
         },
         {
           type: 'paragraph',
@@ -68,7 +68,7 @@ Esta guía cubre lo que cuesta de verdad cada vía, los modelos gratuitos que ll
       content: [
         {
           type: 'paragraph',
-          text: 'Console publica tarifas por millón de tokens separadas en entrada, salida, lecturas de caché y escrituras de caché. La horquilla del catálogo es enorme, y eso es lo más útil que hay que entender. A 31 de octubre de 2026:',
+          text: 'Console publica tarifas por millón de tokens separadas en entrada, salida, lecturas de caché y escrituras de caché. La horquilla del catálogo es enorme, y eso es lo más útil que hay que entender. A 21 de diciembre de 2026:',
         },
         {
           type: 'table',
@@ -79,7 +79,7 @@ Esta guía cubre lo que cuesta de verdad cada vía, los modelos gratuitos que ll
             ['Claude Sonnet 5.5', '2,00 $', '10,00 $'],
             ['GPT 5.5 Pro', '30,00 $', '180,00 $'],
           ],
-          caption: 'Una muestra de las tarifas de OpenCode Console, verificada el 31 de octubre de 2026. El catálogo completo está en la página de modelos de Console de la documentación de OpenCode.',
+          caption: 'Una muestra de las tarifas de OpenCode Console, verificada el 21 de diciembre de 2026. El catálogo completo está en la página de modelos de Console de la documentación de OpenCode.',
         },
         {
           type: 'paragraph',
@@ -183,11 +183,11 @@ Esta guía cubre lo que cuesta de verdad cada vía, los modelos gratuitos que ll
             ['Codex CLI', 'Limitado', 'Go, 8 $/mes', 'Pro, 500 $/mes', 'Plan de ChatGPT compartido entre la CLI, la web y el IDE; tokens de API opcionales'],
             ['Kimi Code', 'La CLI es gratis, el uso del modelo no', 'Plus, 99 ¥/mes', 'Ultra, 1.399 ¥/mes', 'Créditos de membresía más un límite de 5 horas en Kimi Code; API por token'],
             ['OpenCode', 'La CLI es gratis y de código abierto', 'OpenCode Go, 10 $/mes', 'Go Plus, 40 $/mes', 'Tu propia clave de proveedor, créditos prepago de Console por token o una suscripción Go'],
-            ['Antigravity', 'Sí, con límites de frecuencia semanales', 'Google AI Plus, 4,99 $/mes', 'Google AI Ultra 20x, 199,99 $/mes', 'Plan de Google AI con límites de frecuencia y créditos'],
+            ['Antigravity', 'Sí, con límites de frecuencia semanales', 'Google AI Pro, 19,99 $/mes', 'Google AI Ultra, desde 99,99 $/mes', 'Plan de Google AI con límites de frecuencia y créditos'],
             ['Grok Build', 'Sí, con uso limitado', 'X Subscription Plus, 8 $/mes', 'X Subscription Ultra, 200 $/mes', 'Bolsa de X Subscription compartida con Grok y Cursor; API por token'],
             ['Cursor Agent', 'Free, uso limitado', 'Plus, 8 $/mes', 'Ultra, 200 $/mes', 'Bolsa semanal para los modelos de Cursor; los modelos de terceros se cobran por uso'],
           ],
-          caption: 'Niveles de entrada y superiores de cada CLI de agente, verificados el 23 de noviembre de 2026. Los precios cambian a menudo; cada guía enlazada lleva su propia fecha de verificación.',
+          caption: 'Niveles de entrada y superiores de cada CLI de agente, verificados el 21 de diciembre de 2026. Los precios cambian a menudo; cada guía enlazada lleva su propia fecha de verificación.',
         },
         {
           type: 'paragraph',
@@ -263,7 +263,7 @@ Esta guía cubre lo que cuesta de verdad cada vía, los modelos gratuitos que ll
     },
     {
       question: '¿Hay suscripción de OpenCode?',
-      answer: 'Sí, una opcional: OpenCode Go cuesta 10 $/mes, Go Plus 40 $/mes y Go Teams 20 $ por miembro, con un mínimo de 2 miembros. Cubre una lista de modelos de programación, sobre todo abiertos, que comparten una asignación. La CLI sigue siendo gratis, y tu propia clave o los créditos de Console no necesitan suscripción.',
+      answer: 'Sí, una opcional: OpenCode Go cuesta 10 $/mes, Go Plus 40 $/mes y Go Teams 20 $ por miembro, con un mínimo de 1 miembro. Cubre una lista de modelos de programación, sobre todo abiertos, que comparten una asignación. La CLI sigue siendo gratis, y tu propia clave o los créditos de Console no necesitan suscripción.',
     },
     {
       question: '¿Ejecutar varios agentes de OpenCode a la vez cuesta más?',

@@ -16,7 +16,7 @@ Las fuentes vigentes son la <a href="https://x.ai/build" target="_blank" rel="no
     ctaAgent: 'grok-build',
     highlightedWords: ['Precios', 'acceso', 'Grok Build'],
     publishedAt: '2026-07-28',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-21',
     alternateSlug: 'grok-build-pricing',
   },
   sections: [
@@ -26,7 +26,7 @@ Las fuentes vigentes son la <a href="https://x.ai/build" target="_blank" rel="no
       content: [
         {
           type: 'paragraph',
-          text: 'Grok Build se puede probar gratis y los planes de pago suben los límites. Desde el 12 de octubre de 2026, The X Subscription está disponible para clientes nuevos. Esta es la oferta a 31 de octubre de 2026:',
+          text: 'Grok Build se puede probar gratis y los planes de pago suben los límites. Desde el 12 de octubre de 2026, The X Subscription está disponible para clientes nuevos. Esta es la oferta a 21 de diciembre de 2026:',
         },
         {
           type: 'table',
@@ -40,7 +40,7 @@ Las fuentes vigentes son la <a href="https://x.ai/build" target="_blank" rel="no
             ['Planes SuperGrok', 'Suscriptores actuales', 'Sí', 'Nada cambia para quien ya está suscrito; cambiar es opcional'],
             ['API de xAI', 'Por token', 'Sí, headless', 'Para CI y automatización'],
           ],
-          caption: 'Vías de acceso a Grok Build según el anuncio de The X Subscription del 12 de octubre de 2026 y la documentación de la API de Grok, verificadas el 31 de octubre de 2026. Revisa el checkout en vivo de xAI antes de presupuestar un despliegue.',
+          caption: 'Vías de acceso a Grok Build según el anuncio de The X Subscription del 12 de octubre de 2026 y la documentación de la API de Grok, verificadas el 21 de diciembre de 2026. Revisa el checkout en vivo de xAI antes de presupuestar un despliegue.',
         },
         {
           type: 'paragraph',
@@ -173,11 +173,11 @@ Las fuentes vigentes son la <a href="https://x.ai/build" target="_blank" rel="no
             ['Codex CLI', 'Limitado', 'Go, 8 $/mes', 'Pro, 500 $/mes', 'Plan de ChatGPT compartido entre la CLI, la web y el IDE; tokens de API opcionales'],
             ['Kimi Code', 'La CLI es gratis, el uso del modelo no', 'Plus, 99 ¥/mes', 'Ultra, 1.399 ¥/mes', 'Créditos de membresía más un límite de 5 horas en Kimi Code; API por token'],
             ['OpenCode', 'La CLI es gratis y de código abierto', 'OpenCode Go, 10 $/mes', 'Go Plus, 40 $/mes', 'Tu propia clave de proveedor, créditos prepago de Console por token o una suscripción Go'],
-            ['Antigravity', 'Sí, con límites de frecuencia semanales', 'Google AI Plus, 4,99 $/mes', 'Google AI Ultra 20x, 199,99 $/mes', 'Plan de Google AI con límites de frecuencia y créditos'],
+            ['Antigravity', 'Sí, con límites de frecuencia semanales', 'Google AI Pro, 19,99 $/mes', 'Google AI Ultra, desde 99,99 $/mes', 'Plan de Google AI con límites de frecuencia y créditos'],
             ['Grok Build', 'Sí, con uso limitado', 'X Subscription Plus, 8 $/mes', 'X Subscription Ultra, 200 $/mes', 'Bolsa de X Subscription compartida con Grok y Cursor; API por token'],
             ['Cursor Agent', 'Free, uso limitado', 'Plus, 8 $/mes', 'Ultra, 200 $/mes', 'Bolsa semanal para los modelos de Cursor; los modelos de terceros se cobran por uso'],
           ],
-          caption: 'Niveles de entrada y superiores de cada CLI de agente, verificados el 23 de noviembre de 2026. Los precios cambian a menudo; cada guía enlazada lleva su propia fecha de verificación.',
+          caption: 'Niveles de entrada y superiores de cada CLI de agente, verificados el 21 de diciembre de 2026. Los precios cambian a menudo; cada guía enlazada lleva su propia fecha de verificación.',
         },
         {
           type: 'paragraph',
@@ -213,7 +213,7 @@ Las fuentes vigentes son la <a href="https://x.ai/build" target="_blank" rel="no
     },
     {
       question: '¿Cuánto cuesta Grok Build al mes?',
-      answer: 'A 31 de octubre de 2026, Grok Build se puede probar gratis. The X Subscription, disponible para clientes nuevos, tiene Plus por 8 $/mes, Premium por 30 $, Super por 100 $ y Ultra por 200 $. Quien ya tenía SuperGrok conserva su plan. Verifica el precio del checkout antes de pagar.',
+      answer: 'A 21 de diciembre de 2026, Grok Build se puede probar gratis. The X Subscription, disponible para clientes nuevos, tiene Plus por 8 $/mes, Premium por 30 $, Super por 100 $ y Ultra por 200 $. Quien ya tenía SuperGrok conserva su plan. Verifica el precio del checkout antes de pagar.',
     },
     {
       question: '¿Qué añade SuperGrok Plus para Grok Build?',

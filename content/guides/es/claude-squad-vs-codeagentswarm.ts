@@ -14,7 +14,7 @@ Somos el equipo de CodeAgentSwarm. Prueba una tarea en cada herramienta y compru
     ctaAgent: 'comparison',
     highlightedWords: ['Claude Squad', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-21',
     alternateSlug: 'claude-squad-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ Somos el equipo de CodeAgentSwarm. Prueba una tarea en cada herramienta y compru
         {
           type: 'callout',
           variant: 'info',
-          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/smtg-ai/claude-squad" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Claude Squad</a> el 14 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/smtg-ai/claude-squad" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Claude Squad</a> el 21 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -52,7 +52,7 @@ Somos el equipo de CodeAgentSwarm. Prueba una tarea en cada herramienta y compru
         {
           type: 'list',
           items: [
-            'Código abierto con licencia AGPL-3.0 y unas 9.000 estrellas en GitHub (8.972 el 14 de diciembre de 2026)',
+            'Código abierto con licencia AGPL-3.0 y unas 9.000 estrellas en GitHub (9.006 el 21 de diciembre de 2026)',
             'Última versión (v1.0.20) el 20 de agosto de 2026, y último commit el 13 de noviembre de 2026',
             'Una sesión de tmux y un git worktree por tarea, así las ramas no chocan',
             'Una pestaña de diff para revisar cambios, más teclas para commitear, hacer push, pausar y reanudar una sesión',
@@ -115,9 +115,9 @@ Somos el equipo de CodeAgentSwarm. Prueba una tarea en cada herramienta y compru
             ['Gestión de tareas', 'Lista de sesiones con su estado. Un tablero kanban no está documentado en su web a 23 de noviembre de 2026', 'Tablero kanban que los agentes actualizan por MCP'],
             ['Código abierto', 'Sí, AGPL-3.0', 'No, código cerrado y sin repositorio público de la app'],
             ['Precio', 'Gratis', 'Gratis durante la beta con Pro incluido, y tú pones tus suscripciones de agentes'],
-            ['Último commit público (verificado el 14 dic 2026)', '13 de noviembre de 2026 (última versión v1.0.20 del 20 de agosto de 2026)', 'Código cerrado, sin repositorio público'],
+            ['Último commit público (verificado el 21 dic 2026)', '13 de noviembre de 2026 (última versión v1.0.20 del 20 de agosto de 2026)', 'Código cerrado, sin repositorio público'],
           ],
-          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 14 de diciembre de 2026.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 21 de diciembre de 2026.',
         },
       ],
     },
@@ -182,11 +182,11 @@ Somos el equipo de CodeAgentSwarm. Prueba una tarea en cada herramienta y compru
   faq: [
     {
       question: '¿Claude Squad es código abierto?',
-      answer: 'Sí. Claude Squad se publica en github.com/smtg-ai/claude-squad con licencia AGPL-3.0 y unas 9.000 estrellas (8.972 al verificarlo el 14 de diciembre de 2026). CodeAgentSwarm es de código cerrado y no tiene repositorio público de la aplicación, lo cual es un punto real a favor de Claude Squad si te importa auditar el código o hacer un fork.',
+      answer: 'Sí. Claude Squad se publica en github.com/smtg-ai/claude-squad con licencia AGPL-3.0 y unas 9.000 estrellas (9.006 al verificarlo el 21 de diciembre de 2026). CodeAgentSwarm es de código cerrado y no tiene repositorio público de la aplicación, lo cual es un punto real a favor de Claude Squad si te importa auditar el código o hacer un fork.',
     },
     {
       question: '¿Claude Squad sigue mantenido?',
-      answer: 'Su última versión, la v1.0.20, es del 20 de agosto de 2026. Su último commit en la rama principal, una corrección en la forma en que las sesiones suben su rama, llegó el 13 de noviembre de 2026, diez días antes de verificar esta página el 14 de diciembre de 2026. Las versiones anteriores de 2026 salieron en marzo, mayo y junio. En noviembre de 2026 se seguían abriendo issues y pull requests nuevos, y el proyecto no ha anunciado que deje de mantenerse. Mira tú mismo el repositorio antes de montar un flujo de trabajo encima.',
+      answer: 'Su última versión, la v1.0.20, es del 20 de agosto de 2026. Su último commit en la rama principal, una corrección en la forma en que las sesiones suben su rama, llegó el 13 de noviembre de 2026, 38 días antes de verificar esta página el 21 de diciembre de 2026. Las versiones anteriores de 2026 salieron en marzo, mayo y junio. En noviembre de 2026 se seguían abriendo issues y pull requests nuevos, y el proyecto no ha anunciado que deje de mantenerse. Mira tú mismo el repositorio antes de montar un flujo de trabajo encima.',
     },
     {
       question: '¿Claude Squad soporta Antigravity CLI o Kimi Code?',

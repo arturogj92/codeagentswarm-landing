@@ -15,7 +15,7 @@ const guide: Guide = {
     ctaAgent: 'muse',
     highlightedWords: ['Muse Wonder'],
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-21',
     alternateSlug: 'muse-wonder-for-coding',
     relatedSlug: 'muse-code-modelos-precios-privacidad',
   },
@@ -40,7 +40,7 @@ const guide: Guide = {
           rows: [
             ['Muse Wonder (<code>muse-wonder-1.0</code>)', 'API de modelos de Meta y Muse Code', 'Solo en modalidad Standard. Ventana de contexto de 1.048.576 tokens. El 14 de noviembre de 2026, el catálogo de Meta aún lo marca como preview y recomienda Muse Spark 1.3 para trabajo nuevo.'],
             ['Muse Wonder Full', 'Solo con suscripción a Muse Code', 'No se sirve por la API. Según Engadget, entra en los planes Power Usage de 50 USD y Maximum Usage de 200 USD.'],
-            ['Muse Spark 1.3 (<code>muse-spark-1.3</code>)', 'API de modelos de Meta y Muse Code', 'Modelo anterior y más barato. También existe en variante Contributor.'],
+            ['Muse Spark 1.3 (<code>muse-spark-1.3</code>)', 'API de modelos de Meta y Muse Code', 'Modelo anterior y más barato. Contributor solo está disponible con una suscripción de Muse Code.'],
           ],
           caption: 'Fuentes: anuncio de Meta, catálogo de modelos de Meta y Engadget, consultados el 13 de octubre de 2026.',
         },
@@ -241,7 +241,7 @@ const guide: Guide = {
     },
     {
       question: '¿Cuánto cuesta Muse Wonder?',
-      answer: 'En la API de modelos de Meta cuesta 4,00 USD por millón de tokens de entrada sin caché, 0,20 USD por millón de tokens de entrada en caché y 20,00 USD por millón de tokens de salida, consultado el 14 de noviembre de 2026.',
+      answer: 'En la API de modelos de Meta cuesta 4,00 USD por millón de tokens de entrada sin caché, 0,20 USD por millón de tokens de entrada en caché y 20,00 USD por millón de tokens de salida, consultado el 21 de diciembre de 2026.',
     },
     {
       question: '¿Puedo usar Muse Wonder en CodeAgentSwarm?',

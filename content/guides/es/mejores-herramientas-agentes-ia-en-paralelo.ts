@@ -14,7 +14,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
     ctaAgent: 'comparison',
     highlightedWords: ['agentes de IA', 'paralelo'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-21',
     alternateSlug: 'best-tools-to-run-multiple-ai-coding-agents',
   },
   sections: [
@@ -87,7 +87,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         },
         {
           type: 'table',
-          headers: ['Herramienta', 'Estrellas en GitHub (14 dic 2026)', 'Último commit público', 'Plataformas', 'Agentes soportados', 'Open source'],
+          headers: ['Herramienta', 'Estrellas en GitHub (21 dic 2026)', 'Último commit público', 'Plataformas', 'Agentes soportados', 'Open source'],
           rows: [
             [
               'CodeAgentSwarm',
@@ -99,31 +99,31 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
             ],
             [
               'T3 Code',
-              'Unas 99.700',
-              '14 de diciembre de 2026',
+              'Unas 107.000',
+              '21 de diciembre de 2026',
               'Escritorio para macOS, Windows y Linux; web; iOS y Android',
               'Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code y fx, además de agentes por ACP',
               'Sí, MIT',
             ],
             [
               'Superset (ahora Paradev)',
-              'Unas 17.400 (repo ParadevAI/Paradev)',
-              '14 de diciembre de 2026',
+              'Unas 17.600 (repo ParadevAI/Paradev)',
+              '21 de diciembre de 2026',
               'macOS; AppImage experimental para Linux; Windows previsto; app para iPhone y iPad con Pro',
               '21 integrados, entre ellos Claude Code, Codex, Antigravity, OpenCode, Kimi Code, Grok, Cursor Agent y Gemini CLI, más cualquier CLI',
               'Sí, MIT desde el 4 de noviembre de 2026 (antes Elastic License 2.0)',
             ],
             [
               'Paseo',
-              'Unas 28.000',
-              '14 de diciembre de 2026',
+              'Unas 28.500',
+              '21 de diciembre de 2026',
               'Demonio autoalojado con escritorio para macOS, Windows y Linux, apps para iOS y Android, web y CLI',
               'Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity y Muse Code de forma nativa, y decenas más por ACP (Cursor, Kimi, Grok, Devin, Cline)',
               'Sí, Apache 2.0 desde el 27 de agosto de 2026',
             ],
             [
               'Vibe Kanban',
-              'Unas 29.000',
+              'Unas 29.100',
               '5 de diciembre de 2026',
               'Se ejecuta en local en el navegador (npx), su documentación cubre macOS, Windows y Linux; autoalojable con Docker',
               'Más de diez, entre ellos Claude Code, Codex, GitHub Copilot, Gemini CLI, Amp, Cursor, OpenCode, Droid y Qwen Code',
@@ -148,7 +148,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
             [
               'Nimbalyst',
               'Unas 2.200',
-              '14 de diciembre de 2026',
+              '20 de diciembre de 2026',
               'macOS, Windows y Linux; app para iOS',
               'Codex y Claude Code, con OpenCode y GitHub Copilot en alfa',
               'Sí, MIT',
@@ -162,7 +162,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
               'No, propietaria',
             ],
           ],
-          caption: 'Comprobamos las estrellas, los commits de las ramas principales y los repositorios públicos el 14 de diciembre de 2026. Los demás datos de plataformas y planes corresponden a la revisión del 23 de noviembre salvo que se indique otra fecha.',
+          caption: 'Comprobamos las estrellas, los commits de las ramas principales y los repositorios públicos el 21 de diciembre de 2026. Los demás datos de plataformas y planes corresponden a la revisión del 23 de noviembre salvo que se indique otra fecha.',
         },
         {
           type: 'callout',
@@ -181,7 +181,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
       content: [
         {
           type: 'paragraph',
-          text: '<a href="https://www.vibekanban.com/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Vibe Kanban</a> tenía unas 29.000 estrellas y una versión del 5 de diciembre. Su web seguía anunciando el paso al mantenimiento comunitario. <a href="https://github.com/winfunc/opcode" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">opcode</a> tenía unas 22.500 estrellas y un commit del 6 de noviembre. Su última versión seguía siendo de agosto de 2025.',
+          text: '<a href="https://www.vibekanban.com/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Vibe Kanban</a> tenía unas 29.100 estrellas y una versión del 5 de diciembre. Su web seguía anunciando el paso al mantenimiento comunitario. <a href="https://github.com/winfunc/opcode" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">opcode</a> tenía unas 22.500 estrellas y un commit del 6 de noviembre. Su última versión seguía siendo de agosto de 2025.',
         },
         {
           type: 'paragraph',
@@ -276,7 +276,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
       content: [
         {
           type: 'paragraph',
-          text: 'Con <a href="https://t3.codes/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">T3 Code</a> puedes ejecutar agentes en tu equipo, revisar cambios y abrir una pull request desde un hilo. Su repositorio tenía unas 99.700 estrellas y un commit del 14 de diciembre de 2026. El equipo publicó la <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.16" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.1.16</a> el 12 de diciembre.',
+          text: 'Con <a href="https://t3.codes/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">T3 Code</a> puedes ejecutar agentes en tu equipo, revisar cambios y abrir una pull request desde un hilo. Su repositorio tenía unas 107.000 estrellas y un commit del 21 de diciembre de 2026. El equipo publicó la <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.17" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.1.17</a> el 19 de diciembre.',
         },
         {
           type: 'paragraph',
@@ -323,7 +323,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         },
         {
           type: 'paragraph',
-          text: '<a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paradev</a> tenía unas 17.400 estrellas y un commit del 14 de diciembre de 2026. Su README enumera 21 agentes integrados y permite añadir otras CLI. El proyecto adoptó la licencia MIT el 4 de noviembre de 2026. La <a href="https://paradev.com/pricing" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">página de precios</a> muestra el plan gratuito y los planes Pro a 20 dólares por usuario al mes, Team a 60 y Ultra a 200 con facturación mensual.',
+          text: '<a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paradev</a> tenía unas 17.600 estrellas y un commit del 21 de diciembre de 2026. Su README enumera Claude Code, Codex, OpenCode, Gemini y Cursor Agent y permite añadir otras CLI. El proyecto adoptó la licencia MIT el 4 de noviembre de 2026. La <a href="https://paradev.com/pricing" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">página de precios</a> muestra el plan gratuito y los planes Pro a 20 dólares por usuario al mes, Team a 60 y Ultra a 200 con facturación mensual.',
         },
         {
           type: 'paragraph',
@@ -349,7 +349,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         {
           type: 'list',
           items: [
-            'Todavía no hay versión para Windows; Linux es un AppImage experimental, según su README a 14 de diciembre de 2026',
+            'Todavía no hay versión para Windows; Linux es un AppImage experimental, según su README a 21 de diciembre de 2026',
             'Las funciones de equipo y las automatizaciones van en planes de pago, desde 20 $ por usuario al mes',
           ],
         },
@@ -365,7 +365,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         },
         {
           type: 'paragraph',
-          text: 'El repositorio getpaseo/paseo tenía unas 28.000 estrellas y un commit del 14 de diciembre de 2026, y desde el 27 de agosto de 2026 su código propio usa licencia <a href="https://github.com/getpaseo/paseo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Apache 2.0</a>, en lugar de AGPL-3.0. Ejecuta Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity y Muse Code de forma nativa y decenas más a través de ACP, como Cursor, Kimi, Grok, Devin y Cline, la lista de agentes publicada más amplia de esta guía. Te da git worktrees, revisión de diffs, salida de los agentes en directo y entrada por voz local, y dice claramente que no tiene telemetría ni login obligatorio.',
+          text: 'El repositorio getpaseo/paseo tenía unas 28.500 estrellas y un commit del 21 de diciembre de 2026, y desde el 27 de agosto de 2026 su código propio usa licencia <a href="https://github.com/getpaseo/paseo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Apache 2.0</a>, en lugar de AGPL-3.0. Ejecuta Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity y Muse Code de forma nativa y decenas más a través de ACP, como Cursor, Kimi, Grok, Devin y Cline, la lista de agentes publicada más amplia de esta guía. Te da git worktrees, revisión de diffs, salida de los agentes en directo y entrada por voz local, y dice claramente que no tiene telemetría ni login obligatorio.',
         },
         {
           type: 'paragraph',
@@ -425,7 +425,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         },
         {
           type: 'paragraph',
-          text: 'Claude Squad gestiona varios agentes de terminal, como Claude Code, Codex, Gemini y Aider, como sesiones de tmux, y puede lanzar un comando local cualquiera. Tiene licencia AGPL-3.0 y unas 9.000 estrellas a 14 de diciembre de 2026. Su última versión, v1.0.20, es del 20 de agosto de 2026, y su último commit, del 13 de noviembre de 2026. No tiene interfaz gráfica, lo que es una ventaja si quieres usarlo en una máquina remota por SSH y un problema si buscabas diffs y notificaciones en el escritorio. Para los puristas del terminal es la opción más natural. Comparamos los dos enfoques en <a href="/es/guias/claude-squad-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Squad vs CodeAgentSwarm</a>.',
+          text: 'Claude Squad gestiona varios agentes de terminal, como Claude Code, Codex, Gemini y Aider, como sesiones de tmux, y puede lanzar un comando local cualquiera. Tiene licencia AGPL-3.0 y unas 9.000 estrellas a 21 de diciembre de 2026. Su última versión, v1.0.20, es del 20 de agosto de 2026, y su último commit, del 13 de noviembre de 2026. No tiene interfaz gráfica, lo que es una ventaja si quieres usarlo en una máquina remota por SSH y un problema si buscabas diffs y notificaciones en el escritorio. Para los puristas del terminal es la opción más natural. Comparamos los dos enfoques en <a href="/es/guias/claude-squad-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Squad vs CodeAgentSwarm</a>.',
         },
         {
           type: 'heading',
@@ -445,7 +445,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         },
         {
           type: 'paragraph',
-          text: 'Nimbalyst reúne sesiones de agentes y editores de documentos, diagramas, bocetos y código. Su <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio MIT</a> tenía unas 2.200 estrellas y un commit del 14 de diciembre de 2026. <a href="https://nimbalyst.com/pricing" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Wiki Teams</a> es gratis durante la beta y anuncia un precio de 20 dólares por usuario al mes. Consulta <a href="/es/guias/nimbalyst-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Nimbalyst frente a CodeAgentSwarm</a>.',
+          text: 'Nimbalyst reúne sesiones de agentes y editores de documentos, diagramas, bocetos y código. Su <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio MIT</a> tenía unas 2.200 estrellas y un commit del 20 de diciembre de 2026. <a href="https://nimbalyst.com/pricing" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Wiki Teams</a> es gratis durante la beta y anuncia un precio de 20 dólares por usuario al mes. Consulta <a href="/es/guias/nimbalyst-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Nimbalyst frente a CodeAgentSwarm</a>.',
         },
         {
           type: 'heading',
@@ -455,7 +455,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         },
         {
           type: 'paragraph',
-          text: 'opcode es una interfaz de escritorio y toolkit para Claude Code con licencia AGPL-3.0, con builds para macOS y Linux en su última versión, v0.2.0, del 31 de agosto de 2025. Comprobado el 14 de diciembre de 2026, su último commit en la rama principal es una <a href="https://github.com/winfunc/opcode/commit/c24004d3bbc910bd30b49d402daec254dac26ab2" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">corrección del 6 de noviembre</a> para la salida del chat y las rutas de proyecto, el primer cambio de código desde el 16 de octubre de 2025. Una corrección tras casi un año no demuestra que su integración con Claude Code haya seguido el ritmo de un año de versiones de Claude Code. Revisa las versiones y los cambios funcionales antes de decidir si te encaja.',
+          text: 'opcode es una interfaz de escritorio y toolkit para Claude Code con licencia AGPL-3.0, con builds para macOS y Linux en su última versión, v0.2.0, del 31 de agosto de 2025. Comprobado el 21 de diciembre de 2026, su último commit en la rama principal es una <a href="https://github.com/winfunc/opcode/commit/c24004d3bbc910bd30b49d402daec254dac26ab2" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">corrección del 6 de noviembre</a> para la salida del chat y las rutas de proyecto, el primer cambio de código desde el 16 de octubre de 2025. Una corrección tras casi un año no demuestra que su integración con Claude Code haya seguido el ritmo de un año de versiones de Claude Code. Revisa las versiones y los cambios funcionales antes de decidir si te encaja.',
         },
       ],
     },
@@ -465,11 +465,11 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
       content: [
         {
           type: 'paragraph',
-          text: '<a href="https://github.com/greenfield-inc/Pane" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Pane</a> ejecuta agentes de terminal en macOS, Windows y Linux. Usa la licencia AGPL-3.0 y permite asignar una rama a cada función. El repositorio tenía unas 730 estrellas el 14 de diciembre de 2026 y publicó la v2.4.282 el 11 de diciembre.',
+          text: '<a href="https://github.com/greenfield-inc/Pane" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Pane</a> ejecuta agentes de terminal en macOS, Windows y Linux. Usa la licencia AGPL-3.0 y permite asignar una rama a cada función. El repositorio tenía unas 750 estrellas el 21 de diciembre de 2026 y publicó la v2.4.290 el 20 de diciembre.',
         },
         {
           type: 'paragraph',
-          text: '<a href="https://parallelcode.app/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Parallel Code</a> da a cada tarea un worktree y ejecuta Claude Code, Codex, OpenCode, Copilot y Antigravity. Está disponible para macOS y Linux. El <a href="https://github.com/johannesjo/parallel-code" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio</a> tenía unas 1.100 estrellas el 14 de diciembre de 2026. La versión 6.0.1 salió el 7 de diciembre.',
+          text: '<a href="https://parallelcode.app/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Parallel Code</a> da a cada tarea un worktree y ejecuta Claude Code, Codex, OpenCode, Copilot y Antigravity. Está disponible para macOS y Linux. El <a href="https://github.com/johannesjo/parallel-code" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio</a> tenía unas 1.100 estrellas el 21 de diciembre de 2026. La versión 6.0.1 salió el 7 de diciembre.',
         },
         {
           type: 'paragraph',
@@ -515,7 +515,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
     },
     {
       question: '¿Cuáles de estas herramientas se mantienen activamente en 2026?',
-      answer: 'El 14 de diciembre de 2026 encontramos commits de la última semana en la rama principal de T3 Code, Paradev, Paseo, Nimbalyst, Pane y Parallel Code. Vibe Kanban publicó una versión el 5 de diciembre y anunció que la comunidad asume el mantenimiento. Los últimos commits de Claude Squad y opcode eran del 13 y del 6 de noviembre respectivamente.',
+      answer: 'El 21 de diciembre de 2026 encontramos commits de la última semana en la rama principal de T3 Code, Paradev, Paseo, Nimbalyst, Pane y Parallel Code. Vibe Kanban publicó una versión el 5 de diciembre y anunció que la comunidad asume el mantenimiento. Los últimos commits de Claude Squad y opcode eran del 13 y del 6 de noviembre respectivamente.',
     },
     {
       question: '¿LangGraph, CrewAI o AutoGen son alternativas a estas herramientas?',

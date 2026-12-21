@@ -15,7 +15,7 @@ const guide: Guide = {
     ctaAgent: 'muse',
     highlightedWords: ['Muse Wonder'],
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-21',
     alternateSlug: 'muse-wonder-para-programar',
     relatedSlug: 'muse-code-models-pricing-privacy',
   },
@@ -40,7 +40,7 @@ const guide: Guide = {
           rows: [
             ['Muse Wonder (<code>muse-wonder-1.0</code>)', 'Meta Model API and Muse Code', 'Standard data tier only. 1,048,576-token context window. On November 14, 2026, Meta’s catalog still labels it preview and recommends Muse Spark 1.3 for new work.'],
             ['Muse Wonder Full', 'Muse Code subscriptions only', 'Not served through the API. Engadget reports it is part of the $50 Power Usage and $200 Maximum Usage plans.'],
-            ['Muse Spark 1.3 (<code>muse-spark-1.3</code>)', 'Meta Model API and Muse Code', 'Earlier, cheaper model. Also offered as a Contributor variant.'],
+            ['Muse Spark 1.3 (<code>muse-spark-1.3</code>)', 'Meta Model API and Muse Code', 'Earlier, cheaper model. Contributor is available only with a Muse Code subscription.'],
           ],
           caption: 'Sources: Meta announcement, Meta model catalog and Engadget, checked on October 13, 2026.',
         },
@@ -241,7 +241,7 @@ const guide: Guide = {
     },
     {
       question: 'How much does Muse Wonder cost?',
-      answer: 'On the Meta Model API it costs $4.00 per million uncached input tokens, $0.20 per million cached input tokens and $20.00 per million output tokens, checked on November 14, 2026.',
+      answer: 'On the Meta Model API it costs $4.00 per million uncached input tokens, $0.20 per million cached input tokens and $20.00 per million output tokens, checked on December 21, 2026.',
     },
     {
       question: 'Can I use Muse Wonder in CodeAgentSwarm?',

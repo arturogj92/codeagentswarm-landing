@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Kimi Code Pricing: Every Plan, the Limits, and What Parallel Agents Cost',
     metaTitle: 'Kimi Code Pricing 2026: Coding Plan, Limits and API Cost',
     metaDescription: 'Kimi Code comes with Plus ¥99, Pro ¥199, Max ¥699 and Ultra ¥1,399, plus API per token. And what the table skips: what several agents at once do.',
-    intro: `As of October 31, 2026, Kimi's official membership page lists five plans: Go at ¥49/month, Plus at ¥99, Pro at ¥199, Max at ¥699 and Ultra at ¥1,399. <strong>Go does not include Kimi Code</strong>, so the real entry point for coding is Plus at ¥99. Pro and higher unlock up to a one-million-token context in Kimi Code. The old Andante, Moderato, Allegretto and Allegro tiers continue only for existing subscribers.
+    intro: `As of December 21, 2026, Kimi's official membership page lists five plans: Go at ¥49/month, Plus at ¥99, Pro at ¥199, Max at ¥699 and Ultra at ¥1,399. <strong>Go does not include Kimi Code</strong>, so the real entry point for coding is Plus at ¥99. Pro and higher unlock up to a one-million-token context in Kimi Code. The old Andante, Moderato, Allegretto and Allegro tiers continue only for existing subscribers.
 
 There is also a pay-per-token route through the Kimi API platform. Its current rates for K3.1 Pro are ¥1.30 for cache hits, ¥13 input and ¥68 output per million tokens. K3 costs ¥2, ¥20 and ¥100.
 
@@ -16,7 +16,7 @@ This guide separates those two billing systems and links every changing number t
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code', 'Pricing'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-21',
     alternateSlug: 'planes-y-precios-de-kimi-code',
   },
   sections: [
@@ -26,7 +26,7 @@ This guide separates those two billing systems and links every changing number t
       content: [
         {
           type: 'paragraph',
-          text: 'Kimi\'s <a href="https://www.kimi.com/en/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official membership page</a> lists these five plans as of October 31, 2026:',
+          text: 'Kimi\'s <a href="https://www.kimi.com/en/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official membership page</a> lists these five plans as of December 21, 2026:',
         },
         {
           type: 'table',
@@ -38,7 +38,7 @@ This guide separates those two billing systems and links every changing number t
             ['Max', '¥699 (¥559 billed annually)', '14x', 'Included; up to 1M context'],
             ['Ultra', '¥1,399 (¥1,119 billed annually)', '28x', 'Included; up to 1M context'],
           ],
-          caption: 'Kimi membership plans from the official Help Center and Kimi Code model docs, verified October 31, 2026.',
+          caption: 'Kimi membership plans from the official Help Center and Kimi Code model docs, verified December 21, 2026.',
         },
         {
           type: 'paragraph',
@@ -89,7 +89,7 @@ This guide separates those two billing systems and links every changing number t
             ['2 to 3 sessions', 'The 5 hour limit starts to bite, since parallel terminals reach it faster than one', 'Run /usage between tasks, and prefer k3-256k for routine work, because k3 uses about twice the quota'],
             ['4 or more sessions', 'New plans have no weekly limit, so the monthly credit pool becomes the real ceiling', 'Highspeed models use about 2x (K3.1 Pro) to 3x (K2.7 Code) the quota, so keep them off bulk work'],
           ],
-          caption: 'Kimi publishes no fixed session count per tier. This is the shape of the limits as documented on October 31, 2026; legacy plans also keep a weekly limit, and the live /usage view on your account is the final authority.',
+          caption: 'Kimi publishes no fixed session count per tier. This is the shape of the limits as documented on December 21, 2026; legacy plans also keep a weekly limit, and the live /usage view on your account is the final authority.',
         },
         {
           type: 'paragraph',
@@ -158,11 +158,11 @@ This guide separates those two billing systems and links every changing number t
             ['Codex CLI', 'Limited', 'Go, $8/month', 'Pro, $500/month', 'ChatGPT plan shared across the CLI, web and IDE; API tokens optional'],
             ['Kimi Code', 'CLI is free, model usage is not', 'Plus, ¥99/month', 'Ultra, ¥1,399/month', 'Membership credits plus a 5 hour Kimi Code limit; API per token'],
             ['OpenCode', 'CLI is free and open source', 'OpenCode Go, $10/month', 'Go Plus, $40/month', 'Your own provider key, prepaid Console credits per token, or a Go subscription'],
-            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Plus, $4.99/month', 'Google AI Ultra 20x, $199.99/month', 'Google AI plan with rate limits and credits'],
+            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Pro, $19.99/month', 'Google AI Ultra, from $99.99/month', 'Google AI plan with rate limits and credits'],
             ['Grok Build', 'Yes, limited usage', 'X Subscription Plus, $8/month', 'X Subscription Ultra, $200/month', 'X Subscription pool shared with Grok and Cursor; API per token'],
             ['Cursor Agent', 'Free, limited usage', 'Plus, $8/month', 'Ultra, $200/month', 'Weekly pool for Cursor models; third-party models billed by usage'],
           ],
-          caption: 'Entry and top tiers per agent CLI, all verified November 23, 2026. Prices change often; each linked guide carries its own verification date.',
+          caption: 'Entry and top tiers per agent CLI, all verified December 21, 2026. Prices change often; each linked guide carries its own verification date.',
         },
         {
           type: 'paragraph',
@@ -202,7 +202,7 @@ This guide separates those two billing systems and links every changing number t
   faq: [
     {
       question: 'Is Kimi Code free?',
-      answer: 'The Kimi Code CLI is free and open source. Model usage is billed separately through a Kimi membership or the Kimi API. As of October 31, 2026, the cheapest membership with Kimi Code is Plus at ¥99 per month; Go at ¥49 does not include it.',
+      answer: 'The Kimi Code CLI is free and open source. Model usage is billed separately through a Kimi membership or the Kimi API. As of December 21, 2026, the cheapest membership with Kimi Code is Plus at ¥99 per month; Go at ¥49 does not include it.',
     },
     {
       question: 'How much does Kimi Code cost per month?',

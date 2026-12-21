@@ -14,7 +14,7 @@ Somos el equipo de CodeAgentSwarm. Conviene revisar tanto el mantenimiento como 
     ctaAgent: 'comparison',
     highlightedWords: ['Vibe Kanban', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-21',
     alternateSlug: 'vibe-kanban-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ Somos el equipo de CodeAgentSwarm. Conviene revisar tanto el mantenimiento como 
         {
           type: 'callout',
           variant: 'info',
-          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/BloopAI/vibe-kanban" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Vibe Kanban</a> el 14 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/BloopAI/vibe-kanban" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Vibe Kanban</a> el 21 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -52,7 +52,7 @@ Somos el equipo de CodeAgentSwarm. Conviene revisar tanto el mantenimiento como 
         {
           type: 'list',
           items: [
-            'Licencia Apache 2.0 y unas 29.000 estrellas en GitHub el 14 de diciembre de 2026',
+            'Licencia Apache 2.0 y unas 29.100 estrellas en GitHub el 21 de diciembre de 2026',
             'Las issues del kanban como unidad principal de trabajo, pensadas para equipos y no para una sola persona',
             'Revisión de diffs con comentarios en línea que vuelven al agente sin salir de la interfaz',
             'Un navegador integrado con devtools, modo inspección y emulación de dispositivos',
@@ -68,7 +68,7 @@ Somos el equipo de CodeAgentSwarm. Conviene revisar tanto el mantenimiento como 
         {
           type: 'callout',
           variant: 'warning',
-          content: 'Aquí damos fechas, no veredictos. Un proyecto Apache-2.0 con unas 29.000 estrellas no se evapora, y hay software mantenido por la comunidad que sobrevive a su empresa. Lee el anuncio, mira tú mismo la actividad del repositorio y decide qué significa eso para la forma de trabajar de tu equipo.',
+          content: 'Aquí damos fechas, no veredictos. Un proyecto Apache-2.0 con unas 29.100 estrellas no se evapora, y hay software mantenido por la comunidad que sobrevive a su empresa. Lee el anuncio, mira tú mismo la actividad del repositorio y decide qué significa eso para la forma de trabajar de tu equipo.',
         },
       ],
     },
@@ -111,11 +111,11 @@ Somos el equipo de CodeAgentSwarm. Conviene revisar tanto el mantenimiento como 
             ['Notificaciones', 'Efectos de sonido y notificaciones push del navegador cuando una tarea termina o necesita atención, según su documentación de ajustes', 'Notificaciones de escritorio cuando un agente termina o necesita respuesta'],
             ['Historial de conversaciones', 'Sesiones por workspace con interfaz de chat y panel de cambios, documentadas por workspace', 'Historial buscable de los doce agentes, con reanudación cuando el agente la admite'],
             ['Gestión de tareas', 'Es el producto entero: issues de kanban, filtros, personalización del tablero, asignación en equipo. Su anuncio del 10 de abril de 2026 incluye las issues del kanban entre los servicios remotos retirados', 'Una función más del espacio de trabajo: un kanban que los agentes actualizan por MCP'],
-            ['Código abierto', 'Sí, Apache-2.0, unas 29.000 estrellas', 'No, código cerrado y sin repositorio público de la app'],
+            ['Código abierto', 'Sí, Apache-2.0, unas 29.100 estrellas', 'No, código cerrado y sin repositorio público de la app'],
             ['Precio', 'Gratis y de código abierto. Su anuncio del 10 de abril de 2026 dice que las suscripciones de pago se cancelaron, aunque su página de precios sigue mostrando Free, Pro a 30 $ por usuario al mes y Enterprise', 'Gratis durante la beta con Pro incluido, y tú pones tus suscripciones de agentes'],
-            ['Último commit público (verificado el 14 dic 2026)', '5 de diciembre de 2026', 'Código cerrado, sin repositorio público'],
+            ['Último commit público (verificado el 21 dic 2026)', '5 de diciembre de 2026', 'Código cerrado, sin repositorio público'],
           ],
-          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 14 de diciembre de 2026.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 21 de diciembre de 2026.',
         },
       ],
     },
@@ -127,7 +127,7 @@ Somos el equipo de CodeAgentSwarm. Conviene revisar tanto el mantenimiento como 
           type: 'list',
           items: [
             '<strong>Tu unidad de trabajo es una issue, no una sesión.</strong> Si el trabajo consiste en planificar y repartir tickets y los agentes son la forma de completarlos, una herramienta que arranca por el kanban encaja mejor que un espacio de terminales.',
-            '<strong>Quieres código abierto que puedas hospedar.</strong> Apache-2.0, unas 29.000 estrellas y autohospedaje documentado con Docker Compose. Nuestra app es de código cerrado y no hay nada que hospedar.',
+            '<strong>Quieres código abierto que puedas hospedar.</strong> Apache-2.0, unas 29.100 estrellas y autohospedaje documentado con Docker Compose. Nuestra app es de código cerrado y no hay nada que hospedar.',
             '<strong>Revisas en el navegador.</strong> Los comentarios en línea sobre un diff que vuelven directos al agente, más una previsualización integrada con devtools y emulación de dispositivos, están muy bien y nosotros no tenemos equivalente.',
             '<strong>Usas Gemini CLI, Amp, Droid, CCR o Qwen Code.</strong> Los cinco están en su lista de diez agentes y ninguno en la nuestra. GitHub Copilot está en las dos, como GitHub Copilot CLI desde CodeAgentSwarm 2.5.0. Su lista tiene diez agentes y la nuestra doce, con elecciones distintas.',
             '<strong>Quieres gestionar las pull requests dentro de la herramienta.</strong> Abrir una PR con descripción escrita por IA y hacer merge desde la misma interfaz forma parte de su flujo.',
@@ -176,7 +176,7 @@ Somos el equipo de CodeAgentSwarm. Conviene revisar tanto el mantenimiento como 
     },
     {
       question: '¿Vibe Kanban sigue mantenido?',
-      answer: 'A 14 de diciembre de 2026, la web y el README siguen indicando que el mantenimiento pasa a la comunidad. El repositorio publicó una versión el 5 de diciembre. Revisa las incidencias y commits que afectan a las funciones que utilizas.',
+      answer: 'A 21 de diciembre de 2026, la web y el README siguen indicando que el mantenimiento pasa a la comunidad. El repositorio publicó una versión el 5 de diciembre. Revisa las incidencias y commits que afectan a las funciones que utilizas.',
     },
     {
       question: '¿Puedo seguir usando la nube y las funciones de equipo de Vibe Kanban?',

@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Precios de Kimi Code: cada plan, los límites y qué cuestan los agentes en paralelo',
     metaTitle: 'Precios de Kimi Code 2026: coding plan, límites y API',
     metaDescription: 'Kimi Code viene con Plus 99 ¥, Pro 199 ¥, Max 699 ¥ y Ultra 1.399 ¥, más API por token. Y lo que la tabla no dice: qué pasa con varios agentes.',
-    intro: `A 31 de octubre de 2026, la página oficial de membresías de Kimi lista cinco planes: Go por 49 ¥ al mes, Plus por 99 ¥, Pro por 199 ¥, Max por 699 ¥ y Ultra por 1.399 ¥. <strong>Go no incluye Kimi Code</strong>, así que la entrada real para programar es Plus por 99 ¥. Pro y los niveles superiores desbloquean hasta un millón de tokens de contexto en Kimi Code. Los antiguos Andante, Moderato, Allegretto y Allegro siguen solo para quien ya estaba suscrito.
+    intro: `A 21 de diciembre de 2026, la página oficial de membresías de Kimi lista cinco planes: Go por 49 ¥ al mes, Plus por 99 ¥, Pro por 199 ¥, Max por 699 ¥ y Ultra por 1.399 ¥. <strong>Go no incluye Kimi Code</strong>, así que la entrada real para programar es Plus por 99 ¥. Pro y los niveles superiores desbloquean hasta un millón de tokens de contexto en Kimi Code. Los antiguos Andante, Moderato, Allegretto y Allegro siguen solo para quien ya estaba suscrito.
 
 También existe la vía de pago por token mediante la plataforma de API de Kimi. Sus tarifas actuales para K3.1 Pro son 1,30 ¥ por acierto de caché, 13 ¥ por entrada y 68 ¥ por salida, todo por millón de tokens. K3 cuesta 2 ¥, 20 ¥ y 100 ¥.
 
@@ -16,7 +16,7 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code', 'Precios'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-21',
     alternateSlug: 'kimi-code-plans-and-pricing',
   },
   sections: [
@@ -26,7 +26,7 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
       content: [
         {
           type: 'paragraph',
-          text: 'La <a href="https://www.kimi.com/en/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">página oficial de membresías de Kimi</a> muestra estos cinco planes a 31 de octubre de 2026:',
+          text: 'La <a href="https://www.kimi.com/en/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">página oficial de membresías de Kimi</a> muestra estos cinco planes a 21 de diciembre de 2026:',
         },
         {
           type: 'table',
@@ -38,7 +38,7 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
             ['Max', '699 ¥ (559 ¥ con pago anual)', '14x', 'Incluido; hasta 1M de contexto'],
             ['Ultra', '1.399 ¥ (1.119 ¥ con pago anual)', '28x', 'Incluido; hasta 1M de contexto'],
           ],
-          caption: 'Planes de membresía de Kimi según su centro de ayuda oficial y la documentación de modelos de Kimi Code, verificados el 31 de octubre de 2026.',
+          caption: 'Planes de membresía de Kimi según su centro de ayuda oficial y la documentación de modelos de Kimi Code, verificados el 21 de diciembre de 2026.',
         },
         {
           type: 'paragraph',
@@ -89,7 +89,7 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
             ['2 o 3 sesiones', 'El límite de 5 horas empieza a apretar, ya que los terminales en paralelo llegan antes que uno solo', 'Consulta /usage entre tareas y tira de k3-256k para el trabajo rutinario, porque k3 consume más o menos el doble de cuota'],
             ['4 o más sesiones', 'Los planes nuevos no tienen límite semanal, así que el pozo mensual de créditos pasa a ser el techo real', 'Los modelos Highspeed consumen de 2x (K3.1 Pro) a 3x (K2.7 Code) la cuota, así que déjalos fuera del trabajo en volumen'],
           ],
-          caption: 'Kimi no publica un número fijo de sesiones por nivel. Esta es la forma de los límites documentada a 31 de octubre de 2026; los planes antiguos conservan además un límite semanal, y la vista en vivo de /usage en tu cuenta es la autoridad final.',
+          caption: 'Kimi no publica un número fijo de sesiones por nivel. Esta es la forma de los límites documentada a 21 de diciembre de 2026; los planes antiguos conservan además un límite semanal, y la vista en vivo de /usage en tu cuenta es la autoridad final.',
         },
         {
           type: 'paragraph',
@@ -158,11 +158,11 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
             ['Codex CLI', 'Limitado', 'Go, 8 $/mes', 'Pro, 500 $/mes', 'Plan de ChatGPT compartido entre la CLI, la web y el IDE; tokens de API opcionales'],
             ['Kimi Code', 'La CLI es gratis, el uso del modelo no', 'Plus, 99 ¥/mes', 'Ultra, 1.399 ¥/mes', 'Créditos de membresía más un límite de 5 horas en Kimi Code; API por token'],
             ['OpenCode', 'La CLI es gratis y de código abierto', 'OpenCode Go, 10 $/mes', 'Go Plus, 40 $/mes', 'Tu propia clave de proveedor, créditos prepago de Console por token o una suscripción Go'],
-            ['Antigravity', 'Sí, con límites de frecuencia semanales', 'Google AI Plus, 4,99 $/mes', 'Google AI Ultra 20x, 199,99 $/mes', 'Plan de Google AI con límites de frecuencia y créditos'],
+            ['Antigravity', 'Sí, con límites de frecuencia semanales', 'Google AI Pro, 19,99 $/mes', 'Google AI Ultra, desde 99,99 $/mes', 'Plan de Google AI con límites de frecuencia y créditos'],
             ['Grok Build', 'Sí, con uso limitado', 'X Subscription Plus, 8 $/mes', 'X Subscription Ultra, 200 $/mes', 'Bolsa de X Subscription compartida con Grok y Cursor; API por token'],
             ['Cursor Agent', 'Free, uso limitado', 'Plus, 8 $/mes', 'Ultra, 200 $/mes', 'Bolsa semanal para los modelos de Cursor; los modelos de terceros se cobran por uso'],
           ],
-          caption: 'Niveles de entrada y superiores de cada CLI de agente, verificados el 23 de noviembre de 2026. Los precios cambian a menudo; cada guía enlazada lleva su propia fecha de verificación.',
+          caption: 'Niveles de entrada y superiores de cada CLI de agente, verificados el 21 de diciembre de 2026. Los precios cambian a menudo; cada guía enlazada lleva su propia fecha de verificación.',
         },
         {
           type: 'paragraph',
@@ -202,7 +202,7 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
   faq: [
     {
       question: '¿Kimi Code es gratis?',
-      answer: 'El CLI de Kimi Code es gratis y open source. El uso del modelo se factura aparte mediante una membresía Kimi o la API. A 31 de octubre de 2026, la membresía más barata con Kimi Code es Plus por 99 ¥ al mes; Go por 49 ¥ no lo incluye.',
+      answer: 'El CLI de Kimi Code es gratis y open source. El uso del modelo se factura aparte mediante una membresía Kimi o la API. A 21 de diciembre de 2026, la membresía más barata con Kimi Code es Plus por 99 ¥ al mes; Go por 49 ¥ no lo incluye.',
     },
     {
       question: '¿Cuánto cuesta Kimi Code al mes?',

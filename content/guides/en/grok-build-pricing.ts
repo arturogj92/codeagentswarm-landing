@@ -16,7 +16,7 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
     ctaAgent: 'grok-build',
     highlightedWords: ['Grok Build', 'Pricing', 'Access'],
     publishedAt: '2026-07-28',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-21',
     alternateSlug: 'precios-y-acceso-grok-build',
   },
   sections: [
@@ -26,7 +26,7 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
       content: [
         {
           type: 'paragraph',
-          text: 'Grok Build is free to try, and paid plans raise the limits. Since October 12, 2026, The X Subscription is available to new customers. This is the lineup as of October 31, 2026:',
+          text: 'Grok Build is free to try, and paid plans raise the limits. Since October 12, 2026, The X Subscription is available to new customers. This is the lineup as of December 21, 2026:',
         },
         {
           type: 'table',
@@ -40,7 +40,7 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
             ['SuperGrok plans', 'Existing subscribers', 'Yes', 'Nothing changes for current subscribers; switching is optional'],
             ['xAI API', 'Per token', 'Yes, headless', 'For CI and automation'],
           ],
-          caption: 'Routes into Grok Build from xAI\'s October 12, 2026 X Subscription announcement and the Grok API docs, verified October 31, 2026. Check the live xAI checkout before budgeting a rollout.',
+          caption: 'Routes into Grok Build from xAI\'s October 12, 2026 X Subscription announcement and the Grok API docs, verified December 21, 2026. Check the live xAI checkout before budgeting a rollout.',
         },
         {
           type: 'paragraph',
@@ -173,11 +173,11 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
             ['Codex CLI', 'Limited', 'Go, $8/month', 'Pro, $500/month', 'ChatGPT plan shared across the CLI, web and IDE; API tokens optional'],
             ['Kimi Code', 'CLI is free, model usage is not', 'Plus, ¥99/month', 'Ultra, ¥1,399/month', 'Membership credits plus a 5 hour Kimi Code limit; API per token'],
             ['OpenCode', 'CLI is free and open source', 'OpenCode Go, $10/month', 'Go Plus, $40/month', 'Your own provider key, prepaid Console credits per token, or a Go subscription'],
-            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Plus, $4.99/month', 'Google AI Ultra 20x, $199.99/month', 'Google AI plan with rate limits and credits'],
+            ['Antigravity', 'Yes, with weekly rate limits', 'Google AI Pro, $19.99/month', 'Google AI Ultra, from $99.99/month', 'Google AI plan with rate limits and credits'],
             ['Grok Build', 'Yes, limited usage', 'X Subscription Plus, $8/month', 'X Subscription Ultra, $200/month', 'X Subscription pool shared with Grok and Cursor; API per token'],
             ['Cursor Agent', 'Free, limited usage', 'Plus, $8/month', 'Ultra, $200/month', 'Weekly pool for Cursor models; third-party models billed by usage'],
           ],
-          caption: 'Entry and top tiers per agent CLI, all verified November 23, 2026. Prices change often; each linked guide carries its own verification date.',
+          caption: 'Entry and top tiers per agent CLI, all verified December 21, 2026. Prices change often; each linked guide carries its own verification date.',
         },
         {
           type: 'paragraph',
@@ -213,7 +213,7 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
     },
     {
       question: 'How much does Grok Build cost per month?',
-      answer: 'As of October 31, 2026, Grok Build is free to try. The X Subscription, available to new customers, has Plus at $8/month, Premium at $30, Super at $100 and Ultra at $200. Existing SuperGrok subscribers keep their plans. Verify the current checkout price before paying.',
+      answer: 'As of December 21, 2026, Grok Build is free to try. The X Subscription, available to new customers, has Plus at $8/month, Premium at $30, Super at $100 and Ultra at $200. Existing SuperGrok subscribers keep their plans. Verify the current checkout price before paying.',
     },
     {
       question: 'What does SuperGrok Plus add for Grok Build?',

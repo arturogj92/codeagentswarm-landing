@@ -14,7 +14,7 @@ const guide: Guide = {
     ctaAgent: 'cline',
     highlightedWords: ['Cline', 'Claude Code'],
     publishedAt: '2026-10-31',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-21',
     alternateSlug: 'cline-vs-claude-code',
     relatedSlug: 'how-to-use-cline-cli',
     socialImage: '/images/guides/cline-cli-og-en.png',
@@ -30,7 +30,7 @@ const guide: Guide = {
           headers: ['Question', 'Cline CLI', 'Claude Code'],
           rows: [
             ['Command', '<code>cline</code>', '<code>claude</code>'],
-            ['How you pay', 'Cline provider billed by usage, a ClinePass subscription, or your own provider key', 'Claude subscription, Claude Console (API billing) or a cloud provider'],
+            ['How you pay', 'Your own provider key; existing Cline credits and ClinePass work until January 15, 2027', 'Claude subscription, Claude Console (API billing) or a cloud provider'],
             ['Models', 'Anthropic, OpenAI, Gemini, OpenRouter, Bedrock, Vertex, Groq, Cerebras and OpenAI-compatible endpoints', 'Claude models'],
             ['Project instructions', '<code>.clinerules/</code>, <code>.cline/rules/</code> or <code>AGENTS.md</code>', '<code>CLAUDE.md</code>, or <code>AGENTS.md</code> when there is no <code>CLAUDE.md</code>'],
             ['Resume', '<code>cline --id &lt;id&gt;</code> or <code>cline history</code>', '<code>claude --resume</code> or <code>--continue</code>'],
@@ -50,7 +50,7 @@ const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: `Cline itself is free. You pay for inference: through the Cline provider, which bills by usage, through ClinePass, a flat monthly subscription, or with your own key at the provider's own prices. Source: ${link('https://docs.cline.bot/cline-cli/installation', 'Cline installation docs')} and ${link('https://cline.bot/pricing', 'Cline pricing')}, checked October 31, 2026.`,
+          text: `Cline itself is free. You can use your own provider key. New Cline accounts closed on December 16, 2026; existing Cline credits and ClinePass work until January 15, 2027, and subscriptions will not renew. Source: ${link('https://docs.cline.bot/cline-cli/installation', 'Cline installation docs')} and ${link('https://cline.bot/pricing', 'Cline pricing')}, checked December 21, 2026.`,
         },
         {
           type: 'paragraph',
@@ -152,7 +152,7 @@ const guide: Guide = {
     },
     {
       question: 'Is Cline free?',
-      answer: 'The agent is free and open source. You pay for the model through the Cline provider, a ClinePass subscription or your own provider key.',
+      answer: 'The agent is free and open source. You can use your own provider key. New Cline accounts are closed; existing credits and ClinePass work until January 15, 2027 without renewal.',
     },
     {
       question: 'Can I run Cline and Claude Code at the same time?',

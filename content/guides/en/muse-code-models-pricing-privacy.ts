@@ -15,7 +15,7 @@ const guide: Guide = {
       "Muse"
     ],
     "publishedAt": "2026-09-22",
-    "updatedAt": "2026-10-31",
+    "updatedAt": "2026-12-21",
     "alternateSlug": "muse-code-modelos-precios-privacidad"
   },
   "sections": [
@@ -31,7 +31,7 @@ const guide: Guide = {
         },
         {
           "type": "paragraph",
-          "text": "For a Standard session, launch the model explicitly and turn Contributor mode off for the run. The <a href=\"https://dev.meta.ai/docs/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">official model catalog</a> recommends Muse Spark 1.3 for new work and also lists Muse Wonder (<code>muse-wonder-1.0</code>), a more capable model still in preview. The flag matters because Muse Code subscriptions default to Contributor mode, which routes requests to the <code>-contributor</code> model even when you pass the base ID."
+          "text": "For a Standard session, launch the model explicitly and turn Contributor mode off for the run. The <a href=\"https://dev.meta.ai/docs/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">official model catalog</a> recommends Muse Spark 1.3 for new work and also lists Muse Wonder (<code>muse-wonder-1.0</code>), a more capable model still in preview. The flag matters because Muse Code subscriptions default to Contributor mode, which remains available only with a subscription. Contributor API model IDs were removed on December 16, 2026."
         },
         {
           "type": "code",
@@ -52,7 +52,7 @@ const guide: Guide = {
               "Prompts and completions excluded from training."
             ],
             [
-              "muse-spark-1.3-contributor",
+              "Contributor mode (subscription only)",
               "Contributor",
               "Allows training on prompts and completions."
             ]
@@ -74,36 +74,36 @@ const guide: Guide = {
       "content": [
         {
           "type": "paragraph",
-          "text": "The <a href=\"https://dev.meta.ai/docs/pricing-rate-limits\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">published API rates</a> checked on October 31, 2026 are for Muse Spark, in US dollars per one million tokens. These are metered API rates, not monthly subscription prices. <a href=\"/en/guides/muse-wonder-for-coding\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">Muse Wonder</a> costs more and has no Contributor price on pay-as-you-go."
+          "text": "The <a href=\"https://dev.meta.ai/docs/pricing-rate-limits\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">published API rates</a> checked on December 21, 2026 are for Muse Spark, in US dollars per one million tokens. These are metered API rates, not monthly subscription prices. <a href=\"/en/guides/muse-wonder-for-coding\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">Muse Wonder</a> costs more and has no Contributor price on pay-as-you-go. Contributor is no longer offered on Model API or Muse Code pay-as-you-go as of December 16, 2026."
         },
         {
           "type": "table",
           "headers": [
             "Token category",
             "Standard",
-            "Contributor"
+            "Contributor API (removed)"
           ],
           "rows": [
             [
               "Uncached input",
               "$1.25",
-              "$0.10"
+              "Unavailable"
             ],
             [
               "Cached input",
               "$0.15",
-              "$0.002"
+              "Unavailable"
             ],
             [
               "Output",
               "$4.25",
-              "$0.20"
+              "Unavailable"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Suppose a small evaluation consumes 200,000 uncached input tokens and 20,000 output tokens. Standard token charges would be <code>0.2 × 1.25 + 0.02 × 4.25 = $0.335</code>. Contributor would be <code>0.2 × 0.10 + 0.02 × 0.20 = $0.024</code>. This is arithmetic for that stated workload, not a prediction of the cost of fixing one bug."
+          "text": "Suppose a small evaluation consumes 200,000 uncached input tokens and 20,000 output tokens. Standard token charges would be <code>0.2 × 1.25 + 0.02 × 4.25 = $0.335</code>. Contributor has no pay-as-you-go rate. This is arithmetic for that stated workload, not a prediction of the cost of fixing one bug."
         },
         {
           "type": "paragraph",
