@@ -61,6 +61,8 @@ async function check(browser, locale, width, height, options = {}) {
     userAgent: mobile ? iphone : desktop, viewport: { width, height }, hasTouch: mobile, isMobile: mobile,
     reducedMotion: options.reduced ? 'reduce' : 'no-preference', serviceWorkers: 'block',
   })
+  // These cases describe the Core film. Pin it when the build is also splitting the two films.
+  await context.addInitScript(() => { Math.random = () => 0.1 })
   const errors = [], films = [], clips = [], mail = [], notices = []
   let failOnce = options.retry
   const record = async name => {

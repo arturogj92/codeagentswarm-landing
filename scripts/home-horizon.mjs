@@ -6,7 +6,11 @@ import { DOWNLOAD_EVENT, umamiEvents, umamiLogin, umamiReader } from './ai-traff
 const DAY = 86_400_000
 const home = new Set(['/en', '/es'])
 const hosts = new Set(['www.codeagentswarm.com', 'codeagentswarm.com'])
-const exposure = /^home_horizon_v1_(classic|swarm)$/
+// Two tests share this report: the whole home (classic or swarm) and, later, the film behind its button.
+const tests = {
+  home: { exposure: /^home_horizon_v1_(classic|swarm)$/, arms: ['classic', 'swarm'] },
+  film: { exposure: /^home_film_v1_(core|panel)$/, arms: ['core', 'panel'] },
+}
 const isInstaller = name => DOWNLOAD_EVENT.exec(name)?.[1] === 'home'
 const pct = (n, d) => d ? Number((100 * n / d).toFixed(2)) : null
 const channel = device => {
@@ -62,7 +66,8 @@ function row() {
   }
 }
 
-export function summarize(events, baseline = false) {
+export function summarize(events, baseline = false, test = 'home') {
+  const { exposure, arms: [control, candidate] } = tests[test]
   const sessions = new Map()
   for (const e of events) {
     if (!home.has(e.urlPath) || !hosts.has(e.hostname)) continue
@@ -70,7 +75,7 @@ export function summarize(events, baseline = false) {
     list.push({ name: e.eventType === 1 ? 'view' : e.eventName, time: Date.parse(e.createdAt), device: channel(e.device) })
     sessions.set(e.sessionId, list)
   }
-  const arms = baseline ? ['baseline'] : ['classic', 'swarm']
+  const arms = baseline ? ['baseline'] : [control, candidate]
   const result = Object.fromEntries(arms.map(arm => [arm, { desktop: row(), mobile: row(), other: row() }]))
   let missingExposure = 0, multipleVariants = 0, repeatHomeViews = 0
   for (const list of sessions.values()) {
@@ -83,7 +88,7 @@ export function summarize(events, baseline = false) {
     if (list.filter(e => e.name === 'view').length > 1) repeatHomeViews++
     // Intention to treat. A second page load cannot create a new opportunity to convert.
     const names = new Set(list.filter(e => e.time >= first.time).map(e => e.name))
-    if (names.has('home_horizon_v1_classic') && names.has('home_horizon_v1_swarm')) multipleVariants++
+    if (!baseline && [...names].filter(name => name && exposure.test(name)).length > 1) multipleVariants++
     const direct = [...names].some(isInstaller)
     const demo = [...names].some(name => name?.startsWith('download_app_demo_') && isInstaller(name.replace('demo_', 'home_')))
     if (direct) metrics.homeClicks++
@@ -109,17 +114,21 @@ export function summarize(events, baseline = false) {
     }
   }
   const comparison = baseline ? null : {
-    desktopInstaller: difference(result.classic.desktop, result.swarm.desktop, 'installerClicks'),
-    mobileEmail: difference(result.classic.mobile, result.swarm.mobile, 'emailSent'),
+    desktopInstaller: difference(result[control].desktop, result[candidate].desktop, 'installerClicks'),
+    mobileEmail: difference(result[control].mobile, result[candidate].mobile, 'emailSent'),
+    ...(test === 'film' && {
+      desktopPlay: difference(result[control].desktop, result[candidate].desktop, 'filmPlay'),
+      desktopComplete: difference(result[control].desktop, result[candidate].desktop, 'filmComplete'),
+    }),
   }
   return { observedSessions: sessions.size, missingExposure, multipleVariants, repeatHomeViews, result, comparison }
 }
 
 async function main([from, through, mode, ...rest]) {
-  if (rest.length || (mode !== undefined && mode !== '--baseline')) throw new Error('Use FROM THROUGH [--baseline]')
+  if (rest.length || ![undefined, '--baseline', '--film'].includes(mode)) throw new Error('Use FROM THROUGH [--baseline | --film]')
   const [start, end] = dates(from, through)
   const read = umamiEvents(umamiReader(await umamiLogin()), start, end)
-  const totals = summarize([...(await read({ path: '/en' })), ...(await read({ path: '/es' }))], mode === '--baseline')
+  const totals = summarize([...(await read({ path: '/en' })), ...(await read({ path: '/es' }))], mode === '--baseline', mode === '--film' ? 'film' : 'home')
   if (totals.observedSessions === totals.missingExposure) throw new Error('No matching home exposures in this window')
   console.log(JSON.stringify({ from, through, timeZone: 'UTC', ...totals }, null, 2))
 }

@@ -1,12 +1,14 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ArrowRight, Download, Mail, Play, RotateCcw, X } from 'lucide-react'
 import { useGuideDownload } from '@/hooks/useGuideDownload'
 import { cdnVideo } from '@/lib/cdn'
+import { currentFilm, filmScript, filmTest, phoneQuery, type Film } from '@/lib/homeFilm'
 import { osOfTarget, trackAppDownload } from '@/lib/releases'
 import MobileEmailPanel from '../MobileEmailPanel'
+import HomeExposure from './HomeExposure'
 import styles from './swarm.module.css'
 
 type Panel = 'film' | 'end' | 'email'
@@ -46,13 +48,22 @@ export default function Horizon({ pauseDemo }: { pauseDemo: () => void }) {
   const closeButton = useRef<HTMLButtonElement>(null)
   const format = useRef<Format>('horizontal')
   const milestone = useRef(0)
+  // Only picks which captions to load: the picture is already right before React wakes up.
+  const [film, setFilm] = useState<Film>('core')
+  const [exposure, setExposure] = useState<string | null>(null)
+  useEffect(() => {
+    const chosen = currentFilm()
+    setFilm(chosen)
+    // Phones always get the Core film, so they are not part of the comparison.
+    if (filmTest && !window.matchMedia(phoneQuery).matches) setExposure(`home_film_v1_${chosen}`)
+  }, [])
   const [panel, setPanel] = useState<Panel | null>(null)
   const [offerEmail, setOfferEmail] = useState(false)
   const [failed, setFailed] = useState(false)
   const [loading, setLoading] = useState(false)
 
   const track = (name: string, extra: Record<string, string | number> = {}) => {
-    window.umami?.track(`horizon_${name}`, { locale, format: format.current, ...extra })
+    window.umami?.track(`horizon_${name}`, { locale, format: format.current, film: currentFilm(), ...extra })
   }
 
   function play(replay = false) {
@@ -65,7 +76,9 @@ export default function Horizon({ pauseDemo }: { pauseDemo: () => void }) {
     milestone.current = 0
     // Keep playback in the click gesture on iOS. Never put an MP4 URL in initial markup.
     if (!v.getAttribute('src') || v.error) {
-      v.src = cdnVideo(`core-horizon-${locale}-${format.current}-v1.mp4`)
+      v.src = cdnVideo(currentFilm() === 'panel'
+        ? `panel-${locale}-horizontal-v1.mp4`
+        : `core-horizon-${locale}-${format.current}-v1.mp4`)
     } else {
       v.currentTime = 0
     }
@@ -79,7 +92,7 @@ export default function Horizon({ pauseDemo }: { pauseDemo: () => void }) {
   }
 
   function open(emailOnly: boolean) {
-    const mobile = window.matchMedia('(max-width:767px), (pointer:coarse) and (hover:none) and (max-width:1024px)').matches
+    const mobile = window.matchMedia(phoneQuery).matches
     format.current = mobile && window.matchMedia('(orientation:portrait)').matches ? 'vertical' : 'horizontal'
     setOfferEmail(emailOnly || mobile)
     pauseDemo()
@@ -110,6 +123,8 @@ export default function Horizon({ pauseDemo }: { pauseDemo: () => void }) {
   const email = es ? 'Enviarme el enlace por correo' : 'Email me the download link'
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: filmScript }} />
+      <HomeExposure event={exposure} />
       <div className={styles.actions}>
         <DownloadLink position="hero" />
         <button type="button" className={styles.watch} onClick={() => open(false)} aria-haspopup="dialog">
@@ -117,6 +132,7 @@ export default function Horizon({ pauseDemo }: { pauseDemo: () => void }) {
             <source media="(max-width:767px), (pointer:coarse) and (hover:none) and (max-width:1024px)" srcSet="/images/swarm/keys-mobile.webp" />
             <img src="/images/swarm/keys.webp" width="256" height="144" alt="" fetchPriority="high" />
           </picture>
+          <img className={styles.panel} src="/images/swarm/panel.webp" width="256" height="144" alt="" loading="lazy" />
           <span className={styles.spot}><Play size={14} fill="currentColor" /></span>
           <span className={styles.watchCopy}><b><Play size={16} fill="currentColor" />{watch}</b><small>0:33</small></span>
         </button>
@@ -128,7 +144,7 @@ export default function Horizon({ pauseDemo }: { pauseDemo: () => void }) {
         onClose={reset} onClick={e => { if (e.target === e.currentTarget) close() }}>
         <div className={styles.stage}>
           <button type="button" ref={closeButton} className={styles.close} onClick={close} aria-label={es ? 'Cerrar' : 'Close'}><X size={20} /></button>
-          <video ref={video} hidden={panel !== 'film'} controls playsInline preload="none" aria-label="CodeAgentSwarm · Core × Horizon"
+          <video ref={video} hidden={panel !== 'film'} controls playsInline preload="none" aria-label="CodeAgentSwarm"
             onWaiting={() => setLoading(true)}
             onCanPlay={() => setLoading(false)}
             onPlaying={() => {
@@ -157,7 +173,7 @@ export default function Horizon({ pauseDemo }: { pauseDemo: () => void }) {
               setFailed(true)
               setLoading(false)
             }}>
-            <track kind="captions" src={`/images/swarm/core-${locale}.vtt`} srcLang={locale} label={es ? 'Español' : 'English'} />
+            <track kind="captions" src={`/images/swarm/${film}-${locale}.vtt`} srcLang={locale} label={es ? 'Español' : 'English'} />
           </video>
           {panel === 'film' && (loading || failed) && <div className={styles.status} role="status">
             {failed ? (

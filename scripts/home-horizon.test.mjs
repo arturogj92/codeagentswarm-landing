@@ -111,3 +111,23 @@ test('a report cannot silently include another path or a repeated page of result
   assert.deepEqual(await empty({ path: '/es' }), [])
   await assert.rejects(empty({ event: download }), /empty/)
 })
+
+test('film test: each session keeps the first film it saw, phones stay out and opens are compared', () => {
+  const core = 'home_film_v1_core', panel = 'home_film_v1_panel'
+  const events = [
+    event('1', swarm, 0), event('1', core, 1), event('1', 'horizon_open', 2), event('1', panel, 5), event('1', 'horizon_play', 6),
+    event('2', swarm, 0), event('2', panel, 1), event('2', 'horizon_play', 2), event('2', 'horizon_complete', 40), event('2', download, 50),
+    event('3', swarm, 0), event('3', panel, 1),
+    event('4', swarm, 0, { device: 'mobile' }), event('4', 'horizon_play', 3, { device: 'mobile' }),
+  ]
+  const { result, missingExposure, multipleVariants, comparison } = summarize(events, false, 'film')
+  assert.deepEqual([result.core.desktop.sessions, result.panel.desktop.sessions], [1, 2])
+  assert.deepEqual([result.core.desktop.filmPlay, result.panel.desktop.filmPlay], [1, 1])
+  assert.equal(result.panel.desktop.filmComplete, 1)
+  assert.equal(result.panel.desktop.installerPct, 50)
+  assert.equal(missingExposure, 1)
+  assert.equal(multipleVariants, 1)
+  assert.equal(comparison.desktopPlay.deltaPp, -50)
+  assert.equal(comparison.desktopComplete.deltaPp, 50)
+  assert.equal(summarize(events).comparison.desktopPlay, undefined)
+})

@@ -148,6 +148,9 @@
 .swarm .watch { gap: 13px; font-size: 15px; position: relative; text-align: left; letter-spacing: -.017em; }
 .watch picture { width: 97px; height: 55px; display: block; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px #ffffff38; }
 .watch img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.watch .panel { display: none; width: 97px; height: 55px; border-radius: 8px; box-shadow: 0 0 0 1px #ffffff38; }
+:global(html[data-film=panel]) .watch picture { display: none; }
+:global(html[data-film=panel]) .watch .panel { display: block; }
 .watch:hover img { transform: scale(1.055); }
 .spot {
   position: absolute;

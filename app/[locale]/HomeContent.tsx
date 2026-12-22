@@ -153,7 +153,7 @@ export default function HomeContent({ swarm }: { swarm: boolean }) {
 
   return (
     <div className="relative min-h-screen bg-black" data-home-hero={swarm ? 'swarm' : 'classic'}>
-      <HomeExposure variant={swarm ? 'swarm' : 'classic'} />
+      <HomeExposure event={`home_horizon_v1_${swarm ? 'swarm' : 'classic'}`} />
       {/* Structured Data */}
       <script
         type="application/ld+json"
