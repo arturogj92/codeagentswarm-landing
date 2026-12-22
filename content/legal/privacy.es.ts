@@ -7,7 +7,7 @@ const privacyEs: LegalDoc = {
   metaTitle: 'Política de Privacidad | CodeAgentSwarm',
   metaDescription:
     'Cómo trata CodeAgentSwarm tus datos: qué recogemos, qué no recogemos nunca, quién los procesa, cuánto los conservamos y cómo ejercer tus derechos RGPD.',
-  lastUpdated: '2026-10-28',
+  lastUpdated: '2026-12-22',
   intro:
     'Esta Política de Privacidad explica qué datos personales recoge CodeAgentSwarm cuando usas la aplicación de escritorio, la app móvil de CodeAgentSwarm para iOS y Android y este sitio web, por qué los recogemos, con quién los compartimos y qué derechos tienes sobre ellos. La hemos redactado para que coincida exactamente con lo que hace nuestro software. Si algo no queda claro, escríbenos a hello@codeagentswarm.com.',
   sections: [
@@ -88,7 +88,7 @@ const privacyEs: LegalDoc = {
         },
         {
           type: 'paragraph',
-          text: 'Iniciar sesión es opcional y se realiza mediante proveedores OAuth de terceros (GitHub, Google o Discord). Cuando inicias sesión recibimos y almacenamos los datos de perfil que comparten esos proveedores: tu dirección de email, nombre, nombre de usuario, URL de avatar, el proveedor y su identificador de usuario, y los tokens OAuth de acceso y de refresco (que sirven para mantener tu sesión). También registramos la fecha de tu último inicio de sesión y, por cada sesión, tu dirección IP e información básica del dispositivo.',
+          text: 'Iniciar sesión es opcional y se realiza mediante proveedores OAuth de terceros (GitHub, Google, Discord o Apple). Cuando inicias sesión recibimos y almacenamos los datos de perfil que comparten esos proveedores: tu dirección de email, nombre, nombre de usuario, URL de avatar, el proveedor y su identificador de usuario, y los tokens OAuth de acceso y de refresco (que sirven para mantener tu sesión). También registramos la fecha de tu último inicio de sesión y, por cada sesión, tu dirección IP e información básica del dispositivo.',
         },
         {
           type: 'paragraph',
@@ -141,7 +141,7 @@ const privacyEs: LegalDoc = {
         },
         {
           type: 'paragraph',
-          text: 'La app móvil de CodeAgentSwarm es un complemento de la app de escritorio. No tiene inicio de sesión propio: la emparejas una vez escaneando el código QR que muestra CodeAgentSwarm Desktop. Tus conversaciones, mensajes, adjuntos y la salida de los agentes viajan entre tu teléfono y tu ordenador por nuestro relay con cifrado de extremo a extremo, así que ni nosotros ni el proveedor del relay podemos leerlos, y no los guardamos.',
+          text: 'La app móvil de CodeAgentSwarm es un complemento de la app de escritorio. Funciona sin cuenta: la emparejas una vez con un código QR o con un código que muestra CodeAgentSwarm Desktop. Si lo prefieres, puedes iniciar sesión con Google, GitHub, Discord o Apple para conectar los ordenadores de tu cuenta. En ese caso la app recibe el nombre y el correo de tu cuenta para mostrar quién ha iniciado sesión, y guardamos qué dispositivos has permitido. El punto c) describe los datos de cuenta que conservamos. Tus conversaciones, mensajes, adjuntos y la salida de los agentes viajan entre tu teléfono y tu ordenador por nuestro relay con cifrado de extremo a extremo, así que ni nosotros ni el proveedor del relay podemos leerlos, y no los guardamos.',
         },
         {
           type: 'paragraph',

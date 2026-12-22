@@ -7,7 +7,7 @@ const privacyEn: LegalDoc = {
   metaTitle: 'Privacy Policy | CodeAgentSwarm',
   metaDescription:
     'How CodeAgentSwarm handles your data: what we collect, what we never collect, who processes it, how long we keep it and how to exercise your GDPR rights.',
-  lastUpdated: '2026-10-28',
+  lastUpdated: '2026-12-22',
   intro:
     'This Privacy Policy explains what personal data CodeAgentSwarm collects when you use the desktop application, the CodeAgentSwarm mobile app for iOS and Android, and this website, why we collect it, who we share it with, and the rights you have over it. We have written it to match exactly what our software actually does. If anything here is unclear, email us at hello@codeagentswarm.com.',
   sections: [
@@ -88,7 +88,7 @@ const privacyEn: LegalDoc = {
         },
         {
           type: 'paragraph',
-          text: 'Signing in is optional and uses third-party OAuth providers (GitHub, Google or Discord). When you sign in we receive and store the profile data those providers share: your email address, name, username, avatar URL, the provider and provider user ID, and OAuth access and refresh tokens (used to keep you signed in). We also record your last login time and, for each session, your IP address and basic device information.',
+          text: 'Signing in is optional and uses third-party OAuth providers (GitHub, Google, Discord or Apple). When you sign in we receive and store the profile data those providers share: your email address, name, username, avatar URL, the provider and provider user ID, and OAuth access and refresh tokens (used to keep you signed in). We also record your last login time and, for each session, your IP address and basic device information.',
         },
         {
           type: 'paragraph',
@@ -141,7 +141,7 @@ const privacyEn: LegalDoc = {
         },
         {
           type: 'paragraph',
-          text: 'The CodeAgentSwarm mobile app is a companion to the desktop app. It has no separate login: you pair it once by scanning a QR code shown by CodeAgentSwarm Desktop. Your conversations, messages, attachments and agent output travel between your phone and your computer through our relay with end-to-end encryption, so neither we nor the relay provider can read them, and we do not store them.',
+          text: 'The CodeAgentSwarm mobile app is a companion to the desktop app. It works without an account: you pair it once with a QR code or a pairing code shown by CodeAgentSwarm Desktop. If you prefer, you can sign in with Google, GitHub, Discord or Apple to connect the computers on your account. In that case the app receives the name and email of your account to show who is signed in, and we store which devices you have allowed. Point c) describes the account data we keep. Your conversations, messages, attachments and agent output travel between your phone and your computer through our relay with end-to-end encryption, so neither we nor the relay provider can read them, and we do not store them.',
         },
         {
           type: 'paragraph',
