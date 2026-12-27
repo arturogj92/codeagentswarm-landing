@@ -122,7 +122,7 @@ export const guide: Guide = {
           type: 'list',
           items: [
             'Todas las pestañas se llaman igual, así que pierdes la pista enseguida',
-            'Ninguna notificación cuando un agente termina o se para a pedir permiso',
+            'Muchos terminales no avisan cuando un agente termina o pide permiso',
             'Hay agentes parados esperando un sí que no has visto',
             'No hay vista conjunta, tienes que entrar en cada pestaña',
             'No puedes buscar en el historial de varios agentes a la vez',
@@ -177,7 +177,7 @@ export const guide: Guide = {
           type: 'list',
           items: [
             'Curva de aprendizaje real si nunca has usado tmux',
-            'Sigue sin haber notificación cuando un agente termina o pide permiso',
+            'Las notificaciones de escritorio necesitan configuración aparte',
             'No hay historial buscable entre agentes',
             'Los paneles de texto se quedan pequeños con tres o cuatro agentes',
             'Ni tablero de tareas ni capa de organización',
@@ -314,8 +314,8 @@ export const guide: Guide = {
           rows: [
             ['Coste', 'Gratis', 'Gratis', 'Plan gratuito, Pro para lo avanzado'],
             ['Configuración', 'Ninguna', '10-30 min de aprendizaje', 'Un par de minutos'],
-            ['Notificaciones', 'Ninguna', 'Ninguna', 'Nativas de escritorio'],
-            ['Historial', 'Se pierde con la pestaña', 'Sin búsqueda', 'Guardado y buscable'],
+            ['Notificaciones', 'Según el terminal', 'Hay que configurarlas', 'Nativas de escritorio'],
+            ['Historial', 'Guardado 30 días por defecto', 'Guardado 30 días por defecto', 'Búsqueda en todos los agentes'],
             ['Diffs en vivo', 'No', 'No', 'Por terminal, en tiempo real'],
             ['Control de permisos', 'Todo o nada', 'Todo o nada', 'Por terminal'],
             ['Curva de aprendizaje', 'Ninguna', 'De media a alta', 'Baja'],

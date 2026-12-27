@@ -122,7 +122,7 @@ export const guide: Guide = {
           type: 'list',
           items: [
             'Every tab is labelled the same, so you lose track of which is which almost immediately',
-            'No notification when an agent finishes or stops for a permission prompt',
+            'Many terminals do not notify you when an agent finishes or asks permission',
             'Agents sit idle waiting for a yes you never saw',
             'No shared view, you click into each tab to check progress',
             'No way to search across the history of different agents',
@@ -177,7 +177,7 @@ export const guide: Guide = {
           type: 'list',
           items: [
             'Real learning curve if you have never used tmux',
-            'Still no desktop notification when an agent finishes or asks permission',
+            'Desktop notifications need extra configuration',
             'No searchable history across agents',
             'Text panes get cramped past three or four agents',
             'No task board or organization layer',
@@ -314,8 +314,8 @@ export const guide: Guide = {
           rows: [
             ['Cost', 'Free', 'Free', 'Free tier, Pro for advanced'],
             ['Setup', 'None', '10-30 min to learn', 'A couple of minutes'],
-            ['Notifications', 'None', 'None', 'Native desktop'],
-            ['History', 'Gone with the tab', 'No search', 'Saved and searchable'],
+            ['Notifications', 'Depend on the terminal', 'Need configuration', 'Native desktop'],
+            ['History', 'Saved 30 days by default', 'Saved 30 days by default', 'Searchable across all agents'],
             ['Live diffs', 'No', 'No', 'Per terminal, real time'],
             ['Permission control', 'All or nothing', 'All or nothing', 'Per terminal'],
             ['Learning curve', 'None', 'Moderate to steep', 'Low'],

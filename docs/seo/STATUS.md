@@ -1,6 +1,20 @@
 # SEO status
 
-Last updated: 2026-12-21
+Last updated: 2026-12-27
+
+## December 27 Claude guides: Opus 5.6 and parallel sessions
+
+Two EN/ES pairs were checked against Anthropic's pages on December 27. H1s, slugs, CTAs and the 304 public URLs stay the same.
+
+- [Multiple Claude Code sessions](https://www.codeagentswarm.com/en/guides/run-multiple-claude-code-sessions): rewritten. It compares five methods instead of three, adding [agent view](https://code.claude.com/docs/en/agent-view) and the [desktop app](https://code.claude.com/docs/en/desktop). It also covers [worktrees](https://code.claude.com/docs/en/worktrees), usage limits per plan and the model for each session. The search title says 5 methods in both languages and in `llms.txt`, and the meta description is new. The `compare-*` and `six-terminals` anchors and their Spanish equivalents are gone. Nothing on the site linked to them.
+- [Claude plans and pricing](https://www.codeagentswarm.com/en/guides/claude-code-plans-and-pricing): new section on [Opus 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), a Models column in the plan table, the 5.6 models in the API table, Anthropic's [average cost per developer](https://code.claude.com/docs/en/costs), two FAQs and a new meta description. [Plan prices](https://claude.com/pricing) did not change. The seven-row table shared by the 14 pricing guides keeps its December 21 date, because the other providers were not checked.
+- **Remove after January 3, 2027:** the warning about double usage limits in the `opus-5-6` section of the pricing pair. The offer ends that day at 4 p.m. PT.
+- Corrected in `how-to-use-multiple-claude-code-terminals`, `run-multiple-claude-chats`, `claude-code-agent-swarm` and their Spanish pairs. They said that Claude resolves overlapping edits on its own, that terminals never send notifications or that closing a tab loses the history. Their `updatedAt` does not move, because the rest of each guide was not reviewed.
+- Still to check with each provider's documentation: similar claims about conflicts and notifications in `ai-cli-agent-swarm`, `codex-agent-swarm`, `run-multiple-codex-sessions`, `run-multiple-antigravity-cli-sessions` and `git-worktrees-for-ai-coding-agents`, and guides that name only the 5.5 models: `antigravity-cli-vs-gemini-cli`, `antigravity-plans-and-pricing`, `how-to-use-antigravity-cli`, `kimi-code-vs-claude-code`, `muse-wonder-for-coding`, `grok-build-pricing` and `opencode-plans-and-pricing`.
+
+A second scheduled session ("SEO y guías al día", Tuesdays and Fridays 09:00) checks changed data in every guide and rereads at least 20 pairs in full on each run. It overlaps with the Monday data session.
+
+Validation passed: type check, production build, the nine static check scripts, competitor refresh and 45 node tests. The ten changed pages were opened from the production build at phone and desktop width, with no horizontal overflow or script errors.
 
 ## December 21 weekly data refresh
 

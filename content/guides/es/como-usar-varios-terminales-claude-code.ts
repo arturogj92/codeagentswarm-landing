@@ -46,7 +46,7 @@ En esta guía te explico, tal cual se lo contaría a un amigo, cómo usar varios
             'Separar bien las tareas para ir más rápido',
             'Cada terminal tendrá su propio contexto, con una gestión más eficiente',
             'Ver los cambios que está haciendo cada terminal de forma aislada',
-            'Claude gestiona muy bien los conflictos, los resolverá siempre automáticamente sin ningún problema, es muy fiable',
+            'Separar los archivos de cada tarea si das un worktree a cada terminal',
             'Te enterarás cuando uno termina o necesita confirmación porque te lanzará una notificación',
           ],
         },
@@ -85,7 +85,7 @@ En esta guía te explico, tal cual se lo contaría a un amigo, cómo usar varios
         },
         {
           type: 'paragraph',
-          text: 'Y cuando hay conflictos en el código (porque dos terminales tocaron el mismo archivo), Claude los resuelve automáticamente. No tienes que hacer nada.',
+          text: 'Si dos tareas van a tocar los mismos archivos, dale a cada terminal su propio worktree. En una carpeta compartida, el último cambio puede deshacer el anterior. <a href="/es/guias/ejecutar-multiples-sesiones-claude-code#evitar-que-se-pisen" class="text-neon-cyan hover:text-neon-purple transition-colors">Aquí explicamos cómo hacerlo</a>.',
         },
       ],
     },
@@ -201,7 +201,7 @@ En esta guía te explico, tal cual se lo contaría a un amigo, cómo usar varios
     },
     {
       question: '¿Y si dos terminales tocan el mismo archivo?',
-      answer: 'Claude gestiona los conflictos automáticamente. Lo hemos probado mucho y es muy fiable. No tienes que hacer nada.',
+      answer: 'En la misma carpeta, los dos escriben en el mismo archivo y el último cambio puede deshacer el anterior. Dale a cada terminal su propio worktree para que trabaje en su copia, y fusiona las ramas al final.',
     },
     {
       question: '¿Cuántos terminales puedo usar a la vez?',

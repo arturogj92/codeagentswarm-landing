@@ -44,7 +44,7 @@ Elige el camino que encaja con lo que intentas hacer. Si chateas en el navegador
         {
           type: 'callout',
           variant: 'info',
-          content: 'No hay un plan especial de "multichat" ni un coste extra por ejecutar conversaciones en paralelo. Tanto en el navegador como en el terminal, estás usando la misma suscripción de Claude desde más de un sitio.',
+          content: 'No hay un plan especial de "multichat" ni se paga por conversación. Tanto en el navegador como en el terminal, todas gastan de los mismos límites de uso, así que varias a la vez consumen antes tu plan.',
         },
         {
           type: 'paragraph',
@@ -110,7 +110,7 @@ Elige el camino que encaja con lo que intentas hacer. Si chateas en el navegador
         },
         {
           type: 'paragraph',
-          text: 'Para solo dos sesiones, las pestañas del terminal funcionan bien. La fricción aparece cuando ejecutas tres o más: pierdes el hilo de qué hace cada pestaña, tienes que entrar en cada una para ver el progreso, no hay avisos cuando una sesión termina o necesita tu respuesta, y las ediciones que se solapan sobre el mismo archivo te pueden pillar por sorpresa. El desglose completo de las opciones gratuitas frente a una herramienta dedicada está en la <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de varias sesiones de Claude Code</a>.',
+          text: 'Para solo dos sesiones, las pestañas del terminal funcionan bien. La fricción aparece cuando ejecutas tres o más: pierdes el hilo de qué hace cada pestaña, tienes que entrar en cada una para ver el progreso, muchos terminales no avisan cuando una sesión termina o necesita tu respuesta, y las ediciones que se solapan sobre el mismo archivo te pueden pillar por sorpresa. El desglose completo de las opciones gratuitas frente a una herramienta dedicada está en la <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de varias sesiones de Claude Code</a>.',
         },
         {
           type: 'heading',
@@ -139,7 +139,7 @@ Elige el camino que encaja con lo que intentas hacer. Si chateas en el navegador
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Cuando dos sesiones tocan el mismo archivo, el segundo guardado choca con un conflicto de Git y Claude Code suele resolverlo por su cuenta. Los diffs en vivo de CodeAgentSwarm te dejan ver las ediciones que se solapan pronto, antes de que se conviertan en limpieza manual.',
+          content: 'Cuando dos sesiones editan el mismo archivo en la misma carpeta, el último cambio puede deshacer el anterior y Git no te avisa. Los diffs en vivo de CodeAgentSwarm te dejan ver pronto las ediciones que se solapan. Para evitarlas, <a href="/es/guias/ejecutar-multiples-sesiones-claude-code#evitar-que-se-pisen" class="text-neon-cyan hover:text-neon-purple transition-colors">da a cada sesión su propio worktree</a>.',
         },
       ],
     },
@@ -163,7 +163,7 @@ Elige el camino que encaja con lo que intentas hacer. Si chateas en el navegador
     },
     {
       question: '¿Puede Claude ejecutar varios chats al mismo tiempo?',
-      answer: 'Sí. Tanto si te refieres a conversaciones del navegador como a sesiones del terminal, Claude gestiona cada una de forma independiente. No hay un plan especial de multichat ni un coste extra por ejecutarlas en paralelo, solo estás usando la misma suscripción desde más de un sitio.',
+      answer: 'Sí. Tanto si te refieres a conversaciones del navegador como a sesiones del terminal, Claude gestiona cada una de forma independiente. No necesitas un plan especial ni pagas por chat, pero todas gastan de los mismos límites de uso.',
     },
     {
       question: '¿Los chats separados de Claude comparten memoria o contexto?',

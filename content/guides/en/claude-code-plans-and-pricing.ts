@@ -6,8 +6,8 @@ export const guide: Guide = {
     locale: 'en',
     title: 'Claude Code Pricing: Every Plan, and Which One You Need for Parallel Agents',
     metaTitle: 'Claude Code Pricing 2026: Plans, Limits, Parallel Agent Cost',
-    metaDescription: 'Pro $20, Max $100, Ultra $200, Team seats, API tokens. Plus what the official page skips: which plan survives 3 or 4 Claude Code agents at once.',
-    intro: `Claude Code comes with a Claude subscription. As of December 21, 2026, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic's pricing page</a> lists: Free (no Claude Code), Pro at $20/month, Max at $100/month, Ultra at $200/month, Team from $20/seat and Enterprise. There is also a pay-per-token path through the Anthropic API if you would rather not subscribe.
+    metaDescription: 'Claude costs $20 a month on Pro, $100 on Max and $200 on Ultra, with Claude Code and Opus 5.6. See Team and API prices, and the plan you need for 3 or 4 agents.',
+    intro: `Claude Code comes with a Claude subscription. As of December 27, 2026, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic's pricing page</a> lists: Free (no Claude Code), Pro at $20/month, Max at $100/month, Ultra at $200/month, Team from $20/seat and Enterprise. There is also a pay-per-token path through the Anthropic API if you would rather not subscribe. Opus 5.6, available since December 21, is included in every paid plan and did not change their prices.
 
 That is the one-paragraph answer, and it already contains the change most comparison articles miss: <strong>Max 5x and Max 20x are gone from the page</strong>. Max is now one $100 tier with 5x Pro usage, and the $200 tier is Ultra, which gives 10x Pro usage per week and no 5 hour limit for verified accounts.
 
@@ -18,31 +18,31 @@ This guide lays out what is known, dates every number, and flags the parts you s
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Plans', 'Pricing'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-27',
     alternateSlug: 'planes-y-precios-de-claude-code',
   },
   sections: [
     {
       id: 'plans-at-a-glance',
-      title: 'The plans at a glance',
+      title: 'Claude plans and prices at a glance',
       content: [
         {
           type: 'paragraph',
-          text: 'As of December 21, 2026, this is the lineup on Anthropic\'s own pricing page. Two columns matter most: Claude Code is not on the free tier at all, and only Ultra drops the 5 hour limit.',
+          text: 'As of December 27, 2026, this is the lineup on Anthropic\'s own pricing page. Two columns matter most: Claude Code is not on the free tier at all, and only Ultra drops the 5 hour limit.',
         },
         {
           type: 'table',
-          headers: ['Plan', 'Price', 'Claude Code', 'Usage'],
+          headers: ['Plan', 'Price', 'Claude Code', 'Usage', 'Models'],
           rows: [
-            ['Free', '$0', 'No', 'Chat only'],
-            ['Pro', '$17/mo annual, $20/mo monthly', 'Yes', 'The 1x baseline, every 5 hours and every week'],
-            ['Max', '$100/month', 'Yes', '5x Pro every 5 hours and every week'],
-            ['Ultra', '$200/month', 'Yes', '10x Pro every week, no 5 hour limit for verified accounts'],
-            ['Team standard seat', '$20/seat annual, $25/seat monthly', 'Yes', 'More than Pro'],
-            ['Team premium seat', '$100/seat annual, $125/seat monthly', 'Yes', '5x a standard seat'],
-            ['Enterprise', '$20/seat annual (20 seat minimum) plus usage at API rates', 'Yes', 'Scales with model and task'],
+            ['Free', '$0', 'No', 'Limited, every 5 hours and every week', 'Sonnet 5.6 and Haiku'],
+            ['Pro', '$17/mo annual, $20/mo monthly', 'Yes', 'The 1x baseline, every 5 hours and every week', 'Adds Opus 5.6. Fable is paid with usage credits'],
+            ['Max', '$100/month', 'Yes', '5x Pro every 5 hours and every week', 'Adds Fable, up to half your weekly limit'],
+            ['Ultra', '$200/month', 'Yes', '10x Pro every week, no 5 hour limit for verified accounts', 'Same as Max'],
+            ['Team standard seat', '$20/seat annual, $25/seat monthly', 'Yes', 'More than Pro', 'Opus 5.6, Sonnet 5.6 and Haiku'],
+            ['Team premium seat', '$100/seat annual, $125/seat monthly', 'Yes', '5x a standard seat', 'Adds Fable, up to half the weekly limit'],
+            ['Enterprise', '$20/seat annual (20 seat minimum) plus usage at API rates', 'Yes', 'Scales with model and task', 'All. Your organization must allow Opus 5.6 in Claude Code'],
           ],
-          caption: 'Anthropic plan lineup as published on claude.com/pricing, verified December 21, 2026.',
+          caption: 'Anthropic plan lineup as published on claude.com/pricing, verified December 27, 2026.',
         },
         {
           type: 'paragraph',
@@ -52,6 +52,37 @@ This guide lays out what is known, dates every number, and flags the parts you s
           type: 'callout',
           variant: 'tip',
           content: 'The annual discount on Pro is real and often missed: $200 billed up front for the year, or $17/month, against $20/month billed monthly, so a year costs $200 instead of $240. Max and Ultra are billed monthly only. On Team the gap is $20 against $25 per standard seat per month.',
+        },
+      ],
+    },
+    {
+      id: 'opus-5-6',
+      title: 'What Opus 5.6 changes for your plan',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Anthropic released <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Opus 5.6 and Sonnet 5.6</a> on December 21, 2026. Plan prices and the API price per token stayed the same.',
+        },
+        {
+          type: 'list',
+          items: [
+            '<strong>Pro, Max, Ultra and Team:</strong> Opus 5.6 is now the default model in Claude Code. If you still see Opus 5.5, run <code>claude update</code>, because the new models need version 2.1.354 or later',
+            '<strong>Enterprise:</strong> Claude Code stays on Opus 5.5 until your organization allows Opus 5.6',
+            '<strong>Free:</strong> the chat now uses Sonnet 5.6 by default. Opus and Claude Code still need a paid plan',
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'At the default effort, Anthropic says Opus 5.6 beats Opus 5.5 at a similar or lower cost per task. Sonnet 5.6 costs around 10% more than Sonnet 5.5 in Claude Code because it brings more tools into its context, and setting its effort to Low reduces that. These figures are API costs: Anthropic does not say how they translate into plan limits.',
+        },
+        {
+          type: 'paragraph',
+          text: 'To go back to the previous version, run <code>/model claude-opus-5-5</code>.',
+        },
+        {
+          type: 'callout',
+          variant: 'warning',
+          content: 'Until January 3, 2027 at 4 p.m. PT, eligible Pro, Max, Ultra, Team and seat-based Enterprise accounts created before December 21 get up to twice their usual usage. If you are choosing a plan during those days, remember that your normal limit will be lower.',
         },
       ],
     },
@@ -74,7 +105,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
         },
         {
           type: 'paragraph',
-          text: 'Anthropic introduced the weekly limits in August 2025 and has said they affect fewer than 5% of subscribers, which is accurate for chat users and much less reassuring for anyone running coding agents. A single agent working through a large refactor consumes more in an hour than a chat user does in a week.',
+          text: 'Anthropic introduced the weekly limits in August 2025 and estimated they would affect fewer than 5% of subscribers. Coding agents reach them sooner than chat does, because they read files, run commands and send their context again on every turn.',
         },
         {
           type: 'paragraph',
@@ -92,7 +123,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
         },
         {
           type: 'paragraph',
-          text: 'One terminal on Pro is comfortable for most people most days. Four terminals working in parallel burn through a 5 hour window roughly four times faster, because each one is independently reading files, running tools and thinking. The multiplier on your plan is not really about how many hours you work, it is about how wide you work.',
+          text: 'One terminal on Pro is comfortable for most people most days. Four terminals working in parallel burn through a 5 hour window roughly four times faster, because each one is independently reading files, running tools and thinking. Anthropic\'s documentation gives the same rule: <a href="https://code.claude.com/docs/en/agent-view#limitations" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">ten agents in parallel use quota roughly ten times as fast as one</a>.',
         },
         {
           type: 'paragraph',
@@ -114,7 +145,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
         },
         {
           type: 'paragraph',
-          text: 'Treat that as a starting point rather than a guarantee. Anthropic publishes multipliers, not token counts, so the only honest test is a week on the cheaper tier with <code>/usage</code> open. If you finish the week without hitting a wall, the upgrade is money you do not need to spend. To keep several sessions in view while you run that test, see the <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard guide</a>.',
+          text: 'Treat that as a starting point rather than a guarantee. Anthropic publishes multipliers, not token counts, so the only honest test is a week on the cheaper tier with <code>/usage</code> open. If you finish the week without hitting a wall, the upgrade is money you do not need to spend. To keep several sessions in view while you run that test, see the <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard guide</a>. If you have not set them up yet, compare <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">five ways to run multiple Claude Code sessions</a>.',
         },
       ],
     },
@@ -124,7 +155,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
       content: [
         {
           type: 'paragraph',
-          text: 'You do not have to subscribe. Claude Code accepts an Anthropic API key and bills per token instead, with no monthly fee and no weekly wall. As of December 21, 2026 the current models cost, per million tokens:',
+          text: 'You do not have to subscribe. Claude Code accepts an Anthropic API key and bills per token instead, with no monthly fee and no weekly wall. As of December 27, 2026 the current models cost, per million tokens:',
         },
         {
           type: 'table',
@@ -132,15 +163,19 @@ This guide lays out what is known, dates every number, and flags the parts you s
           rows: [
             ['Claude Fable 5.2', '$8.00', '$40.00'],
             ['Claude Fable 5.1', '$10.00', '$50.00'],
-            ['Claude Opus 5.5', '$4.00', '$20.00'],
-            ['Claude Sonnet 5.5', '$2.00', '$10.00'],
+            ['Claude Opus 5.6 and 5.5', '$4.00', '$20.00'],
+            ['Claude Sonnet 5.6 and 5.5', '$2.00', '$10.00'],
             ['Claude Haiku 5.5', '$0.10 ($0.50 above 100K prompt tokens)', '$0.50 ($2.50 above 100K prompt tokens)'],
           ],
-          caption: 'Anthropic first-party API rates from the official pricing docs, verified December 21, 2026. Bedrock and Google Cloud are partner-operated and priced separately.',
+          caption: 'Anthropic first-party API rates from the official pricing docs, verified December 27, 2026. Bedrock and Google Cloud are partner-operated and priced separately.',
         },
         {
           type: 'paragraph',
-          text: 'The number that decides whether this is cheap or ruinous is <strong>prompt caching</strong>. On Opus 5.5 and Sonnet 5.5, cache hits cost 0.05x the base input price, a twentieth, and on Fable 5.2 and Fable 5.1 0.025x (<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic pricing docs</a>). Coding agents resend a large, mostly stable context on every turn, which is exactly the traffic caches are built for. A well-behaved agent session leans heavily on the cached rate. An agent that keeps invalidating its cache does not.',
+          text: 'The number that decides whether this is cheap or ruinous is <strong>prompt caching</strong>. On versions 5.6 and 5.5 of Opus and Sonnet, cache hits cost 0.05x the base input price, a twentieth, and on Fable 5.2 and Fable 5.1 0.025x (<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic pricing docs</a>). Coding agents resend a large, mostly stable context on every turn, which is exactly the traffic caches are built for. A well-behaved agent session leans heavily on the cached rate. An agent that keeps invalidating its cache does not.',
+        },
+        {
+          type: 'paragraph',
+          text: 'For a real reference, Anthropic says that in companies using Claude Code the average cost is <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">around $13 per developer per active day, and $150 to $250 per month</a>. For 90% of users it stays below $30 per active day. If your usage looks like that, compare it with Max at $100 before you choose the API.',
         },
         {
           type: 'paragraph',
@@ -187,7 +222,7 @@ This guide lays out what is known, dates every number, and flags the parts you s
       content: [
         {
           type: 'paragraph',
-          text: 'No. This is the one place where Claude differs from most of its rivals: <strong>the free Claude tier does not include Claude Code at all</strong>. OpenCode is free and open source, Antigravity has a real free tier, and Codex is limited but present on ChatGPT Free. Claude Code starts at $20/month, full stop.',
+          text: 'No. This is the one place where Claude differs from most of its rivals: <strong>the free Claude tier does not include Claude Code at all</strong>. OpenCode is free and open source, Antigravity has a real free tier, and Codex is limited but present on ChatGPT Free. Claude Code starts at $20 a month, or $17 with annual billing.',
         },
         {
           type: 'paragraph',
@@ -225,7 +260,15 @@ This guide lays out what is known, dates every number, and flags the parts you s
     },
     {
       question: 'How much does Claude Code cost per month?',
-      answer: 'As of December 21, 2026: Pro $20 (or $17 billed annually), Max $100, Ultra $200, and Team from $20 per seat billed annually. All of them include Claude Code and all of them share one usage pool with the Claude chat apps.',
+      answer: 'As of December 27, 2026: Pro $20 (or $17 billed annually), Max $100, Ultra $200, and Team from $20 per seat billed annually. All of them include Claude Code and all of them share one usage pool with the Claude chat apps.',
+    },
+    {
+      question: 'How much does Claude cost?',
+      answer: 'Claude has a free plan. The individual paid plans cost $20 a month for Pro (or $17 with annual billing), $100 for Max and $200 for Ultra. Team starts at $20 per seat with annual billing, and Enterprise costs $20 per seat plus usage. Prices do not include tax.',
+    },
+    {
+      question: 'Is Opus 5.6 included in Claude Pro?',
+      answer: 'Yes. Opus 5.6 is included in Pro, Max, Ultra and Team, and it is the default model in Claude Code on those plans. You need Claude Code 2.1.354 or later. The Free plan includes Sonnet 5.6, but not Opus.',
     },
     {
       question: 'What is the difference between Max 5x and Max 20x?',

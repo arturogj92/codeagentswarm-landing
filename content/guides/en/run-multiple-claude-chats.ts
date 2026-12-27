@@ -44,7 +44,7 @@ Pick the path that matches what you are trying to do. If you are chatting in the
         {
           type: 'callout',
           variant: 'info',
-          content: 'There is no special "multi-chat" plan and no extra cost for running conversations in parallel. Whether in the browser or the terminal, you are using the same Claude subscription from more than one place.',
+          content: 'There is no special "multi-chat" plan and no fee per conversation. Whether in the browser or the terminal, all of them spend from the same usage limits, so several at once use up your plan faster.',
         },
         {
           type: 'paragraph',
@@ -110,7 +110,7 @@ Pick the path that matches what you are trying to do. If you are chatting in the
         },
         {
           type: 'paragraph',
-          text: 'For just two sessions, plain terminal tabs work fine. The friction shows up once you run three or more: you lose track of which tab is doing what, you have to click into each one to check progress, there are no notifications when a session finishes or needs input, and overlapping edits to the same file can catch you off guard. The full breakdown of the free options versus a dedicated tool is in the <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">multiple Claude Code sessions guide</a>.',
+          text: 'For just two sessions, plain terminal tabs work fine. The friction shows up once you run three or more: you lose track of which tab is doing what, you have to click into each one to check progress, many terminals do not notify you when a session finishes or needs input, and overlapping edits to the same file can catch you off guard. The full breakdown of the free options versus a dedicated tool is in the <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">multiple Claude Code sessions guide</a>.',
         },
         {
           type: 'heading',
@@ -139,7 +139,7 @@ Pick the path that matches what you are trying to do. If you are chatting in the
         {
           type: 'callout',
           variant: 'tip',
-          content: 'When two sessions touch the same file, the second save hits a Git conflict and Claude Code usually resolves it on its own. The live diffs in CodeAgentSwarm let you see overlapping edits early, before they turn into manual cleanup.',
+          content: 'When two sessions edit the same file in the same folder, the later change can undo the earlier one and Git does not warn you. The live diffs in CodeAgentSwarm let you see overlapping edits early. To avoid them, <a href="/en/guides/run-multiple-claude-code-sessions#avoid-overwrites" class="text-neon-cyan hover:text-neon-purple transition-colors">give each session its own worktree</a>.',
         },
       ],
     },
@@ -163,7 +163,7 @@ Pick the path that matches what you are trying to do. If you are chatting in the
     },
     {
       question: 'Can Claude run multiple chats at the same time?',
-      answer: 'Yes. Whether you mean browser conversations or terminal sessions, Claude handles each one independently. There is no special multi-chat plan and no extra cost for running them in parallel, you are just using the same subscription from more than one place.',
+      answer: 'Yes. Whether you mean browser conversations or terminal sessions, Claude handles each one independently. You do not need a special plan or pay per chat, but all of them spend from the same usage limits.',
     },
     {
       question: 'Do separate Claude chats share memory or context?',

@@ -46,7 +46,7 @@ In this guide I'll explain, just like I'd tell a friend, how to use multiple ter
             'Separate tasks well to go faster',
             'Each terminal has its own context, with more efficient management',
             'See the changes each terminal is making in isolation',
-            'Claude handles conflicts very well - it will always resolve them automatically without any issues, very reliable',
+            'Keep each task\'s files apart by giving every terminal its own worktree',
             'You\'ll know when one finishes or needs confirmation because you\'ll get a notification',
           ],
         },
@@ -85,7 +85,7 @@ In this guide I'll explain, just like I'd tell a friend, how to use multiple ter
         },
         {
           type: 'paragraph',
-          text: 'And when there are code conflicts (because two terminals touched the same file), Claude resolves them automatically. You don\'t have to do anything.',
+          text: 'If two tasks are going to touch the same files, give each terminal its own worktree. In a shared folder, the later change can undo the earlier one. <a href="/en/guides/run-multiple-claude-code-sessions#avoid-overwrites" class="text-neon-cyan hover:text-neon-purple transition-colors">Here is how to set it up</a>.',
         },
       ],
     },
@@ -201,7 +201,7 @@ In this guide I'll explain, just like I'd tell a friend, how to use multiple ter
     },
     {
       question: 'What if two terminals touch the same file?',
-      answer: 'Claude handles conflicts automatically. We\'ve tested it a lot and it\'s very reliable. You don\'t have to do anything.',
+      answer: 'In the same folder, both write to the same file and the later change can undo the earlier one. Give each terminal its own worktree so it works on its own copy, and merge the branches at the end.',
     },
     {
       question: 'How many terminals can I use at once?',
