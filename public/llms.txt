@@ -161,7 +161,7 @@ A schedule is a project, an agent (optional model, reasoning and permissions) an
 - [Antigravity Pricing 2026: Free, Pro, Ultra and Rate Limits](https://www.codeagentswarm.com/en/guides/antigravity-plans-and-pricing)
 - [Antigravity (agy) YOLO Mode: Skip Permissions Explained (2026)](https://www.codeagentswarm.com/en/guides/antigravity-yolo-mode)
 - [Antigravity CLI Conversation History and Resume (2026)](https://www.codeagentswarm.com/en/guides/antigravity-cli-conversation-history)
-- [Antigravity CLI on Linux: Ubuntu, Debian & Fedora (2026)](https://www.codeagentswarm.com/en/guides/antigravity-cli-on-linux)
+- [Install Antigravity CLI (agy) on Linux: Ubuntu, Debian, Fedora](https://www.codeagentswarm.com/en/guides/antigravity-cli-on-linux)
 - [How to Run Antigravity CLI on Windows (Native or WSL) (2026)](https://www.codeagentswarm.com/en/guides/antigravity-cli-on-windows)
 - [Antigravity Agent Swarm: Run Multiple agy Sessions (2026)](https://www.codeagentswarm.com/en/guides/antigravity-agent-swarm)
 - [AI Coding Agent Coordinator: One Agent Runs Your Team (2026)](https://www.codeagentswarm.com/en/guides/ai-coding-agent-coordinator)

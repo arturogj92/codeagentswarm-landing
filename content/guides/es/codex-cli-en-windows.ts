@@ -16,7 +16,7 @@ Y cuando tengas Codex funcionando, también te enseñamos cómo pasar de un solo
     ctaAgent: 'codex',
     highlightedWords: ['Codex CLI', 'Windows'],
     publishedAt: '2026-06-24',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-28',
     alternateSlug: 'codex-cli-on-windows',
   },
   sections: [
@@ -147,16 +147,24 @@ codex`,
         },
         {
           type: 'paragraph',
-          text: 'Para ejecutar Codex dentro de WSL, abre el terminal de tu distribución WSL (no PowerShell), asegúrate de que Node.js y npm están instalados dentro de ese entorno Linux e instala Codex CLI ahí:',
+          text: 'Si todavía no tienes WSL, abre PowerShell como administrador y ejecuta <code>wsl --install</code>. Después abre tu terminal de WSL 2 (no PowerShell) y ejecuta el script de instalación de OpenAI, que no necesita Node.js:',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Dentro de tu terminal de WSL (Linux)\nnpm install -g @openai/codex\n\n# Luego ejecútalo desde tu proyecto\ncodex',
+          code: `# Dentro de tu terminal de WSL 2 (Linux)
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+
+# O con npm, si ya tienes Node.js dentro de WSL
+npm install -g @openai/codex
+
+# Abre otro terminal de WSL y arranca Codex en tu proyecto
+cd ~/code/mi-app
+codex`,
         },
         {
           type: 'paragraph',
-          text: 'Un detalle a tener en cuenta en WSL: el login por navegador a veces te muestra un código en lugar de redirigir automáticamente. Si pasa, pega ese código en el terminal cuando te lo pida, y mantén los archivos del proyecto dentro del sistema de archivos de Linux para el mejor rendimiento.',
+          text: 'Dos detalles a tener en cuenta en WSL. Si el login por navegador no vuelve al terminal, ejecuta <code>codex login --device-auth</code>, abre el enlace que aparece y escribe el código de un solo uso. Este método está en beta y hay que activarlo antes en los ajustes de seguridad de ChatGPT, o lo activa un administrador si usas un espacio de trabajo. Guarda también el proyecto en tu carpeta personal de Linux, por ejemplo <code>~/code</code>, porque trabajar con archivos de <code>/mnt/c</code> puede ser más lento. La <a href="https://learn.chatgpt.com/docs/windows/wsl" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">página de OpenAI sobre WSL</a> tiene los pasos actualizados.',
         },
       ],
     },
@@ -169,7 +177,7 @@ codex`,
           items: [
             '<strong>Windows nativo:</strong> lo mejor para proyectos nativos de Windows (.NET, Unity, desarrollo web con herramientas de Windows). Setup más simple, solo Node.js más una instalación con npm, y se ejecuta directamente desde PowerShell.',
             '<strong>WSL 2:</strong> lo mejor para toolchains de Linux y para un mayor aislamiento de comandos. Tus archivos viven en el sistema de archivos de Linux, así que los proyectos Linux-first se comportan exactamente igual que en un servidor.',
-            '<strong>WSL 1:</strong> solo si WSL 2 no está disponible en tu máquina. Tiene problemas conocidos ejecutando binarios nativos, así que usa WSL 2 siempre que puedas.',
+            '<strong>WSL 1:</strong> Codex no lo admite desde la versión 0.115. Ejecuta <code>wsl -l -v</code> en PowerShell para ver qué versión usa tu distribución y <code>wsl --set-version Ubuntu 2</code> para pasar Ubuntu a WSL 2.',
           ],
         },
         {
@@ -243,6 +251,10 @@ codex`,
     {
       question: '¿Cómo instalo Codex CLI en Windows?',
       answer: 'Instala Node.js (una versión LTS reciente), abre PowerShell y ejecuta "npm install -g @openai/codex". Reabre el terminal, ejecuta "codex --version" para confirmar, y luego ejecuta "codex" dentro de la carpeta de un proyecto e inicia sesión con tu cuenta de OpenAI. Consulta el repositorio oficial de OpenAI Codex para los comandos exactos más recientes.',
+    },
+    {
+      question: '¿Cómo instalo Codex CLI en WSL?',
+      answer: 'Abre tu terminal de WSL 2, no PowerShell, y ejecuta "curl -fsSL https://chatgpt.com/codex/install.sh | sh". No necesita Node.js. Después abre otro terminal de WSL, ejecuta "codex" dentro de la carpeta de tu proyecto e inicia sesión. Si todavía no tienes WSL, ejecuta antes "wsl --install" en PowerShell como administrador. Codex no admite WSL 1 desde la versión 0.115.',
     },
     {
       question: '¿Puedo ejecutar varias sesiones de Codex a la vez en Windows?',

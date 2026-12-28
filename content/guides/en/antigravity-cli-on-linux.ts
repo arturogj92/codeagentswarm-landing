@@ -7,7 +7,7 @@ export const guide: Guide = {
     slug: 'antigravity-cli-on-linux',
     locale: 'en',
     title: 'How to Install Antigravity CLI on Linux (Ubuntu, Debian, Fedora)',
-    metaTitle: 'Antigravity CLI on Linux: Ubuntu, Debian & Fedora (2026)',
+    metaTitle: 'Install Antigravity CLI (agy) on Linux: Ubuntu, Debian, Fedora',
     metaDescription: 'Install Antigravity CLI (agy) on Ubuntu, Debian and Fedora. Check glibc 2.28+, fix GNOME Keyring and SSH login errors, and run parallel Linux sessions.',
     intro: `Antigravity CLI runs natively on Linux. Open a terminal, run "curl -fsSL https://antigravity.google/cli/install.sh | bash", then type "agy" inside a project folder and sign in with your Google account. It is a single binary, so there is no Node.js or Python to install first.
 
