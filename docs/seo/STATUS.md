@@ -1,6 +1,39 @@
 # SEO status
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
+
+## December 28 review of the December 11 titles, and two corrections
+
+Evidence: Search Console to December 26 and Umami to December 25. The Search Console windows have 15 days each: November 26 to December 10, and December 12 to 26. Fourteen days with matched weekdays give the same result. Christmas falls in the second window, so compare the groups with each other.
+
+| Group | Clicks | Click rate | Average position |
+| --- | --- | --- | --- |
+| 11 guides changed on December 11 | 1,317 to 826 (-37%) | 0.70% to 0.57% | 6.4 to 5.8 |
+| Other guides, without pricing | 4,309 to 2,896 (-33%) | 0.79% to 0.70% | 6.5 to 5.2 |
+| Whole site | 9,085 to 5,939 (-35%) | 0.59% to 0.50% | 6.4 to 5.6 |
+
+- Worked: WSL in the titles of the two Windows guides. Their WSL queries went from 7 to 26 clicks, and from 0.27% to 1.04% click rate. `codex-cli-on-windows` went from 52 to 78 clicks.
+- Did not work: the `antigravity-cli-on-linux` title, which lost "Install" and "(agy)" on December 11. The page went from 337 to 132 clicks at the same average position (5.0). For queries with Linux and install, the click rate fell from 2.88% to 1.57% although the position improved from 4.1 to 3.5. The title is the most likely cause.
+- Downloads: button clicks per 100 views, 14 days before and after December 11, went from 4.1 to 5.3 in the 11 guides and from 2.1 to 2.8 in the others. Part of the rise comes from the header button added that day.
+- Not solved: `agy install`, `agy cli install` and `install agy` still show both Antigravity guides and bring almost no clicks (6 before, 4 after).
+
+Changed:
+
+- `antigravity-cli-on-linux`: the search title is now "Install Antigravity CLI (agy) on Linux: Ubuntu, Debian, Fedora", also in `llms.txt`. The page text is the same, so `updatedAt` stays on December 11. The Spanish title already had both words.
+- `codex-cli-on-windows` and `codex-cli-en-windows`: new FAQ on installing Codex CLI in WSL. Three mistakes in the WSL section were corrected with OpenAI's [WSL](https://learn.chatgpt.com/docs/windows/wsl) and [sign-in](https://learn.chatgpt.com/docs/auth) pages. It offered WSL 1 as a fallback, but Codex dropped it in 0.115. It asked for Node.js, which the install script does not need. It told readers to paste a code into the terminal, but `codex login --device-auth` asks for the code on the web page.
+
+Check the result from January 27, with 28 full days after the deployment. Compare click rates at similar positions, because Christmas lowers the clicks. Review the rest of the December 11 group from January 12, with December 15 to January 11 against November 16 to December 13.
+
+Still to check:
+
+- The native Windows part of the Codex guide only covers npm, which needs Node.js. OpenAI now has a PowerShell install script too.
+- Both Codex guides say that WSL 2 gives stronger command isolation. Codex has its own [sandbox on native Windows](https://learn.chatgpt.com/docs/windows/windows-sandbox), so confirm the claim there.
+- `claude-code-en-windows` has no FAQ on installing in WSL. The English guide does.
+- A change in `public/llms.txt` makes the IndexNow workflow submit every URL, because `scripts/indexnow-ping.mjs` treats all of `public/` as shared interface. Submitting only the changed pages would be more precise.
+
+Access: `seo-stats/gsc-pull.py` (local, untracked) now reads Search Console with the owner's sign-in. If it answers `invalid_grant`, the owner has to sign in again with `--auth`.
+
+Validation passed: type check, production build, the nine static check scripts and 45 node tests. A separate check of the three changed pages on the production build confirmed the titles, the FAQ in the page and in the structured data, and that the old WSL text is gone. The English Codex page was opened at desktop width and the Spanish one at phone width, with no horizontal overflow.
 
 ## December 27 Claude guides: Opus 5.6 and parallel sessions
 
