@@ -79,6 +79,17 @@ test('IndexNow restricts canonical hosts and includes deleted guides and shared 
   }
 })
 
+test('IndexNow keeps guide and directory changes scoped when llms.txt is regenerated', () => {
+  const sitemap = [origin + '/en', origin + '/en/guides', origin + '/es/guias', origin + '/en/guides/codex-gui']
+  assert.deepEqual(changedUrls(['public/llms.txt'], sitemap), [])
+  assert.deepEqual(changedUrls(['content/guides/directory.ts'], sitemap), sitemap.slice(1, 3))
+  assert.deepEqual(changedUrls(['public/llms.txt', 'content/guides/en/codex-gui.ts'], sitemap), [
+    origin + '/en/guides/codex-gui', origin + '/en/guides',
+  ])
+  assert.deepEqual(changedUrls(['public/llms.txt', 'components/guides/GuideLayout.tsx'], sitemap), sitemap.slice(1))
+  assert.deepEqual(changedUrls(['public/llms.txt', 'messages/es.json'], sitemap), sitemap)
+})
+
 test('IndexNow dry-run cannot send and a missing key prevents submission', async (t) => {
   t.mock.method(console,'log',()=>{})
   const fetch = t.mock.method(globalThis,'fetch',async () => { throw new Error('must not send') })

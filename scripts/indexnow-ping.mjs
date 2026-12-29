@@ -25,13 +25,15 @@ export function validateUrls(urls) {
 export function changedUrls(files, sitemap) {
   const urls = new Set()
   for (const file of files) {
-    if (/\.(test|spec)\./.test(file)) continue
+    // The discovery list mirrors article titles. The corresponding source edits
+    // select the changed pages, and the text file is not a canonical page.
+    if (/\.(test|spec)\./.test(file) || file === 'public/llms.txt') continue
     const guide = file.match(/^content\/guides\/(en|es)\/([a-z0-9-]+)\.ts$/)
     if (guide) {
       const [, locale, slug] = guide
       urls.add(`${ORIGIN}/${locale}/${locale === 'es' ? 'guias' : 'guides'}/${slug}`)
       urls.add(`${ORIGIN}/${locale}/${locale === 'es' ? 'guias' : 'guides'}`)
-    } else if (file === 'content/guides/index.ts') {
+    } else if (file === 'content/guides/index.ts' || file === 'content/guides/directory.ts') {
       urls.add(`${ORIGIN}/en/guides`)
       urls.add(`${ORIGIN}/es/guias`)
     } else if (/^(components\/guides\/|content\/guides\/types\.ts|app\/\[locale\]\/(guides|guias)\/)/.test(file)) {
