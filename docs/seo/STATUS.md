@@ -10,7 +10,7 @@ Evidence: Search Console by query and page from September 28 to December 26, bot
 
 | Intent | Impressions / clicks | Decision |
 | --- | --- | --- |
-| Install Codex CLI, no system named | 12,717 / 61, difficulty 0. Google showed the Linux and Windows guides | New pair: `how-to-use-codex-cli`, `como-usar-codex-cli` |
+| Install Codex CLI, no system named | 12,717 / 61, difficulty 0. Most of them in October, see the trend below. Google showed the Linux and Windows guides | New pair: `how-to-use-codex-cli`, `como-usar-codex-cli` |
 | Antigravity CLI on a Mac | 1,939 / 4. Google showed the general guide | New pair: `antigravity-cli-on-mac`, `antigravity-cli-en-mac` |
 | Antigravity CLI on Windows | 6,715 / 48. The general guide got more impressions than the Windows guide | Rewrite, with the install command first |
 | Archived Claude Code sessions | 16,944 / 68 | New section and FAQ in the complete history guides, plus one that lists every session |
@@ -53,6 +53,24 @@ Baseline, 28 days from November 29 to December 26, English pages:
 | `codex-cli-on-linux` | 82 | 18,658 | 6.5 | not read | not read |
 | `opencode-on-windows`, not changed | 447 | 40,654 | 5.1 | 1,112 | 62 |
 
+Trend by search group in three windows of 28 days, both languages: impressions / clicks, and average position.
+
+| Searches | October 4 to 31 | November 1 to 28 | November 29 to December 26 |
+| --- | --- | --- | --- |
+| Install Codex, no system named | 7,180 / 9, 6.0 | 1,481 / 2, 8.8 | 1,593 / 2, 12.9 |
+| Codex and Windows | 11,547 / 47, 5.1 | 7,958 / 42, 6.2 | 6,761 / 29, 6.4 |
+| Codex and Linux | 18,348 / 56, 4.6 | 11,521 / 38, 6.1 | 7,571 / 28, 7.2 |
+| Install Antigravity, no system named | 12,272 / 20, 5.2 | 20,887 / 36, 5.4 | 29,273 / 43, 5.9 |
+| Antigravity and Mac | 399 / 1, 5.0 | 441 / 1, 4.8 | 1,021 / 1, 6.3 |
+| Antigravity and Windows | 1,405 / 10, 5.0 | 1,991 / 19, 5.2 | 3,062 / 16, 5.4 |
+| Antigravity and Linux | 5,977 / 69, 4.4 | 8,457 / 190, 4.8 | 10,230 / 159, 4.9 |
+| Antigravity limits | 3,354 / 39, 6.9 | 5,261 / 54, 6.2 | 6,145 / 57, 6.7 |
+| Antigravity Starter Quota | 662 / 1, 7.4 | 591 / 3, 7.8 | 378 / 0, 7.5 |
+| Archived Claude sessions | 4,939 / 24, 5.6 | 7,052 / 33, 4.6 | 4,381 / 11, 4.9 |
+| Codex auto mode | 10,846 / 236, 2.1 | 8,651 / 223, 1.9 | 9,052 / 181, 2.0 |
+
+Every group about installing Codex falls, and so does its position. The new general guide therefore starts from about 1,600 impressions in 28 days, not from the 90-day total. Antigravity grows on every system.
+
 Review from January 27, with 28 full days after the deployment. Compare with the pages that did not change, because Christmas lowers the clicks. Check that the new Codex guide takes the general install queries without taking the Linux and Windows ones.
 
 Still to check:
@@ -60,7 +78,9 @@ Still to check:
 - Google did not have these pages on December 28. Unknown: `claude-code-en-mac`, `coordinador-agentes-ia` and `tareas-programadas-github-copilot-cli` in Spanish. The owner can request them by hand in Search Console. Crawled but not indexed: `git-worktrees-for-ai-coding-agents`, `git-worktree-vs-branch-parallel-ai-agents` and `antigravity-cli-vs-gemini-cli` in English, and four Spanish guides.
 - The December 27 note on conflict and notification claims is still open for `ai-cli-agent-swarm`, `codex-agent-swarm`, `run-multiple-codex-sessions`, `run-multiple-antigravity-cli-sessions` and `git-worktrees-for-ai-coding-agents`.
 
-Validation passed on Windows with Node 22.14.0, commit `1bf4e78`: type check, production build, the nine static check scripts and 45 node tests. A script compared the 34 changed pages of that build with their content files: titles, descriptions, canonical and language links, code blocks, dates, the FAQ in the page and in the structured data, the sitemap and `llms.txt`. The 24 main pages were opened on the Vercel preview at phone and desktop width, with no horizontal overflow, raw code or broken images. Three commands were run on Windows PowerShell 5.1: the PATH repair, `winget show OpenAI.Codex` and the list of Claude Code sessions. That list cut the session ID. The next commit fixes it, and it shows every ID at 80 and 120 columns.
+Validation passed on Windows with Node 22.14.0, commit `1bf4e78`: type check, production build, the nine static check scripts and 45 node tests. A script compared the 34 changed pages of that build with their content files: titles, descriptions, canonical and language links, code blocks, dates, the FAQ in the page and in the structured data, the sitemap and `llms.txt`. The 24 main pages were opened on the Vercel preview at phone and desktop width, with no horizontal overflow, raw code or broken images. Three commands were run on Windows PowerShell 5.1: the PATH repair, `winget show OpenAI.Codex` and the list of Claude Code sessions. That list cut the session ID. The next commit, `bcf9b6f`, fixes it, and it shows every ID at 80 and 120 columns. The same Windows checks passed again on that commit.
+
+Published on December 29 at 01:30, Madrid time. In the browser, the 34 live pages, the sitemap and `llms.txt` match the content files. IndexNow accepted the 308 URLs.
 
 ## December 28 review of the December 11 titles, and two corrections
 
