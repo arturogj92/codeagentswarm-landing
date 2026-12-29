@@ -22,15 +22,17 @@ Data changes in 19 files (EN + ES):
 - Sonnet 5.5 to 5.6 comparison reference in `grok-build-pricing` and its Spanish pair.
 - Competitor star counts and dates updated via competitor-refresh: T3 Code 107K to 116K, Paradev 17.6K to 17.8K, Paseo 28.5K to 29.1K, Nimbalyst 2.2K to 2.3K, Pane 750 to 800. Updated in `best-tools-to-run-multiple-ai-coding-agents`, `t3-code-vs-codeagentswarm` and their Spanish pairs, plus `competitor-facts.json`.
 
-Reviewed 21 EN guide files for stale data, em dashes and version references. No em dashes found anywhere.
+Reviewed 27+ EN guide files and their ES pairs for stale data, em dashes and version references. No em dashes found anywhere. Guide pairs reviewed include: all Kimi Code guides (6 pairs), all Cline guides (4 pairs), Claude Code pricing, Antigravity pricing, Antigravity vs Gemini, Muse Wonder, Cursor pricing, Kimi pricing, Grok Build pricing, OpenCode pricing, project switcher, task management, Antigravity YOLO mode, Cursor Agent ACP, Cursor vs Claude Code, and the five conflict/notification guides.
 
 Opus 5.5 references checked in 14 files. Most are contextually correct: Antigravity guides list 5.5 as a model offered by Google AI Pro, Claude pricing explains the 5.5 to 5.6 transition, Muse benchmarks compare against 5.5 (historical data). The two that needed fixing (kimi-code-vs-claude-code and grok-build-pricing) were updated. The OpenCode pricing guide lists "Claude Sonnet 5.5" as an API model offered through the Console, which may be correct if OpenCode hasn't added 5.6 yet.
 
 Kimi API pricing page section notes K2 series "planned to go offline at the end of December". We are Dec 29. If K2 goes offline, the API pricing section and FAQ in `kimi-code-plans-and-pricing` need updating. Check in the January review.
 
-Still to check from December 27: conflict and notification claims in `ai-cli-agent-swarm`, `run-multiple-codex-sessions`, `run-multiple-antigravity-cli-sessions` and `git-worktrees-for-ai-coding-agents`. The December 29 first session closed the Antigravity and Gemini model claims.
+Conflict and notification claims reviewed in all five remaining guides (`ai-cli-agent-swarm`, `codex-agent-swarm`, `run-multiple-codex-sessions`, `run-multiple-antigravity-cli-sessions`, `git-worktrees-for-ai-coding-agents`). All use accurate, hedged language: conflicts are "yours to resolve" or "still your problem", and CodeAgentSwarm features are described as helping visibility rather than auto-resolving. No changes needed. This closes the December 27 open item.
 
-Validation: build, TypeScript type check and 45 tests passed. Eight of ten check scripts passed; `check-seo-editorial` requires the initial build cache (which uses pre-rendered HTML) and `check-home-split` requires a running dev server.
+Antigravity Claude models verified on Google's pages today: still Claude Opus 5.5 and Sonnet 5.5. No 5.6 models available through Google AI yet.
+
+Validation (second pass, fresh worktree): TypeScript type check, production build (354 static pages), 47 node tests and all 9 static check scripts passed. Competitor refresh shows no meaningful changes (Vibe Kanban 29,065 to 29,101, still rounds to 29,100; Pane and Parallel Code hit API rate limits).
 
 ## December 29 install guides, archived sessions and plan limits
 
