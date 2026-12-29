@@ -16,7 +16,7 @@ This comparison goes through what each one actually does better, what carries ov
     ctaAgent: 'multi',
     highlightedWords: ['Kimi Code', 'Claude Code'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'kimi-code-vs-claude-code',
   },
   sections: [
@@ -116,7 +116,7 @@ This comparison goes through what each one actually does better, what carries ov
         },
         {
           type: 'paragraph',
-          text: 'Claude Code is Anthropic\'s agentic coding tool, running the Claude models (Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the Anthropic API, plus Fable where available). It established most of the conventions Kimi Code now follows: natural-language instructions in a terminal, autonomous multi-file edits, command execution, MCP integrations and a permission system that keeps you in the loop.',
+          text: 'Claude Code is Anthropic\'s agentic coding tool, running the Claude models (Opus 5.6 and Sonnet 5.6 by default since December 21, with Haiku 5.5, Fable and older 5.5 models also available through the Anthropic API). It established most of the conventions Kimi Code now follows: natural-language instructions in a terminal, autonomous multi-file edits, command execution, MCP integrations and a permission system that keeps you in the loop.',
         },
         {
           type: 'heading',

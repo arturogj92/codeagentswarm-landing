@@ -16,7 +16,7 @@ Kimi Code se mueve rápido, con versiones nuevas cada pocos días, así que dond
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'how-to-use-kimi-code',
   },
   sections: [
@@ -39,7 +39,7 @@ Kimi Code se mueve rápido, con versiones nuevas cada pocos días, así que dond
         {
           type: 'callout',
           variant: 'info',
-          content: 'Kimi Code publica versiones nuevas cada pocos días: saltó de la 0.43 a la 2.0.0 en septiembre de 2026 y llegó a la 2.4.1 el 30 de octubre. Ese ritmo hace que los arreglos lleguen rápido, y también que los detalles de cualquier guía (esta incluida) puedan quedarse atrás. Ante la duda, la <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">documentación oficial de Kimi Code</a> manda.',
+          content: 'Kimi Code publica versiones nuevas cada pocos días: saltó de la 0.43 a la 2.0.0 en septiembre de 2026 y llegó a la 2.7.2 el 20 de noviembre. Ese ritmo hace que los arreglos lleguen rápido, y también que los detalles de cualquier guía (esta incluida) puedan quedarse atrás. Ante la duda, la <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">documentación oficial de Kimi Code</a> manda.',
         },
       ],
     },

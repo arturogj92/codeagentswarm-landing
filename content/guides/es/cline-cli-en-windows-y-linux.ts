@@ -14,7 +14,7 @@ const guide: Guide = {
     ctaAgent: 'cline',
     highlightedWords: ['Cline CLI'],
     publishedAt: '2026-10-31',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'cline-cli-on-windows-and-linux',
     relatedSlug: 'como-usar-cline-cli',
     socialImage: '/images/guides/cline-cli-og-es.png',
@@ -34,7 +34,7 @@ const guide: Guide = {
             ['Linux x64', '<code>@cline/cli-linux-x64</code>'],
             ['Linux ARM64', '<code>@cline/cli-linux-arm64</code>'],
           ],
-          caption: 'Dependencias opcionales del paquete cline 3.0.74 en el registro de npm, consultado el 31 de octubre de 2026. npm solo instala la que corresponde a tu equipo.',
+          caption: 'Dependencias opcionales del paquete cline 3.0.77 en el registro de npm, consultado el 16 de diciembre de 2026. npm solo instala la que corresponde a tu equipo.',
         },
         {
           type: 'paragraph',

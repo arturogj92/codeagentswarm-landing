@@ -16,7 +16,7 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
     ctaAgent: 'grok-build',
     highlightedWords: ['Grok Build', 'Pricing', 'Access'],
     publishedAt: '2026-07-28',
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-29',
     alternateSlug: 'precios-y-acceso-grok-build',
   },
   sections: [
@@ -81,7 +81,7 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
         },
         {
           type: 'paragraph',
-          text: 'Grok 4.7 has a 500K context window. Its $2 input rate matches Claude Sonnet 5.5, while its $6 output rate is lower than Sonnet\'s $10. Grok 4.7 Fast is available only in Cursor and Grok Build, billed through your plan and not on the free tier. Compare the current figures with the <a href="/en/guides/claude-code-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code rates</a> before choosing a CI model.',
+          text: 'Grok 4.7 has a 500K context window. Its $2 input rate matches Claude Sonnet 5.6, while its $6 output rate is lower than Sonnet\'s $10. Grok 4.7 Fast is available only in Cursor and Grok Build, billed through your plan and not on the free tier. Compare the current figures with the <a href="/en/guides/claude-code-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code rates</a> before choosing a CI model.',
         },
         {
           type: 'paragraph',

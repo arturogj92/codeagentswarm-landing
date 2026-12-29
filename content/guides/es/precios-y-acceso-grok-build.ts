@@ -16,7 +16,7 @@ Las fuentes vigentes son la <a href="https://x.ai/build" target="_blank" rel="no
     ctaAgent: 'grok-build',
     highlightedWords: ['Precios', 'acceso', 'Grok Build'],
     publishedAt: '2026-07-28',
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-29',
     alternateSlug: 'grok-build-pricing',
   },
   sections: [
@@ -81,7 +81,7 @@ Las fuentes vigentes son la <a href="https://x.ai/build" target="_blank" rel="no
         },
         {
           type: 'paragraph',
-          text: 'Grok 4.7 tiene una ventana de contexto de 500K. Su entrada de 2 $ iguala a Claude Sonnet 5.5 y su salida de 6 $ cuesta menos que los 10 $ de Sonnet. Grok 4.7 Fast solo está en Cursor y Grok Build, se cobra a través de tu plan y no entra en el nivel gratuito. Compáralo con <a href="/es/guias/planes-y-precios-de-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">las tarifas de Claude Code</a> antes de elegir un modelo para CI.',
+          text: 'Grok 4.7 tiene una ventana de contexto de 500K. Su entrada de 2 $ iguala a Claude Sonnet 5.6 y su salida de 6 $ cuesta menos que los 10 $ de Sonnet. Grok 4.7 Fast solo está en Cursor y Grok Build, se cobra a través de tu plan y no entra en el nivel gratuito. Compáralo con <a href="/es/guias/planes-y-precios-de-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">las tarifas de Claude Code</a> antes de elegir un modelo para CI.',
         },
         {
           type: 'paragraph',

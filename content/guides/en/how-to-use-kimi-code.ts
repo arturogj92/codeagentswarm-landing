@@ -16,7 +16,7 @@ Kimi Code moves fast, with new releases every few days, so where something is li
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'como-usar-kimi-code',
   },
   sections: [
@@ -39,7 +39,7 @@ Kimi Code moves fast, with new releases every few days, so where something is li
         {
           type: 'callout',
           variant: 'info',
-          content: 'Kimi Code ships new releases every few days: it jumped from 0.43 to 2.0.0 in September 2026 and reached 2.4.1 on October 30. That pace means fixes arrive fast, and it also means details in any guide (this one included) can drift. When in doubt, the <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official Kimi Code docs</a> are the source of truth.',
+          content: 'Kimi Code ships new releases every few days: it jumped from 0.43 to 2.0.0 in September 2026 and reached 2.7.2 on November 20. That pace means fixes arrive fast, and it also means details in any guide (this one included) can drift. When in doubt, the <a href="https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official Kimi Code docs</a> are the source of truth.',
         },
       ],
     },

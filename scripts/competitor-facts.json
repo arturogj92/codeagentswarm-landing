@@ -1,29 +1,29 @@
 {
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-29",
   "note": "Canonical verified competitor facts used by the comparison guides. Re-verify with competitor-refresh.mjs and update the guides plus this file together.",
   "competitors": [
     {
       "name": "T3 Code",
       "site": "https://t3.codes",
       "repo": "pingdotgg/t3code",
-      "stars": 106954,
-      "pushed_at": "2026-12-21",
+      "stars": 116017,
+      "pushed_at": "2026-12-29",
       "license": "MIT"
     },
     {
       "name": "Paradev (formerly Superset)",
       "site": "https://paradev.com",
       "repo": "ParadevAI/Paradev",
-      "stars": 17587,
-      "pushed_at": "2026-12-21",
+      "stars": 17769,
+      "pushed_at": "2026-12-29",
       "license": "MIT"
     },
     {
       "name": "Paseo",
       "site": "https://paseo.sh",
       "repo": "getpaseo/paseo",
-      "stars": 28533,
-      "pushed_at": "2026-12-21",
+      "stars": 29149,
+      "pushed_at": "2026-12-29",
       "license": "Apache-2.0"
     },
     {
@@ -54,24 +54,24 @@
       "name": "Nimbalyst",
       "site": "https://nimbalyst.com",
       "repo": "nimbalyst/nimbalyst",
-      "stars": 2213,
-      "pushed_at": "2026-12-21",
+      "stars": 2279,
+      "pushed_at": "2026-12-29",
       "license": "MIT"
     },
     {
       "name": "Pane",
       "site": "https://runpane.com",
       "repo": "greenfield-inc/Pane",
-      "stars": 746,
-      "pushed_at": "2026-12-20",
+      "stars": 797,
+      "pushed_at": "2026-12-29",
       "license": "AGPL-3.0"
     },
     {
       "name": "Parallel Code",
       "site": "https://parallelcode.app",
       "repo": "johannesjo/parallel-code",
-      "stars": 1136,
-      "pushed_at": "2026-12-20",
+      "stars": 1141,
+      "pushed_at": "2026-12-28",
       "license": "MIT"
     },
     {

@@ -16,7 +16,7 @@ También cubre lo que importa una vez apagadas las preguntas: cómo mantener vig
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code', 'modo YOLO'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'kimi-code-yolo-mode',
   },
   sections: [
@@ -44,7 +44,7 @@ También cubre lo que importa una vez apagadas las preguntas: cómo mantener vig
         {
           type: 'callout',
           variant: 'info',
-          content: 'Kimi Code publica versiones cada pocos días (la 2.4.1 salió el 30 de octubre de 2026) y ya ha renombrado una vez sus modos de permiso, así que los flags pueden moverse. Si un flag de esta guía no responde como esperas, ejecuta <code>kimi --help</code> y fíate de tu versión instalada antes que de cualquier post, este incluido.',
+          content: 'Kimi Code publica versiones cada pocos días (la 2.7.2 salió el 20 de noviembre de 2026) y ya ha renombrado una vez sus modos de permiso, así que los flags pueden moverse. Si un flag de esta guía no responde como esperas, ejecuta <code>kimi --help</code> y fíate de tu versión instalada antes que de cualquier post, este incluido.',
         },
       ],
     },

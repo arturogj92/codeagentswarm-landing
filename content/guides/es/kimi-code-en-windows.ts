@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Cómo ejecutar Kimi Code en Windows: instalador, Git Bash y los bordes ásperos',
     metaTitle: 'Cómo ejecutar Kimi Code en Windows (nativo o WSL) (2026)',
     metaDescription: 'Ejecuta Kimi Code en Windows: el instalador de PowerShell, el requisito de Git for Windows, el bug de renderizado ANSI que debes conocer y WSL como plan B fiable.',
-    intro: `Kimi Code funciona en Windows, y Moonshot publica un instalador oficial de PowerShell para ello. Pero la historia en Windows tiene dos peros que la de macOS no tiene: Kimi Code exige Git for Windows antes de su primer arranque, porque usa Git Bash como su entorno de shell, y las builds actuales (2.4.1 a 31 de octubre de 2026) siguen arrastrando un problema conocido de renderizado que puede volcar secuencias de escape en crudo en algunos terminales de Windows.
+    intro: `Kimi Code funciona en Windows, y Moonshot publica un instalador oficial de PowerShell para ello. Pero la historia en Windows tiene dos peros que la de macOS no tiene: Kimi Code exige Git for Windows antes de su primer arranque, porque usa Git Bash como su entorno de shell, y las builds actuales (2.7.2 a 20 de noviembre de 2026) siguen arrastrando un problema conocido de renderizado que puede volcar secuencias de escape en crudo en algunos terminales de Windows.
 
 Esta guía recorre la versión honesta del setup: qué instalar y en qué orden, qué implica la dependencia de Git Bash, qué pinta tiene el bug de renderizado cuando muerde, y cuándo ejecutar Kimi Code dentro de WSL es sencillamente la opción más tranquila. Nada de esto es motivo para saltarse la herramienta, pero entrar con los ojos abiertos te ahorra una tarde de confusión.
 
@@ -16,7 +16,7 @@ Si estás montando otros agentes en la misma máquina, nuestras guías de <a hre
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code', 'Windows'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'kimi-code-on-windows',
   },
   sections: [
@@ -118,7 +118,7 @@ Si estás montando otros agentes en la misma máquina, nuestras guías de <a hre
       content: [
         {
           type: 'paragraph',
-          text: 'Aquí viene la parte que la mayoría de artículos se salta. El repositorio de Kimi Code tiene una issue (#1792), todavía abierta el 31 de octubre de 2026 con la versión 2.4.1, en la que el TUI vuelca secuencias de escape ANSI en crudo en vez de renderizarlas, en Windows Terminal, PowerShell y cmd. Cuando pega, la pantalla se llena de secuencias tipo <code>[38;2;255m</code> en lugar de una interfaz usable.',
+          text: 'Aquí viene la parte que la mayoría de artículos se salta. El repositorio de Kimi Code tiene una issue (#1792), todavía abierta el 20 de noviembre de 2026 con la versión 2.7.2, en la que el TUI vuelca secuencias de escape ANSI en crudo en vez de renderizarlas, en Windows Terminal, PowerShell y cmd. Cuando pega, la pantalla se llena de secuencias tipo <code>[38;2;255m</code> en lugar de una interfaz usable.',
         },
         {
           type: 'paragraph',

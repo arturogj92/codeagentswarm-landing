@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'How to Run Kimi Code on Windows: Installer, Git Bash, and the Rough Edges',
     metaTitle: 'How to Run Kimi Code on Windows (Native or WSL) (2026)',
     metaDescription: 'Run Kimi Code on Windows: the PowerShell installer, the Git for Windows requirement, the ANSI rendering bug you should know about, and WSL as the reliable fallback.',
-    intro: `Kimi Code runs on Windows, and Moonshot ships a first-party PowerShell installer for it. But the Windows story has two catches the macOS one does not: Kimi Code requires Git for Windows before its first launch, because it uses Git Bash as its shell environment, and current builds (2.4.1 as of October 31, 2026) still have a known rendering issue that can dump raw escape sequences into some Windows terminals.
+    intro: `Kimi Code runs on Windows, and Moonshot ships a first-party PowerShell installer for it. But the Windows story has two catches the macOS one does not: Kimi Code requires Git for Windows before its first launch, because it uses Git Bash as its shell environment, and current builds (2.7.2 as of November 20, 2026) still have a known rendering issue that can dump raw escape sequences into some Windows terminals.
 
 This guide walks the honest version of the setup: what to install and in which order, what the Git Bash dependency means, what the rendering bug looks like when it bites, and when running Kimi Code inside WSL is simply the calmer choice. None of this is a reason to skip the tool, but going in with eyes open saves you an evening of confusion.
 
@@ -16,7 +16,7 @@ If you are setting up other agents on the same machine, our <a href="/en/guides/
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code', 'Windows'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'kimi-code-en-windows',
   },
   sections: [
@@ -118,7 +118,7 @@ If you are setting up other agents on the same machine, our <a href="/en/guides/
       content: [
         {
           type: 'paragraph',
-          text: 'Here is the part most write-ups skip. The Kimi Code repository has an issue (#1792), still open on October 31, 2026 with version 2.4.1, where the TUI dumps raw ANSI escape sequences instead of rendering them, in Windows Terminal, PowerShell and cmd. When it hits, the screen fills with sequences like <code>[38;2;255m</code> instead of a usable interface.',
+          text: 'Here is the part most write-ups skip. The Kimi Code repository has an issue (#1792), still open on November 20, 2026 with version 2.7.2, where the TUI dumps raw ANSI escape sequences instead of rendering them, in Windows Terminal, PowerShell and cmd. When it hits, the screen fills with sequences like <code>[38;2;255m</code> instead of a usable interface.',
         },
         {
           type: 'paragraph',

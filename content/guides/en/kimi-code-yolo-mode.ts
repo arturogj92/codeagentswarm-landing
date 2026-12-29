@@ -16,7 +16,7 @@ It also covers the part that matters once the prompts are off: how to keep a ful
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code', 'YOLO mode'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'modo-yolo-kimi-code',
   },
   sections: [
@@ -44,7 +44,7 @@ It also covers the part that matters once the prompts are off: how to keep a ful
         {
           type: 'callout',
           variant: 'info',
-          content: 'Kimi Code ships new releases every few days (2.4.1 came out on October 30, 2026) and has already renamed its permission modes once, so flags can move. If a flag in this guide does not respond the way you expect, run <code>kimi --help</code> and trust your installed version over any blog post, including this one.',
+          content: 'Kimi Code ships new releases every few days (2.7.2 came out on November 20, 2026) and has already renamed its permission modes once, so flags can move. If a flag in this guide does not respond the way you expect, run <code>kimi --help</code> and trust your installed version over any blog post, including this one.',
         },
       ],
     },

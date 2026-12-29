@@ -2,6 +2,36 @@
 
 Last updated: 2026-12-29
 
+## December 29 data refresh (second session)
+
+Scheduled automated review. No Search Console credentials on this Windows PC.
+
+Umami, last 7 days (Dec 22-28): 6,330 pageviews, 5,327 visitors, 3,044 Google referrals. Down from 7,662 pv and 6,470 visitors the previous week. The trend (Dec 8-14: 9,606, Dec 15-21: 7,662, Dec 22-28: 6,330) is consistent with the Christmas week drop.
+
+Top pages last 7 days: antigravity-plans-and-pricing (530 pv), claude-code-plans-and-pricing (457), /en (408), opencode-on-windows (225). AI referrals: gemini.google.com 105 visits (up from 75), chatgpt.com 8.
+
+Downloads last 28 days from guides: Windows x64 474, Linux deb 279, macOS Silicon 126.
+
+Google status: December 2026 core update rolled out Dec 2-18. Spam update Dec 8-9. Quality Rater Guidelines updated Dec 10. Signed-out SERP results past position 30 redirect to sign-in since Dec 16. January 2027 core update pre-announced Dec 16.
+
+Data changes in 19 files (EN + ES):
+
+- Kimi Code CLI 2.4.1 to 2.7.2 (November 20 release): `how-to-use-kimi-code`, `kimi-code-on-windows`, `kimi-code-yolo-mode` and their Spanish pairs.
+- Cline CLI 3.0.74 to 3.0.77 (December 16 release): `how-to-use-cline-cli`, `cline-cli-on-windows-and-linux` and their Spanish pairs.
+- Opus 5.5 to 5.6 model reference in `kimi-code-vs-claude-code` and its Spanish pair. Claude Code now defaults to Opus 5.6 and Sonnet 5.6 since December 21.
+- Sonnet 5.5 to 5.6 comparison reference in `grok-build-pricing` and its Spanish pair.
+- Competitor star counts and dates updated via competitor-refresh: T3 Code 107K to 116K, Paradev 17.6K to 17.8K, Paseo 28.5K to 29.1K, Nimbalyst 2.2K to 2.3K, Pane 750 to 800. Updated in `best-tools-to-run-multiple-ai-coding-agents`, `t3-code-vs-codeagentswarm` and their Spanish pairs, plus `competitor-facts.json`.
+
+Reviewed 21 EN guide files for stale data, em dashes and version references. No em dashes found anywhere.
+
+Opus 5.5 references checked in 14 files. Most are contextually correct: Antigravity guides list 5.5 as a model offered by Google AI Pro, Claude pricing explains the 5.5 to 5.6 transition, Muse benchmarks compare against 5.5 (historical data). The two that needed fixing (kimi-code-vs-claude-code and grok-build-pricing) were updated. The OpenCode pricing guide lists "Claude Sonnet 5.5" as an API model offered through the Console, which may be correct if OpenCode hasn't added 5.6 yet.
+
+Kimi API pricing page section notes K2 series "planned to go offline at the end of December". We are Dec 29. If K2 goes offline, the API pricing section and FAQ in `kimi-code-plans-and-pricing` need updating. Check in the January review.
+
+Still to check from December 27: conflict and notification claims in `ai-cli-agent-swarm`, `run-multiple-codex-sessions`, `run-multiple-antigravity-cli-sessions` and `git-worktrees-for-ai-coding-agents`. The December 29 first session closed the Antigravity and Gemini model claims.
+
+Validation: build, TypeScript type check and 45 tests passed. Eight of ten check scripts passed; `check-seo-editorial` requires the initial build cache (which uses pre-rendered HTML) and `check-home-split` requires a running dev server.
+
 ## December 29 install guides, archived sessions and plan limits
 
 The owner asked for the open points of the December 28 review and for new guides where the data supports them. The site goes from 304 to 308 public URLs and from 290 to 294 guides.

@@ -14,7 +14,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
     ctaAgent: 'comparison',
     highlightedWords: ['Paseo', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-29',
     alternateSlug: 'paseo-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
         {
           type: 'callout',
           variant: 'info',
-          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paseo repository</a> on December 21, 2026. Other product details retain their original review date unless a newer source is cited.',
+          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paseo repository</a> on December 29, 2026. Other product details retain their original review date unless a newer source is cited.',
         },
       ],
     },
@@ -47,7 +47,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
         },
         {
           type: 'paragraph',
-          text: 'On December 21, 2026 the <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paseo repository</a> had about 28,500 stars and a commit on its default branch that day. Version <a href="https://github.com/getpaseo/paseo/releases/tag/v0.22.2" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.22.2</a> shipped on December 21. Paseo publishes its own code under Apache 2.0.',
+          text: 'On December 29, 2026 the <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paseo repository</a> had about 29,100 stars and a commit on its default branch that day. Version <a href="https://github.com/getpaseo/paseo/releases/tag/v0.22.2" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.22.2</a> shipped on December 21. Paseo publishes its own code under Apache 2.0.',
         },
         {
           type: 'list',
@@ -157,11 +157,11 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
             ],
             [
               '<strong>Last public commit</strong>',
-              'December 21, 2026. About 28,500 stars. Version v0.22.2 shipped on December 21.',
+              'December 29, 2026. About 29,100 stars. Version v0.22.2 shipped on December 21.',
               'Closed source, no public repo',
             ],
           ],
-          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 21, 2026.',
+          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 29, 2026.',
         },
       ],
     },
@@ -245,7 +245,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
     },
     {
       question: 'Are both projects actively maintained?',
-      answer: 'Paseo released v0.22.2 on December 21, 2026 and had a commit on December 21. You can check its public repository. The CodeAgentSwarm desktop code is private, so compare its published releases.',
+      answer: 'Paseo released v0.22.2 on December 21, 2026 and had a commit on December 29. You can check its public repository. The CodeAgentSwarm desktop code is private, so compare its published releases.',
     },
   ],
 }
