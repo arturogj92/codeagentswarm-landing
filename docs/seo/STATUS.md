@@ -28,7 +28,7 @@ Changed in English and Spanish:
 - `devin-cli-models-usage-limits` and `antigravity-plans-and-pricing`: titles and descriptions no longer state old facts. Prices, limits and models were read again on the official pages.
 - `how-to-use-antigravity-cli` and `antigravity-cli-vs-gemini-cli`: models, MCP settings, permission modes and update commands. Google still lists the Claude 5.5 models, so that note from December 27 is closed for these guides.
 - `codex-yolo-mode`: automatic approval review and how to turn it off. `codex-cli-on-linux`: a warning about the unofficial snap, and an FAQ on apt and snap.
-- `claude-code-en-windows`: the FAQ on installing in WSL, which only the English guide had.
+- `claude-code-en-windows`: the FAQ on installing in WSL, which only the English guide had. In both languages, the last FAQ showed the raw HTML of a link. FAQ answers are plain text, so do not put tags in them.
 - One link or one corrected sentence, without a new date: `codex-cli-on-mac`, `antigravity-cli-on-linux`, `run-multiple-codex-sessions`, `codex-agent-swarm`, `gpt-6-1-sol-for-coding`.
 
 The "next guide" link: without `relatedSlug`, the site picks it from a hash that depends on how many guides share the same `ctaAgent`. Adding a guide therefore changes the link on others. The install guides now set `relatedSlug` and point to the parallel sessions, agent swarm or GUI guides.

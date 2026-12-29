@@ -207,7 +207,7 @@ claude --version`,
         },
         {
           type: 'paragraph',
-          text: 'Si quieres tirar por ese camino, estas dos guías son el siguiente paso natural: <a href="/es/guias/como-usar-varios-terminales-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Cómo usar varios terminales de Claude Code</a> y <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Ejecutar múltiples sesiones de Claude Code</a>. Si quieres una ventana en lugar de pestañas de terminal, mira la <a href="/es/guias/interfaz-grafica-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de la interfaz gráfica de Claude Code</a>. ¿Usas un Mac? Mira <a href="/es/guias/claude-code-en-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code en Mac</a>.',
+          text: 'Si quieres tirar por ese camino, estas dos guías son el siguiente paso natural: <a href="/es/guias/como-usar-varios-terminales-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Cómo usar varios terminales de Claude Code</a> y <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Ejecutar múltiples sesiones de Claude Code</a>. Si quieres una ventana en lugar de pestañas de terminal, mira la <a href="/es/guias/interfaz-grafica-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de la interfaz gráfica de Claude Code</a>. ¿Usas un Mac? Mira <a href="/es/guias/claude-code-en-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code en Mac</a>. Si también usas Codex, mira <a href="/es/guias/codex-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI en Windows</a>.',
         },
       ],
     },
@@ -249,7 +249,7 @@ claude --version`,
     },
     {
       question: '¿Puedo ejecutar OpenAI Codex CLI en Windows también?',
-      answer: 'Sí. Codex CLI funciona en Windows, y puedes ejecutarlo junto a Claude Code dentro de CodeAgentSwarm. Para una guía de instalación y configuración específica de Codex, mira <a href="/es/guias/codex-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">cómo ejecutar Codex CLI en Windows</a>.',
+      answer: 'Sí. Codex CLI funciona en Windows, y puedes ejecutarlo junto a Claude Code dentro de CodeAgentSwarm. Nuestra guía para instalar Codex CLI en Windows tiene los pasos.',
     },
   ],
 }
