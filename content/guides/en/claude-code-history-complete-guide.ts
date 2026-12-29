@@ -4,17 +4,17 @@ export const guide: Guide = {
   meta: {
     slug: 'claude-code-history-complete-guide',
     locale: 'en',
-    title: 'Claude Code History: Where It Is Stored and How to Find, Back Up & Resume It',
-    metaTitle: 'Claude Code History: Find, Resume & Restore Sessions (2026)',
-    metaDescription: 'Find Claude Code session files, search JSONL history, resume previous conversations, and back up or restore chats before automatic cleanup removes them.',
-    intro: `Claude Code saves local transcripts in ~/.claude/projects/ by default. Run claude -c to continue the latest conversation in your current directory, or claude --resume to choose an older session.
+    title: 'Claude Code History: Where It Is Stored and How to List, Find & Resume Sessions',
+    metaTitle: 'Claude Code History: List, Resume & Find Archived Sessions',
+    metaDescription: 'List every Claude Code session, find archived chats, resume old conversations, and back up your history before the 30-day cleanup deletes it.',
+    intro: `To list your Claude Code sessions, run "claude --resume" and press Ctrl+A to include every project. To continue the latest conversation in the current folder, run "claude -c". Claude Code saves the transcripts in ~/.claude/projects/ and deletes them after 30 days by default.
 
-This guide covers finding, searching and backing up conversations. If you work across several agents or projects, it also shows how CodeAgentSwarm brings their history into one desktop workspace.`,
+This guide covers listing, finding, archiving and backing up conversations. If you work across several agents or projects, it also shows how CodeAgentSwarm brings their history into one desktop workspace.`,
     ctaText: 'Try managing your Claude Code history with CodeAgentSwarm. Search any conversation, filter by project, and resume in one click.',
     ctaAgent: 'claude-code',
     highlightedWords: ['history', 'Claude Code', 'conversations'],
     publishedAt: '2026-04-15',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'guia-completa-historial-claude-code',
   },
   sections: [
@@ -24,7 +24,7 @@ This guide covers finding, searching and backing up conversations. If you work a
       content: [
         {
           type: 'paragraph',
-          text: 'Claude Code stores all conversation history locally on your machine in <code>~/.claude/projects/</code>. Each project gets its own subdirectory (based on the absolute path), and each conversation is saved as a JSONL file with a unique session ID. On Windows the same folder lives under your user profile (<code>C:\\Users\\you\\.claude\\projects\\</code>) - if you work there, the <a href="/en/guides/claude-code-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on Windows guide</a> covers the platform-specific setup.',
+          text: 'Claude Code stores all conversation history locally on your machine in <code>~/.claude/projects/</code>. Each project gets its own subdirectory (based on the absolute path), and each conversation is saved as a JSONL file with a unique session ID. On Windows the same folder lives under your user profile (<code>C:\\Users\\you\\.claude\\projects\\</code>). If you work there, the <a href="/en/guides/claude-code-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on Windows guide</a> covers the platform-specific setup.',
         },
         {
           type: 'paragraph',
@@ -33,19 +33,92 @@ This guide covers finding, searching and backing up conversations. If you work a
         {
           type: 'list',
           items: [
-            '<code>/resume</code> - List recent sessions inside an active Claude Code session',
-            '<code>claude -c</code> - Resume the most recent conversation for the current project',
-            '<code>claude -r SESSION_ID</code> - Resume a specific conversation by its ID',
-            '<code>claude --resume NAME</code> - Resume a session you named with <code>/rename</code> or <code>claude -n</code>',
+            '<code>/resume</code>: list your sessions from inside an active Claude Code session',
+            '<code>claude -c</code>: resume the most recent conversation of the current project',
+            '<code>claude -r SESSION_ID</code>: resume a specific conversation by its ID',
+            '<code>claude --resume NAME</code>: resume a session you named with <code>/rename</code> or <code>claude -n</code>',
           ],
         },
         {
           type: 'paragraph',
-          text: 'You can find full details on these commands in the <a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official Claude Code documentation</a>. Commands and picker behavior were checked against the official documentation on October 31, 2026.',
+          text: 'You can find full details on these commands in the <a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official Claude Code documentation</a>. Commands and picker behavior were checked against the official documentation on December 29, 2026.',
         },
         {
           type: 'paragraph',
           text: 'If you need to check history while supervising active tasks, the <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard guide</a> shows how to organize sessions. To divide work, see <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">how to run multiple Claude Code sessions</a>.',
+        },
+      ],
+    },
+    {
+      id: 'list-all-sessions',
+      title: 'How to list all your Claude Code sessions',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Run <code>claude --resume</code> in your terminal with nothing after it, or type <code>/resume</code> inside a session. Claude Code opens a list of your saved sessions. It starts with the ones from the current folder. Press Ctrl+A to see the sessions of every project on your computer.',
+        },
+        {
+          type: 'table',
+          headers: ['To see', 'Do this'],
+          rows: [
+            ['The sessions of this project', 'Run <code>claude --resume</code>'],
+            ['The sessions of every project', 'Press Ctrl+A in the list'],
+            ['Other worktrees of the same repository', 'Press Ctrl+W in the list'],
+            ['Only the current Git branch', 'Press Ctrl+B in the list'],
+            ['What a session contains before you open it', 'Press Space in the list'],
+            ['Background sessions', 'Run <code>claude agents</code>'],
+          ],
+          caption: 'Ways to list Claude Code sessions, checked against Anthropic\'s documentation on December 29, 2026.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Claude Code has no <code>claude list</code> or <code>claude sessions</code> command. If you want a plain list in the terminal, list the session files. The newest comes first, and each file name is the session ID:',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `# macOS, Linux and WSL
+ls -lt ~/.claude/projects/*/*.jsonl | head -20`,
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `# Windows PowerShell
+Get-ChildItem "$env:USERPROFILE\\.claude\\projects\\*\\*.jsonl" |
+  Sort-Object LastWriteTime -Descending |
+  Select-Object -First 20 LastWriteTime, FullName`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Copy an ID and open that session from any folder with <code>claude --resume SESSION_ID</code>. This also opens the sessions that the list leaves out: the ones created with <code>claude -p</code> or the Agent SDK, and the ones that began with <code>/loop</code>.',
+        },
+      ],
+    },
+    {
+      id: 'archived-sessions',
+      title: 'Where to find archived Claude Code sessions',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'An archived session is hidden from the normal list, and you can bring it back. Where to look depends on where you use Claude Code:',
+        },
+        {
+          type: 'table',
+          headers: ['Where', 'See archived sessions', 'Bring one back'],
+          rows: [
+            ['Terminal', 'Run <code>claude --resume</code> and press Ctrl+S', 'Select the session and press Ctrl+E'],
+            ['Claude desktop app', 'Move the pointer over a heading in the session list and click <strong>Group and sort</strong>. Then select <strong>View all</strong> and open the <strong>Archived</strong> tab', 'Open the session and select <strong>Unarchive</strong>'],
+            ['claude.ai/code', 'Open the <a href="https://claude.ai/code/sessions?surface=archived" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">archived sessions page</a>', 'Open the menu of the session (⋯) and select <strong>Unarchive</strong>'],
+          ],
+          caption: 'Archived sessions in each version of Claude Code, checked against Anthropic\'s documentation on December 29, 2026.',
+        },
+        {
+          type: 'paragraph',
+          text: 'In the terminal, the two keys work only if the list shows <code>ctrl+e</code> and <code>ctrl+s</code> among its key hints. In the desktop app, if there is no <strong>Archived</strong> tab, open the <strong>Active</strong> menu and select <strong>Archived</strong>. The earlier layout has a <strong>Filter</strong> icon: click it and select <strong>Status</strong>, then <strong>Archived</strong>.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Archiving does not protect a session from the cleanup. Claude Code deletes terminal sessions after 30 days by default, archived or not. To delete an archived session yourself on claude.ai/code, open its menu and select <strong>Delete</strong>. You cannot undo that.',
         },
       ],
     },
@@ -69,7 +142,7 @@ This guide covers finding, searching and backing up conversations. If you work a
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Change this setting before you need it. It controls future cleanup runs, but it cannot bring back transcripts that were already deleted - for those, your only options are a backup of ~/.claude/projects/ or a tool that archived them while they still existed.',
+          content: 'Change this setting before you need it. It controls future cleanup runs, but it cannot bring back transcripts that were already deleted. To recover those, you need a backup of ~/.claude/projects/ or a tool that saved a copy while they still existed.',
         },
       ],
     },
@@ -79,7 +152,7 @@ This guide covers finding, searching and backing up conversations. If you work a
       content: [
         {
           type: 'paragraph',
-          text: 'The current <a href="https://code.claude.com/docs/en/sessions#use-the-session-picker" class="text-neon-cyan hover:text-neon-purple transition-colors">session picker</a> supports search and previews: type to filter, press Space to preview, Ctrl+R to rename a session, Ctrl+A to include other projects, Ctrl+W to include other worktrees of the repository and Ctrl+B to show only the current Git branch. The Claude desktop app keeps its own session list and can resume a CLI session, as the <a href="https://code.claude.com/docs/en/sessions" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">sessions documentation</a> explains. For previous prompts inside a session, use Ctrl+R in the input to search <a href="https://code.claude.com/docs/en/interactive-mode#command-history" class="text-neon-cyan hover:text-neon-purple transition-colors">command history</a>.',
+          text: 'In the <a href="https://code.claude.com/docs/en/sessions#use-the-session-picker" class="text-neon-cyan hover:text-neon-purple transition-colors">session picker</a>, type to filter the list, press Space to preview a session and Ctrl+R to rename it. The Claude desktop app keeps its own session list and can resume a CLI session, as the <a href="https://code.claude.com/docs/en/sessions" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">sessions documentation</a> explains. For previous prompts inside a session, use Ctrl+R in the input to search <a href="https://code.claude.com/docs/en/interactive-mode#command-history" class="text-neon-cyan hover:text-neon-purple transition-colors">command history</a>.',
         },
         {
           type: 'paragraph',
@@ -120,11 +193,11 @@ This guide covers finding, searching and backing up conversations. If you work a
         },
         {
           type: 'paragraph',
-          text: 'Type what you remember - a module name, a bug description, a technology - and CodeAgentSwarm searches across all your conversations from all projects. Results show the conversation title, project, date and the matching messages so you know immediately if it is the right one.',
+          text: 'Type what you remember, such as a module name, a bug or a technology, and CodeAgentSwarm searches all your conversations from all projects. Results show the conversation title, project, date and the matching messages so you know immediately if it is the right one.',
         },
         {
           type: 'paragraph',
-          text: 'No more grepping through JSONL files. No more guessing which project a conversation belongs to.',
+          text: 'You do not have to search the JSONL files by hand or remember which project a conversation belongs to.',
         },
         {
           type: 'heading',
@@ -201,7 +274,7 @@ This guide covers finding, searching and backing up conversations. If you work a
       content: [
         {
           type: 'paragraph',
-          text: 'This is not about convenience. It is about fundamentally changing how productive you can be with Claude Code:',
+          text: 'When you can find and reopen any conversation, everyday work changes in these ways:',
         },
         {
           type: 'list',
@@ -248,6 +321,14 @@ This guide covers finding, searching and backing up conversations. If you work a
     {
       question: 'Does Claude Code save conversation history automatically?',
       answer: 'Yes. Every conversation is automatically saved. You do not need to enable anything because history is on by default.',
+    },
+    {
+      question: 'How do I list all Claude Code sessions?',
+      answer: 'Run "claude --resume" with nothing after it and press Ctrl+A to include every project on your computer. Background sessions have their own list: run "claude agents". There is no "claude list" command.',
+    },
+    {
+      question: 'Where do archived Claude Code sessions go?',
+      answer: 'They stay saved, but the normal list hides them. In the terminal, run "claude --resume" and press Ctrl+S. In the Claude desktop app, select View all and open the Archived tab. claude.ai/code has an archived sessions page. You can bring a session back from any of the three.',
     },
     {
       question: 'How do I find old Claude Code conversations?',

@@ -20,6 +20,7 @@ Once agy is running, we also show how to go from one terminal to several Antigra
     publishedAt: '2026-09-29',
     updatedAt: '2026-12-11',
     alternateSlug: 'antigravity-cli-en-linux',
+    relatedSlug: 'antigravity-agent-swarm',
   },
   sections: [
     {
@@ -143,7 +144,7 @@ agy`,
         },
         {
           type: 'paragraph',
-          text: 'Good next steps: <a href="/en/guides/run-multiple-antigravity-cli-sessions" class="' + link + '">run multiple Antigravity CLI sessions</a> and, if you also work on Windows, <a href="/en/guides/antigravity-cli-on-windows" class="' + link + '">Antigravity CLI on Windows</a>.',
+          text: 'Good next steps: <a href="/en/guides/run-multiple-antigravity-cli-sessions" class="' + link + '">run multiple Antigravity CLI sessions</a> and, if you also use another computer, <a href="/en/guides/antigravity-cli-on-windows" class="' + link + '">Antigravity CLI on Windows</a> or <a href="/en/guides/antigravity-cli-on-mac" class="' + link + '">on Mac</a>.',
         },
       ],
     },

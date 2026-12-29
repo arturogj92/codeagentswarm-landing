@@ -1,189 +1,365 @@
 import type { Guide } from '../types'
 
+const link = 'text-neon-cyan hover:text-neon-purple transition-colors'
+
 export const guide: Guide = {
   meta: {
     slug: 'antigravity-cli-en-windows',
     locale: 'es',
-    title: 'Antigravity CLI en Windows: nativo o WSL, y las trampas',
-    metaTitle: 'Cómo ejecutar Antigravity CLI en Windows (nativo o WSL) (2026)',
-    metaDescription: 'Antigravity CLI en Windows: nativo frente a WSL, dónde vive de verdad ~/.gemini, la trampa de las rutas UNC, por qué el indicador de cuota puede mentir y Windows en ARM.',
-    intro: `Antigravity CLI funciona en Windows, y el titular honesto es que funciona bien. La CLI actual está hecha en Go, o sea un único binario nativo en vez de un runtime que tengas que mantener sano, y eso elimina casi toda la fricción clásica de Windows antes de que llegues a ella.
+    title: 'Cómo instalar Antigravity CLI en Windows (nativo o WSL)',
+    metaTitle: 'Instalar Antigravity CLI (agy) en Windows: PowerShell o WSL',
+    metaDescription: 'Instala Antigravity CLI (agy) en Windows con un comando de PowerShell o CMD. Inicia sesión, actualízalo, arregla «agy no se reconoce» y elige nativo o WSL.',
+    intro: `Antigravity CLI funciona de forma nativa en Windows. Abre PowerShell, ejecuta "irm https://antigravity.google/cli/install.ps1 | iex", escribe "agy" en la carpeta de tu proyecto e inicia sesión con tu cuenta de Google. Es un solo programa, así que no tienes que instalar antes Node.js, Python ni WSL.
 
-La decisión que sí tienes que tomar es <strong>Windows nativo o WSL</strong>, y a diferencia de otros agentes, aquí no hay una respuesta obviamente correcta. Depende de dónde viva tu código, no de cuál es mejor.
+En esta guía vemos los comandos de instalación para PowerShell y el símbolo del sistema, el primer inicio de sesión, las actualizaciones y los errores más habituales en Windows. También te ayudamos a elegir entre Windows nativo y WSL y te decimos dónde guarda sus archivos.
 
-Esta guía cubre esa decisión, dónde guarda Antigravity sus ficheros en Windows, las dos trampas de rutas que producen fallos confusos, por qué tu indicador de cuota puede insistir en que Antigravity no está corriendo mientras lo ves trabajar, y qué cambia en Windows sobre ARM.`,
-    ctaText: 'La multiplexación de terminales en Windows es donde la plataforma se queda de verdad atrás. CodeAgentSwarm ejecuta varias sesiones de Antigravity en paralelo en Windows dentro de una sola ventana, con estado por sesión y notificaciones.',
+Cuando agy esté funcionando, te enseñamos a tener varias sesiones de Antigravity trabajando a la vez en el mismo PC.`,
+    ctaText: 'CodeAgentSwarm funciona en Windows. Descárgalo gratis y ten varios terminales de Antigravity CLI en una sola ventana, con el estado de cada sesión, notificaciones e historial buscable.',
     ctaAgent: 'antigravity',
-    highlightedWords: ['Antigravity', 'Windows'],
+    highlightedWords: ['Antigravity CLI', 'Windows'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-08-05',
+    updatedAt: '2026-12-29',
     alternateSlug: 'antigravity-cli-on-windows',
+    relatedSlug: 'ejecutar-multiples-sesiones-antigravity-cli',
   },
   sections: [
     {
-      id: 'nativo-o-wsl',
-      title: 'Nativo o WSL: decide por dónde vive tu código',
+      id: 'instalacion-rapida',
+      title: 'Respuesta rápida: instala Antigravity CLI en Windows',
+      content: [
+        {
+          type: 'callout',
+          variant: 'tip',
+          content: 'Respuesta rápida: abre PowerShell, pega el comando de instalación y pulsa Intro. No hace falta abrirlo como administrador. Cuando termine, abre una ventana nueva de PowerShell y ejecuta <code>agy --version</code>.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `# Instalador oficial, desde PowerShell
+irm https://antigravity.google/cli/install.ps1 | iex
+
+# En una ventana nueva: compruébalo y arráncalo dentro de un proyecto
+agy --version
+cd C:\\dev\\mi-proyecto
+agy`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si usas el símbolo del sistema (CMD), ejecuta este otro comando:',
+        },
+        {
+          type: 'code',
+          language: 'cmd',
+          code: 'curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd',
+        },
+        {
+          type: 'paragraph',
+          text: 'Los dos comandos salen de la <a href="https://antigravity.google/docs/getting-started?tab=cli" target="_blank" rel="noopener noreferrer" class="' + link + '">página de primeros pasos de Google</a>, comprobados el 29 de diciembre de 2026. Para los comandos de agy del día a día en cualquier sistema, lee <a href="/es/guias/como-usar-antigravity-cli" class="' + link + '">Cómo usar Antigravity CLI</a>.',
+        },
+      ],
+    },
+    {
+      id: 'requisitos',
+      title: 'Requisitos',
+      content: [
+        {
+          type: 'list',
+          items: [
+            'Windows 10 u 11 de 64 bits, con procesador x64 o ARM64. El instalador detecta el tuyo y descarga la versión que le corresponde.',
+            'PowerShell o el símbolo del sistema. Los dos vienen con Windows.',
+            'Una cuenta de Google. Hay un plan gratis, y los planes de pago de Google AI suben los límites: míralos en <a href="/es/guias/planes-y-precios-de-antigravity" class="' + link + '">planes y precios de Antigravity</a>.',
+            'Windows 11 24H2 con la actualización de agosto de 2026 o una posterior, solo si quieres el sandbox del terminal y el modo <code>auto</code>. En versiones anteriores agy funciona, pero no los ofrece.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'que-hace-el-instalador',
+      title: 'Qué hace el instalador',
       content: [
         {
           type: 'paragraph',
-          text: 'La regla es corta y gana a cualquier otra consideración: <strong>ejecuta el agente en el mismo lado de la frontera del sistema de ficheros que tu repositorio</strong>.',
+          text: 'El script descarga la versión para tu procesador, comprueba su suma SHA-512, copia <code>agy.exe</code> en <code>%LOCALAPPDATA%\\agy\\bin</code> y añade esa carpeta al PATH de tu usuario. Una ventana que ya estaba abierta conserva el PATH antiguo, así que abre una nueva antes de escribir <code>agy</code>.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si vuelves a lanzar el instalador con agy ya instalado, se para con un aviso, porque el CLI se actualiza solo. Para reinstalarlo desde cero, borra antes el programa:',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Remove-Item "$env:LOCALAPPDATA\\agy\\bin\\agy.exe" -Force
+irm https://antigravity.google/cli/install.ps1 | iex`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Tus ajustes y tus conversaciones están en otra carpeta, así que al reinstalar se conservan.',
+        },
+      ],
+    },
+    {
+      id: 'primer-arranque',
+      title: 'Primer arranque e inicio de sesión',
+      content: [
+        {
+          type: 'list',
+          items: [
+            'Abre un terminal en la carpeta de tu proyecto y ejecuta <code>agy</code>. La primera vez te pregunta los colores, el modo de pantalla y si confías en esa carpeta.',
+            'Elige <strong>Continue with Google</strong> y termina en el navegador. Si ya habías entrado en la app de escritorio de Antigravity, agy usa la misma sesión.',
+            'Para comprobar la cuenta desde cualquier terminal, ejecuta <code>agy login --status</code>. Para cerrar sesión, <code>agy logout</code>. Windows guarda la sesión en el Administrador de credenciales.',
+          ],
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'clave-api-gemini',
+          text: 'Usar una API key de Gemini',
+        },
+        {
+          type: 'paragraph',
+          text: 'También puedes pagar el uso con una API key de Gemini. Añade <code>"modelProvider": "gemini"</code> a <code>%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json</code> y guarda la clave en una variable de entorno. Sin ese ajuste, la variable no tiene efecto.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `# Para esta ventana de PowerShell
+$env:GEMINI_API_KEY = "tu-api-key"
+
+# Para todas las ventanas nuevas
+setx GEMINI_API_KEY "tu-api-key"`,
+        },
+      ],
+    },
+    {
+      id: 'actualizar-agy',
+      title: 'Actualizar Antigravity CLI en Windows',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'El CLI se actualiza solo en segundo plano. Para actualizarlo ahora, o para saber qué versión tienes, usa estos comandos:',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `agy update
+agy --version
+agy changelog`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si prefieres decidir tú cuándo se actualiza, ejecuta <code>setx AGY_CLI_DISABLE_AUTO_UPDATE true</code> y abre un terminal nuevo.',
+        },
+      ],
+    },
+    {
+      id: 'errores-habituales',
+      title: 'Errores habituales en Windows y cómo arreglarlos',
+      content: [
+        {
+          type: 'heading',
+          level: 3,
+          id: 'agy-no-se-reconoce',
+          text: '«agy» no se reconoce',
+        },
+        {
+          type: 'paragraph',
+          text: 'PowerShell dice «El término \'agy\' no se reconoce» y CMD dice «"agy" no se reconoce como un comando interno o externo». Los dos mensajes significan que el terminal no encuentra el programa. Primero abre una ventana nueva. Si el error sigue, añade la carpeta de instalación al PATH y abre otra ventana:',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `$binDir = "$env:LOCALAPPDATA\\agy\\bin"
+$userPath = [System.Environment]::GetEnvironmentVariable("Path", "User")
+if (($userPath -split ";") -notcontains $binDir) {
+    [System.Environment]::SetEnvironmentVariable("Path", (("$userPath".TrimEnd(";"), $binDir | Where-Object { $_ }) -join ";"), "User")
+}`,
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'acceso-denegado',
+          text: '«Acceso denegado» durante la instalación',
+        },
+        {
+          type: 'paragraph',
+          text: 'Microsoft Defender puede bloquear el comando de una línea, porque descarga un script y lo ejecuta al momento. Lo vimos en Windows 11 en agosto de 2026, cuando otro programa lanzaba el comando. Deja Defender activado y guarda antes el script en un archivo. Google documenta esa misma forma para instalar con opciones:',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: 'irm https://antigravity.google/cli/install.ps1 -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\\install.ps1; del install.ps1',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'otros-errores',
+          text: 'Errores de actualización y de API key',
         },
         {
           type: 'list',
           items: [
-            '<strong>Código en <code>C:\\Users\\tuusuario\\proyectos</code></strong> → ejecuta Antigravity nativo en Windows.',
-            '<strong>Código en <code>~/proyectos</code> dentro de WSL</strong> → ejecuta Antigravity dentro de WSL.',
+            '<strong>"another background updater process is already active (update.lock)":</strong> una actualización se quedó a medias y dejó su archivo de bloqueo. Bórralo con <code>Remove-Item -Force "$env:USERPROFILE\\.gemini\\antigravity-cli\\updater\\update.lock"</code>.',
+            '<strong>agy no hace caso a tu API key:</strong> falta <code>modelProvider</code> en <code>settings.json</code>, o la clave está en un archivo <code>.env</code>, que agy no lee.',
+            '<strong>agy se cierra al arrancar porque falta <code>GEMINI_API_KEY</code>:</strong> define la variable, o quita <code>modelProvider</code> para volver a entrar con tu cuenta de Google.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Cruzar esa frontera es donde está el dolor. Un agente nativo de Windows metiendo mano en ficheros de WSL, o un agente de WSL metiendo mano en <code>/mnt/c</code>, funciona pero va lo bastante lento como para cambiar el comportamiento del agente: lecturas de fichero que deberían ser instantáneas tardan lo suficiente como para que un agente escaneando un repositorio se pase la mayor parte del tiempo en E/S. En un código grande la diferencia no es sutil.',
+          text: 'Google explica más casos en su <a href="https://antigravity.google/docs/cli/troubleshooting" target="_blank" rel="noopener noreferrer" class="' + link + '">página de solución de problemas del CLI</a>.',
+        },
+      ],
+    },
+    {
+      id: 'nativo-o-wsl',
+      title: 'Windows nativo o WSL: cuál elegir',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Ejecuta agy en el mismo lado que tu código. Si el proyecto está en tu disco de Windows, usa la versión nativa. Si está en el sistema de archivos Linux de WSL, instala agy dentro de WSL.',
+        },
+        {
+          type: 'table',
+          headers: ['', 'Windows nativo', 'WSL'],
+          rows: [
+            ['Tu código está en', '<code>C:\\dev\\mi-proyecto</code>', '<code>~/mi-proyecto</code>'],
+            ['Va bien para', '.NET, PowerShell y otras herramientas de Windows', 'Docker, make y scripts escritos para Linux'],
+            ['Instalador', '<code>install.ps1</code> o <code>install.cmd</code>', '<code>install.sh</code>'],
+            ['Ajustes e historial', '<code>%USERPROFILE%\\.gemini</code>', '<code>~/.gemini</code> dentro de WSL'],
+          ],
+          caption: 'Antigravity CLI en Windows nativo y dentro de WSL.',
         },
         {
           type: 'paragraph',
-          text: 'Más allá de la velocidad, cruzar la frontera también rompe cosas sin hacer ruido. La vigilancia de ficheros no se propaga de forma fiable, los permisos no se mapean limpiamente y los finales de línea se convierten en una molestia recurrente.',
+          text: 'Trabajar entre los dos lados es lento. Cada archivo que un programa de Windows lee de WSL, o que WSL lee de <code>/mnt/c</code>, pasa por una capa de traducción, y un agente lee muchos archivos. Las herramientas que vigilan archivos también pueden perderse cambios hechos en el otro lado.',
         },
         {
-          type: 'callout',
-          variant: 'tip',
-          content: 'Si tu cadena de herramientas tiene forma de Linux (Docker, make, scripts de shell que asumen un entorno POSIX), pon el código y el agente en WSL. Si compilas .NET, usas herramientas nativas de Windows o tu equipo es Windows primero, quédate en nativo. No intentes tenerlo de las dos formas; esa es la configuración que produce todas las quejas.',
+          type: 'code',
+          language: 'bash',
+          code: `# Dentro de tu terminal de WSL
+curl -fsSL https://antigravity.google/cli/install.sh | bash`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Dentro de WSL, sigue la <a href="/es/guias/antigravity-cli-en-linux" class="' + link + '">guía de Antigravity CLI en Linux</a> para el llavero y el inicio de sesión.',
         },
       ],
     },
     {
       id: 'donde-viven-los-ficheros',
-      title: 'Dónde guarda Antigravity sus ficheros en Windows',
+      title: 'Dónde guarda Antigravity CLI sus archivos en Windows',
       content: [
         {
-          type: 'paragraph',
-          text: 'Antigravity reutiliza el directorio de inicio de Gemini, así que en Windows sus datos viven en <code>%USERPROFILE%\\.gemini</code>, que normalmente es <code>C:\\Users\\tunombre\\.gemini</code>. Las conversaciones están en la carpeta <code>antigravity-cli</code> dentro de él.',
+          type: 'table',
+          headers: ['Qué', 'Dónde'],
+          rows: [
+            ['Programa', '<code>%LOCALAPPDATA%\\agy\\bin\\agy.exe</code>'],
+            ['Ajustes', '<code>%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json</code>'],
+            ['Conversaciones', 'La carpeta <code>%USERPROFILE%\\.gemini\\antigravity-cli</code>'],
+            ['Instrucciones para todos los proyectos', '<code>%USERPROFILE%\\.gemini\\GEMINI.md</code>'],
+            ['Inicio de sesión', 'Administrador de credenciales de Windows'],
+          ],
+          caption: 'Archivos de Antigravity CLI en Windows nativo.',
         },
         {
           type: 'paragraph',
-          text: 'Dos consecuencias que conviene saber. Primera, el nombre del directorio empieza por punto, y Windows no lo trata como oculto igual que Unix, así que lo vas a ver a simple vista en tu carpeta de usuario. Segunda, y más importante: <strong>Windows nativo y WSL tienen directorios de inicio completamente separados</strong>. Una conversación empezada en WSL no es visible desde una sesión nativa de Windows ni al revés, porque están mirando dos directorios <code>.gemini</code> distintos en dos sistemas de ficheros distintos.',
-        },
-        {
-          type: 'callout',
-          variant: 'warning',
-          content: 'Esto pilla a quien cambia de entorno a mitad de un proyecto: tu historial "desaparece" cuando ejecutas agy desde el otro lado. No se ha perdido nada, simplemente estás mirando otro directorio de inicio. Es un argumento más para elegir un lado y quedarte ahí.',
-        },
-        {
-          type: 'paragraph',
-          text: 'El resto del comportamiento de almacenamiento, incluido el diseño plano de las conversaciones y cómo se registra el proyecto, es igual en todas las plataformas y lo cubre <a href="/es/guias/historial-conversaciones-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">la guía del historial de conversaciones</a>.',
+          text: 'Windows nativo y WSL tienen cada uno su carpeta <code>.gemini</code>. Una conversación que empezaste en WSL no aparece en Windows nativo, y al revés pasa lo mismo. Sigue guardada: abre agy en el lado donde la empezaste. La <a href="/es/guias/historial-conversaciones-antigravity" class="' + link + '">guía del historial de conversaciones</a> explica cómo encontrar y retomar sesiones antiguas.',
         },
       ],
     },
     {
       id: 'trampas-de-rutas',
-      title: 'Las dos trampas de rutas',
+      title: 'Carpetas que dan problemas',
       content: [
         {
-          type: 'paragraph',
-          text: '<strong>Rutas UNC.</strong> Si arrancas el agente desde un directorio al que llegas por un recurso de red o por el puente de WSL, el directorio de trabajo es una ruta UNC (<code>\\\\wsl$\\Ubuntu\\home\\tu\\proyecto</code> o <code>\\\\servidor\\recurso</code>) en vez de una letra de unidad. Muchas herramientas manejan mal las rutas UNC, y el fallo rara vez es un error claro: los comandos fallan con mensajes raros sobre el directorio actual, o se ejecutan en silencio en un sitio distinto del que esperabas.',
-        },
-        {
-          type: 'paragraph',
-          text: 'La solución es darle a la ruta una letra de unidad. Mapea el recurso con <code>net use</code>, o simplemente trabaja desde un directorio local de verdad. Si estás metiendo mano en WSL a través de <code>\\\\wsl$</code>, esa es de todas formas la configuración que la sección anterior te ha dicho que evites.',
-        },
-        {
-          type: 'paragraph',
-          text: '<strong>Espacios y rutas largas.</strong> Windows sigue teniendo un límite de 260 caracteres de ruta salvo que actives el soporte de rutas largas, y un árbol profundo de <code>node_modules</code> dentro de un proyecto ya anidado en <code>C:\\Users\\tunombre\\Documentos\\...</code> llega ahí antes de lo que crees. Un agente que no consigue escribir un fichero sin motivo aparente en un proyecto muy anidado suele estar chocando con esto.',
-        },
-        {
-          type: 'callout',
-          variant: 'tip',
-          content: 'Guardar los repositorios en algo corto como C:\\dev\\ o C:\\src\\ en vez de dentro de Documentos evita los dos problemas para siempre, y no cuesta nada.',
+          type: 'list',
+          items: [
+            '<strong>Carpetas de red.</strong> Las rutas como <code>\\\\wsl$\\Ubuntu\\home\\tu\\proyecto</code> o <code>\\\\servidor\\recurso</code> no tienen letra de unidad. CMD no las acepta como carpeta actual, y otras herramientas fallan con mensajes confusos. Trabaja en una carpeta local, o dale una letra a la carpeta de red con <code>net use</code>.',
+            '<strong>Rutas largas.</strong> Muchos programas de Windows se paran en 260 caracteres si no activas las rutas largas. Una carpeta <code>node_modules</code> profunda dentro de <code>C:\\Users\\tu\\Documents</code> llega enseguida. Una carpeta corta como <code>C:\\dev</code> evita el problema.',
+          ],
         },
       ],
     },
     {
       id: 'indicador-de-cuota',
-      title: 'Por qué el indicador de cuota puede insistir en que Antigravity no está corriendo',
+      title: 'Mira tu cuota, y por qué un widget puede decir que Antigravity no está en marcha',
       content: [
         {
           type: 'paragraph',
-          text: 'Este merece sección propia porque hace perder tiempo real de depuración. Antigravity expone su estado a través de un <strong>servidor de lenguaje local</strong>, y cualquier cosa que quiera leer tu cuota tiene que encontrar ese servidor primero.',
+          text: 'Dentro de agy, escribe <code>/usage</code> para ver cuánto te queda en cada grupo de modelos. Desde PowerShell, <code>agy usage</code> muestra lo mismo sin abrir una sesión.',
         },
         {
           type: 'paragraph',
-          text: 'En macOS y Linux ese descubrimiento se hace normalmente con utilidades de procesos de Unix. En Windows esas utilidades no existen, así que cualquier herramienta que las dé por hechas <strong>no informa de nada en vez de fallar de forma ruidosa</strong>: tu indicador de cuota dice "Antigravity no está corriendo" mientras el agente trabaja visiblemente delante de ti. El enfoque correcto en Windows es enumerar los puertos a la escucha, que es lo que hace <code>netstat</code>.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Hay un segundo fallo que se ve idéntico y no depende de la plataforma: <strong>una sesión con las credenciales caducadas es indistinguible desde fuera de no tener sesión</strong>. El servidor se comporta igual tanto si tus credenciales expiraron como si nunca arrancaste Antigravity.',
-        },
-        {
-          type: 'callout',
-          variant: 'warning',
-          content: 'Así que cuando un indicador de cuota diga que Antigravity está apagado y tú lo veas trabajar, comprueba dos cosas en este orden: si sigues autenticado, y si la herramienta usa un método de descubrimiento apropiado para Windows. Entre las dos cubren casi todos los casos de este aviso.',
+          text: 'Algunos widgets de cuota de terceros leen esos números de un pequeño servidor que Antigravity abre en tu PC. Un widget que busca ese servidor con herramientas de macOS y Linux no encuentra nada en Windows, y dice que Antigravity está apagado mientras trabaja. Puedes ver el mismo mensaje cuando tu sesión ha caducado. Ejecuta primero <code>agy login --status</code> y después comprueba que el widget funciona en Windows.',
         },
       ],
     },
     {
       id: 'windows-en-arm',
-      title: 'Windows sobre ARM',
+      title: 'Windows en ARM',
       content: [
         {
           type: 'paragraph',
-          text: 'Antigravity en sí va bien en Windows sobre ARM, y un binario de Go es justo el tipo de cosa que se porta limpiamente. Lo que no siempre va bien es el ecosistema de alrededor.',
-        },
-        {
-          type: 'paragraph',
-          text: 'El problema recurrente son los <strong>módulos nativos</strong>: cualquier cosa de tu proyecto que compile contra una arquitectura concreta, siendo los enlaces de SQLite el ejemplo clásico, necesita una compilación para ARM64. Un binario precompilado descargado para x64 fallará al cargar con un error que menciona el módulo y no la arquitectura, lo que manda a la gente a buscar en el sitio equivocado.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Si te topas con eso, la solución es recompilar los módulos nativos para tu arquitectura real, no reinstalar el agente. El agente no es lo que está roto.',
+          text: 'Google publica una versión ARM64 y el instalador la elige por ti. Los errores en estos equipos suelen venir del proyecto: una dependencia con código nativo, como SQLite para Node.js, puede haber instalado su versión x64. El error nombra ese módulo y no menciona el procesador. Instala la versión ARM64 de Node.js, o del lenguaje que uses, y vuelve a instalar las dependencias del proyecto.',
         },
       ],
     },
     {
       id: 'varias-sesiones',
-      title: 'Ejecutar varias sesiones de Antigravity en Windows',
+      title: 'Tener varias sesiones de Antigravity en Windows',
       content: [
         {
           type: 'paragraph',
-          text: 'Cada sesión de <code>agy</code> es un proceso independiente, así que nada te impide ejecutar varias. Lo que te frena en la práctica es la gestión de terminales de Windows: varias ventanas de PowerShell sin ninguna indicación de cuál es cuál, sin estado por sesión y sin notificación cuando alguna termina.',
+          text: 'Cada <code>agy</code> que abres es un proceso aparte, así que puedes tener uno por proyecto o por tarea. Con varias ventanas de PowerShell, lo difícil es saber cuál ha terminado y cuál espera tu aprobación.',
+        },
+        {
+          type: 'image',
+          alt: 'CodeAgentSwarm en modo lista con agentes, estados, actividad y accesos a proyectos',
+          src: '/images/guides/workspace-list.webp',
+          caption: 'Vista de lista de CodeAgentSwarm: cada sesión muestra su agente, estado y actividad. Tareas de ejemplo.',
         },
         {
           type: 'paragraph',
-          text: 'Esto es genuinamente peor que en macOS o Linux, donde <code>tmux</code> es una respuesta razonable que la mayoría de desarrolladores de Windows no tiene montada. Es la razón principal de que los flujos de agentes en paralelo se sientan más difíciles en Windows de lo que realmente son.',
+          text: '<a href="/es" class="' + link + '">CodeAgentSwarm</a> es una app de escritorio que funciona en Windows y pone esas sesiones en una sola ventana. Cada una muestra su estado, recibes una notificación de Windows cuando un agente termina o te necesita, y puedes buscar en el historial de todas.',
         },
         {
           type: 'paragraph',
-          text: '<a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> funciona en Windows de forma nativa y le da a cada sesión de Antigravity su propio terminal etiquetado en una sola ventana, con estado en vivo, notificaciones de escritorio cuando una sesión termina e historial buscable de todas ellas. Gestiona el descubrimiento de cuota específico de Windows descrito arriba, así que el indicador refleja lo que pasa de verdad y no lo que informaría una comprobación con forma de Unix.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Junto con un worktree de git por agente, que importa igual en Windows que en cualquier otro sitio, eso es lo que hace práctico <a href="/es/guias/enjambre-de-agentes-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">un enjambre de agentes de Antigravity</a> en la plataforma.',
+          text: 'Siguientes pasos: <a href="/es/guias/ejecutar-multiples-sesiones-antigravity-cli" class="' + link + '">ejecutar varias sesiones de Antigravity CLI</a> o montar <a href="/es/guias/enjambre-de-agentes-antigravity" class="' + link + '">un enjambre de agentes de Antigravity</a> donde cada agente trabaja en su propio worktree de git. Para tus otros equipos hay guías de <a href="/es/guias/antigravity-cli-en-mac" class="' + link + '">Mac</a> y <a href="/es/guias/antigravity-cli-en-linux" class="' + link + '">Linux</a>.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: '¿Antigravity CLI funciona en Windows?',
-      answer: 'Sí, y bien. La CLI actual es un binario nativo de Go, así que no hay runtime que mantener sano y casi toda la fricción clásica de Windows no aplica. Funciona tanto en nativo como dentro de WSL.',
+      question: '¿Cómo instalo Antigravity CLI en Windows?',
+      answer: 'Abre PowerShell y ejecuta "irm https://antigravity.google/cli/install.ps1 | iex". Después abre una ventana nueva de PowerShell y escribe "agy" en la carpeta de tu proyecto. En el símbolo del sistema, ejecuta "curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd".',
     },
     {
-      question: '¿Ejecuto Antigravity nativo en Windows o en WSL?',
-      answer: 'Ejecútalo en el mismo lado de la frontera del sistema de ficheros que tu código. Código en C:\\ significa nativo, código en ~/ dentro de WSL significa WSL. Cruzar la frontera funciona pero va lo bastante lento como para cambiar el comportamiento del agente, y la vigilancia de ficheros no se propaga de forma fiable.',
+      question: '¿Antigravity CLI funciona en Windows 10?',
+      answer: 'Sí, en Windows 10 y 11 de 64 bits. El sandbox del terminal, y el modo auto que depende de él, necesitan Windows 11 24H2 con la actualización de agosto de 2026 o una posterior.',
     },
     {
-      question: '¿Dónde guarda Antigravity sus ficheros en Windows?',
-      answer: 'En %USERPROFILE%\\.gemini, normalmente C:\\Users\\tunombre\\.gemini, con las conversaciones en la carpeta antigravity-cli dentro. Ojo: Windows nativo y WSL tienen directorios de inicio completamente separados, así que el historial empezado en un lado no se ve desde el otro.',
+      question: '¿Necesito WSL o Node.js para usar Antigravity CLI?',
+      answer: 'No. El CLI es un solo programa de Windows. WSL es útil cuando tu código y tus herramientas ya están ahí. En ese caso, instala agy dentro de WSL con el comando de Linux.',
+    },
+    {
+      question: '¿Por qué Windows dice que agy no se reconoce?',
+      answer: 'El terminal no encuentra la carpeta de instalación. Ciérralo y abre uno nuevo. Si el error sigue, añade %LOCALAPPDATA%\\agy\\bin al PATH de tu usuario y abre otra ventana.',
+    },
+    {
+      question: '¿Cómo actualizo Antigravity CLI en Windows?',
+      answer: 'Se actualiza solo en segundo plano. Ejecuta "agy update" para actualizarlo ahora y "agy --version" para ver la versión instalada.',
+    },
+    {
+      question: '¿Dónde guarda Antigravity CLI sus archivos en Windows?',
+      answer: 'El programa está en %LOCALAPPDATA%\\agy\\bin. Los ajustes y las conversaciones están en %USERPROFILE%\\.gemini\\antigravity-cli. WSL tiene su propia carpeta .gemini, separada de la de Windows.',
     },
     {
       question: '¿Por qué desaparece mi historial de Antigravity al cambiar entre WSL y Windows?',
-      answer: 'No ha desaparecido. Windows nativo y WSL tienen cada uno su propio directorio .gemini en su propio sistema de ficheros, así que una sesión empezada en uno es invisible para el otro. Elige un lado y quédate ahí.',
+      answer: 'Cada lado tiene su propia carpeta .gemini, así que una sesión que empezaste en WSL no aparece en Windows. Sigue guardada. Abre agy en el lado donde la empezaste.',
     },
     {
-      question: '¿Por qué mi indicador de cuota dice que Antigravity no está corriendo si sí lo está?',
-      answer: 'Dos causas habituales. O tu sesión ha caducado, cosa indistinguible desde fuera de no tener sesión, o la herramienta está descubriendo el servidor de lenguaje local de Antigravity con utilidades de procesos de Unix que no existen en Windows, y entonces no informa de nada en vez de fallar. Enumerar los puertos a la escucha con netstat es el enfoque apropiado en Windows.',
-    },
-    {
-      question: '¿Cómo ejecuto varias sesiones de Antigravity a la vez en Windows?',
-      answer: 'Cada sesión de agy es su propio proceso, así que puedes abrir varias. Lo difícil es la gestión de terminales de Windows, porque la mayoría de desarrolladores no tiene tmux montado. CodeAgentSwarm funciona de forma nativa en Windows y le da a cada sesión un terminal etiquetado con estado en vivo, notificaciones e historial buscable en una sola ventana.',
+      question: '¿Puedo tener varias sesiones de Antigravity a la vez en Windows?',
+      answer: 'Sí. Cada sesión de agy es su propio proceso. CodeAgentSwarm funciona en Windows y las muestra en una sola ventana, con el estado de cada sesión, notificaciones e historial buscable.',
     },
   ],
 }

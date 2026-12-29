@@ -1,6 +1,64 @@
 # SEO status
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
+
+## December 29 install guides, archived sessions and plan limits
+
+The owner asked for the open points of the December 28 review and for new guides where the data supports them. The site goes from 304 to 308 public URLs and from 290 to 294 guides.
+
+Evidence: Search Console by query and page from September 28 to December 26, both languages, without counting section links twice. Keyword difficulty comes from SEO MCP.
+
+| Intent | Impressions / clicks | Decision |
+| --- | --- | --- |
+| Install Codex CLI, no system named | 12,717 / 61, difficulty 0. Google showed the Linux and Windows guides | New pair: `how-to-use-codex-cli`, `como-usar-codex-cli` |
+| Antigravity CLI on a Mac | 1,939 / 4. Google showed the general guide | New pair: `antigravity-cli-on-mac`, `antigravity-cli-en-mac` |
+| Antigravity CLI on Windows | 6,715 / 48. The general guide got more impressions than the Windows guide | Rewrite, with the install command first |
+| Archived Claude Code sessions | 16,944 / 68 | New section and FAQ in the complete history guides, plus one that lists every session |
+| Antigravity limits | 15,589 / 154 | Section in the pricing guides, no separate page |
+| "Antigravity Starter Quota" | 1,886 / 4 | Section and FAQ in the pricing guides. Consider a page only if the January review shows impressions without clicks |
+| Codex auto mode | 30,312 / 651 | Update, because Codex changed the default on December 23 |
+| Cursor CLI install | 5,268 / 18 | Later. Lower demand than the others |
+| OpenCode general guide, Claude Code worktrees | Little demand here, or already covered by several guides | Not created |
+
+Changed in English and Spanish:
+
+- `antigravity-cli-on-windows`: PowerShell and CMD install, sign in, update, PATH repair, native Windows or WSL, uninstall.
+- `codex-cli-on-windows`: OpenAI's PowerShell installer first, then winget and npm. The sandbox section now says that native Windows has its own sandbox. That closes two points left open on December 28.
+- `claude-code-history-complete-guide`: how to list every session and where archived ones are in the terminal, the desktop app and claude.ai/code.
+- `devin-cli-models-usage-limits` and `antigravity-plans-and-pricing`: titles and descriptions no longer state old facts. Prices, limits and models were read again on the official pages.
+- `how-to-use-antigravity-cli` and `antigravity-cli-vs-gemini-cli`: models, MCP settings, permission modes and update commands. Google still lists the Claude 5.5 models, so that note from December 27 is closed for these guides.
+- `codex-yolo-mode`: automatic approval review and how to turn it off. `codex-cli-on-linux`: a warning about the unofficial snap, and an FAQ on apt and snap.
+- `claude-code-en-windows`: the FAQ on installing in WSL, which only the English guide had.
+- One link or one corrected sentence, without a new date: `codex-cli-on-mac`, `antigravity-cli-on-linux`, `run-multiple-codex-sessions`, `codex-agent-swarm`, `gpt-6-1-sol-for-coding`.
+
+The "next guide" link: without `relatedSlug`, the site picks it from a hash that depends on how many guides share the same `ctaAgent`. Adding a guide therefore changes the link on others. The install guides now set `relatedSlug` and point to the parallel sessions, agent swarm or GUI guides.
+
+Facts to check again when these pages change:
+
+- [Codex 0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0) (December 23) turns on automatic approval review for eligible `workspace-write` sessions. OpenAI's [auto-review page](https://learn.chatgpt.com/docs/sandboxing/auto-review) still describes the earlier default. The guide states both. It was not tested on 0.180.0.
+- `winget install OpenAI.Codex` works and OpenAI's release workflow publishes it, but the install page does not mention it. `codex update` does not cover winget installs.
+- The PATH line on Google's [troubleshooting page](https://antigravity.google/docs/cli/troubleshooting) keeps `~` inside quotes, and zsh does not expand it there. The Mac guide gives a line that works, tested on macOS 27.3.
+
+Baseline, 28 days from November 29 to December 26, English pages:
+
+| Page | Clicks | Impressions | Position | Views | Download clicks |
+| --- | --- | --- | --- | --- | --- |
+| `antigravity-cli-on-windows` | 35 | 5,085 | 6.2 | 130 | 1 |
+| `codex-cli-on-windows` | 125 | 21,256 | 6.3 | 240 | 18 |
+| `claude-code-history-complete-guide` | 275 | 83,590 | 4.8 | 510 | 9 |
+| `how-to-use-antigravity-cli` | 274 | 66,259 | 6.1 | 866 | 43 |
+| `antigravity-plans-and-pricing` | 1,481 | 249,352 | 6.3 | 2,976 | 78 |
+| `devin-cli-models-usage-limits` | 90 | 6,929 | 6.8 | 218 | 1 |
+| `codex-yolo-mode` | 332 | 32,243 | 2.9 | not read | not read |
+| `codex-cli-on-linux` | 82 | 18,658 | 6.5 | not read | not read |
+| `opencode-on-windows`, not changed | 447 | 40,654 | 5.1 | 1,112 | 62 |
+
+Review from January 27, with 28 full days after the deployment. Compare with the pages that did not change, because Christmas lowers the clicks. Check that the new Codex guide takes the general install queries without taking the Linux and Windows ones.
+
+Still to check:
+
+- Google did not have these pages on December 28. Unknown: `claude-code-en-mac`, `coordinador-agentes-ia` and `tareas-programadas-github-copilot-cli` in Spanish. The owner can request them by hand in Search Console. Crawled but not indexed: `git-worktrees-for-ai-coding-agents`, `git-worktree-vs-branch-parallel-ai-agents` and `antigravity-cli-vs-gemini-cli` in English, and four Spanish guides.
+- The December 27 note on conflict and notification claims is still open for `ai-cli-agent-swarm`, `codex-agent-swarm`, `run-multiple-codex-sessions`, `run-multiple-antigravity-cli-sessions` and `git-worktrees-for-ai-coding-agents`.
 
 ## December 28 review of the December 11 titles, and two corrections
 
@@ -26,9 +84,6 @@ Check the result from January 27, with 28 full days after the deployment. Compar
 
 Still to check:
 
-- The native Windows part of the Codex guide only covers npm, which needs Node.js. OpenAI now has a PowerShell install script too.
-- Both Codex guides say that WSL 2 gives stronger command isolation. Codex has its own [sandbox on native Windows](https://learn.chatgpt.com/docs/windows/windows-sandbox), so confirm the claim there.
-- `claude-code-en-windows` has no FAQ on installing in WSL. The English guide does.
 - A change in `public/llms.txt` makes the IndexNow workflow submit every URL, because `scripts/indexnow-ping.mjs` treats all of `public/` as shared interface. Submitting only the changed pages would be more precise.
 
 Access: `seo-stats/gsc-pull.py` (local, untracked) now reads Search Console with the owner's sign-in. If it answers `invalid_grant`, the owner has to sign in again with `--auth`.

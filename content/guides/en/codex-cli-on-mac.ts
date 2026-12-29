@@ -20,6 +20,7 @@ Once Codex is running, we also show how to run several Codex sessions in paralle
     publishedAt: '2026-12-09',
     updatedAt: '2026-12-09',
     alternateSlug: 'codex-cli-en-mac',
+    relatedSlug: 'codex-gui',
   },
   sections: [
     {
@@ -49,7 +50,7 @@ codex`,
         },
         {
           type: 'paragraph',
-          text: 'These commands come from the <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="' + link + '">Codex repository</a> and the <a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener noreferrer" class="' + link + '">official Codex CLI docs</a>, checked on December 9, 2026. Install options change from time to time, so look there if a command stops working.',
+          text: 'These commands come from the <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="' + link + '">Codex repository</a> and the <a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener noreferrer" class="' + link + '">official Codex CLI docs</a>, checked on December 9, 2026. Install options change from time to time, so look there if a command stops working. For the first session, the permissions and the commands you will use every day, read <a href="/en/guides/how-to-use-codex-cli" class="' + link + '">How to use Codex CLI</a>.',
         },
       ],
     },

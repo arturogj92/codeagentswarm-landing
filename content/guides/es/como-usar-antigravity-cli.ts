@@ -9,15 +9,16 @@ export const guide: Guide = {
     metaDescription: 'agy install en una línea y los comandos esenciales de agy: la guía completa de Antigravity CLI, el sucesor de Gemini CLI, y las sesiones en paralelo.',
     intro: `Si usabas Gemini CLI y fuiste a buscarlo hace poco, ya no estaba. El 18 de junio de 2026 Google dejó de dar servicio a Gemini CLI en las cuentas gratuitas y de Google AI Pro y Ultra, y pasó a esos usuarios a Antigravity CLI, el comando <code>agy</code>. Esta guía es el recorrido práctico: qué es Antigravity CLI de verdad, cómo instalarlo en macOS, Linux y Windows, los comandos que usarás cada día y cómo recupera tu configuración antigua de Gemini en el primer arranque.
 
-Antigravity CLI es un único binario compilado, sin runtime de Node ni de Python que gestionar, y ofrece modelos de Gemini, Claude y de pesos abiertos en el mismo terminal en lugar de solo Gemini. Además es multiagente por defecto, así que una sola sesión de agy reparte y coordina sus propios sub-agentes dentro de una tarea en vez de funcionar como un chat lineal.
+Antigravity CLI es un único binario compilado, sin runtime de Node ni de Python que gestionar, y ofrece modelos de Gemini y de Claude en el mismo terminal en lugar de solo Gemini. Además es multiagente por defecto, así que una sola sesión de agy reparte y coordina sus propios sub-agentes dentro de una tarea en vez de funcionar como un chat lineal.
 
 Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo ejecutar varias sesiones de agy independientes en paralelo cuando un solo terminal se te quede corto.`,
     ctaText: 'Ejecuta varias sesiones de Antigravity CLI en un mismo espacio de trabajo de CodeAgentSwarm, cada una en su propio proyecto, con avisos de escritorio en cuanto una sesión termina e historial buscable entre todas.',
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'agy'],
     publishedAt: '2026-06-29',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'how-to-use-antigravity-cli',
+    relatedSlug: 'ejecutar-multiples-sesiones-antigravity-cli',
   },
   sections: [
     {
@@ -50,7 +51,7 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
         },
         {
           type: 'paragraph',
-          text: 'Donde Gemini CLI te daba Gemini, Antigravity CLI pone modelos de Gemini, Claude y de pesos abiertos detrás del mismo comando. Cuáles tienes depende de tu plan. A octubre de 2026, la <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">lista oficial de modelos</a> ofrece Gemini 3.8 Flash en todos los planes, suma Gemini 4 Argon, Claude Sonnet 5.5 y Claude Opus 5.5 en los planes de pago de Google AI, y mantiene Claude Sonnet 4.6, Claude Opus 4.6 y GPT-OSS 120B en el plan gratuito hasta que Google los retire el 2 de noviembre de 2026. Cambias de modelo con <code>/model</code> o <code>--model</code>, y <code>agy models</code> te enseña los que puede usar tu cuenta. Tener más modelos en un solo CLI es el cambio estrella, y significa que casi nunca tienes que salir de agy para ir a por otro modelo.',
+          text: 'Gemini CLI tenía modelos de Gemini. Antigravity CLI tiene modelos de Gemini y de Claude, y la lista depende de tu plan. A 29 de diciembre de 2026, la <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">lista oficial de modelos</a> tiene Gemini Helium y Gemini Hydrogen en todos los planes. Google AI Pro y Ultra de pago añaden Gemini Neon, Gemini Carbon, Claude Sonnet 5.5, Claude Opus 5.5 y Orchestrator, que planifica con un modelo y trabaja con otro. Cambias de modelo con <code>/model</code> o <code>--model</code>, y <code>agy models</code> te enseña los que puede usar tu cuenta. La <a href="/es/guias/planes-y-precios-de-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de precios de Antigravity</a> tiene los límites de cada plan.',
         },
         {
           type: 'heading',
@@ -84,10 +85,6 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
           text: 'En macOS y Linux, ejecuta <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code>. En Windows, ejecuta <code>irm https://antigravity.google/cli/install.ps1 | iex</code> en PowerShell, que instala el binario en <code>%LOCALAPPDATA%</code>. Después abre un terminal nuevo y ejecuta <code>agy</code>. Eso es todo el agy install: no hay runtime de Node ni de Python que montar antes.',
         },
         {
-          type: 'paragraph',
-          text: 'Instalar Antigravity CLI es cosa de una línea en cualquier plataforma. Como es un único binario, no hay ningún runtime que montar antes.',
-        },
-        {
           type: 'heading',
           level: 3,
           text: 'macOS y Linux',
@@ -108,7 +105,7 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
         },
         {
           type: 'paragraph',
-          text: 'Si trabajas en Ubuntu, Debian, Fedora o un servidor por SSH, consulta la <a href="/es/guias/antigravity-cli-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">instalación de Antigravity CLI en Linux</a> para comprobar el comando agy y el inicio de sesión.',
+          text: 'Para problemas con Homebrew, el PATH o el Llavero, lee <a href="/es/guias/antigravity-cli-en-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI en Mac</a>. Para Ubuntu, Debian, Fedora o un servidor por SSH, lee <a href="/es/guias/antigravity-cli-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI en Linux</a>.',
         },
         {
           type: 'heading',
@@ -127,12 +124,31 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
         },
         {
           type: 'paragraph',
-          text: 'Después abre una ventana nueva de PowerShell o de terminal para que coja el PATH actualizado, y ejecuta <code>agy</code> para empezar.',
+          text: 'Después abre una ventana nueva de PowerShell para que lea el PATH actualizado, y ejecuta <code>agy</code> para empezar. Si Windows no reconoce <code>agy</code> o bloquea el instalador, lee <a href="/es/guias/antigravity-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI en Windows</a>.',
         },
         {
           type: 'callout',
           variant: 'tip',
           content: 'Nada de Node, ni Python, ni gestor de paquetes. Si tienes scripts o CI que todavía instalan Gemini CLI con npm e inician sesión con una cuenta personal de Google, esa vía ya no funciona. Cámbiala por el script de instalación de arriba y llama a <code>agy</code> en lugar de <code>gemini</code>.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          text: 'Cómo actualizar agy',
+          id: 'update-agy',
+        },
+        {
+          type: 'paragraph',
+          text: 'Antigravity CLI busca versiones nuevas y las instala en segundo plano. Para actualizarlo ahora y ver qué versión tienes, ejecuta:',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'agy update\nagy --version',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si lo instalaste con Homebrew, usa <code>brew upgrade --cask antigravity-cli</code>, porque esa versión no se actualiza sola.',
         },
       ],
     },
@@ -157,9 +173,9 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
         {
           type: 'list',
           items: [
-            '<code>~/.gemini</code> - el directorio home compartido que Antigravity reutiliza, así que tus datos e historial siguen justo donde los dejaste',
-            '<code>~/.gemini/GEMINI.md</code> - tu archivo de instrucciones globales, leído en cada sesión, igual que lo usaba el CLI antiguo',
-            '<code>~/.gemini/antigravity-cli/settings.json</code> - el archivo de ajustes de Antigravity CLI, donde se guarda la configuración propia de agy',
+            '<code>~/.gemini</code>: el directorio home compartido que Antigravity reutiliza, así que tus datos e historial siguen justo donde los dejaste',
+            '<code>~/.gemini/GEMINI.md</code>: tu archivo de instrucciones globales, leído en cada sesión, igual que lo usaba el CLI antiguo',
+            '<code>~/.gemini/antigravity-cli/settings.json</code>: el archivo de ajustes de Antigravity CLI, donde se guarda la configuración propia de agy',
           ],
         },
         {
@@ -184,7 +200,7 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
         {
           type: 'code',
           language: 'bash',
-          code: '# Iniciar una sesión nueva en el proyecto actual\nagy\n\n# Continuar tu última conversación\nagy -c\n\n# Retomar una conversación concreta por id\nagy --conversation <id>\n\n# Modo turbo: auto-aprueba acciones, sin avisos de confirmación\nagy --dangerously-skip-permissions',
+          code: '# Iniciar una sesión nueva en el proyecto actual\nagy\n\n# Continuar tu última conversación\nagy -c\n\n# Retomar una conversación concreta por id\nagy --conversation <id>\n\n# Hacer una sola pregunta e imprimir la respuesta\nagy -p "Explica qué hace este proyecto"\n\n# Modo turbo: auto-aprueba acciones, sin avisos de confirmación\nagy --dangerously-skip-permissions',
         },
         {
           type: 'heading',
@@ -194,7 +210,7 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
         },
         {
           type: 'paragraph',
-          text: '<code>agy</code> a secas inicia una sesión nueva en el directorio en el que estés. <code>agy -c</code> retoma la conversación más reciente de ese directorio justo donde la dejaste, que es la que más vas a usar. Cuando tienes varias conversaciones y quieres una concreta más antigua, <code>agy --conversation &lt;id&gt;</code> la retoma por id.',
+          text: '<code>agy</code> a secas inicia una sesión nueva en el directorio en el que estés. <code>agy -c</code> retoma la conversación más reciente de ese directorio justo donde la dejaste, que es la que más vas a usar. Cuando tienes varias conversaciones y quieres una concreta más antigua, <code>agy --conversation &lt;id&gt;</code> la retoma por id. <code>agy -p</code> responde a un solo mensaje y se cierra, algo útil en scripts.',
         },
         {
           type: 'heading',
@@ -205,6 +221,10 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
         {
           type: 'paragraph',
           text: 'El flag <code>--dangerously-skip-permissions</code> es el modo turbo de auto-aprobación. agy deja de pedir confirmación y simplemente ejecuta. Es la forma más rápida de trabajar, y es exactamente tan arriesgada como dice el nombre, así que úsalo en tareas de confianza donde te parezca bien que el agente actúe sin un punto de control en cada paso.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Puede que no lo necesites. En una cuenta personal, agy arranca en modo <code>auto</code> si el sandbox está disponible: aprueba los cambios en tu proyecto, ejecuta los comandos dentro del sandbox y te pregunta por los arriesgados. Pulsa <strong>Mayús+Tab</strong> para cambiar de modo. <code>accept-edits</code> aprueba los cambios y pregunta por los comandos, y <code>default</code> pregunta por las dos cosas.',
         },
         {
           type: 'heading',
@@ -233,7 +253,7 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
         },
         {
           type: 'paragraph',
-          text: 'Una vez que un servidor está en ese archivo, agy se conecta a él en la siguiente sesión y sus herramientas pasan a estar disponibles dentro del agente. El formato <code>mcpServers</code> es el mismo que usaba Gemini CLI. Si mueves un servidor remoto a mano, cambia su clave <code>url</code> o <code>httpUrl</code> por <code>serverUrl</code>.',
+          text: 'Una vez que un servidor está en ese archivo, agy se conecta a él en la siguiente sesión y sus herramientas pasan a estar disponibles dentro del agente. El formato <code>mcpServers</code> es el mismo que usaba Gemini CLI. Para un servidor remoto, pon la dirección en <code>serverUrl</code> (<code>url</code> también funciona). Antigravity no lee las claves antiguas <code>httpUrl</code> y <code>sseUrl</code>.',
         },
       ],
     },
@@ -285,19 +305,19 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
   faq: [
     {
       question: '¿Qué es Antigravity CLI (agy)?',
-      answer: 'Antigravity CLI es el agente de programación oficial de línea de comandos de Google, que se ejecuta con el comando agy. Es el sucesor directo de Gemini CLI, que dejó de dar servicio a las cuentas gratuitas y de Google AI Pro y Ultra en junio de 2026. agy viene como un único binario compilado, ofrece modelos de Gemini, Claude y de pesos abiertos en un terminal y es multiagente por defecto, lo que significa que una sola sesión coordina sus propios sub-agentes dentro de una tarea.',
+      answer: 'Antigravity CLI es el agente de programación oficial de línea de comandos de Google, que se ejecuta con el comando agy. Es el sucesor directo de Gemini CLI, que dejó de dar servicio a las cuentas gratuitas y de Google AI Pro y Ultra en junio de 2026. agy viene como un único binario compilado, ofrece modelos de Gemini y de Claude en un terminal y es multiagente por defecto, lo que significa que una sola sesión coordina sus propios sub-agentes dentro de una tarea.',
     },
     {
       question: '¿Cómo instalo Antigravity CLI?',
       answer: 'En macOS y Linux, ejecuta curl -fsSL https://antigravity.google/cli/install.sh | bash. En Windows, ejecuta el instalador de PowerShell con irm https://antigravity.google/cli/install.ps1 | iex, que lo instala en %LOCALAPPDATA%. Es un único binario, así que no hay runtime de Node ni de Python que montar antes. Abre un terminal nuevo después y ejecuta agy para empezar.',
     },
     {
-      question: '¿Cómo instalo agy?',
-      answer: 'El agy install es una línea. En macOS y Linux, ejecuta curl -fsSL https://antigravity.google/cli/install.sh | bash. En Windows, ejecuta irm https://antigravity.google/cli/install.ps1 | iex en PowerShell, que deja el binario en %LOCALAPPDATA% sin permisos de administrador. Abre un terminal nuevo para que coja el PATH y ejecuta agy.',
+      question: '¿Cómo actualizo agy?',
+      answer: 'Ejecuta agy update y después agy --version para ver la versión que tienes. Antigravity CLI también se actualiza solo en segundo plano. Si lo instalaste con Homebrew en un Mac, ejecuta brew upgrade --cask antigravity-cli.',
     },
     {
       question: '¿agy y Antigravity CLI son lo mismo?',
-      answer: 'Sí. agy es el comando que tecleas; Antigravity CLI es la herramienta que ejecuta. Google publica Antigravity CLI como un único binario llamado agy, así que "agy install" e "instalar Antigravity CLI" son lo mismo.',
+      answer: 'Sí. agy es el comando que tecleas; Antigravity CLI es la herramienta que ejecuta. Google publica Antigravity CLI como un único binario llamado agy, así que "agy install" e "instalar Antigravity CLI" son lo mismo. En Windows el archivo es agy.exe, en %LOCALAPPDATA%\\agy\\bin.',
     },
     {
       question: '¿Antigravity CLI es gratis?',
@@ -309,7 +329,7 @@ Al terminar te manejarás con Antigravity CLI por tu cuenta, y sabrás cómo eje
     },
     {
       question: '¿Qué modelos admite Antigravity CLI?',
-      answer: 'Depende de tu plan. A octubre de 2026 Google ofrece Gemini 3.8 Flash en todos los planes, Gemini 4 Argon y Claude Sonnet 5.5 y Opus 5.5 en los planes de pago de Google AI, y Claude Sonnet 4.6, Claude Opus 4.6 y GPT-OSS 120B en el plan gratuito hasta el 2 de noviembre de 2026. Cambia con /model o --model, y ejecuta agy models para ver los tuyos.',
+      answer: 'Depende de tu plan. Todos tienen Gemini Helium y Gemini Hydrogen. Google AI Pro y Ultra de pago añaden Gemini Neon, Gemini Carbon, Orchestrator, Claude Sonnet 5.5 y Claude Opus 5.5. Cambia con /model o --model, y ejecuta agy models para ver los de tu cuenta.',
     },
     {
       question: '¿Cómo ejecuto varias sesiones de Antigravity CLI a la vez?',

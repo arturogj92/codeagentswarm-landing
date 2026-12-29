@@ -8,7 +8,7 @@ export const guide: Guide = {
     locale: 'es',
     title: 'Cómo instalar y usar Codex CLI en Linux',
     metaTitle: 'Cómo instalar OpenAI Codex CLI en Linux (Ubuntu, Fedora) - 2026',
-    metaDescription: 'Instala OpenAI Codex CLI en Linux con el script oficial o con npm, inicia sesión por SSH con device auth, arregla los errores típicos de PATH y npm y usa varias sesiones de Codex en paralelo.',
+    metaDescription: 'Instala OpenAI Codex CLI en Linux con el script oficial o con npm. Inicia sesión por SSH, arregla los errores de PATH y npm y usa varias sesiones a la vez.',
     intro: `Codex CLI funciona de forma nativa en Linux. Lo más rápido es el script de instalación de OpenAI: ejecuta "curl -fsSL https://chatgpt.com/codex/install.sh | sh", escribe "codex" en la carpeta de tu proyecto e inicia sesión con tu cuenta de ChatGPT o con una API key. Si ya usas Node.js, "npm install -g @openai/codex" funciona igual de bien.
 
 En esta guía vemos los dos métodos de instalación, cómo iniciar sesión en un servidor sin navegador, los errores más habituales en Linux y en qué se diferencia la nueva app de escritorio de ChatGPT para Linux.
@@ -18,8 +18,9 @@ Cuando Codex esté funcionando, también te enseñamos a tener varias sesiones d
     ctaAgent: 'codex',
     highlightedWords: ['Codex CLI', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-29',
     alternateSlug: 'codex-cli-on-linux',
+    relatedSlug: 'interfaz-grafica-codex',
   },
   sections: [
     {
@@ -53,7 +54,7 @@ codex`,
         },
         {
           type: 'paragraph',
-          text: 'Codex también se puede instalar con Homebrew en Linux o con binarios ya compilados. Las opciones cambian de vez en cuando, así que revisa la <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer" class="' + link + '">documentación oficial de Codex CLI</a> para ver la lista actual.',
+          text: 'Codex también se puede instalar con Homebrew en Linux o con binarios ya compilados. Las opciones cambian de vez en cuando, así que revisa la <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer" class="' + link + '">documentación oficial de Codex CLI</a> para ver la lista actual. Para la primera sesión, los permisos y los comandos del día a día, lee <a href="/es/guias/como-usar-codex-cli" class="' + link + '">Cómo usar Codex CLI</a>.',
         },
       ],
     },
@@ -117,6 +118,7 @@ codex`,
           type: 'list',
           items: [
             '<strong>"codex: command not found":</strong> la carpeta de instalación aún no está en tu PATH. Abre primero un terminal nuevo. Con npm, ejecuta <code>npm prefix -g</code> y asegúrate de que su carpeta <code>bin</code> está en el PATH.',
+            '<strong>Ubuntu te sugiere <code>sudo snap install codex</code>:</strong> no lo uses. OpenAI no ofrece Codex como snap ni como paquete de apt. Ese snap lo publica otra cuenta, y su versión estable era la 0.114.0, de marzo, cuando lo comprobamos el 29 de diciembre de 2026. Usa el script de instalación.',
             '<strong>Errores EACCES con <code>npm install -g</code>:</strong> no uses sudo. Instala Node.js con nvm, o apunta npm a una carpeta tuya con <code>npm config set prefix ~/.npm-global</code> y añade <code>~/.npm-global/bin</code> al PATH. O sáltate npm y usa el script.',
             '<strong>El login se queda colgado en una máquina remota:</strong> la redirección del navegador no llega al servidor. Usa <code>codex login --device-auth</code>.',
             '<strong>Cuenta equivocada o sesión caducada:</strong> ejecuta <code>codex logout</code> y luego <code>codex login</code> otra vez.',
@@ -161,6 +163,10 @@ codex`,
     {
       question: '¿Cómo instalo Codex en Ubuntu?',
       answer: 'Ejecuta "curl -fsSL https://chatgpt.com/codex/install.sh | sh", abre un terminal nuevo y lanza "codex" dentro de la carpeta de un proyecto. Si ya usas Node.js, "npm install -g @openai/codex" también funciona.',
+    },
+    {
+      question: '¿Puedo instalar Codex con apt o snap?',
+      answer: 'OpenAI no ofrece un paquete de apt ni de snap para Codex. El snap codex de la tienda de Ubuntu lo publica otra cuenta y su versión estable es antigua. En Ubuntu y Debian, usa el script de instalación, npm o Homebrew.',
     },
     {
       question: '¿Cómo inicio sesión en Codex en un servidor Linux sin navegador?',

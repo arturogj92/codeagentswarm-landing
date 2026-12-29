@@ -90,6 +90,7 @@ const FAMILY_BY_EN_SLUG: Record<string, Family> = {
   'codex-cli-on-windows': 'codex',
   'codex-cli-on-linux': 'codex',
   'codex-cli-on-mac': 'codex',
+  'how-to-use-codex-cli': 'codex',
   'codex-mobile-app': 'codex',
   'how-to-use-antigravity-cli': 'antigravity',
   'run-multiple-antigravity-cli-sessions': 'antigravity',
@@ -119,6 +120,7 @@ const FAMILY_BY_EN_SLUG: Record<string, Family> = {
   'antigravity-cli-conversation-history': 'antigravity',
   'antigravity-cli-on-windows': 'antigravity',
   'antigravity-cli-on-linux': 'antigravity',
+  'antigravity-cli-on-mac': 'antigravity',
   'antigravity-agent-swarm': 'antigravity',
   // Grok Build cluster (see docs/plans/2026-07-28-seo-grok-build.md — Opus-revised inventory)
   'how-to-use-grok-build': 'grok',

@@ -18,8 +18,9 @@ Once Codex is running, we also show how to run several Codex sessions in paralle
     ctaAgent: 'codex',
     highlightedWords: ['Codex CLI', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-12-11',
+    updatedAt: '2026-12-29',
     alternateSlug: 'codex-cli-en-linux',
+    relatedSlug: 'codex-gui',
   },
   sections: [
     {
@@ -53,7 +54,7 @@ codex`,
         },
         {
           type: 'paragraph',
-          text: 'Codex is also available through Homebrew on Linux and as prebuilt binaries. Install options change from time to time, so check the <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer" class="' + link + '">official Codex CLI docs</a> for the current list.',
+          text: 'Codex is also available through Homebrew on Linux and as prebuilt binaries. Install options change from time to time, so check the <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer" class="' + link + '">official Codex CLI docs</a> for the current list. For the first session, the permissions and the commands you will use every day, read <a href="/en/guides/how-to-use-codex-cli" class="' + link + '">How to use Codex CLI</a>.',
         },
       ],
     },
@@ -117,6 +118,7 @@ codex`,
           type: 'list',
           items: [
             '<strong>"codex: command not found":</strong> the install folder is not on your PATH yet. Open a new terminal first. With npm, run <code>npm prefix -g</code> and make sure its <code>bin</code> folder is on your PATH.',
+            '<strong>Ubuntu suggests <code>sudo snap install codex</code>:</strong> skip it. OpenAI does not list a snap or an apt package for Codex. That snap has a different publisher, and its stable version was 0.114.0, from March, when we checked on December 29, 2026. Use the install script.',
             '<strong>EACCES errors with <code>npm install -g</code>:</strong> do not use sudo. Install Node.js with nvm, or point npm at a folder you own with <code>npm config set prefix ~/.npm-global</code> and add <code>~/.npm-global/bin</code> to your PATH. Or skip npm and use the install script.',
             '<strong>Login hangs on a remote machine:</strong> the browser callback cannot reach the server. Use <code>codex login --device-auth</code>.',
             '<strong>Wrong account or expired session:</strong> run <code>codex logout</code>, then <code>codex login</code> again.',
@@ -161,6 +163,10 @@ codex`,
     {
       question: 'How do I install Codex on Ubuntu?',
       answer: 'Run "curl -fsSL https://chatgpt.com/codex/install.sh | sh", open a new terminal and run "codex" inside a project folder. If you already use Node.js, "npm install -g @openai/codex" works too.',
+    },
+    {
+      question: 'Can I install Codex with apt or snap?',
+      answer: 'OpenAI does not list an apt or snap package for Codex. The codex snap in the Ubuntu store has a different publisher and an old stable version. On Ubuntu and Debian, use the install script, npm or Homebrew.',
     },
     {
       question: 'How do I log in to Codex on a headless Linux server?',

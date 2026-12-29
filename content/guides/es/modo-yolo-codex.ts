@@ -7,7 +7,7 @@ export const guide: Guide = {
     title: 'Modo automático y YOLO de Codex CLI: comandos, permisos y sandbox',
     metaTitle: 'Codex Auto Mode y YOLO: modo automático y permisos (2026)',
     metaDescription: 'Configura el modo automático de Codex CLI con permisos del proyecto. Compara la aprobación automática, --yolo y el antiguo --full-auto con comandos y límites.',
-    intro: 'El modo automático de Codex (Auto Mode) permite al CLI leer archivos, editar código y ejecutar comandos dentro de los permisos configurados para el proyecto. Inícialo con --sandbox workspace-write --ask-for-approval on-request para conservar el sandbox y permitir solicitudes de permisos adicionales.\n\nEl modo YOLO usa --yolo, un alias de --dangerously-bypass-approvals-and-sandbox, que desactiva ambas protecciones. Esta guía explica la diferencia, cómo ejecutar sin preguntas conservando el sandbox, cómo la revisión automática (--approve-for-me) pasa las aprobaciones a un agente revisor y qué pasa con el antiguo --full-auto. Una interfaz de escritorio no convierte un comando peligroso en uno seguro.',
+    intro: 'El modo automático de Codex (Auto Mode) permite al CLI leer archivos, editar código y ejecutar comandos dentro de los permisos configurados para el proyecto. Inícialo con --sandbox workspace-write --ask-for-approval on-request para conservar el sandbox y permitir solicitudes de permisos adicionales. Desde la versión 0.180.0, del 23 de diciembre de 2026, Codex puede enviar esas solicitudes por defecto a un agente revisor aparte, en vez de preguntarte a ti.\n\nEl modo YOLO usa --yolo, un alias de --dangerously-bypass-approvals-and-sandbox, que desactiva ambas protecciones. Esta guía explica la diferencia, cómo ejecutar sin preguntas conservando el sandbox, cómo funciona la revisión automática y cómo desactivarla, y qué pasó con el antiguo --full-auto. Una interfaz de escritorio no convierte un comando peligroso en uno seguro.',
     ctaText: 'Supervisa tus sesiones de Codex en CodeAgentSwarm: consulta qué necesita respuesta, busca conversaciones y revisa los cambios del proyecto. Descarga la app para macOS, Windows o Linux y usa tu cuenta de Codex.',
     ctaAgent: 'codex',
     highlightedWords: [
@@ -15,8 +15,9 @@ export const guide: Guide = {
       'modo YOLO',
     ],
     publishedAt: '2026-06-07',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'codex-yolo-mode',
+    relatedSlug: 'ejecutar-multiples-sesiones-codex',
   },
   sections: [
     {
@@ -45,16 +46,43 @@ export const guide: Guide = {
           type: 'heading',
           level: 3,
           id: 'auto-review',
-          text: 'Revisión automática: codex --approve-for-me',
+          text: 'Revisión automática (--approve-for-me): por defecto desde la 0.180.0',
         },
         {
           type: 'paragraph',
-          text: 'Codex también tiene revisión automática (auto review). Arranca <code>codex --approve-for-me</code> y Codex conserva el sandbox <code>workspace-write</code> con aprobaciones <code>on-request</code>, pero un agente revisor aparte responde a las peticiones de aprobación en tu lugar. La <a href="https://learn.chatgpt.com/codex/sandboxing/auto-review" class="text-neon-cyan hover:text-neon-purple transition-colors">documentación de auto review</a> lo describe como un cambio de revisor, no como más permisos: no añade carpetas con escritura ni acceso a la red. La app de escritorio muestra la misma opción como Approve for me, y en la config es <code>approvals_reviewer = "auto_review"</code>.',
+          text: 'Con la revisión automática (auto review), un agente revisor aparte responde a las peticiones de aprobación en tu lugar. La <a href="https://learn.chatgpt.com/docs/sandboxing/auto-review" class="text-neon-cyan hover:text-neon-purple transition-colors">documentación de auto review</a> explica que comprueba qué haría la acción, si encaja con lo que has pedido y si la permite la política de tu espacio de trabajo. El sandbox es el mismo. El revisor puede aprobar una acción concreta fuera de él, igual que tú, y también puede equivocarse.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Las <a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" class="text-neon-cyan hover:text-neon-purple transition-colors">notas de la versión 0.180.0</a>, del 23 de diciembre de 2026, la activan por defecto en las sesiones <code>workspace-write</code> que cumplen los requisitos: usar el servicio de OpenAI, mantener las aprobaciones <code>on-request</code> y no tener otro revisor elegido en tu configuración ni por tu empresa. Cuando lo comprobamos el 29 de diciembre de 2026, la página de documentación todavía describía el comportamiento anterior, en el que el CLI te pregunta a ti.',
+        },
+        {
+          type: 'paragraph',
+          text: 'En versiones anteriores, o para pedirla de forma explícita, arranca Codex con <code>--approve-for-me</code>. En la configuración es <code>approvals_reviewer = "auto_review"</code>, y en la app de escritorio se llama Approve for me.',
         },
         {
           type: 'code',
           language: 'bash',
           code: 'codex --approve-for-me "Ejecuta los tests y arregla los fallos"',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'desactivar-auto-review',
+          text: 'Desactivar la revisión automática o permitir algo que ha denegado',
+        },
+        {
+          type: 'paragraph',
+          text: 'Para responder tú a las peticiones, añade esta línea al principio de <code>~/.codex/config.toml</code>, antes de cualquier <code>[sección]</code>:',
+        },
+        {
+          type: 'code',
+          language: 'toml',
+          code: 'approvals_reviewer = "user"',
+        },
+        {
+          type: 'paragraph',
+          text: 'Para cambiarlo solo en la sesión abierta, escribe <code>/permissions :workspace --approval-policy=on-request --reviewer=user</code>. Si el revisor deniega algo que sí quieres, ejecuta <code>/approve</code> y elígelo entre las últimas 10 denegaciones. Eso permite un solo reintento, y el revisor puede volver a rechazarlo si tu política lo exige.',
         },
         {
           type: 'callout',
@@ -86,7 +114,7 @@ export const guide: Guide = {
           rows: [
             [
               '--sandbox workspace-write -a on-request',
-              'Trabaja dentro de los límites configurados y puede pedir permiso para ampliarlos.',
+              'Trabaja dentro de los límites configurados y puede pedir permiso para ampliarlos. Desde la 0.180.0, un agente revisor responde por defecto en las sesiones que cumplen los requisitos.',
             ],
             [
               '--sandbox workspace-write -a never',
@@ -94,7 +122,7 @@ export const guide: Guide = {
             ],
             [
               '--approve-for-me',
-              'Revisión automática: aprobaciones on-request en el sandbox workspace-write, respondidas por un agente revisor en tu lugar.',
+              'Pide la revisión automática de forma explícita: aprobaciones on-request en el sandbox workspace-write, respondidas por un agente revisor en tu lugar.',
             ],
             [
               '--yolo',
@@ -108,7 +136,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'En Codex CLI 0.159.0, comprobado el 31 de octubre de 2026, tanto <code>codex --full-auto</code> como <code>codex exec --full-auto</code> fallan con "unexpected argument", mientras que <code>--yolo</code> y <code>--approve-for-me</code> se aceptan. La referencia oficial de comandos ya no incluye <code>--full-auto</code>. Usa opciones explícitas y comprueba la ayuda del comando que vas a ejecutar.',
+          text: 'En Codex CLI 0.177.4, comprobado el 29 de diciembre de 2026, tanto <code>codex --full-auto</code> como <code>codex exec --full-auto</code> fallan con "unexpected argument", mientras que <code>--yolo</code> y <code>--approve-for-me</code> se aceptan. La referencia oficial de comandos ya no incluye <code>--full-auto</code>. Usa opciones explícitas y comprueba la ayuda del comando que vas a ejecutar.',
         },
         {
           type: 'code',
@@ -127,7 +155,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'Fuentes verificadas el 31 de octubre de 2026: <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli" class="text-neon-cyan hover:text-neon-purple transition-colors">referencia de comandos de OpenAI</a>; <a href="https://learn.chatgpt.com/docs/sandboxing" class="text-neon-cyan hover:text-neon-purple transition-colors">documentación del sandbox</a>; <a href="https://learn.chatgpt.com/codex/sandboxing/auto-review" class="text-neon-cyan hover:text-neon-purple transition-colors">auto review</a>.',
+          text: 'Fuentes verificadas el 29 de diciembre de 2026: <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli" class="text-neon-cyan hover:text-neon-purple transition-colors">referencia de comandos de OpenAI</a>; <a href="https://learn.chatgpt.com/docs/sandboxing" class="text-neon-cyan hover:text-neon-purple transition-colors">documentación del sandbox</a>; <a href="https://learn.chatgpt.com/docs/sandboxing/auto-review" class="text-neon-cyan hover:text-neon-purple transition-colors">auto review</a>; <a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" class="text-neon-cyan hover:text-neon-purple transition-colors">notas de Codex 0.180.0</a>.',
         },
       ],
     },
@@ -212,7 +240,7 @@ export const guide: Guide = {
   faq: [
     {
       question: '¿Qué es Codex Auto Mode y cómo activo el modo automático?',
-      answer: 'El modo automático de Codex combina el sandbox workspace-write con aprobaciones on-request. Ejecuta codex --sandbox workspace-write --ask-for-approval on-request. Codex puede trabajar dentro de los permisos configurados y solicitar acceso adicional cuando lo necesita. Añade --approve-for-me si quieres que un agente revisor responda a esas peticiones por ti. La aprobación automática no tiene por qué implicar YOLO: --yolo omite tanto las aprobaciones como el sandbox.',
+      answer: 'El modo automático de Codex combina el sandbox workspace-write con aprobaciones on-request. Ejecuta codex --sandbox workspace-write --ask-for-approval on-request. Codex puede trabajar dentro de los permisos configurados y solicitar acceso adicional cuando lo necesita. Desde la versión 0.180.0, un agente revisor responde por defecto a esas peticiones en las sesiones que cumplen los requisitos. En versiones anteriores, pídelo con --approve-for-me. La aprobación automática no tiene por qué implicar YOLO: --yolo omite tanto las aprobaciones como el sandbox.',
     },
     {
       question: '¿Existe el flag codex --yolo?',
@@ -220,11 +248,15 @@ export const guide: Guide = {
     },
     {
       question: '¿Qué hace --full-auto en Codex?',
-      answer: 'Ya nada. Codex CLI 0.159.0 rechaza --full-auto tanto en codex como en codex exec, y la referencia de comandos actual no lo incluye. Usa --sandbox workspace-write con una política de aprobación explícita, o --approve-for-me para la revisión automática.',
+      answer: 'Ya nada. Codex CLI 0.177.4 rechaza --full-auto tanto en codex como en codex exec, y la referencia de comandos actual no lo incluye. Usa --sandbox workspace-write con una política de aprobación explícita, o --approve-for-me para la revisión automática.',
     },
     {
       question: '¿Qué hace codex --approve-for-me?',
-      answer: 'Activa la revisión automática. Codex trabaja en el sandbox workspace-write con aprobaciones on-request, y un agente revisor aparte responde a las peticiones de aprobación en tu lugar. No amplía el sandbox ni activa la red. En la app de escritorio la misma opción se llama Approve for me.',
+      answer: 'Activa la revisión automática. Codex trabaja en el sandbox workspace-write con aprobaciones on-request, y un agente revisor aparte responde a las peticiones de aprobación en tu lugar. El sandbox es el mismo. Desde la versión 0.180.0 ya es lo normal en las sesiones que cumplen los requisitos. En la app de escritorio la misma opción se llama Approve for me.',
+    },
+    {
+      question: '¿Cómo desactivo la revisión automática de Codex?',
+      answer: 'Añade approvals_reviewer = "user" al principio de ~/.codex/config.toml. Codex vuelve a preguntarte a ti cuando necesita salir de sus permisos. El sandbox no cambia.',
     },
     {
       question: '¿Cómo ejecuto Codex sin preguntas y con sandbox?',

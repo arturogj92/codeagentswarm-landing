@@ -149,7 +149,7 @@ const guide: Guide = {
         {
           type: 'list',
           items: [
-            'Install Codex CLI and run <code>codex login</code> once.',
+            '<a href="/en/guides/how-to-use-codex-cli" class="' + link + '">Install Codex CLI</a> and run <code>codex login</code> once.',
             'In CodeAgentSwarm, click New Agent and choose Codex.',
             'Open the model menu in the Chat composer and select GPT-6.1-Sol.',
             'Set the reasoning level next to it. Higher levels use more of your plan.',

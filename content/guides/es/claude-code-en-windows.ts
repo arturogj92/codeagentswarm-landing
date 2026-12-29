@@ -16,7 +16,7 @@ Y cuando lo tengas funcionando, también te enseñamos cómo pasar de un termina
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Windows'],
     publishedAt: '2026-06-12',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     relatedSlug: 'mejor-setup-claude-code-windows',
     alternateSlug: 'claude-code-on-windows',
   },
@@ -240,8 +240,12 @@ claude --version`,
       answer: 'El instalador nativo se actualiza solo en segundo plano al arrancar. Si instalaste con WinGet, ejecuta "winget upgrade Anthropic.ClaudeCode" manualmente, o define CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE=1 para activar las actualizaciones automáticas.',
     },
     {
+      question: '¿Cómo instalo Claude Code en WSL?',
+      answer: 'Abre el terminal de Linux de WSL 2 (no PowerShell) y ejecuta "curl -fsSL https://claude.ai/install.sh | bash". Después abre un terminal nuevo de WSL, ejecuta "claude" en la carpeta de tu proyecto e inicia sesión. Si el navegador te muestra un código en vez de volver solo al terminal, pega ese código en el terminal de WSL.',
+    },
+    {
       question: '¿CodeAgentSwarm funciona en Windows?',
-      answer: 'Sí. CodeAgentSwarm está disponible para Windows (x64 y ARM64) y macOS. Funciona sobre tu instalación existente de Claude Code y te permite supervisar varios terminales en paralelo.',
+      answer: 'Sí. CodeAgentSwarm está disponible para Windows (x64 y ARM64), macOS y Linux. Funciona sobre tu instalación existente de Claude Code y te permite supervisar varios terminales en paralelo.',
     },
     {
       question: '¿Puedo ejecutar OpenAI Codex CLI en Windows también?',

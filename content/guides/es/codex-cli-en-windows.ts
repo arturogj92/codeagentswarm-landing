@@ -1,28 +1,31 @@
 import type { Guide } from '../types'
 
+const link = 'text-neon-cyan hover:text-neon-purple transition-colors'
+
 export const guide: Guide = {
   meta: {
     slug: 'codex-cli-en-windows',
     locale: 'es',
-    title: 'Cómo ejecutar Codex CLI en Windows: instalación nativa o WSL',
-    metaTitle: 'Cómo ejecutar Codex CLI en Windows (nativo o WSL) (2026)',
-    metaDescription: 'Ejecuta OpenAI Codex CLI en Windows. Instálalo con npm en PowerShell o úsalo dentro de WSL, soluciona los errores típicos de Windows y aprende a correr varias sesiones de Codex en paralelo.',
-    intro: `Sí, puedes ejecutar OpenAI Codex CLI en Windows. El camino más simple es instalarlo con npm en PowerShell, iniciar sesión una vez y escribir "codex" dentro de la carpeta de cualquier proyecto. Si tu stack depende de herramientas de Linux, puedes ejecutar exactamente el mismo Codex CLI dentro de WSL, donde los proyectos Linux-first se comportan como en un servidor.
+    title: 'Cómo instalar Codex CLI en Windows: PowerShell, npm o WSL',
+    metaTitle: 'Instalar Codex CLI en Windows y WSL: guía paso a paso (2026)',
+    metaDescription: 'Instala OpenAI Codex CLI en Windows con un comando de PowerShell, con npm o en WSL 2. Requisitos, errores del PATH, opciones de sandbox y varias sesiones de Codex.',
+    intro: `Puedes usar OpenAI Codex CLI de forma nativa en Windows. Abre una ventana nueva de PowerShell, ejecuta el instalador de OpenAI, escribe "codex" en la carpeta de un proyecto e inicia sesión con tu cuenta de ChatGPT. Para eso no necesitas Node.js ni WSL.
 
-En esta guía cubrimos los dos caminos: la instalación nativa en Windows con Node.js y npm, el setup con WSL, cuándo conviene cada uno y cómo arreglar los errores específicos de Windows que más suelen liar a la gente.
+En esta guía vemos el instalador de PowerShell, la alternativa con npm y la instalación dentro de WSL 2. Te ayudamos a elegir, te explicamos cómo limita Codex lo que pueden hacer los comandos en Windows y repasamos los errores más habituales.
 
-Y cuando tengas Codex funcionando, también te enseñamos cómo pasar de un solo terminal de Codex a varios agentes trabajando en paralelo en Windows, sin perder la pista de qué está haciendo cada uno.`,
+Cuando Codex esté funcionando, también te enseñamos a pasar de un terminal a varias sesiones de Codex trabajando a la vez en el mismo PC.`,
     ctaText: 'CodeAgentSwarm es una app de escritorio nativa para Windows. Descárgala gratis y ejecuta varios terminales de Codex CLI en paralelo en un espacio de trabajo visual, con notificaciones, historial buscable y diffs en tiempo real.',
     ctaAgent: 'codex',
     highlightedWords: ['Codex CLI', 'Windows'],
     publishedAt: '2026-06-24',
-    updatedAt: '2026-12-28',
+    updatedAt: '2026-12-29',
     alternateSlug: 'codex-cli-on-windows',
+    relatedSlug: 'ejecutar-multiples-sesiones-codex',
   },
   sections: [
     {
       id: 'respuesta-rapida',
-      title: 'Respuesta rápida: sí, Codex CLI funciona en Windows',
+      title: 'Respuesta rápida: instala Codex CLI en Windows',
       content: [
         {
           type: 'image',
@@ -33,27 +36,25 @@ Y cuando tengas Codex funcionando, también te enseñamos cómo pasar de un solo
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Respuesta rápida: instala Node.js, abre PowerShell e instala <code>@openai/codex</code> con npm. Cuando termine, ejecuta <code>codex</code> dentro de la carpeta de un proyecto e inicia sesión con tu cuenta de OpenAI.',
+          content: 'Respuesta rápida: abre una ventana nueva de PowerShell y ejecuta el instalador. Cuando termine, abre otra ventana, escribe <code>codex</code> en la carpeta de un proyecto y elige Sign in with ChatGPT.',
         },
         {
           type: 'code',
           language: 'powershell',
-          code: `# PowerShell - instala Codex CLI globalmente con npm
+          code: `# Instalador oficial, desde una ventana nueva de PowerShell (sin Node.js)
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+
+# O con npm, si ya tienes Node.js
 npm install -g @openai/codex
 
-# Verifica la instalación
+# En otra ventana: compruébalo y arráncalo dentro de un proyecto
 codex --version
-
-# Arranca Codex dentro de la carpeta de un proyecto
+cd C:\\dev\\mi-app
 codex`,
         },
         {
           type: 'paragraph',
-          text: 'Eso es todo el camino nativo en Windows: Node.js y una instalación con npm. No necesitas WSL solo para ejecutar Codex CLI. WSL pasa a ser la mejor opción únicamente cuando tu propio proyecto depende de herramientas de Linux, algo que vemos más abajo.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Para los comandos exactos de instalación y las últimas opciones, consulta el <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">repositorio oficial de OpenAI Codex CLI</a>, ya que el método de instalación va cambiando con el tiempo. Esta guía es el espejo de nuestra <a href="/es/guias/claude-code-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de Claude Code en Windows</a>, pero para OpenAI Codex.',
+          text: 'Estos comandos salen de la <a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener noreferrer" class="' + link + '">página de Codex CLI de OpenAI</a>, comprobados el 29 de diciembre de 2026. Para la primera sesión, los permisos y los comandos del día a día, lee <a href="/es/guias/como-usar-codex-cli" class="' + link + '">Cómo usar Codex CLI</a>. También hay una <a href="/es/guias/claude-code-en-windows" class="' + link + '">guía de Claude Code en Windows</a>.',
         },
       ],
     },
@@ -64,50 +65,76 @@ codex`,
         {
           type: 'list',
           items: [
-            'Windows 10 o Windows 11, de 64 bits. Codex CLI es una herramienta de línea de comandos que ejecutas desde un terminal.',
-            'Node.js (una versión LTS reciente) y npm, que viene con Node.js. Es lo que necesita la instalación nativa en Windows.',
-            'Un terminal: Windows Terminal o PowerShell, los dos vienen con Windows. PowerShell sirve perfectamente para instalar y ejecutar Codex.',
-            'Una cuenta de OpenAI con acceso a Codex, para iniciar sesión la primera vez que lo ejecutes.',
+            'Windows 11 de 64 bits es la versión que recomienda OpenAI. Un Windows 10 al día puede funcionar desde la versión 1809, pero OpenAI avisa de que es menos fiable.',
+            'PowerShell y <code>winget</code>, que OpenAI espera encontrar en el PC. Si falta <code>winget</code>, actualiza antes Windows.',
+            'Una cuenta de ChatGPT con acceso a Codex, o una API key de OpenAI. La <a href="/es/guias/planes-y-precios-de-codex" class="' + link + '">guía de precios de Codex</a> compara los planes.',
+            'Node.js, solo si eliges instalarlo con npm.',
           ],
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          content: 'Si aún no tienes Node.js, instálalo desde la web oficial de Node.js o con un gestor de paquetes de Windows como WinGet (<code>winget install OpenJS.NodeJS.LTS</code>). Después de instalarlo, cierra y vuelve a abrir el terminal para que <code>node</code> y <code>npm</code> queden en tu PATH.',
         },
       ],
     },
     {
       id: 'instalacion-nativa-paso-a-paso',
-      title: 'Instalación nativa en Windows paso a paso',
+      title: 'Instala Codex desde PowerShell, paso a paso',
       content: [
-        {
-          type: 'paragraph',
-          text: 'Con Node.js ya en su sitio, instalar Codex CLI de forma nativa en Windows lleva más o menos un minuto:',
-        },
         {
           type: 'list',
           items: [
-            'Abre Windows Terminal o PowerShell. No hace falta ejecutarlo como administrador.',
-            'Comprueba que Node.js está listo con <code>node --version</code> y <code>npm --version</code>.',
-            'Instala Codex CLI globalmente: <code>npm install -g @openai/codex</code>',
-            'Cierra y vuelve a abrir el terminal para que el nuevo comando quede en tu PATH.',
-            'Ejecuta <code>codex --version</code> para confirmar que está instalado.',
+            'Abre una ventana nueva de PowerShell. No hace falta ejecutarla como administrador.',
+            'Pega el comando del instalador y pulsa Intro. Descarga Codex en <code>%LOCALAPPDATA%\\Programs\\OpenAI\\Codex\\bin</code> y añade esa carpeta al PATH de tu usuario.',
+            'Si ya tenías Codex de npm o de Bun, el instalador te propone desinstalar esa copia. Acepta, para que Windows no siga abriendo la antigua.',
+            'Al final pregunta "Start Codex now?". Responde que no si quieres ir antes a la carpeta de tu proyecto.',
+            'Abre otra ventana de PowerShell y ejecuta <code>codex --version</code>.',
           ],
         },
         {
+          type: 'heading',
+          level: 3,
+          id: 'instalar-con-winget',
+          text: 'Instalar Codex con winget',
+        },
+        {
           type: 'paragraph',
-          text: 'Para actualizar Codex más adelante, vuelve a ejecutar el mismo comando de npm, que descarga la última versión publicada:',
+          text: 'OpenAI también publica cada versión estable de Codex en winget, el gestor de paquetes de Windows. Es el comando más corto y tampoco necesita Node.js. Cuando termine, abre una ventana nueva de PowerShell.',
         },
         {
           type: 'code',
           language: 'powershell',
-          code: 'npm install -g @openai/codex@latest',
+          code: 'winget install OpenAI.Codex',
         },
         {
-          type: 'callout',
-          variant: 'warning',
-          content: 'Si <code>npm install -g</code> falla con un error de permisos, evita ejecutar PowerShell como administrador solo para forzarlo. La solución más limpia es una configuración de Node.js donde tu carpeta global de npm viva dentro de tu perfil de usuario, algo que el instalador estándar de Node.js en Windows ya deja resuelto.',
+          type: 'heading',
+          level: 3,
+          id: 'instalar-con-npm',
+          text: 'Instalar Codex con npm',
+        },
+        {
+          type: 'paragraph',
+          text: 'El paquete de npm instala el mismo CLI y necesita Node.js. Si no tienes Node.js, <code>winget install OpenJS.NodeJS.LTS</code> lo instala. Después abre un terminal nuevo y ejecuta:',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: 'npm install -g @openai/codex',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'actualizar-codex',
+          text: 'Actualizar Codex en Windows',
+        },
+        {
+          type: 'paragraph',
+          text: '<code>codex update</code> funciona si instalaste Codex con el instalador de PowerShell o con npm. No sirve para winget, así que esa copia se actualiza con el propio winget. Si tu versión es tan antigua que no tiene <code>codex update</code>, ejecuta otra vez el instalador o <code>npm install -g @openai/codex@latest</code>.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `# Instalado con el instalador de PowerShell o con npm
+codex update
+
+# Instalado con winget
+winget upgrade OpenAI.Codex`,
         },
       ],
     },
@@ -118,32 +145,24 @@ codex`,
         {
           type: 'list',
           items: [
-            'Abre un terminal en la carpeta de un proyecto y escribe <code>codex</code>.',
-            'La primera vez, Codex te guía para iniciar sesión con tu cuenta de OpenAI.',
-            'Tu navegador se abre con el login de OpenAI. Inicia sesión y vuelve al terminal.',
-            'De vuelta en el terminal, ya está: pídele a Codex algo sobre tu código y déjalo trabajar.',
+            'Abre un terminal en la carpeta de tu proyecto y escribe <code>codex</code>.',
+            'Elige <strong>Sign in with ChatGPT</strong>. Se abre tu navegador: entra ahí y vuelve al terminal.',
+            'Empieza con algo pequeño, como <code>Explícame este proyecto</code>.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Una vez que inicias sesión, Codex recuerda tus credenciales, así que la próxima vez que ejecutes <code>codex</code> en cualquier carpeta arranca directamente. Cada terminal que abras es su propia sesión de Codex independiente.',
+          text: 'Codex recuerda la sesión, así que la próxima vez arranca directamente. Cada terminal que abres es una sesión de Codex aparte.',
         },
       ],
     },
     {
       id: 'instalacion-wsl',
-      title: 'Ejecutar Codex CLI en WSL (y cuándo es mejor opción)',
+      title: 'Instalar Codex CLI en WSL',
       content: [
         {
           type: 'paragraph',
-          text: 'WSL (Subsistema de Windows para Linux) te permite ejecutar un entorno Linux real dentro de Windows. Codex CLI funciona ahí exactamente igual, y hay dos escenarios donde WSL es la mejor opción:',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Tu proyecto depende de herramientas de Linux.</strong> Si tu cadena de build, scripts o dependencias asumen Linux, ejecuta Codex CLI donde realmente corre tu proyecto para que las rutas y los comandos de shell coincidan.',
-            '<strong>Quieres un mayor aislamiento al ejecutar comandos.</strong> Cierto sandboxing y el comportamiento de comandos nativos de Linux solo encajan bien dentro de un entorno Linux, que en Windows significa WSL 2.',
-          ],
+          text: 'WSL (Subsistema de Windows para Linux) ejecuta un sistema Linux real dentro de Windows. Instala Codex ahí si tu repositorio ya está en WSL, o si sus scripts y herramientas necesitan Linux.',
         },
         {
           type: 'paragraph',
@@ -164,25 +183,59 @@ codex`,
         },
         {
           type: 'paragraph',
-          text: 'Dos detalles a tener en cuenta en WSL. Si el login por navegador no vuelve al terminal, ejecuta <code>codex login --device-auth</code>, abre el enlace que aparece y escribe el código de un solo uso. Este método está en beta y hay que activarlo antes en los ajustes de seguridad de ChatGPT, o lo activa un administrador si usas un espacio de trabajo. Guarda también el proyecto en tu carpeta personal de Linux, por ejemplo <code>~/code</code>, porque trabajar con archivos de <code>/mnt/c</code> puede ser más lento. La <a href="https://learn.chatgpt.com/docs/windows/wsl" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">página de OpenAI sobre WSL</a> tiene los pasos actualizados.',
+          text: 'Dos detalles a tener en cuenta en WSL. Si el login por navegador no vuelve al terminal, ejecuta <code>codex login --device-auth</code>, abre el enlace que aparece y escribe el código de un solo uso. Este método está en beta y hay que activarlo antes en los ajustes de seguridad de ChatGPT, o lo activa un administrador si usas un espacio de trabajo. Guarda también el proyecto en tu carpeta personal de Linux, por ejemplo <code>~/code</code>, porque trabajar con archivos de <code>/mnt/c</code> puede ser más lento. La <a href="https://learn.chatgpt.com/docs/windows/wsl" target="_blank" rel="noopener noreferrer" class="' + link + '">página de OpenAI sobre WSL</a> tiene los pasos actualizados. Para las opciones propias de Linux y el login por SSH, mira <a href="/es/guias/codex-cli-en-linux" class="' + link + '">Codex CLI en Linux</a>.',
+        },
+      ],
+    },
+    {
+      id: 'sandbox-de-windows',
+      title: 'El sandbox de Codex en Windows',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Codex ejecuta los comandos dentro de un sandbox. Por defecto pueden cambiar archivos en la carpeta de tu proyecto y no tienen acceso a internet. En Windows nativo el sandbox usa funciones del propio Windows, así que no necesitas WSL para tenerlo. Codex tiene tres versiones:',
+        },
+        {
+          type: 'table',
+          headers: ['Sandbox', 'Qué necesita', 'Cuándo usarlo'],
+          rows: [
+            ['<code>mxc</code>', 'Un Windows 11 compatible (24H2 o 25H2). Sin paso de administrador', 'OpenAI lo recomienda en todos los PC que lo admiten'],
+            ['<code>elevated</code>', 'Un administrador aprueba la configuración una vez', 'Cuando <code>mxc</code> no está disponible'],
+            ['<code>unelevated</code>', 'Nada', 'Cuando tu empresa bloquea el paso de administrador. Aísla menos la red'],
+          ],
+          caption: 'Opciones de sandbox de Codex en Windows, según la documentación de OpenAI, comprobada el 29 de diciembre de 2026.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Para que el CLI pueda usar <code>mxc</code>, añade estas líneas a <code>%USERPROFILE%\\.codex\\config.toml</code>. En un PC que no lo admite, Codex usa una de las otras dos:',
+        },
+        {
+          type: 'code',
+          language: 'toml',
+          code: `[features]
+prefer_mxc = true`,
+        },
+        {
+          type: 'paragraph',
+          text: 'La <a href="https://learn.chatgpt.com/docs/windows/windows-sandbox" target="_blank" rel="noopener noreferrer" class="' + link + '">página de OpenAI sobre el sandbox de Windows</a> explica cómo comprobar si tu PC lo admite. Para decidir cuándo tiene que preguntarte Codex, mira la <a href="/es/guias/modo-yolo-codex" class="' + link + '">guía del modo automático y YOLO de Codex</a>.',
         },
       ],
     },
     {
       id: 'nativo-vs-wsl',
-      title: 'Windows nativo vs WSL: ¿cuál usar?',
+      title: 'Windows nativo o WSL: ¿cuál usar?',
       content: [
         {
           type: 'list',
           items: [
-            '<strong>Windows nativo:</strong> lo mejor para proyectos nativos de Windows (.NET, Unity, desarrollo web con herramientas de Windows). Setup más simple, solo Node.js más una instalación con npm, y se ejecuta directamente desde PowerShell.',
-            '<strong>WSL 2:</strong> lo mejor para toolchains de Linux y para un mayor aislamiento de comandos. Tus archivos viven en el sistema de archivos de Linux, así que los proyectos Linux-first se comportan exactamente igual que en un servidor.',
+            '<strong>Windows nativo:</strong> para proyectos en tu disco de Windows y para herramientas de Windows como .NET o Unity. Se instala con un comando de PowerShell.',
+            '<strong>WSL 2:</strong> para repositorios que ya están en WSL y para herramientas que necesitan Linux. OpenAI también lo propone si el sandbox de Windows no te sirve.',
             '<strong>WSL 1:</strong> Codex no lo admite desde la versión 0.115. Ejecuta <code>wsl -l -v</code> en PowerShell para ver qué versión usa tu distribución y <code>wsl --set-version Ubuntu 2</code> para pasar Ubuntu a WSL 2.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Si no lo tienes claro, empieza con la nativa. Es el camino con menos fricción en Windows y siempre puedes añadir una instalación en WSL después; las dos pueden convivir en la misma máquina, e incluso puedes apuntar distintos terminales de Codex a distintos setups.',
+          text: 'Si no lo tienes claro, empieza con Windows nativo. Las dos instalaciones van por separado, así que puedes añadir Codex a WSL más adelante y quedarte con ambas.',
         },
       ],
     },
@@ -193,16 +246,17 @@ codex`,
         {
           type: 'list',
           items: [
-            '<strong>"codex is not recognized as a command":</strong> la carpeta global de binarios de npm no está en tu PATH, o no reabriste el terminal después de instalar. Cierra y vuelve a abrir PowerShell, y confirma que <code>npm config get prefix</code> apunta a una carpeta que esté en tu PATH.',
-            '<strong>"npm is not recognized":</strong> Node.js no está instalado o no está en tu PATH. Instala Node.js LTS, reabre el terminal y comprueba <code>node --version</code>.',
-            '<strong>Errores EACCES o de permisos en <code>npm install -g</code>:</strong> tu carpeta global de npm no es escribible por tu usuario. Reinstala Node.js con el instalador oficial de Windows o configura un prefix de npm dentro de tu perfil de usuario en lugar de forzarlo con permisos de administrador.',
-            '<strong>Proxy corporativo o errores SSL durante la instalación:</strong> configura npm con los datos de tu proxy, o haz la instalación desde una red que no esté detrás del proxy y actualiza después.',
-            '<strong>Codex se comporta raro con rutas o comandos de Windows:</strong> es probable que tu proyecto espere un shell de Unix. Ejecuta Codex dentro de WSL para ese proyecto, así las rutas y los comandos coinciden.',
+            '<strong>«codex» no se reconoce:</strong> esa ventana todavía no conoce la carpeta de instalación. Abre una ventana nueva de PowerShell. Si el error sigue, comprueba que <code>%LOCALAPPDATA%\\Programs\\OpenAI\\Codex\\bin</code> está en el PATH de tu usuario. Con npm, la carpeta que hay que mirar es la que devuelve <code>npm config get prefix</code>.',
+            '<strong>«npm» no se reconoce:</strong> Node.js no está instalado o no está en tu PATH. Instala Node.js LTS y abre un terminal nuevo, o usa el instalador de PowerShell, que no necesita npm.',
+            '<strong>Codex sigue abriendo una versión antigua:</strong> tienes dos instalaciones. <code>where.exe codex</code> las muestra en el orden en que las usa Windows. Desinstala la que no quieras.',
+            '<strong>Errores de permisos en <code>npm install -g</code>:</strong> tu usuario no puede escribir en la carpeta global de npm. Reinstala Node.js con su instalador oficial de Windows, o usa el instalador de PowerShell.',
+            '<strong>La configuración del sandbox falla:</strong> la versión <code>elevated</code> necesita un administrador, y algunos equipos de empresa la bloquean. Pide a tu equipo de informática que la apruebe. Mientras tanto, pon <code>sandbox = "unelevated"</code> dentro de <code>[windows]</code> en <code>config.toml</code>, si tu empresa lo permite.',
+            '<strong>Codex tiene problemas con rutas o comandos:</strong> lo más probable es que el proyecto espere un shell de Unix. Ejecuta Codex dentro de WSL para ese proyecto.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Para cualquier otra cosa, el <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">repositorio oficial de Codex CLI</a> registra los problemas conocidos y las instrucciones de instalación actuales, que es la fuente de verdad a medida que la herramienta evoluciona.',
+          text: 'Para cualquier otra cosa, ejecuta <code>codex doctor</code>, que revisa la instalación, el inicio de sesión y la configuración, o busca entre los problemas conocidos del <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="' + link + '">repositorio de Codex</a>.',
         },
       ],
     },
@@ -212,29 +266,15 @@ codex`,
       content: [
         {
           type: 'paragraph',
-          text: 'Con Codex CLI funcionando, el siguiente cuello de botella aparece rápido: un terminal significa una tarea a la vez. Le das algo que hacer a Codex, y a esperar. La mayoría acaba abriendo varias pestañas de terminal y perdiendo la pista de qué agente terminó, cuál está esperando un permiso y qué cambió cada uno.',
+          text: 'Con un solo terminal, le das una tarea a Codex y esperas. Casi todo el mundo acaba abriendo más pestañas, y enseguida deja de saber qué sesión ha terminado, cuál espera un permiso y qué ha cambiado cada una.',
         },
         {
           type: 'paragraph',
-          text: 'Ese es el problema que resuelve <a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a>, y es una app de escritorio nativa para Windows, macOS y Linux. Ejecuta tu Codex CLI dentro de un espacio de trabajo visual, así que los desarrolladores en Windows tienen una GUI de verdad más varios terminales de Codex en paralelo, con notificaciones de escritorio cuando un agente termina o necesita tu input, historial buscable de todas las sesiones y un diff en vivo de lo que cambió cada terminal.',
+          text: '<a href="/es" class="' + link + '">CodeAgentSwarm</a> es una app de escritorio nativa para Windows, macOS y Linux que ejecuta tu Codex CLI en un espacio de trabajo visual. Ves varios terminales de Codex en paralelo, recibes una notificación cuando un agente termina o necesita algo, buscas en el historial de todas las sesiones y ves en vivo un diff de lo que ha cambiado cada terminal.',
         },
         {
           type: 'paragraph',
-          text: 'Si quieres tirar por ese camino, estas guías son el siguiente paso natural: <a href="/es/guias/enjambre-de-agentes-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">ejecutar un enjambre de agentes Codex</a>, <a href="/es/guias/ejecutar-multiples-sesiones-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">ejecutar múltiples sesiones de Codex</a> y la visión más amplia del <a href="/es/guias/enjambre-de-agentes-cli-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">enjambre de agentes CLI de IA</a> en cualquier CLI. Si quieres una ventana en lugar de pestañas de terminal, mira la <a href="/es/guias/interfaz-grafica-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de la interfaz gráfica para Codex</a>. ¿Usas un Mac? Mira <a href="/es/guias/codex-cli-en-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI en Mac</a>.',
-        },
-      ],
-    },
-    {
-      id: 'conclusion',
-      title: 'Conclusión',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'Ejecutar Codex CLI en Windows es sencillo: instala Node.js, ejecuta una instalación con npm y arráncalo desde PowerShell. La nativa es la opción correcta por defecto para la mayoría de desarrolladores en Windows; WSL 2 está ahí para cuando tu proyecto depende de herramientas de Linux o quieres un mayor aislamiento de comandos.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Instálalo, inicia sesión una vez, y cuando un solo terminal se te quede corto, CodeAgentSwarm te da una GUI nativa de Windows para ejecutar varios agentes de Codex en paralelo sin perder el hilo.',
+          text: 'Siguientes pasos: <a href="/es/guias/enjambre-de-agentes-codex" class="' + link + '">montar un enjambre de agentes Codex</a>, <a href="/es/guias/ejecutar-multiples-sesiones-codex" class="' + link + '">ejecutar múltiples sesiones de Codex</a> y la visión general del <a href="/es/guias/enjambre-de-agentes-cli-ia" class="' + link + '">enjambre de agentes CLI de IA</a> para cualquier CLI. Si quieres una ventana en lugar de pestañas de terminal, mira la <a href="/es/guias/interfaz-grafica-codex" class="' + link + '">guía de la interfaz gráfica para Codex</a>. ¿Usas un Mac? Mira <a href="/es/guias/codex-cli-en-mac" class="' + link + '">Codex CLI en Mac</a>.',
         },
       ],
     },
@@ -242,27 +282,35 @@ codex`,
   faq: [
     {
       question: '¿Codex CLI funciona en Windows?',
-      answer: 'Sí. Puedes instalar OpenAI Codex CLI de forma nativa en Windows con npm en PowerShell, siempre que tengas Node.js instalado. También puedes ejecutarlo dentro de WSL si tu proyecto depende de herramientas de Linux. Las dos formas funcionan y pueden convivir en la misma máquina.',
-    },
-    {
-      question: '¿Necesito WSL para ejecutar Codex CLI en Windows?',
-      answer: 'No. El camino nativo es instalar Codex CLI con npm y ejecutarlo desde PowerShell. WSL solo es la mejor opción cuando tu propio proyecto depende de herramientas de Linux o quieres un mayor aislamiento de comandos. Para la mayoría de proyectos nativos de Windows puedes saltarte WSL por completo.',
+      answer: 'Sí. OpenAI Codex CLI funciona de forma nativa en Windows de 64 bits, y OpenAI recomienda Windows 11. También puedes ejecutarlo dentro de WSL 2 si tu proyecto necesita Linux. Las dos instalaciones pueden convivir en el mismo PC.',
     },
     {
       question: '¿Cómo instalo Codex CLI en Windows?',
-      answer: 'Instala Node.js (una versión LTS reciente), abre PowerShell y ejecuta "npm install -g @openai/codex". Reabre el terminal, ejecuta "codex --version" para confirmar, y luego ejecuta "codex" dentro de la carpeta de un proyecto e inicia sesión con tu cuenta de OpenAI. Consulta el repositorio oficial de OpenAI Codex para los comandos exactos más recientes.',
+      answer: 'Abre una ventana nueva de PowerShell y ejecuta: powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex". Después abre otra ventana, ejecuta "codex" en la carpeta de un proyecto y elige Sign in with ChatGPT. También funciona "winget install OpenAI.Codex" y, si tienes Node.js, "npm install -g @openai/codex".',
+    },
+    {
+      question: '¿Necesito Node.js para instalar Codex CLI en Windows?',
+      answer: 'No. El instalador de PowerShell y winget no lo necesitan. Node.js solo hace falta si instalas Codex con npm.',
+    },
+    {
+      question: '¿Necesito WSL para ejecutar Codex CLI en Windows?',
+      answer: 'No. Codex funciona de forma nativa en Windows y tiene su propio sandbox de Windows. Usa WSL 2 cuando tu repositorio ya esté ahí o cuando sus herramientas necesiten Linux.',
     },
     {
       question: '¿Cómo instalo Codex CLI en WSL?',
       answer: 'Abre tu terminal de WSL 2, no PowerShell, y ejecuta "curl -fsSL https://chatgpt.com/codex/install.sh | sh". No necesita Node.js. Después abre otro terminal de WSL, ejecuta "codex" dentro de la carpeta de tu proyecto e inicia sesión. Si todavía no tienes WSL, ejecuta antes "wsl --install" en PowerShell como administrador. Codex no admite WSL 1 desde la versión 0.115.',
     },
     {
+      question: '¿Cómo actualizo Codex CLI en Windows?',
+      answer: 'Ejecuta "codex update" si lo instalaste con el instalador de PowerShell o con npm. Si usaste winget, ejecuta "winget upgrade OpenAI.Codex". "codex --version" muestra la versión instalada.',
+    },
+    {
       question: '¿Puedo ejecutar varias sesiones de Codex a la vez en Windows?',
-      answer: 'Sí. Cada sesión de Codex CLI es su propio proceso, así que puedes abrir varios terminales y ejecutar codex en cada uno sobre el mismo proyecto. CodeAgentSwarm es una app de escritorio nativa para Windows que supervisa varios terminales de Codex en un único espacio de trabajo visual, con notificaciones, historial buscable y diffs en vivo.',
+      answer: 'Sí. Cada sesión de Codex CLI es su propio proceso, así que puedes abrir varios terminales y ejecutar codex en cada uno. CodeAgentSwarm es una app de escritorio nativa para Windows que los muestra en un solo espacio de trabajo, con notificaciones, historial buscable y diffs en vivo.',
     },
     {
       question: '¿CodeAgentSwarm funciona en Windows?',
-      answer: 'Sí. CodeAgentSwarm es una app de escritorio nativa para Windows (x64 y ARM64), macOS y Linux. Funciona sobre tu instalación existente de Codex CLI y permite a los desarrolladores en Windows supervisar varios terminales de Codex en paralelo con una GUI de verdad.',
+      answer: 'Sí. CodeAgentSwarm es una app de escritorio nativa para Windows (x64 y ARM64), macOS y Linux. Usa tu instalación de Codex CLI.',
     },
   ],
 }

@@ -16,8 +16,9 @@ Gemini CLI fue una buena herramienta y se ganó a su público, así que esto no 
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'Gemini CLI', 'migrar'],
     publishedAt: '2026-06-29',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'antigravity-cli-vs-gemini-cli',
+    relatedSlug: 'como-usar-antigravity-cli',
   },
   sections: [
     {
@@ -86,13 +87,13 @@ Gemini CLI fue una buena herramienta y se ganó a su público, así que esto no 
           type: 'list',
           items: [
             '<strong>Gemini CLI:</strong> solo modelos Gemini. La idea entera era un agente de terminal con tecnología Gemini, y elegías el modelo Gemini que querías.',
-            '<strong>Antigravity CLI:</strong> modelos de Gemini, Claude y de pesos abiertos en el mismo terminal, según tu plan. A octubre de 2026 la <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">lista oficial de modelos</a> ofrece Gemini 3.8 Flash en todos los planes, Gemini 4 Argon, Claude Sonnet 5.5 y Claude Opus 5.5 en los planes de pago de Google AI, y Claude Sonnet 4.6, Claude Opus 4.6 y GPT-OSS 120B en el plan gratuito hasta el 2 de noviembre de 2026. Eliges con <code>/model</code> o <code>--model</code>.',
+            '<strong>Antigravity CLI:</strong> modelos de Gemini y de Claude en el mismo terminal, según tu plan. En diciembre de 2026 la <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">lista oficial de modelos</a> ofrece Gemini Helium y Gemini Hydrogen en todos los planes. Los planes de pago Google AI Pro y Ultra añaden Gemini Neon, Gemini Carbon, Claude Sonnet 5.5 y Claude Opus 5.5. Eliges con <code>/model</code> o <code>--model</code>.',
           ],
         },
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Este es el cambio práctico más grande. Antigravity CLI ya no es una herramienta solo de Gemini. Sigue liderando con Gemini, pero puedes cambiar a un modelo Claude o de pesos abiertos cuando encaja mejor con la tarea, sin salir de <code>agy</code>.',
+          content: 'Este es el cambio práctico más grande. Antigravity CLI ya no es una herramienta solo de Gemini. Gemini sigue siendo su modelo principal, pero con un plan de pago Pro o Ultra puedes cambiar a un modelo Claude cuando encaja mejor con la tarea, sin salir de <code>agy</code>.',
         },
         {
           type: 'heading',
@@ -156,7 +157,7 @@ Gemini CLI fue una buena herramienta y se ganó a su público, así que esto no 
         },
         {
           type: 'paragraph',
-          text: 'Ejecuta el script de instalación. Deja un único binario, así que no tienes que tocar Node ni tu antigua instalación por npm de Gemini CLI.',
+          text: 'Ejecuta el script de instalación. Deja un único binario, así que no tienes que tocar Node ni tu antigua instalación por npm de Gemini CLI. El comando de abajo es para macOS y Linux. Windows tiene su propio instalador de PowerShell, explicado en <a href="/es/guias/antigravity-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI en Windows</a>, y hay guías aparte para <a href="/es/guias/antigravity-cli-en-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Mac</a> y <a href="/es/guias/antigravity-cli-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a>.',
         },
         {
           type: 'code',
@@ -176,7 +177,7 @@ Gemini CLI fue una buena herramienta y se ganó a su público, así que esto no 
         {
           type: 'code',
           language: 'bash',
-          code: '# Primer arranque - te pedirá importar tu config antigua de Gemini CLI\nagy',
+          code: '# Primer arranque: te pedirá importar tu config antigua de Gemini CLI\nagy',
         },
         {
           type: 'paragraph',
@@ -189,6 +190,7 @@ Gemini CLI fue una buena herramienta y se ganó a su público, así que esto no 
             'Tus extensiones, convertidas en plugins de Antigravity (los comandos personalizados pasan a ser skills)',
             'Tus tokens de sesión, que pasan al llavero del sistema',
             'No siempre: los temas de terminal personalizados y las skills de proyecto en <code>.gemini/skills/</code>, que mueves a mano a <code>.agents/skills/</code>',
+            'Los servidores MCP remotos pueden necesitar un cambio: Antigravity lee la dirección de <code>serverUrl</code> y espera un endpoint Streamable HTTP. No lee las claves antiguas <code>httpUrl</code> y <code>sseUrl</code>',
           ],
         },
         {
@@ -280,7 +282,7 @@ Gemini CLI fue una buena herramienta y se ganó a su público, así que esto no 
     },
     {
       question: '¿Cuál es la diferencia entre Antigravity CLI y Gemini CLI?',
-      answer: 'Antigravity CLI viene como un único binario compilado sin runtime de Node ni de Python, mientras que Gemini CLI era una herramienta de npm/Node. Antigravity CLI ofrece modelos de Gemini, Claude y de pesos abiertos en el mismo terminal, según tu plan, mientras que Gemini CLI era solo Gemini. Antigravity CLI es multiagente por defecto y puede coordinar subagentes, mientras que Gemini CLI era un único chat lineal. Además reutiliza el home ~/.gemini e importa tu config antigua.',
+      answer: 'Antigravity CLI viene como un único binario compilado sin runtime de Node ni de Python, mientras que Gemini CLI era una herramienta de npm/Node. Antigravity CLI ofrece modelos de Gemini y de Claude en el mismo terminal, según tu plan, mientras que Gemini CLI era solo Gemini. Antigravity CLI es multiagente por defecto y puede coordinar subagentes, mientras que Gemini CLI era un único chat lineal. Además reutiliza el home ~/.gemini e importa tu config antigua.',
     },
     {
       question: '¿Antigravity CLI es mejor que Gemini CLI?',
@@ -292,7 +294,7 @@ Gemini CLI fue una buena herramienta y se ganó a su público, así que esto no 
     },
     {
       question: '¿Antigravity CLI usa modelos Gemini?',
-      answer: 'Sí, y lidera con ellos. A octubre de 2026 Gemini 3.8 Flash está disponible en todos los planes y Gemini 4 Argon en los planes de pago de Google AI. También va más allá de Gemini: el mismo terminal ofrece modelos Claude y, en el plan gratuito hasta el 2 de noviembre de 2026, GPT-OSS 120B. Elige con /model o --model, y ejecuta agy models para ver lo que incluye tu plan.',
+      answer: 'Sí, son sus modelos principales. En diciembre de 2026 Gemini Helium y Gemini Hydrogen están disponibles en todos los planes, y Gemini Neon y Gemini Carbon en los planes de pago Google AI Pro y Ultra. Esos planes de pago también incluyen Claude Sonnet 5.5 y Claude Opus 5.5 en el mismo terminal. Elige con /model o --model, y ejecuta agy models para ver lo que incluye tu plan.',
     },
   ],
 }

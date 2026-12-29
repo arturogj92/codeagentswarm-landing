@@ -20,6 +20,7 @@ Cuando lo tengas funcionando, también te enseñamos a pasar de un terminal a va
     publishedAt: '2026-09-29',
     updatedAt: '2026-10-05',
     alternateSlug: 'antigravity-cli-on-linux',
+    relatedSlug: 'enjambre-de-agentes-antigravity',
   },
   sections: [
     {
@@ -143,7 +144,7 @@ agy`,
         },
         {
           type: 'paragraph',
-          text: 'Siguientes pasos: <a href="/es/guias/ejecutar-multiples-sesiones-antigravity-cli" class="' + link + '">ejecutar múltiples sesiones de Antigravity CLI</a> y, si también trabajas en Windows, <a href="/es/guias/antigravity-cli-en-windows" class="' + link + '">Antigravity CLI en Windows</a>.',
+          text: 'Siguientes pasos: <a href="/es/guias/ejecutar-multiples-sesiones-antigravity-cli" class="' + link + '">ejecutar múltiples sesiones de Antigravity CLI</a> y, si también usas otro ordenador, <a href="/es/guias/antigravity-cli-en-windows" class="' + link + '">Antigravity CLI en Windows</a> o <a href="/es/guias/antigravity-cli-en-mac" class="' + link + '">en Mac</a>.',
         },
       ],
     },

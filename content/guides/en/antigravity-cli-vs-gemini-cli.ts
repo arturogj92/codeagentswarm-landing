@@ -16,8 +16,9 @@ Gemini CLI was a good tool and it earned its audience, so this is not a hype pie
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'Gemini CLI', 'Migrate'],
     publishedAt: '2026-06-29',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'antigravity-cli-vs-gemini-cli',
+    relatedSlug: 'how-to-use-antigravity-cli',
   },
   sections: [
     {
@@ -86,13 +87,13 @@ Gemini CLI was a good tool and it earned its audience, so this is not a hype pie
           type: 'list',
           items: [
             '<strong>Gemini CLI:</strong> Gemini models only. The whole point was a Gemini-powered terminal agent, and you selected the Gemini model you wanted.',
-            '<strong>Antigravity CLI:</strong> Gemini, Claude and open-weight models in the same terminal, depending on your plan. As of October 2026 the <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official model list</a> offers Gemini 3.8 Flash on every plan, Gemini 4 Argon, Claude Sonnet 5.5 and Claude Opus 5.5 on paid Google AI plans, and Claude Sonnet 4.6, Claude Opus 4.6 and GPT-OSS 120B on the free tier until November 2, 2026. You choose with <code>/model</code> or <code>--model</code>.',
+            '<strong>Antigravity CLI:</strong> Gemini and Claude models in the same terminal, depending on your plan. As of December 2026 the <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official model list</a> offers Gemini Helium and Gemini Hydrogen on every plan. Paid Google AI Pro and Ultra plans add Gemini Neon, Gemini Carbon, Claude Sonnet 5.5 and Claude Opus 5.5. You choose with <code>/model</code> or <code>--model</code>.',
           ],
         },
         {
           type: 'callout',
           variant: 'tip',
-          content: 'This is the biggest practical change. Antigravity CLI is no longer a Gemini-only tool. It still leads with Gemini, but you can switch to a Claude or open-weight model when that fits the task better, without leaving <code>agy</code>.',
+          content: 'This is the biggest practical change. Antigravity CLI is no longer a Gemini-only tool. It still leads with Gemini, but on a paid Pro or Ultra plan you can switch to a Claude model when that fits the task better, without leaving <code>agy</code>.',
         },
         {
           type: 'heading',
@@ -156,7 +157,7 @@ Gemini CLI was a good tool and it earned its audience, so this is not a hype pie
         },
         {
           type: 'paragraph',
-          text: 'Run the install script. It drops a single binary, so you do not need to touch Node or your old npm install of Gemini CLI.',
+          text: 'Run the install script. It drops a single binary, so you do not need to touch Node or your old npm install of Gemini CLI. The command below is for macOS and Linux. Windows has its own PowerShell installer, covered in <a href="/en/guides/antigravity-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI on Windows</a>, and there are separate guides for <a href="/en/guides/antigravity-cli-on-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Mac</a> and <a href="/en/guides/antigravity-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a>.',
         },
         {
           type: 'code',
@@ -176,7 +177,7 @@ Gemini CLI was a good tool and it earned its audience, so this is not a hype pie
         {
           type: 'code',
           language: 'bash',
-          code: '# First launch - it will ask to import your old Gemini CLI config\nagy',
+          code: '# First launch: it will ask to import your old Gemini CLI config\nagy',
         },
         {
           type: 'paragraph',
@@ -189,6 +190,7 @@ Gemini CLI was a good tool and it earned its audience, so this is not a hype pie
             'Your extensions, converted into Antigravity plugins (custom commands become skills)',
             'Your session tokens, moved into the system keyring',
             'Not always: custom terminal themes, and workspace skills in <code>.gemini/skills/</code>, which you move to <code>.agents/skills/</code> by hand',
+            'Remote MCP servers may need a change: Antigravity reads the address from <code>serverUrl</code> and expects a Streamable HTTP endpoint. It does not read the old <code>httpUrl</code> and <code>sseUrl</code> keys',
           ],
         },
         {
@@ -280,7 +282,7 @@ Gemini CLI was a good tool and it earned its audience, so this is not a hype pie
     },
     {
       question: 'What is the difference between Antigravity CLI and Gemini CLI?',
-      answer: 'Antigravity CLI ships as one compiled binary with no Node or Python runtime, while Gemini CLI was an npm/Node tool. Antigravity CLI offers Gemini, Claude and open-weight models in the same terminal, depending on your plan, whereas Gemini CLI was Gemini only. Antigravity CLI is multi-agent by default and can coordinate sub-agents, while Gemini CLI was a single linear chat. It also reuses the ~/.gemini home and imports your old config.',
+      answer: 'Antigravity CLI ships as one compiled binary with no Node or Python runtime, while Gemini CLI was an npm/Node tool. Antigravity CLI offers Gemini and Claude models in the same terminal, depending on your plan, whereas Gemini CLI was Gemini only. Antigravity CLI is multi-agent by default and can coordinate sub-agents, while Gemini CLI was a single linear chat. It also reuses the ~/.gemini home and imports your old config.',
     },
     {
       question: 'Is Antigravity CLI better than Gemini CLI?',
@@ -292,7 +294,7 @@ Gemini CLI was a good tool and it earned its audience, so this is not a hype pie
     },
     {
       question: 'Does Antigravity CLI use Gemini models?',
-      answer: 'Yes, and it leads with them. As of October 2026 Gemini 3.8 Flash is available on every plan and Gemini 4 Argon on paid Google AI plans. It also goes beyond Gemini: the same terminal offers Claude models and, on the free tier until November 2, 2026, GPT-OSS 120B. Choose with /model or --model, and run agy models to see what your plan includes.',
+      answer: 'Yes, and it leads with them. As of December 2026 Gemini Helium and Gemini Hydrogen are available on every plan, and Gemini Neon and Gemini Carbon on paid Google AI Pro and Ultra plans. Those paid plans also include Claude Sonnet 5.5 and Claude Opus 5.5 in the same terminal. Choose with /model or --model, and run agy models to see what your plan includes.',
     },
   ],
 }

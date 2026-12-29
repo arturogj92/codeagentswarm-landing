@@ -91,12 +91,16 @@ import enClaudeCodeMac from './en/claude-code-on-mac'
 import enCodexMac from './en/codex-cli-on-mac'
 import esClaudeCodeMac from './es/claude-code-en-mac'
 import esCodexMac from './es/codex-cli-en-mac'
+import enHowToUseCodexCli from './en/how-to-use-codex-cli'
+import esComoUsarCodexCli from './es/como-usar-codex-cli'
 import enOpencodeOnLinux from './en/opencode-on-linux'
 import esOpencodeEnLinux from './es/opencode-en-linux'
 import enKimiCodeOnLinux from './en/kimi-code-on-linux'
 import esKimiCodeEnLinux from './es/kimi-code-en-linux'
 import enAntigravityCliOnLinux from './en/antigravity-cli-on-linux'
 import esAntigravityCliEnLinux from './es/antigravity-cli-en-linux'
+import enAntigravityCliOnMac from './en/antigravity-cli-on-mac'
+import esAntigravityCliEnMac from './es/antigravity-cli-en-mac'
 import enGrokBuildOnLinux from './en/grok-build-on-linux'
 import esGrokBuildEnLinux from './es/grok-build-en-linux'
 import enCursorCliOnLinux from './en/cursor-cli-on-linux'
@@ -365,9 +369,11 @@ export const guides: Record<string, Record<string, Guide>> = {
     'codex-cli-on-linux': enCodexLinux,
     'claude-code-on-mac': enClaudeCodeMac,
     'codex-cli-on-mac': enCodexMac,
+    'how-to-use-codex-cli': enHowToUseCodexCli,
     'opencode-on-linux': enOpencodeOnLinux,
     'kimi-code-on-linux': enKimiCodeOnLinux,
     'antigravity-cli-on-linux': enAntigravityCliOnLinux,
+    'antigravity-cli-on-mac': enAntigravityCliOnMac,
     'grok-build-on-linux': enGrokBuildOnLinux,
     'cursor-cli-on-linux': enCursorCliOnLinux,
     'pi-coding-agent-on-linux': enPiCodingAgentOnLinux,
@@ -515,9 +521,11 @@ export const guides: Record<string, Record<string, Guide>> = {
     'codex-cli-en-linux': esCodexLinux,
     'claude-code-en-mac': esClaudeCodeMac,
     'codex-cli-en-mac': esCodexMac,
+    'como-usar-codex-cli': esComoUsarCodexCli,
     'opencode-en-linux': esOpencodeEnLinux,
     'kimi-code-en-linux': esKimiCodeEnLinux,
     'antigravity-cli-en-linux': esAntigravityCliEnLinux,
+    'antigravity-cli-en-mac': esAntigravityCliEnMac,
     'grok-build-en-linux': esGrokBuildEnLinux,
     'cursor-cli-en-linux': esCursorCliEnLinux,
     'pi-coding-agent-en-linux': esPiCodingAgentEnLinux,
