@@ -6,16 +6,23 @@ const BASE = 'https://umami-codeagentswarm-production.up.railway.app'
 export const SITE = 'a6cf83f7-4ba1-47af-87b3-4fdbd2d537d9'
 const DAY = 86_400_000
 const LIMIT = 10000
+const GOOGLE_SEARCH_AI = 'Google Search IA (Reino Unido)'
 const SOURCES = {
   ChatGPT: ['chatgpt.com', 'chat.openai.com', 'chatgpt'],
   Gemini: ['gemini.google.com', 'gemini'],
   Perplexity: ['perplexity.ai', 'www.perplexity.ai', 'perplexity'],
   Claude: ['claude.ai', 'claude'],
   Copilot: ['copilot.microsoft.com', 'copilot'],
+  // Only the tagged links qualify. Google and Gemini referrers are separate.
+  [GOOGLE_SEARCH_AI]: [],
 }
 export const DOWNLOAD_EVENT = /^download_app_(home|guide|guides_index)_(silicon|intel|windows_x64|windows_arm64|linux_(?:x64|arm64)_(?:deb|appimage))$/
 const sourceFor = value => Object.keys(SOURCES).find(key => SOURCES[key].includes(value?.toLowerCase()))
-const sourceInQuery = query => sourceFor(new URLSearchParams(query || '').get('utm_source'))
+function sourceInQuery(query) {
+  const params = new URLSearchParams(query || '')
+  return sourceFor(params.get('utm_source')) ||
+    (params.get('googsrc') === 'ai-uk' ? GOOGLE_SEARCH_AI : undefined)
+}
 
 export function aiSource(event) {
   // An explicit UTM source takes precedence when both signals name different AIs.
@@ -168,9 +175,10 @@ export async function collectAiTraffic(token, startAt, endAt, request = umamiJso
 
 export function formatAiTraffic(rows) {
   return [
-    'IA: sesiones con origen identificado (referente o UTM, sin duplicar la misma sesión por ambas señales)',
-    ...rows.map(r => `${r.source}: ${r.sessions} sesiones; ${r.downloadSessions} con clic de descarga; clics home/guías/índice: ${r.home}/${r.guide}/${r.guides_index}`),
-    'Atribución: última visita de IA observada antes del clic, dentro de la misma sesión y ventana. Son clics, no instalaciones. Una sesión puede visitar desde varias IA; no sumar proveedores.',
+    'Sesiones de IA identificadas por referente o parámetros de la URL',
+    ...rows.map(r => `${r.source} · ${r.sessions} sesiones · ${r.downloadSessions} con clic de descarga · clics portada/guías/índice ${r.home}/${r.guide}/${r.guides_index}`),
+    'Google Search IA solo incluye enlaces con googsrc=ai-uk. Puede solaparse con el tráfico de Google.',
+    'Cada clic se atribuye a la última visita de IA observada antes del clic en la misma sesión y periodo. Una sesión puede tener varios orígenes. Un clic no confirma una instalación.',
   ].join('\n')
 }
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { aiSource, summarizeAiTraffic, collectAiTraffic } from './ai-traffic-report.mjs'
+import { aiSource, summarizeAiTraffic, collectAiTraffic, formatAiTraffic } from './ai-traffic-report.mjs'
 import { citationSummary } from './ai-citation-scan.mjs'
 
 const view = (id, sessionId, minute, extra = {}) => ({
@@ -34,6 +34,40 @@ test('AI attribution deduplicates referrer + UTM, preserves sources and only cre
   assert.equal(rows.find(r => r.source === 'Gemini').home, 1)
   assert.equal(aiSource({ urlQuery: 'utm_source=chatgpt.com.evil.test', referrerDomain: '' }), undefined)
   assert.equal(aiSource({ urlQuery: 'utm_source=ChatGPT.com', referrerDomain: 'gemini.google.com' }), 'ChatGPT')
+})
+
+test('only the exact Google Search AI UK parameter identifies a Google AI visit', async () => {
+  const google = { referrerDomain: 'google.com' }
+  const source = 'Google Search IA (Reino Unido)'
+  for (const urlQuery of ['', 'googsrc=ai', 'googsrc=ai-uk-extra', 'utm_source=ai-uk', 'q=googsrc%3Dai-uk']) {
+    assert.equal(aiSource({ ...google, urlQuery }), undefined)
+  }
+  const urlQuery = 'lang=en&googsrc=ai-uk'
+  assert.equal(aiSource({ urlQuery }), source)
+  assert.equal(aiSource({ ...google, urlQuery: urlQuery + '&utm_source=chatgpt.com' }), 'ChatGPT')
+  assert.equal(aiSource({ referrerDomain: 'gemini.google.com' }), 'Gemini')
+
+  const event = 'download_app_guide_linux_arm64_deb'
+  const read = async path => {
+    const url = new URL(path, 'https://test.invalid/')
+    if (url.pathname.endsWith('/metrics')) {
+      return {
+        query: [{ x: urlQuery, y: 1 }, { x: 'googsrc=ai-us', y: 3 }],
+        referrer: [{ x: 'google.com', y: 8 }],
+        event: [{ x: event, y: 1 }],
+      }[url.searchParams.get('type')]
+    }
+    if (url.searchParams.get('event') === event) {
+      return { count: 1, data: [click('click', 'one', '12', event)] }
+    }
+    assert.equal(url.searchParams.get('query'), urlQuery)
+    return { count: 1, data: [view('uk', 'one', '10', { ...google, urlQuery })] }
+  }
+  const rows = await collectAiTraffic('token', start, end, read)
+  const uk = rows.find(row => row.source === source)
+  assert.deepEqual([uk.sessions, uk.downloadSessions, uk.guide], [1, 1, 1])
+  assert.equal(rows.find(row => row.source === 'Gemini').sessions, 0)
+  assert.match(formatAiTraffic(rows), /googsrc=ai-uk/)
 })
 
 test('collection uses exact discovered queries, reads all pages and fails on ignored filters', async () => {

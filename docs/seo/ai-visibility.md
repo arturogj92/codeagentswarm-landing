@@ -31,7 +31,9 @@ An exploratory logged-out ChatGPT observation on October 8 asked `platform-windo
 
 ## Acquisition semantics
 
-Sources currently recognized: ChatGPT (including chat.openai.com), Gemini, Perplexity, Claude and Copilot. Match exact referrer domains or exact decoded `utm_source` values. A lookalike domain is not a match. If two recognized AI sources disagree, the explicit UTM source wins.
+The report recognizes ChatGPT (including chat.openai.com), Gemini, Perplexity, Claude and Copilot by exact referrer domains or exact decoded `utm_source` values. Lookalike domains are excluded.
+
+The **Google Search IA (Reino Unido)** row requires the exact decoded query parameter `googsrc=ai-uk`. A recognized explicit UTM source takes precedence, then this parameter, then the referrer. A plain Google visit is insufficient. The [Google documentation](https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic) limits the signal to tagged links for UK users, including AI Overviews, AI Mode and generative features in Discover. Keep the row separate from Gemini. Some of these visits are already in the `google.com` totals. Do not sum the two. Compare with the [Search Console generative AI report](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) for the broader view.
 
 The report discovers actual referrers/query strings from Umami and fetches exact filtered events. It deduplicates by event ID and session ID, so a pageview with both a ChatGPT referrer and a ChatGPT UTM counts once. It paginates fully, validates dates and filter results and fails on incomplete, changing or excessive results. Event requests use at most seven days per query, bounded pages and short-lived token renewal because broad monthly scans and deep OFFSET pagination on this instance are slow.
 
