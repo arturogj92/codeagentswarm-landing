@@ -28,7 +28,7 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
         },
         {
           type: 'paragraph',
-          text: 'The two products agree on the premise: one agent at a time wastes your time, and parallel agents need isolation. They now overlap more than they used to: both show agent status, send notifications, read subscription quota and give agents a task board over MCP. Where they still differ is the shape. Paradev builds an IDE with review, an in-app browser, automations, remote and cloud workspaces, and team plans. CodeAgentSwarm builds a supervision workspace with cross-agent history, graded permissions and a local board, and it runs on Windows. For the wider field, see the <a href="/en/guides/best-tools-to-run-multiple-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">best tools to run multiple AI coding agents</a> roundup, and there is a sibling page for <a href="/en/guides/t3-code-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">T3 Code vs CodeAgentSwarm</a>.',
+          text: 'The two products agree on the premise: one agent at a time wastes your time, and parallel agents need isolation. They now overlap more than they used to: both show agent status, send notifications, read subscription quota and give agents a task board over MCP. Where they still differ is the shape. Paradev builds an IDE with review, an in-app browser, automations, remote and cloud workspaces, and team plans. CodeAgentSwarm builds a supervision workspace with cross-agent history, session permissions and a local board, and it runs on Windows. For the wider field, see the <a href="/en/guides/best-tools-to-run-multiple-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">best tools to run multiple AI coding agents</a> roundup, and there is a sibling page for <a href="/en/guides/t3-code-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">T3 Code vs CodeAgentSwarm</a>.',
         },
         {
           type: 'callout',
@@ -52,7 +52,7 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
         {
           type: 'list',
           items: [
-            'One git worktree, branch and set of terminals per task, so parallel work does not collide',
+            'One Git worktree, branch and set of terminals per task to keep changes separate during development',
             'A Changes pane to review, commit and push, and a pull request pane with checks, review threads and merge',
             'An in-app browser that previews each workspace\'s dev server, plus a file editor and a chat pane',
             'Agent status in the sidebar, completion chimes, dock badges and notifications when an agent finishes or needs input',
@@ -85,11 +85,11 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
         },
         {
           type: 'paragraph',
-          text: 'Instead of accepting any terminal command, CodeAgentSwarm integrates twelve agents deliberately: Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline. That narrower scope pays for the rest of the feature set: desktop notifications when an agent finishes or needs input, searchable history across all twelve and capability-aware resume when the provider supports it, per-terminal live diffs, permissions with Turbo and YOLO modes, git worktrees per session, skills and MCP marketplaces, a quota indicator, AI commit messages, multi-project switching, and a kanban board the agents update over MCP. If you run one vendor for now, the <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">guide to running multiple Claude Code sessions</a> is the smaller version of the same idea.',
+          text: 'CodeAgentSwarm supports a defined set of coding agents. The workspace links their status, saved conversations, project changes and Kanban tasks. History and resume support depend on the provider. You can put two sessions in <a href="/en/guides/git-worktrees-for-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">separate Git worktrees</a> or start with <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">multiple Claude Code sessions</a> in a single project.',
         },
         {
           type: 'paragraph',
-          text: 'The limitations, stated plainly: closed source with no public repository, Mobile Connect still in alpha (web beta for every account, native iOS and Android access by request, desktop must stay open), beta software, it requires your own CLI subscriptions, and there is no one-click PR button. If you want to read the source of the tool that drives your agents, Paradev lets you do that and we do not.',
+          text: 'Paradev publishes its desktop code. CodeAgentSwarm is closed source and uses your existing provider accounts. You can get CodeAgentSwarm for iPhone, iPad and Apple Watch on the <a href="https://apps.apple.com/us/app/codeagentswarm/id6801180696" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">App Store</a>. With Mobile Connect, the computer running the Chat needs to stay online. See <a href="/en/guides/claude-code-mobile-app" class="text-neon-cyan hover:text-neon-purple transition-colors">how to connect your phone</a>.',
         },
       ],
     },
@@ -105,12 +105,12 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
           type: 'table',
           headers: ['', 'Superset (now Paradev)', 'CodeAgentSwarm'],
           rows: [
-            ['Platforms', 'macOS (Apple Silicon and Intel); experimental Linux x64 AppImage; Windows not yet available; iPhone and iPad app (Pro, iOS 26 or later); Android app on Google Play', 'macOS, Windows and Linux'],
+            ['Platforms', 'macOS (Apple Silicon and Intel); experimental Linux x64 AppImage; Windows not yet available; iPhone and iPad app (Pro, iOS 26 or later); Android app on Google Play', 'macOS, Windows and Linux. Mobile Connect for iPhone, iPad, Apple Watch and web. Android in beta.'],
             ['Install and distribution', 'Desktop download from paradev.com or GitHub releases, plus a standalone CLI. Self-hosting from source is allowed under the MIT License', 'Desktop installer for macOS and Windows; .deb and AppImage for Linux'],
             ['Interface', 'IDE ("the open-source IDE for the AI agents era") with terminals, a Changes pane, a PR pane, an in-app browser, a file editor and a chat pane, plus open-in-any-IDE', 'Multi-terminal workspace with a kanban board, history browser and per-terminal diffs'],
             ['Supported agents', '21 built-in agents, among them Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok, Cursor Agent, Muse Code, Pi, Devin, Gemini CLI and GitHub Copilot, plus any CLI as a custom agent. Status, resume and usage support vary by agent', 'Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline, integrated individually'],
             ['Isolation model', 'One git worktree, branch and terminals per task; remote hosts and cloud workspaces (beta) on paid plans', 'Git worktrees per session, one process per terminal'],
-            ['Notifications', 'Sidebar status, completion chimes, dock badges and notifications when an agent finishes or needs input (the needs-input state depends on the agent). Mobile push notifications are listed as coming', 'Desktop notifications when an agent finishes or needs input'],
+            ['Notifications', 'Sidebar status, completion chimes, dock badges and notifications when an agent finishes or needs input (the needs-input state depends on the agent). Mobile push notifications are listed as coming', 'Desktop alerts and mobile push notifications for completions and requests for input'],
             ['Conversation history', 'Resume after restart, fork and hand-off to another agent are documented. A searchable history across agents is not documented on their site as of November 23, 2026', 'Searchable history across all twelve agents and capability-aware resume'],
             ['Task management', 'Tasks view with list and kanban board (Linear, GitHub issues, native tasks), MCP task tools on their hosted server, and automations on paid plans', 'Kanban board the agents update themselves over MCP. No one-click PR button'],
             ['Open source', 'Yes. MIT since November 4, 2026 (Elastic License 2.0, source available, before that)', 'No. Closed source, no public app repository'],
@@ -156,7 +156,7 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
             '<strong>You need Windows today.</strong> Paradev says Windows is not yet available. CodeAgentSwarm ships a Windows desktop build.',
             '<strong>You want one searchable history across vendors.</strong> Conversations from all twelve agents are stored and searchable in one place instead of twelve CLI formats on disk, with resume when the agent supports it. Paradev documents resume, fork and hand-off, but not a searchable history across agents.',
             '<strong>You want the board to stay on your machine.</strong> Our kanban is exposed through a local MCP server, so agents move their own tasks while they work. Paradev\'s task tools run on its hosted MCP server, tied to your organization.',
-            '<strong>You want graded permissions with live diffs.</strong> Per-terminal diffs show what each agent touches in real time, and Turbo mode auto-approves the safe operations while the risky ones still stop and ask. Paradev\'s default Claude Code and Codex commands turn approval prompts off, which you can change in its settings.',
+            '<strong>You review changes across projects.</strong> Open the session that requested input and inspect its project diff before approving the next step. Keep normal approval settings for work that needs manual review.',
             '<strong>You want the paid features without a per-seat plan, for now.</strong> CodeAgentSwarm is free during the beta with Pro included. On Paradev, remote access, automations and mobile start at $16 per user per month billed yearly.',
           ],
         },

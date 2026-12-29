@@ -869,7 +869,7 @@
         "copilot": "Usa GitHub Copilot CLI en CodeAgentSwarm para macOS, Windows y Linux. Tu plan de GitHub Copilot o tu proveedor BYOK se facturan aparte.",
         "cline": "Usa Cline en CodeAgentSwarm para macOS, Windows y Linux, en beta. Tu proveedor de modelos o tu cuenta de Cline se facturan aparte.",
         "antigravity": "Ejecuta varios agentes de Antigravity CLI con historial buscable y cambios en tiempo real en una sola app.",
-        "multi": "CodeAgentSwarm ejecuta tus agentes de código en paralelo: Claude Code, Codex, opencode, Kimi Code, Antigravity, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline, con historial buscable y una sola superficie de supervisión.",
+        "multi": "Asigna una tarea a Claude Code y otra a Codex. Sigue ambas en CodeAgentSwarm, revisa los cambios y mira cuál necesita tu respuesta.",
         "comparison": "Prueba CodeAgentSwarm con dos tareas del mismo proyecto. Compara los cambios, los permisos y el historial de conversaciones. Pro es gratis durante la beta."
       },
       "platform": {

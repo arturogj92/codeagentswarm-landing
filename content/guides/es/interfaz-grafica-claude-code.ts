@@ -7,17 +7,14 @@ export const guide: Guide = {
     title: 'Interfaz gráfica de Claude Code: una app de escritorio visual para tus CLIs de IA',
     metaTitle: 'Interfaz gráfica de Claude Code: app, tareas y diffs (2026)',
     metaDescription: 'Una interfaz gráfica de Claude Code es una app de escritorio sobre el CLI. CodeAgentSwarm le da a Claude Code un workspace visual, tablero, diffs y avisos.',
-    intro: `Claude Code puede usarse desde el terminal o desde la interfaz de escritorio de Anthropic. Un espacio gráfico ayuda a seguir las sesiones y revisar cambios sin depender solo de pestañas de terminal.
-
-CodeAgentSwarm es un espacio de trabajo independiente para macOS, Windows y Linux. Reúne Claude Code con otros agentes de programación, tareas por proyecto, historial de conversaciones buscable, diffs en vivo y notificaciones. Conservas tus cuentas de agente y decides qué trabajo debe hacer cada sesión.
-
-Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Para una sola sesión, tu CLI habitual o la app de Anthropic pueden ser suficientes. CodeAgentSwarm incluye Pro durante la beta abierta; el acceso y el consumo de los proveedores son independientes.`,
-    ctaText: 'Supervisa Claude Code junto a tus otros agentes, con tareas, historial, diffs en vivo y notificaciones en un solo espacio.',
+    intro: 'Anthropic ofrece una interfaz gráfica para Claude Code. CodeAgentSwarm es una aplicación independiente para macOS, Windows y Linux en la que también puedes revisar los cambios de Claude junto a Codex y otros agentes. Prueba con un cambio pequeño para decidir qué interfaz te sirve.',
+    ctaText: 'Abre un proyecto, pide a Claude Code un cambio en un solo archivo y revisa el diff antes del commit.',
     ctaAgent: 'claude-code',
     highlightedWords: ['interfaz gráfica de Claude Code', 'app de escritorio'],
     publishedAt: '2026-06-07',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-29',
     alternateSlug: 'claude-code-gui',
+    relatedSlug: 'panel-de-control-claude-code',
   },
   sections: [
     {
@@ -32,20 +29,43 @@ Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Par
         },
         {
           type: 'paragraph',
-          text: 'Anthropic ofrece <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code en su app de escritorio</a>, con sesiones paralelas y revisión visual de diffs. CodeAgentSwarm es un producto independiente creado por Arturo García, no una app oficial de Anthropic. Se centra en supervisar Claude Code y otros agentes de programación en el mismo espacio.',
+          text: '<a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code para escritorio</a> permite abrir sesiones en paralelo y revisar cambios de forma visual. Si solo usas Claude y su app encaja con tu equipo, empieza por ahí.',
         },
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm es una interfaz gráfica de Claude Code en este sentido. Es una app de escritorio para macOS, Windows y Linux que le da al CLI un workspace de verdad: varios terminales en paralelo, un tablero de tareas, historial buscable, diffs de archivos en vivo, notificaciones nativas, controles de permisos, accesos directos a proyectos y un marketplace de skills y de MCP. Nada de eso reemplaza al agente. Es un <a href="/es/guias/panel-de-control-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">panel y un gestor de Claude Code</a> construido alrededor de la herramienta que ya usas. Y si tu CLI principal es Codex, la misma capa visual existe para él en la <a href="/es/guias/interfaz-grafica-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de la interfaz gráfica de Codex</a>.',
+          text: 'Una aplicación independiente como CodeAgentSwarm te permite usar también la <a href="/es/guias/interfaz-grafica-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">interfaz de Codex</a> y tener un <a href="/es/guias/panel-de-control-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">panel para varios proyectos</a>. En la vista de lista puedes localizar una sesión por tarea y estado antes de abrir sus cambios.',
         },
         {
           type: 'callout',
           variant: 'info',
-          content: 'Una interfaz no es un modelo distinto ni un plan distinto. CodeAgentSwarm funciona sobre tu suscripción de Claude, y también puede manejar Codex CLI y Antigravity CLI en el mismo workspace. Conservas toda la potencia del CLI, solo ganas una capa visual a su alrededor.',
+          content: 'Tu cuenta del proveedor determina los modelos disponibles y los límites de uso. CodeAgentSwarm incluye Pro durante la beta de escritorio.',
         },
         {
           type: 'paragraph',
-          text: 'Si lo que más quieres es ejecutar más de un agente a la vez, la guía más a fondo es <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">ejecutar varias sesiones de Claude Code</a>, y la vista entre proveedores es la guía del <a href="/es/guias/enjambre-de-agentes-cli-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">enjambre de agentes CLI de IA</a>. Esta página va sobre la capa gráfica en sí: qué te da una interfaz de Claude Code que un terminal pelado no.',
+          text: 'Para dos tareas de Claude, consulta <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">cómo abrir sesiones independientes</a>. Si quieres revisar con Codex una corrección de Claude, prueba el <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">ejercicio de los gastos de envío</a>.',
+        },
+      ],
+    },
+    {
+      id: 'review-one-change',
+      title: 'Prueba a revisar un solo archivo en la interfaz',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Abre en CodeAgentSwarm una copia del proyecto sin cambios pendientes e inicia Claude Code. Revisa la carpeta y los permisos. Elige un archivo Markdown con un enlace roto o usa una copia de prueba.',
+        },
+        {
+          type: 'code',
+          language: 'text',
+          code: 'Comprueba los enlaces relativos de README.md. Indica un enlace roto y el archivo al que debería apuntar. Espera mi aprobación. Si la doy, cambia solo ese enlace. No hagas commit.',
+        },
+        {
+          type: 'list',
+          items: [
+            '<strong>Antes de aprobar,</strong> comprueba que existe el destino. Si todos los enlaces funcionan, lo correcto es que no haya cambios.',
+            '<strong>Tras la edición,</strong> abre los cambios y comprueba la ruta original y la nueva. Revisa si se ha tocado el formato de otras líneas.',
+            '<strong>Antes del commit,</strong> prueba el enlace desde la vista previa del README. Una ruta válida también puede llevar a la página equivocada.',
+          ],
         },
       ],
     },
@@ -55,7 +75,7 @@ Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Par
       content: [
         {
           type: 'paragraph',
-          text: 'El sentido de una interfaz de Claude Code es sacar a la luz lo que el terminal esconde. Esto es lo que te da de verdad la capa visual, capacidad a capacidad.',
+          text: 'Sigue un cambio desde la primera petición hasta la revisión final. Estos son los controles que puedes usar en cada paso.',
         },
         {
           type: 'heading',
@@ -70,12 +90,12 @@ Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Par
         {
           type: 'heading',
           level: 3,
-          text: 'Un tablero de tareas que el agente actualiza solo',
+          text: 'Vincula la tarea con la sesión que la ejecuta',
           id: 'task-board',
         },
         {
           type: 'paragraph',
-          text: 'Un tablero kanban se sitúa sobre el workspace, y Claude Code lo actualiza por MCP a medida que trabaja. Tú creas las tareas, el agente las mueve por en curso y hecho, y tienes un registro visual de lo que se construyó sin leer logs. La <a href="/es/guias/gestion-de-tareas-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de gestión de tareas</a> explica cómo se mantienen sincronizados el tablero y el agente.',
+          text: 'Con la conexión MCP de CodeAgentSwarm configurada, pide a Claude Code que actualice una tarea mientras trabaja. Guarda en la tarjeta los criterios de aceptación para que quien revise sepa qué probar. Consulta <a href="/es/guias/gestion-de-tareas-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">cómo gestionar tareas con Claude Code</a>.',
         },
         {
           type: 'heading',
@@ -95,7 +115,7 @@ Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Par
         },
         {
           type: 'paragraph',
-          text: 'Puedes observar en tiempo real los cambios de archivos que hace cada sesión, por terminal y a nivel de proyecto. Se acabó adivinar qué tocó el agente: ves el diff a medida que ocurre y puedes revisarlo antes de hacer commit. La <a href="/es/guias/ver-cambios-claude-code-tiempo-real" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de cambios en tiempo real</a> entra en detalle en las vistas de diff en vivo y de diff de Git.',
+          text: 'Abre la <a href="/es/guias/ver-cambios-claude-code-tiempo-real" class="text-neon-cyan hover:text-neon-purple transition-colors">vista de cambios en tiempo real</a> y compara los archivos con el alcance pedido. Si dos sesiones pueden escribir en la misma carpeta, el diff por sí solo no identifica al autor de cada línea.',
         },
         {
           type: 'heading',
@@ -135,7 +155,7 @@ Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Par
       content: [
         {
           type: 'paragraph',
-          text: 'Una interfaz no es mejor que el CLI en algún sentido abstracto. Es el mismo CLI con una capa visual encima, y esa capa vale más cuantas más sesiones ejecutes. Esta es la comparación honesta.',
+          text: 'Haz la misma revisión en ambas interfaces. Cuenta cuántas veces tienes que cambiar de ventana para localizar la tarea, ver sus cambios y volver a la conversación.',
         },
         {
           type: 'heading',
@@ -176,7 +196,7 @@ Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Par
         },
         {
           type: 'paragraph',
-          text: 'La interfaz no quita nada. Por debajo sigue ejecutando Claude Code de verdad en un terminal de verdad, con el mismo modelo y la misma suscripción. Lo que añade es todo lo que rodea al prompt: un workspace que puedes ver, un tablero de tareas, historial buscable, diffs en vivo, notificaciones y permisos pulsables. Si solo vas a ejecutar una sesión a la vez, el terminal pelado está bien y no le des más vueltas. En cuanto ejecutas varias, o pierdes la cuenta de qué hizo cada una, la capa visual es lo que quita esa fricción.',
+          text: 'Una ventana compartida resulta útil cuando el siguiente paso depende de otra sesión. Puedes consultar la tarea al revisar los cambios y recuperar la conversación que explica el resultado esperado.',
         },
         {
           type: 'image',
@@ -188,11 +208,11 @@ Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Par
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Como la interfaz maneja el CLI en lugar de reemplazarlo, puedes volver a un terminal pelado cuando quieras. Nada de CodeAgentSwarm encierra al agente: es una capa, no un fork.',
+          content: 'Mantén tus scripts en la terminal habitual. Usa la vista gráfica para tareas en las que te sirva un tablero o una revisión con distintos proveedores.',
         },
         {
           type: 'paragraph',
-          text: 'Las mismas sesiones llegan también al móvil. Si buscas una app móvil de Claude Code, lee <a href="/es/guias/app-movil-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">app móvil de Claude Code: qué existe</a>.',
+          text: 'Para seguir una sesión fuera de casa, consulta <a href="/es/guias/app-movil-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code en el móvil</a>. Para instalar la CLI, sigue la guía de <a href="/es/guias/claude-code-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows</a>, <a href="/es/guias/claude-code-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a> o <a href="/es/guias/claude-code-en-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Mac</a>.',
         },
       ],
     },
@@ -204,11 +224,11 @@ Encaja cuando quieres supervisión compartida entre proveedores o proyectos. Par
     },
     {
       question: '¿Una interfaz gráfica de Claude Code reemplaza al CLI?',
-      answer: 'No. Una interfaz como CodeAgentSwarm ejecuta Claude Code en un terminal de verdad por debajo y añade una capa visual a su alrededor. El agente, el modelo y tu suscripción siguen exactamente iguales. La interfaz es un panel y un gestor sobre el CLI, no una herramienta distinta ni un reemplazo.',
+      answer: 'CodeAgentSwarm usa la CLI de Claude Code. Puedes seguir ejecutando comandos en tu terminal y Anthropic controla el acceso a los modelos.',
     },
     {
       question: '¿Cuál es la diferencia entre el terminal de Claude Code y un panel de Claude Code?',
-      answer: 'El terminal es una sola ventana de texto donde se ejecuta el agente. Un panel es una capa gráfica que saca a la luz lo que el terminal esconde: varias sesiones de un vistazo, un tablero de tareas, historial buscable entre días, diffs de archivos en vivo y notificaciones de escritorio. El panel no cambia cómo trabaja el agente, solo hace que su actividad sea visible y pulsable.',
+      answer: 'La terminal te permite ejecutar comandos y conversar con el agente. Un panel agrupa el estado de las sesiones, tareas, historial y cambios de varios proyectos.',
     },
     {
       question: '¿CodeAgentSwarm funciona con Claude Code en Windows y macOS?',

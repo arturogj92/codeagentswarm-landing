@@ -4,43 +4,190 @@ export const guide: Guide = {
   meta: {
     slug: 'enjambre-de-agentes-cli-ia',
     locale: 'es',
-    title: 'Enjambre de agentes CLI de IA: ejecuta varios agentes de código en paralelo',
-    metaTitle: 'Enjambre de agentes de IA: Claude Code y Codex en paralelo',
-    metaDescription: 'Usa Git worktrees para ejecutar Claude Code y Codex a la vez. Compara las pestañas del terminal, tmux y CodeAgentSwarm, una app compatible con 12 agentes.',
-    intro: `Un enjambre de agentes CLI de IA es lo que tienes cuando dejas de pensar en un solo agente de código en un terminal y empiezas a ejecutar varios a la vez. Claude Code en un terminal, Codex CLI en otro, Grok Build u OpenCode en un tercero, todos trabajando en el mismo proyecto al mismo tiempo.
+    title: 'Cómo usar Claude Code y Codex juntos en un repositorio',
+    metaTitle: 'Cómo usar Claude Code y Codex juntos con Git worktrees',
+    metaDescription: 'Deja el arreglo a Claude Code y las pruebas a Codex. Sigue el ejemplo con Git, comprueba por qué falla un caso y revisa los cambios antes de unir las ramas.',
+    intro: `Si Claude Code modifica un archivo y Codex lo revisa, espera a que el cambio esté listo para la revisión. Si los dos van a escribir a la vez, dales dos worktrees de Git que partan del mismo commit.
 
-La idea suena caótica, y mal hecha lo es. El objetivo de esta guía es enseñarte a hacerlo bien: cómo ejecutar de verdad varios agentes de código en paralelo, cómo decidir qué agente se encarga de qué, y cómo no perder la visibilidad de un workspace donde tres o cuatro agentes editan archivos a la vez.
-
-Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de agentes de código con IA a nivel de proceso: agentes independientes y una persona que los supervisa. Aquí te cuento los compromisos honestos de cada forma de montarlo y dónde un workspace hecho a propósito se gana su sitio frente a las pestañas del terminal o tmux. Para comparar productos, consulta las <a href="/es/guias/mejores-herramientas-agentes-ia-en-paralelo" class="text-neon-cyan hover:text-neon-purple transition-colors">mejores herramientas para ejecutar varios agentes de código</a>.`,
-    ctaText: 'Ejecuta Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline en paralelo en un solo workspace de CodeAgentSwarm. Varios agentes, visibilidad compartida y un único sitio desde el que vigilarlos.',
+<a href="#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">Prueba los tres casos de envío</a> para ver la diferencia. Un agente corrige el coste y el otro demuestra con qué importe fallaba. Puedes repetir el ejemplo a mano con Git y Node.js.`,
+    ctaText: 'Abre Claude Code y Codex en dos sesiones de CodeAgentSwarm. Comprueba en qué carpeta trabaja cada uno y revisa ambos cambios desde la misma ventana.',
     ctaAgent: 'multi',
-    highlightedWords: ['enjambre de agentes CLI de IA', 'en paralelo'],
+    highlightedWords: ['Claude Code', 'Codex'],
     publishedAt: '2026-06-07',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     relatedSlug: 'git-worktrees-para-agentes-de-ia',
     alternateSlug: 'ai-cli-agent-swarm',
   },
   sections: [
     {
       id: 'claude-and-codex-together',
-      title: 'Cómo usar Claude Code y Codex juntos',
+      title: '¿Pueden trabajar los dos agentes en la misma carpeta?',
       content: [
         {
-          type: 'paragraph',
-          text: 'CodeAgentSwarm permite ejecutar Claude Code y Codex en sesiones separadas dentro de un espacio de escritorio en macOS, Windows o Linux. Mantienes tus cuentas y los límites de cada proveedor. Empieza con una tarea pequeña por agente para revisar los cambios por separado.',
-        },
-        {
-          type: 'list',
-          items: [
-            'Abre tu proyecto en CodeAgentSwarm y crea una sesión de Claude Code.',
-            'Crea una sesión de Codex. Si ambas tareas van a editar el repositorio, usa un Git worktree separado para cada una.',
-            'Asigna a cada agente una tarea con límites claros: por ejemplo, uno modifica un componente y el otro investiga un test que falla. Indica qué archivos puede editar cada uno.',
-            'Observa los estados, responde a las solicitudes de permisos y revisa el diff y los tests antes de integrar cada cambio.',
+          type: 'table',
+          headers: ['Tarea', 'Cómo repartirla'],
+          rows: [
+            ['Uno escribe y el otro revisa', 'Espera a que termine el primero. Pasa el identificador del commit al revisor y pídele solo observaciones. Un cambio sin confirmar en otro worktree queda fuera de su vista.'],
+            ['Los dos editan en paralelo', 'Define qué debe hacer el código y <a href="/es/guias/git-worktrees-para-agentes-de-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">crea un worktree de Git por cada agente que vaya a editar</a>. Asigna a cada uno un archivo distinto y una prueba que pueda ejecutar.'],
+            ['Los dos necesitan tocar la misma función', 'Encarga el cambio a uno. Pide al otro casos límite o una solución alternativa en otra rama. Compara los resultados antes de elegir.'],
           ],
         },
         {
           type: 'paragraph',
-          text: 'Comprueba el aislamiento con la <a href="/es/guias/git-worktrees-para-agentes-de-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de Git worktrees y su ejemplo ejecutable</a>. Los worktrees separan archivos, pero no bases de datos, puertos ni servicios externos compartidos. Para una sola sesión, tu CLI habitual puede ser suficiente.',
+          text: 'En CodeAgentSwarm, abre el proyecto, crea una sesión de Claude Code y otra de Codex y comprueba la carpeta elegida en cada una. La aplicación funciona en macOS, Windows y Linux. Necesitas acceso a cada proveedor. Puedes ver cómo usar <a href="/es/guias/interfaz-grafica-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex en una interfaz gráfica</a> y cómo detectar <a href="/es/guias/panel-de-control-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">qué sesión espera una respuesta</a>.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si prefieres dar una sola instrucción, <a href="/es/guias/coordinador-agentes-ia#start-a-coordinator" class="text-neon-cyan hover:text-neon-purple transition-colors">abre un coordinador de proyecto</a> e indica qué agente debe hacer cada parte. Concreta los archivos que puede modificar cada uno y pide los dos cambios para revisarlos. Si aún estás eligiendo, <a href="/es/guias/mejores-herramientas-agentes-ia-en-paralelo" class="text-neon-cyan hover:text-neon-purple transition-colors">compara las herramientas para gestionar agentes</a>.',
+        },
+      ],
+    },
+    {
+      id: 'shipping-lab',
+      title: 'Prueba las dos ramas antes de integrarlas',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'El envío cuesta 4,90 en pedidos de menos de 50 y es gratis a partir de 50. Claude Code corrige la condición en una carpeta y Codex escribe tests en otra. Elige una versión para comparar el coste en céntimos.',
+        },
+        {
+          type: 'demo',
+          demo: 'shipping',
+          caption: 'Simulación local de los archivos del ejemplo. No ejecuta comandos ni requiere cuenta.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'run-locally',
+          text: 'Repite el ejemplo con Git y Node.js',
+        },
+        {
+          type: 'paragraph',
+          text: 'Necesitas Git 2.28 o posterior con tu identidad configurada y Node.js 22. Empieza en una carpeta vacía fuera de tus proyectos. Los comandos sirven en PowerShell y Bash.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git init -b main shipping-lab
+cd shipping-lab`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Guarda esta línea en <code>shipping.cjs</code> dentro de <code>shipping-lab</code>.',
+        },
+        {
+          type: 'code',
+          language: 'javascript',
+          code: 'module.exports = cents => cents > 5000 ? 0 : 490',
+        },
+        {
+          type: 'paragraph',
+          text: 'Guarda el fallo en un commit y crea dos carpetas hermanas. Ambas parten de la misma versión del archivo.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git add shipping.cjs
+git commit -m baseline
+git worktree add -b lab/fix ../shipping-fix HEAD
+git worktree add -b lab/tests ../shipping-tests HEAD
+git worktree list`,
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'two-assignments',
+          text: 'Asigna un archivo a cada agente',
+        },
+        {
+          type: 'paragraph',
+          text: 'Abre las dos carpetas como proyectos en CodeAgentSwarm o inicia las CLI en dos terminales. Usa las carpetas que ya has creado sin añadir más worktrees. Ejecuta <code>git branch --show-current</code> en cada una. Debes ver <code>lab/fix</code> y <code>lab/tests</code>.',
+        },
+        {
+          type: 'list',
+          items: [
+            'En <code>shipping-fix</code>, pide a Claude Code que edite solo <code>shipping.cjs</code>. El envío es gratis desde 5.000 céntimos. Por debajo debe conservar el coste anterior. Deja el cambio sin hacer commit.',
+            'En <code>shipping-tests</code>, pide a Codex que cree solo <code>shipping.test.cjs</code> con tres pruebas de Node. Los importes 4.999, 5.000 y 5.001 deben costar 490, 0 y 0 céntimos, respectivamente. Que informe del fallo sin tocar la función ni hacer commit.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'Para reproducir el resultado exacto, escribe la primera línea en <code>shipping-fix/shipping.cjs</code> y el segundo bloque en <code>shipping-tests/shipping.test.cjs</code>. Son los archivos de referencia de esta prueba.',
+        },
+        {
+          type: 'code',
+          language: 'javascript',
+          code: 'module.exports = cents => cents >= 5000 ? 0 : 490',
+        },
+        {
+          type: 'code',
+          language: 'javascript',
+          code: `const test = require('node:test')
+const assert = require('node:assert/strict')
+const fee = require('./shipping.cjs')
+
+for (const [cents, expected] of [[4999, 490], [5000, 0], [5001, 0]]) {
+  test(String(cents), () => assert.equal(fee(cents), expected))
+}`,
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'verify-both-branches',
+          text: 'Comprueba los dos cambios desde la carpeta inicial',
+        },
+        {
+          type: 'paragraph',
+          text: 'Ejecuta el resto de los comandos desde <code>shipping-lab</code>. Como el archivo de pruebas es nuevo, un <code>git diff</code> normal lo pasaría por alto. Añade solo ese archivo al índice y revisa su contenido antes de ejecutarlo.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git -C ../shipping-fix diff -- shipping.cjs
+git -C ../shipping-tests add shipping.test.cjs
+git -C ../shipping-tests diff --cached -- shipping.test.cjs`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si cada cambio respeta su encargo, haz un commit en cada carpeta. Incorpora primero solo las pruebas a la rama principal.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git -C ../shipping-tests commit -m boundary-tests
+git -C ../shipping-fix add shipping.cjs
+git -C ../shipping-fix commit -m inclusive-threshold
+git merge --ff-only lab/tests`,
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: 'node --test shipping.test.cjs',
+        },
+        {
+          type: 'paragraph',
+          text: 'Pasan dos pruebas. La de 5.000 falla con <code>490 !== 0</code>. Ese fallo demuestra que la prueba detecta el error original. Si pasan las tres, comprueba si la rama de pruebas también ha modificado la función.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git merge --no-edit lab/fix
+node --test shipping.test.cjs`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Ahora pasan las tres. La carpeta de pruebas conserva la versión antigua de la función. Si las repites allí, volverá a fallar el mismo caso. Comprueba el resultado conjunto en <code>shipping-lab</code>, cierra las dos sesiones y retira los worktrees cuando estén limpios.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git worktree remove ../shipping-fix
+git worktree remove ../shipping-tests`,
+        },
+        {
+          type: 'callout',
+          variant: 'info',
+          content: 'Comprobamos el ejemplo en Windows con Git 2.51.2 y Node.js 22.14.0 usando los archivos de referencia. Los agentes pueden proponer otro código. En un proyecto real, comprueba también si las dos tareas comparten base de datos, puerto o cuenta de pruebas.',
         },
       ],
     },
@@ -50,7 +197,7 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
       content: [
         {
           type: 'paragraph',
-          text: 'Un enjambre de agentes CLI de IA son varios agentes de código por línea de comandos, independientes, ejecutándose en paralelo en un solo sitio, con visibilidad compartida de lo que hace cada uno. En vez de un único agente en un único terminal, tienes un puñado de ellos, cada uno con su propio proceso, su propia conversación y su propio contexto, trabajando en tareas a la vez.',
+          text: 'Un enjambre de agentes de programación reúne varias sesiones que trabajan con un objetivo común. Pueden usar distintos proveedores. Cada sesión tiene su conversación y su directorio de trabajo. Dos sesiones pueden apuntar a los mismos archivos.',
         },
         {
           type: 'paragraph',
@@ -58,7 +205,7 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         },
         {
           type: 'paragraph',
-          text: 'Un enjambre de verdad es más que "varios terminales abiertos". Lo que lo hace usable es el contexto compartido: un sitio donde ves en qué trabaja cada agente, recibes un aviso cuando uno termina o necesita tu respuesta, buscas en el historial de todos, observas los cambios de archivos que hace cada uno y controlas qué pueden hacer sin tu confirmación. Sin esa capa solo tienes muchos terminales y mucho adivinar.',
+          text: 'El estado indica qué sesión mirar. El commit indica al siguiente agente qué debe revisar. Si le pides que «revise el arreglo» sin identificarlo, puede darte un informe impecable sobre la versión equivocada.',
         },
         {
           type: 'callout',
@@ -99,27 +246,27 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
       content: [
         {
           type: 'paragraph',
-          text: 'La respuesta honesta es que ningún agente es el mejor en todo, y por eso compensa ejecutar un enjambre. Asignas cada trabajo al agente que suele hacerlo bien, en lugar de forzar a una sola herramienta a cubrirlo todo. Así suelo repartirlo yo.',
+          text: 'Empieza por lo que comparten las dos tareas. En el ejemplo del envío basta con una regla y un nombre de archivo. Si el segundo agente necesita leer una implementación que sigue cambiando, deja la revisión para después del primer commit.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Claude Code para refactors profundos y razonamiento',
+          text: 'Encarga el cambio a Claude Code',
           id: 'claude-for-refactors',
         },
         {
           type: 'paragraph',
-          text: 'A Claude Code recurro cuando un cambio toca muchos archivos y necesita razonar con cuidado: refactorizar un módulo, seguir un bug a través de varias capas o reescribir algo donde me importa la estructura del resultado. Tiende a mantener un modelo mental coherente en un cambio grande y gestiona bien los conflictos de Git cuando comparte proyecto con otros agentes.',
+          text: 'Explica qué debe seguir igual. «Mantén los 490 céntimos por debajo del umbral» evita un atajo tentador, dejar todos los envíos gratis. Pide el archivo que ha cambiado y cómo lo ha comprobado.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Codex CLI para tareas concretas y acotadas',
+          text: 'Encarga las pruebas de aceptación a Codex',
           id: 'codex-for-tasks',
         },
         {
           type: 'paragraph',
-          text: 'Codex CLI encaja bien en trabajos bien delimitados: implementa esta función, añade este endpoint, escribe tests para este archivo, arregla este fallo concreto. Cuando la tarea está acotada y la especificación es clara, llega rápido a un resultado que funciona. Suelo darle las piezas que ya tengo decididas mientras Claude está ocupado con el refactor grande.',
+          text: 'Describe los resultados esperados sin enseñar el parche. Una prueba copiada de la condición del código repetiría el mismo error. Pide tanto el importe observado como el esperado.',
         },
         {
           type: 'heading',
@@ -134,11 +281,11 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         {
           type: 'callout',
           variant: 'tip',
-          content: 'No tienes que elegir una vez y quedarte ahí. Por cada tarea, pregúntate cuál es la forma más barata y fiable de obtener un resultado correcto, y mándala a ese agente. Un enjambre solo ayuda si de verdad aprovechas la diferencia entre los agentes.',
+          content: 'Intercambia los papeles en el siguiente cambio. Compara cuántas veces tienes que aclarar el encargo, cuánto tardas en revisarlo y el consumo de cada cuenta.',
         },
         {
           type: 'paragraph',
-          text: 'Nada de esto es una regla fija, los modelos cambian de un mes a otro. Tómalo como un sesgo inicial, no como una ley, y ajústalo según lo que veas en tus propios proyectos.',
+          text: 'Si la segunda sesión pasa casi todo el tiempo esperando a la primera, haz las tareas en orden.',
         },
       ],
     },
@@ -154,11 +301,11 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         },
         {
           type: 'paragraph',
-          text: 'No, los worktrees son opcionales. Una preocupación habitual es que varios agentes en el mismo repo se pisen entre ellos, así que la gente recurre a los <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">git worktrees</a> para dar a cada agente su propio checkout. Eso puede venir bien cuando dos agentes hacen cambios grandes y en conflicto sobre la misma rama. Pero no hace falta para empezar.',
+          text: 'Una copia de trabajo basta para una revisión por turnos. Si las dos sesiones van a editar a la vez, <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">git worktree</a> les da carpetas distintas y un historial común. Compara las opciones en <a href="/es/guias/git-worktree-vs-rama-agentes-ia-en-paralelo" class="text-neon-cyan hover:text-neon-purple transition-colors">rama, clon o worktree</a>.',
         },
         {
           type: 'paragraph',
-          text: 'En la práctica puedes ejecutar varios terminales contra un mismo workspace y un mismo checkout. Cuando los agentes editan archivos distintos no hay conflicto. Cuando tocan el mismo archivo, Git gestiona el merge y los agentes resuelven los conflictos bastante bien. Los worktrees son una herramienta para los casos raros en los que quieres aislamiento total, no un requisito para montar un enjambre.',
+          text: 'Un segundo terminal en la misma carpeta ve los mismos cambios sin confirmar. Sobrescribirlos al guardar no provoca una fusión de Git. Incluso con worktrees distintos puede aparecer un conflicto al integrar los commits.',
         },
         {
           type: 'heading',
@@ -178,16 +325,22 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
       content: [
         {
           type: 'paragraph',
-          text: 'El enjambre más simple es el que puedes montar ahora mismo. Abre unas cuantas pestañas de terminal, ve a tu proyecto en cada una y arranca un agente distinto en cada pestaña.',
+          text: 'Para repetir el ejemplo con las CLI originales, para justo después de crear los worktrees. Abre cada pestaña en la carpeta principal y ejecuta sus dos líneas.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Pestaña 1: refactor profundo\ncd ~/mi-proyecto\nclaude\n\n# Pestaña 2: tarea concreta\ncd ~/mi-proyecto\ncodex\n\n# Pestaña 3: leer la base de código\ncd ~/mi-proyecto\ngrok',
+          code: `# Pestaña 1
+cd ../shipping-fix
+claude
+
+# Pestaña 2
+cd ../shipping-tests
+codex`,
         },
         {
           type: 'paragraph',
-          text: 'Eso ya es un enjambre de tres agentes funcionando. Cada pestaña es un agente independiente sobre el mismo proyecto, y cambias entre ellas para dar instrucciones.',
+          text: 'Comprueba la ruta antes de dar permiso para editar. Cierra las sesiones antes de retirar las carpetas.',
         },
         {
           type: 'heading',
@@ -213,9 +366,9 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
           type: 'list',
           items: [
             'Pierdes rápido la cuenta de qué pestaña ejecuta qué agente y qué tarea',
-            'Sin aviso cuando un agente termina o se para a preguntarte algo',
-            'Sin vista compartida, tienes que entrar en cada pestaña para ver el estado',
-            'Sin búsqueda en el historial de los distintos agentes',
+            'Las alertas dependen del terminal, el proveedor y los hooks que configures',
+            'Conviene dar a cada pestaña un nombre que la vincule con su tarea',
+            'Los historiales suelen quedar repartidos entre herramientas',
             'Las ediciones que se solapan entre agentes te pillan por sorpresa',
             'Con tres o más pestañas todas empiezan a parecer iguales',
           ],
@@ -237,11 +390,13 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         {
           type: 'code',
           language: 'bash',
-          code: '# Inicia una sesión de tmux para el enjambre\ntmux new-session -s swarm\n\n# Divide en paneles\ntmux split-window -h\ntmux split-window -v\n\n# Ejecuta un agente distinto en cada panel: claude, codex, grok',
+          code: `tmux new-session -d -s shipping -c ../shipping-fix
+tmux split-window -h -t shipping -c ../shipping-tests
+tmux attach-session -t shipping`,
         },
         {
           type: 'paragraph',
-          text: 'También puedes desconectarte y volver a conectarte, así que el enjambre sobrevive a cerrar la ventana del terminal. Para un montaje multiproveedor hecho a mano, esto es casi lo mejor que vas a conseguir gratis.',
+          text: 'Ejecuta estos comandos desde <code>shipping-lab</code> mientras existan los dos worktrees. Inicia <code>claude</code> en el primer panel y <code>codex</code> en el segundo. Puedes desconectar y volver a entrar mientras siga activo el servidor de tmux.',
         },
         {
           type: 'heading',
@@ -268,17 +423,17 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
           type: 'list',
           items: [
             'Curva de aprendizaje pronunciada si tmux es nuevo para ti',
-            'Sigue sin haber notificaciones de escritorio cuando un agente termina',
-            'Sin historial buscable entre los distintos agentes',
-            'Solo texto, los paneles se quedan estrechos pasando de tres o cuatro agentes',
-            'Sin tablero de tareas ni capa de organización',
+            'Las alertas de escritorio dependen del terminal y de los hooks',
+            'La búsqueda del panel cubre la salida retenida. Buscar conversaciones entre proveedores requiere otra configuración.',
+            'En paneles pequeños puede costar leer un diff',
+            'Eliges el tablero y cómo vincularlo a las sesiones',
             'Montas el diseño a mano cada vez',
             'Vigilar conflictos entre agentes queda enteramente de tu lado',
           ],
         },
         {
           type: 'paragraph',
-          text: 'tmux es un gran multiplexor de propósito general, pero nunca se hizo para supervisar agentes de código de IA. Las carencias salen en cuanto ejecutas un enjambre mixto de tres o más agentes de forma habitual.',
+          text: 'Si ya usas tmux, prueba el <a href="https://man.openbsd.org/tmux" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">modo de copia y los comandos de búsqueda</a> antes de añadir otra herramienta. Comprueba si puedes recuperar una revisión antigua una vez cerrada la sesión.',
         },
       ],
     },
@@ -288,7 +443,7 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
       content: [
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm es una app de escritorio hecha justo para esto: ejecutar un enjambre de agentes CLI de IA con visibilidad y control de verdad. Funciona en macOS, Windows y Linux, te da varios terminales en un solo workspace y te deja elegir el agente por terminal. No es un proveedor de modelos: cada terminal usa la cuenta y la cuota de la CLI que elegiste.',
+          text: 'En un proyecto nuevo, CodeAgentSwarm puede crear las copias de trabajo al iniciar las sesiones. Si ya creaste las carpetas del ejemplo, úsalas directamente. Otro worktree dentro de cada una llevaría los cambios a una ruta distinta.',
         },
         {
           type: 'paragraph',
@@ -297,12 +452,12 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         {
           type: 'heading',
           level: 3,
-          text: 'Varios agentes en paralelo, tú eliges por terminal',
+          text: 'Elige el proveedor de cada sesión',
           id: 'seven-agents',
         },
         {
           type: 'paragraph',
-          text: 'Cada terminal tiene un selector SELECT AI AGENT con Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline. Pon uno en Claude para un refactor, otro en Cursor Agent para un cambio planificado y otro en Codex para una tarea acotada. Tú decides la mezcla por terminal.',
+          text: 'En <strong>New agent</strong>, elige proyecto y proveedor. Activa la opción de Git worktree si quieres crear una copia de trabajo. Comprueba la rama antes de pedir cambios.',
         },
         {
           type: 'heading',
@@ -312,7 +467,7 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         },
         {
           type: 'paragraph',
-          text: 'Cada terminal actualiza su título para reflejar lo que está haciendo su agente en ese momento. En lugar de tres terminales idénticos, ves "Refactorizando Auth", "Escribiendo tests de API", "Leyendo módulo de pagos", y de un vistazo sabes qué agente está en qué tarea sin entrar.',
+          text: 'Pon a cada sesión un título breve, como «Coste del envío» o «Pruebas del límite». En la vista de lista puedes consultar su estado y actividad antes de abrirla.',
         },
         {
           type: 'heading',
@@ -322,7 +477,7 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         },
         {
           type: 'paragraph',
-          text: 'Cuando cualquier agente termina su tarea o se para a preguntarte algo, recibes una notificación de escritorio nativa. Puedes centrarte en un terminal y dejar que el resto te avise cuando te necesite, que es justo el sentido de ejecutar un enjambre. La <a href="/es/guias/notificaciones-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del sistema de notificaciones</a> entra en el detalle.',
+          text: 'Activa las <a href="/es/guias/notificaciones-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">notificaciones</a> para los avisos de fin de tarea y las peticiones de respuesta. Si Codex pregunta cómo redondear, respóndele en su sesión para que la decisión quede junto a la prueba.',
         },
         {
           type: 'heading',
@@ -332,7 +487,7 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         },
         {
           type: 'paragraph',
-          text: 'Cada conversación, de cada agente y cada proveedor, se guarda y se puede buscar en un solo sitio. Puedes encontrar lo que hizo Codex ayer, retomar una sesión de Grok Build o rastrear qué agente hizo un cambio en todo el enjambre. La <a href="/es/guias/historial-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del historial de conversaciones</a> explica cómo funciona.',
+          text: 'Busca <code>shipping.cjs</code> o el fallo concreto en el <a href="/es/guias/historial-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">historial de conversaciones</a>. Comprueba el proyecto y la rama antes de retomar la conversación.',
         },
         {
           type: 'heading',
@@ -342,17 +497,17 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         },
         {
           type: 'paragraph',
-          text: 'Puedes observar en tiempo real los cambios de archivos que hace cada agente, por terminal y a nivel de proyecto. En un enjambre mixto esto es lo que evita que las ediciones solapadas te sorprendan: ves cuándo dos agentes van hacia el mismo archivo antes de que se convierta en un problema de merge. Más en la <a href="/es/guias/ver-cambios-claude-code-tiempo-real" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de cambios en tiempo real</a>.',
+          text: 'Revisa los <a href="/es/guias/ver-cambios-claude-code-tiempo-real" class="text-neon-cyan hover:text-neon-purple transition-colors">cambios de archivos</a> de cada copia, incluidos los nuevos. Si quien escribe la prueba ha cambiado la función, separa los cambios antes de fiarte del resultado.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Modo Turbo con permisos granulares',
+          text: 'Revisa los permisos de cada terminal',
           id: 'turbo-mode',
         },
         {
           type: 'paragraph',
-          text: 'Más agentes significa más acciones ocurriendo a la vez, así que el control de permisos importa más, no menos. El Modo Turbo aprueba automáticamente las operaciones seguras y mantiene bajo control las peligrosas, con control granular sobre qué puede hacer cada terminal sin supervisión. La <a href="/es/guias/modo-yolo-claude-code-explicado" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del Modo Turbo</a> tiene la configuración completa.',
+          text: 'Mantén las aprobaciones normales durante el ejercicio. El modo Turbo inicia la CLI con permisos más amplios. En la terminal de Codex, por ejemplo, omite las aprobaciones y el aislamiento. Consulta la <a href="/es/guias/modo-yolo-codex#auto-review" class="text-neon-cyan hover:text-neon-purple transition-colors">revisión automática de Codex</a> y los <a href="/es/guias/modo-yolo-claude-code-explicado" class="text-neon-cyan hover:text-neon-purple transition-colors">modos de permisos de Claude Code</a> antes de cambiar cada sesión.',
         },
         {
           type: 'heading',
@@ -362,7 +517,7 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         },
         {
           type: 'paragraph',
-          text: 'Un tablero kanban se sitúa sobre el enjambre, y los agentes lo actualizan ellos mismos por MCP a medida que trabajan. Suma los accesos directos a proyectos, un marketplace de skills, un marketplace de MCP y mensajes de commit de Git generados por IA, y el workspace se convierte en el único sitio desde el que coordinas todo el enjambre, en lugar de hacer malabares con pestañas.',
+          text: 'Usa el <a href="/es/guias/kanban-automatico-agentes-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">Kanban automático</a> para poner en cola tareas independientes. Si una depende de otra, indica qué commit tiene que esperar la siguiente sesión y comprueba que está disponible antes de empezar la revisión.',
         },
         {
           type: 'callout',
@@ -402,9 +557,9 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         {
           type: 'list',
           items: [
-            '<strong>Pestañas de terminal:</strong> Posible, pero recuerdas de memoria qué agente está dónde',
-            '<strong>tmux/screen:</strong> Posible, los paneles no están etiquetados por agente',
-            '<strong>CodeAgentSwarm:</strong> Selector de agente por terminal, con el agente activo visible en todo momento',
+            '<strong>Pestañas de terminal.</strong> Usa títulos o perfiles para identificar cada tarea.',
+            '<strong>tmux/screen.</strong> Pon nombre a las ventanas y configura títulos para distinguir las tareas.',
+            '<strong>CodeAgentSwarm.</strong> Elige el agente de cada sesión y revisa el título y el estado.',
           ],
         },
         {
@@ -416,9 +571,9 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         {
           type: 'list',
           items: [
-            '<strong>Pestañas de terminal:</strong> Ninguna',
-            '<strong>tmux/screen:</strong> Ninguna salvo que la programes tú',
-            '<strong>CodeAgentSwarm:</strong> Notificaciones de escritorio nativas cuando cualquier agente termina o necesita tu respuesta',
+            '<strong>Pestañas de terminal.</strong> Revisa los avisos del terminal y del agente.',
+            '<strong>tmux/screen.</strong> Configura avisos de actividad o hooks para los eventos que te interesen.',
+            '<strong>CodeAgentSwarm.</strong> Activa los avisos de escritorio para tareas terminadas y solicitudes de respuesta.',
           ],
         },
         {
@@ -430,9 +585,9 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         {
           type: 'list',
           items: [
-            '<strong>Pestañas de terminal:</strong> Se pierde al cerrar la pestaña',
-            '<strong>tmux/screen:</strong> Se mantiene mientras vive la sesión, sin búsqueda',
-            '<strong>CodeAgentSwarm:</strong> Guardado de forma permanente y buscable entre todos los agentes y proveedores',
+            '<strong>Pestañas de terminal.</strong> La salida guardada depende del terminal. El agente puede guardar sesiones que se pueden retomar por separado.',
+            '<strong>tmux/screen.</strong> Busca en la salida conservada del panel. Consulta en el agente las conversaciones guardadas más antiguas.',
+            '<strong>CodeAgentSwarm.</strong> Busca conversaciones guardadas de varios proveedores por proyecto y agente.',
           ],
         },
         {
@@ -444,9 +599,9 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         {
           type: 'list',
           items: [
-            '<strong>Pestañas de terminal:</strong> Lo que imprima cada agente, nada compartido',
-            '<strong>tmux/screen:</strong> Igual, sin vista entre agentes',
-            '<strong>CodeAgentSwarm:</strong> Diffs en vivo por terminal y a nivel de proyecto, así las ediciones solapadas se ven pronto',
+            '<strong>Pestañas de terminal.</strong> Consulta el estado y los cambios de Git en cada carpeta.',
+            '<strong>tmux/screen.</strong> Reserva un panel para Git o tu herramienta de revisión.',
+            '<strong>CodeAgentSwarm.</strong> Revisa los cambios de sesión y proyecto. En una carpeta compartida pueden mezclarse ediciones de varios agentes.',
           ],
         },
         {
@@ -458,9 +613,9 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         {
           type: 'list',
           items: [
-            '<strong>Pestañas de terminal:</strong> Ninguna',
-            '<strong>tmux/screen:</strong> De moderada a pronunciada (atajos, configuración, gestión de paneles)',
-            '<strong>CodeAgentSwarm:</strong> Baja, una interfaz visual con patrones familiares',
+            '<strong>Pestañas de terminal.</strong> Usa el terminal y los nombres que ya conoces.',
+            '<strong>tmux/screen.</strong> Aprende a dividir paneles, desconectar y retomar sesiones.',
+            '<strong>CodeAgentSwarm.</strong> Instala la app de escritorio, conecta tu CLI y elige el proyecto.',
           ],
         },
         {
@@ -468,12 +623,16 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
         },
         {
           type: 'paragraph',
-          text: 'Si solo vas a ejecutar dos agentes, las pestañas del terminal están bien y no le des más vueltas. Si ya vives en tmux, añadir un par de agentes a tu montaje es natural. Pero en cuanto ejecutes un enjambre mixto de tres o más agentes de forma habitual, y quieras ver qué hace cada uno, que te avisen cuando te necesiten y cazar las ediciones solapadas antes de que muerdan, un workspace hecho a propósito quita la fricción que los otros métodos dejan ahí.',
+          text: 'Para una tarea corta pueden bastar dos pestañas. Si trabajas en remoto, prueba a desconectar y retomar una sesión de tmux. Si necesitas recuperar decisiones entre proyectos o comparar agentes, repite el ejercicio de envíos en CodeAgentSwarm y comprueba cuánto tardas en localizar cada resultado.',
         },
       ],
     },
   ],
   faq: [
+    {
+      question: '¿Por qué sigue fallando la prueba de Codex si Claude Code ya ha corregido el error?',
+      answer: 'Cada worktree conserva sus archivos. Comprueba la rama de la carpeta donde ejecutaste las pruebas y repítelas en una rama que incluya tanto las pruebas como la corrección.',
+    },
     {
       question: '¿Puedo usar Claude Code y Codex juntos en Windows?',
       answer: 'Sí. CodeAgentSwarm está disponible en Windows y permite elegir Claude Code o Codex en cada sesión. Inicia sesión en cada proveedor, asigna tareas separadas y usa Git worktrees si necesitas aislar sus cambios. La beta incluye las funciones Pro; el acceso y el consumo de modelos dependen de cada proveedor.',
@@ -492,7 +651,7 @@ Yo trabajo con enjambres mixtos casi todos los días. Esto es orquestación de a
     },
     {
       question: '¿Qué CLI de código uso para cada cosa?',
-      answer: 'No hay un único agente mejor, y por eso ayuda un enjambre. Empieza con Claude Code para refactors profundos, Codex CLI para tareas concretas, OpenCode para flexibilidad de proveedor, Kimi Code para modelos de Moonshot y Grok Build para modelos de xAI. Los modelos cambian a menudo, así que ajústalo con tus propios resultados.',
+      answer: 'Reparte el trabajo según lo que puedas comprobar. Un agente puede implementar un cambio mientras otro escribe pruebas a partir de los requisitos. Si necesita el código terminado para revisarlo, pásale primero el commit exacto.',
     },
     {
       question: '¿Necesito git worktrees para ejecutar agentes en paralelo?',

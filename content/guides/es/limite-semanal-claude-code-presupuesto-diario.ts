@@ -4,89 +4,84 @@ export const guide: Guide = {
   meta: {
     slug: 'limite-semanal-claude-code-presupuesto-diario',
     locale: 'es',
-    title: 'Límite semanal de Claude Code: un presupuesto diario para que la cuota te dure toda la semana',
-    metaTitle: 'Límite semanal de Claude Code: presupuesto diario por agente',
-    metaDescription: 'No gastes el límite semanal de Claude Code en dos días. Pon un presupuesto diario por proveedor, reparte lo que queda hasta el reinicio y pausa el trabajo nuevo.',
-    intro: `El límite que duele es el semanal. La ventana de cinco horas se reinicia mientras comes, pero la semanal va a su ritmo. Si el lunes y el martes tienes cuatro agentes a tope, el miércoles por la mañana te quedas bloqueado hasta el reinicio, con media semana por delante.
-
-El problema no es que la cuota sea pequeña. Es que nada te impide gastarte la semana entera en uno o dos días. Y con agentes en paralelo es mucho peor, porque todos tiran de la misma bolsa.
-
-CodeAgentSwarm 2.4.0 añade un presupuesto diario para cada proveedor que informa de su cuota. Tú decides cuánto de la semana puede gastar cada día: una parte fija o un Smart pace que reparte lo que queda hasta el reinicio. Cuando llegas al límite de hoy, la app puede avisarte, pausar el trabajo nuevo o pararlo. En esta guía te cuento cómo funciona, cómo configurarlo y unos cuantos hábitos para seguir trabajando hasta el viernes.`,
-    highlightedWords: ['Límite semanal', 'presupuesto diario'],
+    title: 'Límite semanal de Claude Code y calculadora de presupuesto diario',
+    metaTitle: 'Límite semanal de Claude Code y calculadora de cuota diaria',
+    metaDescription: 'Calcula cuánto usar hoy según la cuota semanal que te queda en Claude Code, la reserva y el tiempo hasta el reinicio. Aprende a pausar nuevos agentes.',
+    intro: 'Si al empezar el día te queda el 60 % de la cuota semanal de Claude Code, guardas un 10 % y faltan cuatro días para el reinicio, hoy te corresponde un 12,5 % de la semana. Todas las sesiones que usan esa cuota se reparten esos 12,5 puntos. <a href="#quota-calculator" class="text-neon-cyan hover:text-neon-purple transition-colors">Prueba la calculadora</a> con tus datos.',
+    highlightedWords: ['Límite semanal', 'calculadora de presupuesto diario'],
     publishedAt: '2026-09-27',
-    updatedAt: '2026-10-31',
-    ctaText: 'Activa un presupuesto diario para tu agente principal y llega al viernes con semana de sobra.',
+    updatedAt: '2026-12-29',
+    ctaText: 'Fija un límite diario en CodeAgentSwarm y elige qué pasará con tus agentes cuando lo alcances.',
     ctaAgent: 'multi',
     alternateSlug: 'claude-code-weekly-limit-daily-budget',
+    relatedSlug: 'panel-de-control-claude-code',
   },
   sections: [
     {
-      id: 'why-the-weekly-limit-runs-out',
-      title: 'Por qué el límite semanal se acaba el miércoles',
+      id: 'quota-calculator',
+      title: '¿Cuánta cuota de Claude Code puedo usar hoy?',
       content: [
         {
           type: 'paragraph',
-          text: 'Casi todas las suscripciones de agentes de programación miden el uso en dos capas. En Pro y Max, Claude Code tiene una ventana corta de unas cinco horas y, por encima, un límite semanal; las cuentas Ultra verificadas solo tienen el semanal. Codex Plus funciona de forma parecida, mientras que Codex Pro no tiene ahora límite de cinco horas. Los planes actuales de Cursor usan una bolsa semanal, y los antiguos, una mensual. La ventana corta te frena una tarde. La larga te puede bloquear varios días.',
-        },
-        {
-          type: 'paragraph',
-          text: `La trampa es sencilla. Justo después del reinicio semanal vas sobrado, así que abres más sesiones, dejas que los agentes trabajen más rato y usas el modelo más grande para todo. Dos días fuertes después, la semana se ha acabado. Si quieres el detalle de cada plan y sus ventanas, lo tienes en la <a href="/es/guias/planes-y-precios-de-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de planes y precios de Claude Code</a> y en la <a href="/es/guias/planes-y-precios-de-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de planes de Codex</a>.`,
+          text: 'Introduce el porcentaje restante en la primera lectura de hoy y el tiempo que falta para el reinicio del proveedor. Si quedan 36 horas, elige 1,5 días. El cálculo se hace aquí, sin conectar tu cuenta.',
         },
         {
           type: 'demo',
-          demo: 'daily-budget',
-          caption: 'Un presupuesto diario por proveedor: el límite de hoy, lo que queda de semana y qué pasa cuando llegas.',
+          demo: 'quota-calculator',
+          caption: 'Reparto inicial de CodeAgentSwarm 2.6.0, antes del mínimo de un punto y de las ampliaciones manuales.',
         },
         {
           type: 'paragraph',
-          text: 'Un presupuesto diario no cambia tu plan, cambia la costumbre. Convierte una bolsa semanal grande en una asignación diaria, para que un lunes intenso no se coma el jueves.',
+          text: 'Resta la reserva al porcentaje restante y divide el resultado entre los días que faltan. Si queda menos de un día, el máximo es lo que queda fuera de la reserva. El resultado representa una parte del total semanal. La cantidad de mensajes que cabe en ella depende del trabajo.',
+        },
+      ],
+    },
+    {
+      id: 'why-the-weekly-limit-runs-out',
+      title: 'Por qué se puede agotar la cuota antes del reinicio',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'La ventana corta puede reiniciarse cuando ya has agotado la semanal. Comprueba qué límite has alcanzado antes de calcular el presupuesto. Una revisión larga en otra terminal puede gastar parte del mismo saldo que ves en la aplicación de escritorio.',
+        },
+        {
+          type: 'paragraph',
+          text: 'La <a href="/es/guias/planes-y-precios-de-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de planes y precios de Claude Code</a> explica los límites de cada plan. Si también usas Codex, consulta por separado los <a href="/es/guias/planes-y-precios-de-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">planes y créditos de Codex</a>.',
         },
       ],
     },
     {
       id: 'how-the-daily-budget-works',
-      title: 'Cómo funciona el presupuesto diario',
+      title: 'Dos formas de fijar un presupuesto diario',
       content: [
         {
           type: 'paragraph',
-          text: 'El presupuesto diario está en Settings › Providers, dentro de la sección Quota Indicator, en el bloque "Usage budget". Cada proveedor con una cuota medible tiene su propia fila con su propio interruptor. Viene desactivado, así que no cambia nada hasta que lo enciendes.',
-        },
-        {
-          type: 'paragraph',
-          text: 'La unidad es el propio porcentaje del proveedor. Un límite del 15% en Claude significa que hoy puedes gastar como mucho 15 puntos de la ventana semanal. No hay conversión a euros ni a tokens, porque los proveedores no los informan de forma fiable. CodeAgentSwarm lee la cuota que te queda según el proveedor y suma cuánto ha bajado hoy.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Cada fila tiene una opción Cap con dos modos:',
+          text: 'En CodeAgentSwarm, abre Settings → Usage y elige el proveedor. El presupuesto es opcional. Se mide en puntos de la cuota que indica el proveedor, sin convertir el consumo en dinero o tokens.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Daily: el mismo límite cada día',
           id: 'daily-mode',
+          text: 'La misma cantidad cada día',
         },
         {
           type: 'paragraph',
-          text: 'Eliges un número y se aplica todos los días. Si tu semana tiene siete días y quieres algo de margen, empezar con un 14% o un 15% al día es razonable. Es predecible y fácil de entender.',
+          text: 'Un límite fijo de 14 puntos durante siete días suma 98. Si lo subes a 15 y lo consumes entero a diario, necesitarías 105 puntos para completar la semana.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Smart pace: reparte lo que queda hasta el reinicio',
           id: 'smart-pace',
+          text: 'Repartir lo que queda hasta el reinicio',
         },
         {
           type: 'paragraph',
-          text: 'Smart pace mira cuánto te queda de semana y cuántos días faltan para el reinicio, y te sugiere una parte diaria: más o menos lo que queda dividido entre los días que faltan. Si el lunes fue intenso, la sugerencia para el resto de la semana baja. Si tuviste un día tranquilo, sube. Puedes escribir tu propio número, y el botón "auto" te devuelve a la sugerencia en vivo.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Smart pace también te avisa cuando a tu ritmo actual la ventana se vaciaría antes del reinicio, así que te enteras el martes y no el jueves.',
+          text: 'La aplicación usa el saldo y el tiempo hasta el reinicio de la primera lectura del día. El reparto se mantiene mientras trabajas. Si hoy gastas solo ocho puntos y mañana empiezas con un 52 % y tres días por delante, con la misma reserva de diez puntos te corresponden 14.',
         },
         {
           type: 'callout',
-          variant: 'info',
-          content: 'El día del presupuesto termina a medianoche en tu hora local, la de tu sistema. El reinicio del proveedor va aparte: la ventana semanal se sigue reiniciando cuando lo diga el proveedor.',
+          variant: 'tip',
+          content: 'El presupuesto diario se reinicia a medianoche según la hora de tu equipo. Comprueba aparte la hora de reinicio del proveedor antes de programar tareas.',
         },
       ],
     },
@@ -123,45 +118,26 @@ CodeAgentSwarm 2.4.0 añade un presupuesto diario para cada proveedor que inform
     },
     {
       id: 'what-happens-at-the-limit',
-      title: 'Qué pasa cuando llegas al límite de hoy',
+      title: '¿Qué pasa cuando llegas al límite de hoy?',
       content: [
         {
-          type: 'paragraph',
-          text: 'Cada fila tiene una opción "On limit". Decide qué hace CodeAgentSwarm cuando llegas al límite de hoy:',
-        },
-        {
           type: 'table',
-          headers: ['On limit', 'Qué hace'],
+          headers: ['Opción', 'Efecto en esta cuenta'],
           rows: [
-            ['Notify only', 'Te avisa al 80% y al llegar al límite. No bloquea nada.'],
-            ['Pause new work', 'Lo que está en marcha termina. Las sesiones nuevas con ese proveedor no arrancan desde la app hasta medianoche, y las tareas de Auto que lo usan esperan.'],
-            ['Stop work', 'Igual que Pause new work y, además, para el trabajo que está en marcha con ese proveedor.'],
+            ['Just tell me', 'Recibes un aviso al acercarte al límite y otro al alcanzarlo. El trabajo continúa.'],
+            ['Pause new work', 'Los agentes terminan el turno en curso. Los nuevos agentes, los mensajes de Chat y Kanban Auto esperan.'],
+            ['Stop all work', 'También se interrumpen los agentes que estén trabajando. Revisa los cambios a medias antes de reanudar.'],
           ],
         },
         {
           type: 'paragraph',
-          text: 'Pause new work es la que suele querer casi todo el mundo. No se corta nada de lo que tienes a medias, pero la siguiente sesión espera a mañana. El carril Auto del Kanban te explica por qué una tarea no arranca: muestra el proveedor como retenido por el límite de uso.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Hay dos límites de la función que conviene saber desde el principio:',
-        },
-        {
-          type: 'list',
-          items: [
-            'El uso desde otras apps cuenta. Si también usas Claude Code en otro terminal, en el navegador o en el móvil, ese uso sale de la misma cuota, así que aparece en el total de hoy.',
-            'CodeAgentSwarm solo puede pausar el trabajo que lanza él. No puede parar una sesión de Claude Code que abriste en otro sitio.',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'Además, ves el uso de hoy sin abrir Settings. Cuando un proveedor tiene presupuesto, el popover de cuota de la barra superior añade una línea "Today" debajo de ese proveedor, junto a sus datos semanales.',
+          text: 'El contador del proveedor puede incluir consumo de otras aplicaciones con la misma cuenta. CodeAgentSwarm solo puede interrumpir el trabajo que controla. Las lecturas son periódicas, así que el consumo real puede superar el límite antes de que la aplicación lo detecte.',
         },
       ],
     },
     {
       id: 'extra-five-percent-and-hard-cap',
-      title: '+5% today y el hard cap opcional',
+      title: 'Un margen extra para hoy y una reserva para el resto de la semana',
       content: [
         {
           type: 'heading',
@@ -171,17 +147,17 @@ CodeAgentSwarm 2.4.0 añade un presupuesto diario para cada proveedor que inform
         },
         {
           type: 'paragraph',
-          text: 'A veces llegas al límite diez minutos antes de terminar algo. Cuando el límite pausa o para el trabajo, el aviso te ofrece "+5% today", y el mismo botón aparece en el popover y en la fila de Settings. Cada pulsación suma cinco puntos solo al límite de hoy. Mañana vuelves a tu número de siempre. Con Smart pace, ese extra se reparte: los días siguientes tienen un poco menos, y la fila de Settings te enseña lo que le cuesta la ampliación al resto de la semana.',
+          text: 'Si llegas al límite diario de 12,5 puntos en plena revisión, «+5% today» lo sube a 17,5 hasta la medianoche local. Solo cambia el presupuesto de CodeAgentSwarm. La cuota del plan y la reserva se mantienen.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Hard cap: guarda una parte de la semana',
+          text: 'Guarda una reserva hasta el reinicio',
           id: 'hard-cap',
         },
         {
           type: 'paragraph',
-          text: 'El campo Hard cap es opcional y mide otra cosa. Es un límite sobre toda la ventana, no sobre hoy. Si lo pones en 80%, la acción de On limit salta cuando la ventana del proveedor llega al 80% de uso, aunque hoy todavía tengas margen. Se mantiene hasta que se reinicia la ventana del proveedor, no a medianoche, y +5% today no lo levanta. Úsalo si siempre quieres tener un trozo de la semana en reserva para un arreglo urgente.',
+          text: 'Elige una reserva del 10 %, 20 %, 30 %, 40 % o 50 %. Con una reserva del 20 %, al llegar al 20 % restante se activa la misma acción que al agotar el límite diario, aunque hoy aún tengas margen. La reserva sigue vigente a medianoche y se libera cuando el proveedor reinicia la cuota.',
         },
       ],
     },
@@ -192,19 +168,19 @@ CodeAgentSwarm 2.4.0 añade un presupuesto diario para cada proveedor que inform
         {
           type: 'list',
           items: [
-            'Abre Settings › Providers y baja hasta la sección Quota Indicator.',
-            'Busca "Usage budget" y enciende el interruptor del proveedor que quieres controlar, por ejemplo Claude.',
-            'En Cap, elige "Daily" para una parte fija o "Smart pace" para repartir lo que queda hasta el reinicio.',
-            'Pon el %/day. Con Smart pace puedes quedarte con la sugerencia o escribir el tuyo.',
-            'En On limit, elige "Notify only", "Pause new work" o "Stop work". Pause new work es un buen punto de partida.',
-            'Opcional: escribe un Hard cap si quieres guardar una parte de la ventana en reserva.',
-            'Repite con cualquier otro proveedor que uses. Cada fila va por su cuenta.',
+            'Abre Settings → Usage en la aplicación de escritorio.',
+            'Selecciona Claude y comprueba la cuenta y la hora de reinicio de la lectura.',
+            'Con «Turn on daily limit» activas el reparto automático y la pausa de trabajo nuevo. Para ajustarlo, elige «Choose my own settings».',
+            'Elige «Spread what’s left evenly» o escribe un porcentaje en «Same amount every day».',
+            'En «At today’s limit», elige entre recibir un aviso, pausar el trabajo nuevo o detener también los agentes en marcha.',
+            'En «Keep a reserve» puedes guardar parte de la cuota hasta el reinicio.',
+            'Comprueba el cálculo de hoy. Si usas Codex, repite el proceso para su cuenta. Cada proveedor tiene su propia configuración.',
           ],
         },
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Empieza dos o tres días con Notify only. Así ves cuánto gasta de verdad un día normal antes de que se pause nada.',
+          content: 'Prueba «Just tell me» durante dos o tres días para medir cuánto gasta una revisión habitual antes de activar la pausa.',
         },
       ],
     },
@@ -214,7 +190,7 @@ CodeAgentSwarm 2.4.0 añade un presupuesto diario para cada proveedor que inform
       content: [
         {
           type: 'paragraph',
-          text: 'El presupuesto es una herramienta. Estos son los hábitos que más partido le sacan.',
+          text: 'Empieza por algo que puedas medir, como una revisión que sueles lanzar mientras trabajas en otra tarea.',
         },
         {
           type: 'heading',
@@ -224,7 +200,7 @@ CodeAgentSwarm 2.4.0 añade un presupuesto diario para cada proveedor que inform
         },
         {
           type: 'paragraph',
-          text: 'Si Claude es tu agente principal y Codex el que usas para revisiones o tareas sueltas, dale a Codex una parte fija ajustada y a Claude un Smart pace. El trabajo secundario nunca se come al agente del que dependes para lo difícil.',
+          text: 'Si Claude implementa los cambios y Codex los revisa, prueba el reparto automático en Claude y un porcentaje fijo en Codex. Consulta el consumo de la primera revisión antes de encolar las demás. Cada proveedor tiene su propia cuota.',
         },
         {
           type: 'heading',
@@ -244,7 +220,7 @@ CodeAgentSwarm 2.4.0 añade un presupuesto diario para cada proveedor que inform
         },
         {
           type: 'paragraph',
-          text: 'Con Pause new work, las tareas del carril Auto de un proveedor que ha llegado a su límite se quedan en cola. Pasada la medianoche empieza el nuevo día y arrancan solas. Puedes llenar la cola por la tarde y dejar que el presupuesto decida cuánto se ejecuta hoy.',
+          text: 'Con «Pause new work», Kanban Auto deja en espera las tareas de la cuenta que ha alcanzado su límite diario. A medianoche vuelven a poder arrancar si la reserva, los límites del proveedor y los demás requisitos lo permiten.',
         },
         {
           type: 'heading',
@@ -254,35 +230,35 @@ CodeAgentSwarm 2.4.0 añade un presupuesto diario para cada proveedor que inform
         },
         {
           type: 'paragraph',
-          text: `Un <a href="/es/guias/coordinador-agentes-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">coordinador</a> puede abrir varias sesiones de trabajo a la vez, y cada una gasta la cuota de su proveedor. Un presupuesto diario por proveedor evita que un plan grande se gaste la semana en una tarde. Para ver el panorama completo de trabajar con agentes en paralelo, echa un ojo a la <a href="/es/guias/enjambre-de-agentes-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del enjambre de agentes de Claude Code</a>.`,
+          text: 'Un <a href="/es/guias/coordinador-agentes-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">coordinador</a> puede abrir varias sesiones. Si todas usan la misma cuenta de Claude, los 12,5 puntos se reparten entre ellas. La <a href="/es/guias/enjambre-de-agentes-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de enjambres de Claude Code</a> explica cómo separar la implementación y la revisión.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: '¿Qué es el límite semanal de Claude Code?',
-      answer: 'Las suscripciones de Claude Code tienen una ventana corta de unas cinco horas y, por encima, un límite semanal, salvo las cuentas Ultra verificadas, que no tienen límite de cinco horas. Cuando se acaba el semanal tienes que esperar al reinicio, aunque la ventana de cinco horas esté libre. El presupuesto diario de CodeAgentSwarm te ayuda a repartir ese límite semanal a lo largo de la semana.',
+      question: '¿Dónde veo el límite semanal de Claude Code?',
+      answer: 'Abre la vista de uso de tu cuenta de Claude y busca la cuota semanal y su hora de reinicio. Si aparece el porcentaje consumido, réstalo de 100 para obtener el restante.',
     },
     {
-      question: '¿Cómo mide el uso el presupuesto diario?',
-      answer: 'Usa las lecturas de cuota del propio proveedor. Un presupuesto diario del 15% en Claude significa que hoy puedes gastar como mucho 15 puntos de la ventana semanal. No hay conversión a dinero ni a tokens.',
+      question: '¿Puedo convertir el porcentaje restante en un número de mensajes?',
+      answer: 'El consumo depende del modelo, el contexto y el trabajo de cada agente. Para estimarlo, compara el saldo antes y después de una tarea representativa.',
     },
     {
-      question: '¿Qué diferencia hay entre Daily y Smart pace?',
-      answer: 'Daily aplica el mismo porcentaje todos los días. Smart pace divide lo que queda de la ventana entre los días que faltan para el reinicio, así que la parte diaria se adapta a cómo has usado la semana de verdad. Puedes ajustar el número de Smart pace o volver a la sugerencia con "auto".',
+      question: '¿Y si falta menos de un día para el reinicio?',
+      answer: 'El máximo es el porcentaje restante menos la reserva. Con un 20 % disponible, una reserva del 10 % y doce horas por delante, el reparto inicial es de diez puntos.',
     },
     {
-      question: '¿Cuenta el uso fuera de CodeAgentSwarm?',
-      answer: 'Sí. El presupuesto lee la cuota real que te queda según el proveedor, así que el uso desde otras apps o dispositivos cuenta para hoy. Pero CodeAgentSwarm solo puede pausar el trabajo que ha lanzado él.',
+      question: '¿Cada agente tiene su propio presupuesto diario?',
+      answer: 'Las sesiones que comparten cuenta y cuota consumen el mismo presupuesto. CodeAgentSwarm mide las cuentas por separado. El trabajo de otras aplicaciones puede influir en la lectura.',
     },
     {
       question: '¿Cuándo se reinicia el presupuesto diario?',
-      answer: 'A medianoche en tu hora local, la de tu sistema. El reinicio semanal o mensual del proveedor va aparte. La excepción es el Hard cap opcional: espera al reinicio de la ventana del proveedor, no a la medianoche.',
+      answer: 'A medianoche según la hora local del equipo. El proveedor fija el reinicio de la ventana semanal o mensual. La reserva sigue vigente después de medianoche hasta ese reinicio.',
     },
     {
-      question: '¿Qué proveedores admiten presupuesto diario?',
-      answer: 'Todos los que informan de una cuota medible: Claude, Codex, Antigravity, Kimi Code, Grok Build, Cursor Agent, Devin CLI, Muse Code y GitHub Copilot CLI. opencode, Pi y Cline no tienen presupuesto porque no informan de un porcentaje de cuota.',
+      question: '¿Puedo usar un presupuesto diario con Codex?',
+      answer: 'Sí, cuando CodeAgentSwarm puede leer la cuota. Elige Codex en Settings → Usage y configura su límite diario por separado del de Claude.',
     },
   ],
 }

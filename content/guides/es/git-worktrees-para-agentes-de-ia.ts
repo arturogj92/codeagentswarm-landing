@@ -6,24 +6,20 @@ export const guide: Guide = {
     locale: 'es',
     title: 'Git worktrees para agentes de IA: da a cada agente su propio checkout',
     metaTitle: 'Git worktrees para agentes de IA: varios agentes en un repo',
-    metaDescription: 'Ejecutar varios agentes de IA en un mismo repo hace que se peleen por los mismos archivos. Los git worktrees dan a cada agente su propio checkout. Aquí ves cómo.',
-    intro: `Ejecuta más de un agente de código de IA en el mismo repositorio y chocas con un muro enseguida: editan los mismos archivos y se sobrescriben los cambios sin commitear. Claude Code va por la mitad de un refactor, Codex CLI guarda encima de uno de esos archivos, y ahora ninguno de los dos tiene un estado limpio desde el que trabajar.
-
-Los git worktrees son la solución limpia. Un mismo repositorio puede tener varios árboles de trabajo a la vez, cada uno con su propia rama, todos compartiendo un único <code>.git</code>. Dale a cada agente su propio worktree y dejan de pisarse, sin que tengas que clonar el repo cinco veces.
-
-En esta guía explico el problema en concreto, qué es de verdad un git worktree, cómo crear uno a mano y cómo CodeAgentSwarm monta uno por terminal de forma automática, para que un enjambre de agentes en paralelo funcione sin más. Si quieres la vista general de ejecutar varios agentes a la vez, empieza por la introducción al <a href="/es/guias/enjambre-de-agentes-cli-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">enjambre de agentes CLI de IA</a>.`,
-    ctaText: 'Activa Git Worktree por terminal en CodeAgentSwarm y cada agente tendrá su propio checkout aislado, en su propia rama, sin configuración y sin dejar nada en tu git status.',
+    metaDescription: 'Crea worktrees para Claude Code y Codex. Verifica rutas y ramas, localiza cambios ausentes y prueba el resultado conjunto antes de limpiar.',
+    intro: 'Da un worktree de Git a cada agente que vaya a editar. Parte del mismo commit, comprueba las rutas y prueba el cambio conjunto antes de retirar carpetas. Puedes reproducir la prueba de aislamiento con Git y Node.js sin una cuenta de IA.',
+    ctaText: 'Activa Git Worktree en una sesión nueva de CodeAgentSwarm y verifica la carpeta antes de que el agente escriba.',
     ctaAgent: 'multi',
     highlightedWords: ['Git worktrees', 'agentes de IA'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-10-31',
-    relatedSlug: 'kanban-automatico-agentes-ia',
+    updatedAt: '2026-12-29',
+    relatedSlug: 'enjambre-de-agentes-cli-ia',
     alternateSlug: 'git-worktrees-for-ai-coding-agents',
   },
   sections: [
     {
       id: 'the-problem',
-      title: 'El problema: varios agentes, una sola copia de trabajo',
+      title: 'Comprueba qué compartirían tus agentes',
       content: [
         {
           type: 'image',
@@ -33,24 +29,31 @@ En esta guía explico el problema en concreto, qué es de verdad un git worktree
         },
         {
           type: 'paragraph',
-          text: 'Un checkout es el conjunto de archivos que hay ahora mismo en la carpeta de tu proyecto. Cuando un agente trabaja en esa carpeta, todo va bien. El lío empieza en cuanto un segundo agente trabaja en la misma carpeta a la vez. Los dos leen y escriben exactamente los mismos archivos.',
+          text: 'Abre una terminal en cada sesión. Si coinciden las rutas raíz, ambas ven los mismos archivos y el mismo índice de Git. Ejecuta estos comandos en las dos.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git rev-parse --show-toplevel
+git status --short --branch
+git worktree list`,
         },
         {
           type: 'paragraph',
-          text: 'Imagina que Claude Code está reescribiendo <code>auth.ts</code> y aún no ha hecho commit. En otro terminal, Codex CLI abre el mismo archivo, hace su propia edición y guarda. El trabajo a medias de Claude Code acaba de perderse en parte, y Codex está construyendo sobre un archivo que va a cambiar bajo sus pies. Ninguno de los dos hizo nada mal. Simplemente no pueden ser dueños los dos de una sola copia de trabajo.',
+          text: 'Imagina que Claude Code edita <code>auth.ts</code> y Codex escribe un test en otro archivo. Si comparten carpeta, Codex puede probar una corrección a medio hacer. Un cambio de rama modifica los archivos que ven ambos.',
         },
         {
           type: 'paragraph',
-          text: 'Esto no es cosa de una herramienta concreta. Ejecutes <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a>, <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI</a>, <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode</a> u Antigravity CLI, en cuanto dos cualesquiera comparten un checkout y tocan archivos que se solapan, sus cambios sin commitear chocan.',
+          text: 'Para que la segunda sesión revise una versión estable, dale el identificador de un commit. Si necesita ejecutar tests o editar por separado, dale otra copia de ese commit.',
         },
         {
           type: 'callout',
           variant: 'info',
-          content: 'Si tus agentes solo editan archivos distintos, un checkout está bien y no necesitas worktrees. El problema es real cuando los agentes se solapan, o cuando quieres que dos trabajen la misma zona en ramas separadas a la vez.',
+          content: 'Aunque uses carpetas distintas, los procesos comparten el equipo. Asigna puertos, bases de datos de prueba y rutas de salida diferentes si las tareas coinciden.',
         },
         {
           type: 'paragraph',
-          text: 'La solución obvia es dar a cada agente su propia carpeta. Podrías clonar el repo varias veces, pero eso es pesado y un desperdicio. Git ya trae una respuesta más ligera de fábrica: los worktrees.',
+          text: 'Los ejemplos requieren un repositorio con al menos un commit. Usa nombres de rama nuevos y rutas libres en tu equipo.',
         },
         {
           type: 'paragraph',
@@ -64,67 +67,88 @@ En esta guía explico el problema en concreto, qué es de verdad un git worktree
       content: [
         {
           type: 'paragraph',
-          text: 'Un repositorio de git tiene exactamente un directorio <code>.git</code>. Ahí vive todo el historial: cada commit, cada rama, el almacén de objetos completo. Un <strong>worktree</strong> es un árbol de trabajo de ese repositorio, una carpeta con los archivos checkouteados, y un repo puede tener más de uno a la vez.',
+          text: 'Un worktree enlazado es otra copia de trabajo del repositorio. Tiene sus propios archivos, HEAD e índice. En esa carpeta, <code>.git</code> suele ser un archivo que apunta a los datos administrativos de Git.',
         },
         {
           type: 'paragraph',
-          text: 'Lo importante es que todos los worktrees comparten ese único <code>.git</code>. Hay un solo historial, un solo conjunto de objetos, un solo remoto. Lo que cambia es la copia de trabajo: cada worktree está checkouteado en su propia rama, en su propia carpeta. Así puedes tener <code>main</code> checkouteado en una carpeta y <code>feature-login</code> en otra, una al lado de la otra, respaldadas por el mismo repositorio.',
+          text: 'Cada copia permite preparar cambios distintos. Los worktrees comparten objetos y la mayoría de referencias, incluidas las ramas locales. Un commit de una copia queda disponible en las otras sin hacer push.',
         },
         {
           type: 'paragraph',
-          text: 'El comando para añadir uno es <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">git worktree</a>:',
+          text: 'Desde el repositorio original, usa <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">git worktree add</a> para crear una rama en el commit actual.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Desde dentro de tu repo, crea un nuevo árbol de trabajo\n# en ../feature-x, checkouteado en una nueva rama feature-x\ngit worktree add ../feature-x -b feature-x',
+          code: `git worktree add -b feature-x ../feature-x HEAD
+git worktree list`,
         },
         {
           type: 'paragraph',
-          text: 'Eso te da una segunda carpeta, <code>../feature-x</code>, con los archivos del proyecto checkouteados en una rama <code>feature-x</code> nueva. Edita ahí y no toca para nada tu carpeta original. Cuando terminas, la eliminas:',
+          text: 'La carpeta nueva parte del último commit. Las ediciones locales pendientes y los archivos sin seguimiento se quedan en la carpeta original. Revisa la nueva copia antes de retirarla.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Lista los worktrees que tiene este repo\ngit worktree list\n\n# Elimina uno cuando hayas terminado con él\ngit worktree remove ../feature-x',
+          code: `git -C ../feature-x status --short --branch
+git log --oneline HEAD..feature-x`,
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Por qué worktrees y no clones',
+          text: '¿Cuándo puedes retirar un worktree?',
           id: 'worktrees-vs-clones',
         },
         {
           type: 'paragraph',
-          text: 'Podrías conseguir carpetas aisladas ejecutando <code>git clone</code> varias veces, pero cada clon es una copia completa: su propio <code>.git</code>, su historial duplicado, su remoto que mantener sincronizado y su propio espacio en disco. Los worktrees se saltan todo eso. Comparten el almacén de objetos del único repositorio, así que un worktree nuevo solo cuesta los archivos checkouteados, no otra copia del historial. Para dar a cinco agentes cinco carpetas, esa diferencia suma rápido.',
+          text: 'Si hay archivos pendientes, guárdalos primero. El historial muestra los commits de <code>feature-x</code> ausentes del HEAD actual. Revísalos antes de limpiar. Cuando el trabajo esté a salvo y la carpeta limpia, ejecuta <code>git worktree remove ../feature-x</code>. La rama se conserva.',
         },
         {
           type: 'callout',
           variant: 'warning',
-          content: 'Una regla que conviene saber: dos worktrees no pueden tener checkouteada la misma rama a la vez. Cada worktree necesita su propia rama. Eso es justo lo que quieres para agentes en paralelo de todas formas, una rama por agente, pero conviene saberlo antes de intentar añadir un worktree sobre una rama que ya está checkouteada en otro sitio.',
+          content: 'Por defecto, Git impide tener la misma rama abierta dos veces. Busca la ruta en <code>git worktree list</code> antes de crear otra rama.',
         },
       ],
     },
     {
       id: 'the-manual-way',
-      title: 'A mano: un worktree por agente',
+      title: 'Crea un worktree por agente que vaya a editar',
       content: [
         {
           type: 'paragraph',
-          text: 'Sabiendo el comando, puedes montar un enjambre aislado a mano. Dale a cada agente su propio worktree en su propia rama, y luego arranca el agente dentro de esa carpeta.',
+          text: 'Para un cambio de autenticación, asigna la implementación a una sesión y los tests a otra. Desde la copia principal, crea las dos antes de que ninguna haga commit.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Desde tu repo, un worktree por agente\ngit worktree add ../agente-auth -b agente-auth\ngit worktree add ../agente-tests -b agente-tests\ngit worktree add ../agente-docs -b agente-docs\n\n# Luego arranca un agente en cada carpeta\ncd ../agente-auth && claude\n# (nuevo terminal)\ncd ../agente-tests && codex\n# (nuevo terminal)\ncd ../agente-docs && opencode',
+          code: `git worktree add -b agent-auth ../agent-auth HEAD
+git worktree add -b agent-tests ../agent-tests HEAD
+git -C ../agent-auth rev-parse HEAD
+git -C ../agent-tests rev-parse HEAD`,
         },
         {
           type: 'paragraph',
-          text: 'Ahora cada agente tiene su propio checkout en su propia rama. Todos pueden editar <code>auth.ts</code> si quieren, porque cada uno edita una copia distinta. Nada choca, y fusionas las ramas de vuelta cuando el trabajo está bien.',
+          text: 'Los dos identificadores deben coincidir al empezar. Da a cada agente su carpeta y la lista de archivos que puede editar. Pide a ambos el identificador del commit y las pruebas ejecutadas.',
         },
         {
           type: 'paragraph',
-          text: 'Esto funciona, y si solo levantas un enjambre de vez en cuando es perfectamente razonable. La fricción está en la contabilidad. Creas una carpeta y una rama por agente, recuerdas qué agente está en qué carpeta, limpias los worktrees cuando terminas y mantienes esas carpetas extra fuera de tu editor y de tu git status. Hazlo varias veces al día entre proyectos y el montaje empieza a costar más de lo que ahorra.',
+          text: 'El worktree de tests aún contiene la implementación original. Que pase un test allí no valida la otra rama. Sigue el <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">ejercicio con Claude Code y Codex</a> para ejecutarlo antes y después de integrar la corrección.',
+        },
+      ],
+    },
+    {
+      id: 'missing-changes',
+      title: '¿Por qué falta un archivo en el otro worktree?',
+      content: [
+        {
+          type: 'table',
+          headers: ['Qué ves', 'Qué comprobar'],
+          rows: [
+            ['Las dos sesiones comparten raíz', 'Una sesión abrió la carpeta equivocada. Detén las ediciones antes de corregirla.'],
+            ['Un archivo marcado con <code>??</code>', 'Git aún no lo sigue. Decide si corresponde al repositorio o debe quedarse en local.'],
+            ['El commit está en otra rama', 'Ejecuta <code>git log --oneline HEAD..agent-auth</code> desde la copia de tests. Integra los cambios antes de probarlos juntos.'],
+            ['La app no arranca', 'Comprueba las dependencias, la configuración local y si otro servidor ocupa el puerto.'],
+          ],
         },
       ],
     },
@@ -183,7 +207,7 @@ En esta guía explico el problema en concreto, qué es de verdad un git worktree
       content: [
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm es una app de escritorio para ejecutar un enjambre de agentes CLI de IA en un solo sitio. Funciona sobre las CLIs oficiales (Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline), así que no es un proveedor de modelos, orquesta los agentes que ya usas. Y puede crear un worktree por terminal por ti, así consigues el aislamiento de arriba sin tocar un solo comando de git.',
+          text: 'CodeAgentSwarm puede preparar la carpeta de trabajo al iniciar la sesión. Las comprobaciones son las mismas que para un worktree creado a mano.',
         },
         {
           type: 'heading',
@@ -193,7 +217,7 @@ En esta guía explico el problema en concreto, qué es de verdad un git worktree
         },
         {
           type: 'paragraph',
-          text: 'En la configuración de sesión por terminal hay una fila OPTIONS con un interruptor <strong>Git Worktree</strong>. Para los agentes que admiten Modo Turbo se sitúa justo al lado de Turbo; para opencode solo aparece la opción Git Worktree. Actívalo en un terminal y, al lanzarlo, ese agente arranca dentro de su propio worktree en lugar del checkout compartido.',
+          text: 'Al crear una sesión en un proyecto Git, activa Git Worktree en las opciones. Comprueba el directorio y la rama cuando se abra la sesión.',
         },
         {
           type: 'heading',
@@ -203,30 +227,30 @@ En esta guía explico el problema en concreto, qué es de verdad un git worktree
         },
         {
           type: 'paragraph',
-          text: 'Cada conversación obtiene un worktree en <code>&lt;repoRoot&gt;/.codeagentswarm/worktrees/&lt;slug&gt;/</code>, checkouteado en una nueva rama llamada <code>cas/&lt;slug&gt;</code> partida desde el HEAD local de tu repo. Así el agente arranca justo desde donde estás ahora, en una rama nueva, en una carpeta propia. Es el mismo montaje de <code>git worktree add ... -b ...</code> de arriba, hecho por ti y con un nombre consistente.',
+          text: 'En un repositorio individual, la versión 2.6.0 crea <code>.codeagentswarm/worktrees/&lt;slug&gt;</code> con una rama nueva <code>cas/&lt;slug&gt;</code> desde el HEAD local. Haz commit de los cambios necesarios antes de empezar.',
         },
         {
           type: 'paragraph',
-          text: 'Para que esos worktrees no ensucien tu repositorio, CodeAgentSwarm añade <code>.codeagentswarm/</code> al <code>.gitignore</code> del repo automáticamente. Las carpetas de los worktrees viven ahí debajo, así que nunca aparecen en tu git status ni acaban en un commit por accidente.',
+          text: 'La app añade <code>.codeagentswarm/</code> al <code>.gitignore</code> del repositorio si hace falta. Un proyecto también puede indicar qué archivos locales copiar en <code>.worktreeinclude</code>. Revisa la lista antes de dar por hecho que las dos sesiones tienen la misma configuración.',
         },
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Es a prueba de fallos. Si el directorio no es un repositorio de git, o la creación del worktree falla por lo que sea, el terminal simplemente se abre en el directorio normal. Nunca acabas con un terminal que se niega a arrancar por un problema de git.',
+          content: 'Si falta la carpeta prevista, pausa las ediciones. Verifica que hay un primer commit y contrasta <code>git rev-parse --show-toplevel</code> con <code>git worktree list</code>.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Siempre activo y limpieza',
+          text: 'Revisión y limpieza',
           id: 'always-on-and-cleanup',
         },
         {
           type: 'paragraph',
-          text: 'Si quieres que todos los terminales usen un worktree sin marcar la casilla cada vez, hay un ajuste global en Ajustes (<code>alwaysUseWorktree</code>, desactivado por defecto) que lo activa en todos. Y cuando un trabajo está hecho, no tienes que volver a la línea de comandos: desde Ajustes puedes fusionar un worktree de vuelta o eliminarlo.',
+          text: 'Abre Worktrees en los ajustes. Revisa las copias con cambios pendientes o commits fuera de la rama principal.',
         },
         {
           type: 'paragraph',
-          text: 'Así todo el ciclo de vida, crear una rama, checkoutear una carpeta aislada, mantenerla fuera de git status, fusionar o eliminar al final, se gestiona en la app. El método manual sigue estando debajo; CodeAgentSwarm solo lo ejecuta por ti en cada terminal.',
+          text: 'Conserva los archivos que sigas necesitando, incluidos los datos locales que Git ignora. Un estado limpio por sí solo no indica si esos archivos importan.',
         },
         {
           type: 'image',
@@ -238,19 +262,19 @@ En esta guía explico el problema en concreto, qué es de verdad un git worktree
     },
     {
       id: 'why-it-unlocks-a-swarm',
-      title: 'Por qué esto habilita un enjambre de agentes de verdad',
+      title: 'Comprueba el resultado conjunto',
       content: [
         {
           type: 'paragraph',
-          text: 'El aislamiento es lo que convierte "varios terminales abiertos" en un enjambre en el que de verdad puedes confiar. En cuanto cada agente tiene su propio worktree en su propia rama, todos pueden ir a máxima velocidad, sobre partes que se solapan del código, sin un solo choque en el trabajo sin commitear. Dejas de racionar qué agente puede tocar qué archivo.',
+          text: 'Revisa cada rama frente al commit inicial. Intégralas en una rama de revisión, ejecuta allí los tests y anota qué commit conjunto los ha pasado.',
         },
         {
           type: 'paragraph',
-          text: 'También encaja con cómo revisas el trabajo. Cada agente deja sus cambios en su propia rama <code>cas/&lt;slug&gt;</code>, así que miras cada uno como un diff autocontenido y fusionas los buenos. Nada queda enredado en una copia de trabajo compartida, así que una mala tanda en una rama nunca envenena las demás.',
+          text: 'Si dos cambios afectan a las mismas líneas, revisa el conflicto. Incluso una integración sin conflictos puede alterar lo que comprobó el otro agente.',
         },
         {
           type: 'paragraph',
-          text: 'Los worktrees son la capa de aislamiento; el resto de CodeAgentSwarm es la capa de visibilidad encima. Sigues teniendo notificaciones de escritorio cuando un agente termina, historial buscable de todos ellos y diffs en vivo por terminal, ahora con la garantía de que los agentes no se están sobrescribiendo por debajo. Si quieres sopesar los worktrees frente a solo cambiar de rama o clonar el repo, la <a href="/es/guias/git-worktree-vs-rama-agentes-ia-en-paralelo" class="text-neon-cyan hover:text-neon-purple transition-colors">comparativa git worktree vs rama</a> explica cuándo tiene sentido cada uno.',
+          text: 'Para una tarea corta, usa la <a href="/es/guias/git-worktree-vs-rama-agentes-ia-en-paralelo" class="text-neon-cyan hover:text-neon-purple transition-colors">comparativa de ramas, clones y worktrees</a> para decidir si necesitas otra copia.',
         },
         {
           type: 'callout',
@@ -263,23 +287,23 @@ En esta guía explico el problema en concreto, qué es de verdad un git worktree
   faq: [
     {
       question: '¿Qué es un git worktree?',
-      answer: 'Un git worktree es un árbol de trabajo adicional de un mismo repositorio: una carpeta con archivos checkouteados en su propia rama, respaldada por el mismo .git que el original. Un repo puede tener varios worktrees a la vez, cada uno en una rama distinta, todos compartiendo un solo historial y almacén de objetos. Creas uno con git worktree add <ruta> -b <rama> y lo eliminas con git worktree remove <ruta>.',
+      answer: 'Una carpeta de trabajo enlazada con su propio HEAD e índice que comparte objetos y la mayoría de las referencias con el repositorio original.',
     },
     {
       question: '¿Cómo ayudan los git worktrees a ejecutar varios agentes de IA en un repo?',
-      answer: 'Ejecutar varios agentes en un checkout hace que lean y escriban los mismos archivos, así que sus cambios sin commitear se sobrescriben. Dale a cada agente su propio worktree en su propia rama y cada uno edita una copia aislada. Pueden trabajar la misma zona del código en paralelo sin choques, y fusionas cada rama de vuelta cuando esté lista.',
+      answer: 'Cada agente trabaja en su propia copia y mantiene allí las ediciones pendientes. Aún hay que revisar y probar los cambios juntos.',
     },
     {
       question: '¿Son mejores los git worktrees que clonar el repo para cada agente?',
-      answer: 'Para este fin, sí, normalmente. Varios clones cargan cada uno una copia completa del historial, su propio remoto que sincronizar y su propio uso de disco. Los worktrees comparten el único almacén de objetos de un repositorio, así que un worktree nuevo solo cuesta los archivos checkouteados. Consigues el mismo aislamiento de carpetas por una fracción del peso.',
+      answer: 'Los worktrees ahorran espacio de objetos en un mismo equipo. Usa clones si necesitas repositorios Git independientes o trabajas en máquinas distintas.',
     },
     {
       question: '¿Cómo usa CodeAgentSwarm los git worktrees?',
-      answer: 'Cada terminal tiene un interruptor Git Worktree en su fila OPTIONS. Actívalo y ese agente se ejecuta en un worktree en <repoRoot>/.codeagentswarm/worktrees/<slug>/, en una nueva rama cas/<slug> partida desde tu HEAD local. CodeAgentSwarm añade .codeagentswarm/ a tu .gitignore para que quede fuera del git status, y es a prueba de fallos: si la carpeta no es un repo de git, el terminal se abre con normalidad. Un ajuste global puede activar los worktrees en todos los terminales, y puedes fusionar o eliminar un worktree desde Ajustes.',
+      answer: 'Activa Git Worktree en una sesión nueva. Para un repositorio individual la app parte del HEAD local. Comprueba la carpeta y la rama antes de pedir cambios.',
     },
     {
       question: '¿Siempre necesito worktrees para ejecutar agentes en paralelo?',
-      answer: 'No. Si tus agentes solo editan archivos distintos, un checkout compartido funciona bien y Git gestiona los merges. Los worktrees se ganan su sitio cuando los agentes se solapan sobre los mismos archivos, o cuando quieres que dos trabajen la misma zona en ramas separadas a la vez. Ahí es donde el aislamiento total corta los choques antes de que pasen.',
+      answer: 'Una sola copia suele bastar para trabajar por turnos o comentar un commit fijo en modo de solo lectura. Usa copias separadas si las tareas editan o ejecutan tests que dependen de los archivos del disco.',
     },
   ],
 }

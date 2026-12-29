@@ -7,38 +7,33 @@ export const guide: Guide = {
     title: 'Claude Code Dashboard: Manage Every Session From One Window',
     metaTitle: 'Claude Code Dashboard: Monitor & Manage All Sessions (2026)',
     metaDescription: 'Monitor every Claude Code session from one desktop dashboard: live agent status, Auto Kanban board, desktop notifications, diffs and searchable history.',
-    intro: `A Claude Code dashboard helps you see which sessions are working, which need an answer and which changes are ready to review. Anthropic provides its own desktop interface with parallel sessions; independent workspaces offer another way to organize the work.
-
-CodeAgentSwarm is an independent desktop app for macOS, Windows and Linux. It combines session status, a task board, notifications, searchable history and file-change review across supported coding agents. It is useful when you want Claude Code and Codex in the same workspace or need to supervise work across several projects.
-
-This guide covers that supervision workflow. Pro is included during the open beta, and your agents keep their own provider accounts and usage limits.`,
-    ctaText: 'Put every Claude Code session on one dashboard: see each terminal\'s status, its tasks and its changes at a glance, and let the sessions tell you when they need you.',
+    intro: 'Use a Claude Code dashboard to decide which session to open next. In CodeAgentSwarm, start with the jobs waiting for a decision, then review completed changes. The same list can include Claude Code, Codex and other agents on macOS, Windows or Linux.',
+    ctaText: 'Open two sessions in List view. Check which one needs your input and review the other session’s changes without switching projects.',
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code Dashboard', 'Every Session'],
     publishedAt: '2026-07-13',
-    updatedAt: '2026-12-11',
+    updatedAt: '2026-12-29',
     alternateSlug: 'panel-de-control-claude-code',
+    relatedSlug: 'ai-coding-agent-coordinator',
   },
   sections: [
     {
       id: 'the-status-problem',
-      title: 'The status problem: many sessions, zero visibility',
+      title: 'Which session should I open first?',
       content: [
         {
-          type: 'paragraph',
-          text: 'Picture a normal parallel afternoon. One Claude Code session is refactoring the auth module, another is writing tests, a third is migrating a database schema. In a plain terminal, all three look identical: a tab named "claude" with text scrolling past. To know the state of any of them, you have to click into it, read the last screen of output, and reconstruct what happened.',
+          type: 'table',
+          headers: ['What you see', 'What to check before you act'],
+          rows: [
+            ['Waiting for input', 'Open the question. Verify the project and the proposed command or file before approving anything.'],
+            ['Finished', 'Read the result, inspect the diff and check which tests actually ran. A finished turn can still contain a failing test.'],
+            ['Working', 'Check the activity and the files in scope. Let it continue if another session is not editing the same files.'],
+            ['No recent activity', 'Open the last message and check the running command or provider limit before starting a duplicate job.'],
+          ],
         },
         {
           type: 'paragraph',
-          text: 'Meanwhile the failure modes pile up quietly. The test session finished eight minutes ago and has been idle since. The migration session hit a permission prompt right after you switched away, so it has been waiting for a yes from you the whole time. You do not find out about either until you happen to click the right tab. Running agents in parallel was supposed to save time, and instead you spend it polling tabs.',
-        },
-        {
-          type: 'paragraph',
-          text: 'The useful questions are concrete: what is each session doing, which ones are ready for review, and which need an answer? Anthropic also offers <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">parallel sessions in Claude Code Desktop</a>. CodeAgentSwarm adds a workspace for supervising agents from several providers with shared project tasks and history.',
-        },
-        {
-          type: 'paragraph',
-          text: 'If what you are actually looking for is an explanation of graphical interfaces for the CLI in general, that is a different question, and it has its own page: <a href="/en/guides/claude-code-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">the Claude Code GUI guide</a>. This one assumes you already run sessions and focuses on overseeing them at scale.',
+          text: 'If you are choosing between <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic’s desktop interface</a> and an independent workspace, see the <a href="/en/guides/claude-code-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code GUI guide</a>.',
         },
       ],
     },
@@ -48,7 +43,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
       content: [
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm puts the whole answer on one screen. Here is what the dashboard surfaces, capability by capability.',
+          text: 'The session view tells you where to look. Use the task card, conversation and file changes to decide what to do next.',
         },
         {
           type: 'heading',
@@ -58,7 +53,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
         },
         {
           type: 'paragraph',
-          text: 'All your sessions run as terminals inside a single workspace, so there is no tab hunting. Each terminal carries a dynamic title that reflects what the agent is doing ("Refactoring Auth", "Writing API Tests") plus a visual status: still working, finished, or waiting for your input. One second of looking at the grid tells you which terminals need attention. The setup itself is covered in <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">running multiple Claude Code sessions</a>.',
+          text: 'Open List view when you have <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">several Claude Code sessions</a>. Compare the project, title, activity and status. If two rows have similar titles, confirm the working folder before sending instructions.',
         },
         {
           type: 'image',
@@ -75,7 +70,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
         },
         {
           type: 'paragraph',
-          text: 'The Agent Task Board is a kanban board with five columns: Pending, Auto, In Progress, In Testing, and Completed. You create tasks and assign them to terminals (or queue them in Auto), and the agents themselves move the cards over MCP as they work: they write a plan when they start, drop an implementation summary when they finish, and park the card in In Testing for your review. The board is your project-level view of the swarm, and the <a href="/en/guides/claude-code-task-management" class="text-neon-cyan hover:text-neon-purple transition-colors">task management guide</a> covers it in depth.',
+          text: 'Use a task card to record the owner, the files in scope and a check the reviewer can repeat. With the CodeAgentSwarm MCP connection, agents can update cards. Read about <a href="/en/guides/claude-code-task-management" class="text-neon-cyan hover:text-neon-purple transition-colors">assigning a task</a> and <a href="/en/guides/auto-kanban-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">queuing work with Auto Kanban</a>.',
         },
         {
           type: 'image',
@@ -92,7 +87,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
         },
         {
           type: 'paragraph',
-          text: 'When a session completes its task or stops to ask you something, you get a native desktop notification. This flips the management model: instead of you polling the sessions, the sessions ping you. You can give one terminal your full attention and trust the rest to raise a hand when they are done or blocked.',
+          text: 'Configure <a href="/en/guides/codeagentswarm-notifications" class="text-neon-cyan hover:text-neon-purple transition-colors">notifications for completed tasks and requests for input</a>. Test them with one short task before relying on alerts during a longer run.',
         },
         {
           type: 'heading',
@@ -102,7 +97,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
         },
         {
           type: 'paragraph',
-          text: 'Every conversation from every terminal is saved and searchable in one place. When you need to know which session touched the payment flow last Tuesday, you search for it, read the conversation, and resume it if you want to continue. A manager is only useful if it also covers what happened yesterday, and the <a href="/en/guides/claude-code-history" class="text-neon-cyan hover:text-neon-purple transition-colors">conversation history guide</a> shows how far that goes.',
+          text: 'Search <a href="/en/guides/claude-code-history" class="text-neon-cyan hover:text-neon-purple transition-colors">saved conversations</a> for a filename or error message. Check the date, agent and project before continuing the conversation. Resume support depends on the provider and session.',
         },
         {
           type: 'heading',
@@ -112,7 +107,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
         },
         {
           type: 'paragraph',
-          text: 'Each terminal exposes the file changes its session is making, in diff format, per terminal and at project level. When two sessions work near each other in the same repo, you can see the overlap forming instead of discovering it at commit time.',
+          text: 'Compare the diff with the list of expected files. If two agents work in the same folder, the project changes can overlap. Check the branches before attributing an edit to one session.',
         },
         {
           type: 'heading',
@@ -132,23 +127,23 @@ This guide covers that supervision workflow. Pro is included during the open bet
       content: [
         {
           type: 'paragraph',
-          text: 'Here is what a concrete stretch of work looks like with the dashboard in front of you, rather than a feature list.',
+          text: 'Suppose checkout sometimes charges shipping on an order that qualifies for free delivery. Here is how to follow the fix across three sessions.',
         },
         {
           type: 'list',
           items: [
-            'You open CodeAgentSwarm and click two project shortcuts: one terminal opens in your API repo, another in the web app. You add a third terminal in the API repo for tests.',
-            'You create three tasks on the Agent Task Board and assign one to each terminal. All three start in Pending.',
-            'The agents pick up their tasks, move the cards to In Progress, and each writes its plan. The terminal titles update to reflect the work.',
-            'You focus on the web app terminal. Twenty minutes later a notification tells you the tests terminal finished: its card sits in In Testing with an implementation summary of what it changed.',
-            'Another notification: the API terminal is waiting for a confirmation. Its status shows blocked, so you jump in, answer, and it continues. No time lost idling.',
-            'Before reviewing the test work, you check the file changes for that terminal to see exactly which files it touched.',
-            'The result looks good, so you move the card to Completed. The board now reads: one Completed, two In Progress, and you know exactly where both of those stand.',
+            'Put the threshold in the task card. Delivery is free for orders of 5,000 cents or more.',
+            'Give the first session the pricing function and the second the tests. Start both in separate worktrees from the same commit.',
+            'Keep the third session read-only. Ask it to check the acceptance criteria and wait for both commit IDs.',
+            'If the test session finishes first, inspect its result. A failure at exactly 5,000 on the old code proves the test caught the bug.',
+            'If the fix session asks to edit the tests too, keep ownership with the test session.',
+            'Review both changes, combine them on a review branch and run the tests there. Give the reviewer the combined commit ID.',
+            'Close the task only after checking all three totals against the requirement.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Nothing in that flow required reading terminal scrollback to figure out state. The status came to you: from the terminal indicators, from the board, from the notifications. That is the difference between running sessions and managing them.',
+          text: 'Try the <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">three boundary tests locally</a> or use the <a href="/en/guides/ai-coding-agent-coordinator#review-handoff" class="text-neon-cyan hover:text-neon-purple transition-colors">coordinator review instructions</a> to reproduce the handoff.',
         },
         {
           type: 'callout',
@@ -163,7 +158,7 @@ This guide covers that supervision workflow. Pro is included during the open bet
       content: [
         {
           type: 'paragraph',
-          text: 'Terminal tabs and tmux panes can hold multiple sessions. What they cannot do is manage them, because they were never built to know what an AI agent is doing. The honest comparison is about oversight, not about running.',
+          text: 'Terminal titles, tmux and custom hooks can cover much of this workflow. Compare the time it takes to answer a concrete question. Which task is waiting for you, and what has it changed?',
         },
         {
           type: 'heading',
@@ -174,11 +169,11 @@ This guide covers that supervision workflow. Pro is included during the open bet
         {
           type: 'list',
           items: [
-            'Status: you are the status system. Knowing if a session is done means clicking in and reading output.',
-            'Blocked sessions: a permission prompt in a background tab waits silently until you find it.',
-            'Task tracking: which session owns which piece of work lives in your head or a separate tool.',
-            'History: Claude Code saves its sessions, while conversations from other agents have their own histories.',
-            'Changes: figuring out what an agent modified means reading its output or running git yourself.',
+            'What updates the title or status for each task?',
+            'Which notification tells you a background task needs a reply?',
+            'Where do you record the owner and acceptance criteria?',
+            'How do you search earlier discussions across providers?',
+            'Which branch and diff belong to the job you are reviewing?',
           ],
         },
         {
@@ -192,8 +187,8 @@ This guide covers that supervision workflow. Pro is included during the open bet
           items: [
             'Per-terminal status and dynamic titles answer "what is each one doing" at a glance.',
             'Notifications surface finished and blocked sessions the moment it happens.',
-            'The task board ties every session to a card, with a plan and a summary written by the agent.',
-            'History is saved and searchable across every terminal, and conversations can be resumed.',
+            'Link a card to a session and ask the agent to record a plan and result through MCP.',
+            'Search saved history by project or agent and reopen supported conversations.',
             'File changes are visible per terminal and per project, as diffs.',
           ],
         },
@@ -213,11 +208,11 @@ This guide covers that supervision workflow. Pro is included during the open bet
         },
         {
           type: 'paragraph',
-          text: 'Getting to a managed setup takes a few minutes: open the app, point a terminal at your project, and start Claude Code in it. Add more terminals as you need them, create tasks on the board, and turn on notifications. From there, the oversight is ambient: statuses, cards and pings instead of tab checking.',
+          text: 'Enable notifications, open one project and test a small task that needs your answer. If you also want to reply away from your desk, <a href="/en/guides/claude-code-mobile-app" class="text-neon-cyan hover:text-neon-purple transition-colors">pair a phone with Mobile Connect</a>. Keep the computer running the Chat online.',
         },
         {
           type: 'paragraph',
-          text: 'And because every terminal has an agent picker, the same dashboard manages Codex, Antigravity CLI and opencode sessions too. One window, every agent, every status.',
+          text: 'Add another session only when you can identify the project and check the result of the first one.',
         },
       ],
     },

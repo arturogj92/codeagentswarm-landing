@@ -7,16 +7,17 @@ export const guide: Guide = {
     title: 'Interfaz gráfica para Codex: una app de escritorio visual para OpenAI Codex CLI',
     metaTitle: 'Interfaz gráfica para Codex CLI: app de escritorio (2026)',
     metaDescription: 'Una interfaz gráfica para Codex es una app de escritorio sobre OpenAI Codex CLI. CodeAgentSwarm le da a Codex un workspace visual, tablero, diffs y avisos.',
-    intro: 'CodeAgentSwarm es una app independiente para trabajar con Codex en macOS, Windows y Linux. Puedes abrir sesiones en Chat o terminal, consultar conversaciones guardadas y revisar los cambios del proyecto desde una ventana.\n\nUsa tu cuenta de Codex. La descarga de CodeAgentSwarm no incluye acceso a modelos ni sustituye la facturación del proveedor. Esta guía explica cuándo te ayuda una interfaz gráfica y cómo empezar con tu proyecto.',
-    ctaText: 'Abre tu proyecto y crea una sesión de Codex en CodeAgentSwarm. Revisa una tarea y sus cambios antes de añadir más agentes. La app está disponible para macOS, Windows y Linux.',
+    intro: 'Con una interfaz gráfica de Codex puedes revisar cambios y seguir conversaciones. CodeAgentSwarm es una app independiente para Mac, Windows y Linux. Abre Codex en Chat o en una terminal y Claude Code en otra sesión. El acceso a los modelos depende de tu cuenta de Codex.',
+    ctaText: 'Abre una revisión de Codex junto a la sesión que escribió el código. Comprueba ambas con el mismo commit.',
     ctaAgent: 'codex',
     highlightedWords: [
       'interfaz gráfica para Codex',
       'app de escritorio',
     ],
     publishedAt: '2026-07-13',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-29',
     alternateSlug: 'codex-gui',
+    relatedSlug: 'enjambre-de-agentes-cli-ia',
   },
   sections: [
     {
@@ -25,7 +26,7 @@ export const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: 'Si buscas un comando o quieres continuar una única sesión, puedes hacerlo desde Codex CLI. CodeAgentSwarm resulta útil cuando quieres ver varias sesiones, cambiar de proyecto o encontrar una conversación entre distintos agentes. Es una aplicación independiente. Para la interfaz de escritorio de OpenAI, consulta la <a href="https://learn.chatgpt.com/docs/developer-commands" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">documentación oficial de codex app</a>.',
+          text: 'OpenAI documenta la <a href="https://learn.chatgpt.com/docs/cli" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">CLI de Codex</a> y los <a href="https://learn.chatgpt.com/docs/developer-commands" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">comandos de su aplicación de escritorio</a>. En CodeAgentSwarm puedes abrir la revisión de Codex junto a la sesión de Claude Code que hizo el cambio.',
         },
         {
           type: 'table',
@@ -36,7 +37,7 @@ export const guide: Guide = {
           rows: [
             [
               'Ejecutar una tarea en el terminal',
-              'Usa Codex CLI con el proyecto y los permisos adecuados.',
+              '<a href="/es/guias/como-usar-codex-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">Instala la CLI de Codex y comprueba el primer acceso</a>',
             ],
             [
               'Supervisar varias sesiones',
@@ -46,15 +47,44 @@ export const guide: Guide = {
               'Encontrar y continuar una conversación',
               '<a href="/es/guias/historial-conversaciones-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">Consulta la guía de historial</a>',
             ],
-            [
-              'Empezar desde Windows',
-              '<a href="/es/guias/codex-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Revisa la configuración de Codex en Windows</a>',
-            ],
+            ['Empezar en macOS', '<a href="/es/guias/codex-cli-en-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Configura Codex CLI en macOS</a>'],
+            ['Empezar en Windows', '<a href="/es/guias/codex-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Configura Codex CLI en Windows</a>'],
+            ['Empezar en Linux', '<a href="/es/guias/codex-cli-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Configura Codex CLI en Linux</a>'],
           ],
         },
         {
           type: 'paragraph',
           text: 'Para probar la app, descarga CodeAgentSwarm con el botón de esta página, abre tu proyecto y elige Codex al crear una sesión. Usa Chat para una conversación integrada o el terminal si prefieres la interfaz de la CLI.',
+        },
+      ],
+    },
+    {
+      id: 'review-a-commit',
+      title: 'Revisa un commit concreto con Codex',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Elige un repositorio de confianza con al menos un commit. En la carpeta que quieres revisar, anota el commit actual y comprueba si hay cambios locales. Estos comandos solo leen el repositorio.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git status --short --branch
+git rev-parse HEAD
+git show --stat --oneline HEAD`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Inicia Codex con permisos de solo lectura. Sustituye COMMIT_ID por el identificador que acabas de copiar. Así la revisión se refiere al mismo cambio aunque otro agente haga un commit mientras tanto.',
+        },
+        {
+          type: 'code',
+          language: 'text',
+          code: 'Revisa solo el commit COMMIT_ID. Busca un cambio de comportamiento sin test. Cita el archivo y la línea de ese commit, una entrada concreta y el resultado esperado. Si no lo encuentras, dilo. No edites archivos.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Contrasta cada hallazgo con <code>git show COMMIT_ID</code>. La vista de cambios locales puede incluir otras ediciones o estar vacía después de un commit. Para probar con un caso conocido, usa los <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">tres tests de gastos de envío</a>.',
         },
       ],
     },
@@ -172,7 +202,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'Empieza con un proyecto que conozcas y una tarea pequeña. Comprueba cómo se ven los mensajes, dónde encuentras el historial y cómo revisas el diff. Añade una segunda sesión cuando tengas claro el recorrido.',
+          text: 'Repite la pregunta en una segunda sesión con el mismo commit. Compara los archivos y líneas que cita cada revisión. Investiga las diferencias antes de pedir a una sesión que edite el código.',
         },
         {
           type: 'paragraph',

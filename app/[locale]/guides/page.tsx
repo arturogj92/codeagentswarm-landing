@@ -2,11 +2,12 @@ import { Metadata } from 'next'
 import { permanentRedirect } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { getAllGuides } from '@/content/guides'
+import { guideDirectory } from '@/content/guides/directory'
 import GuidesIndexPage from '@/components/guides/GuidesIndexPage'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Guides | CodeAgentSwarm'
-  const description = 'Practical guides for CodeAgentSwarm: run Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build and Cursor Agent in parallel with visibility, history and multi-project control.'
+  const title = 'AI Coding Agent Guides | CodeAgentSwarm'
+  const description = 'Set up Claude Code, Codex and other coding agents. Try a parallel Git workflow, compare tools, review changes and follow tasks from your phone.'
 
   return {
     title,
@@ -44,7 +45,7 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
     permanentRedirect('/es/guias')
   }
 
-  const guides = getAllGuides('en').map(({ meta }) => ({ meta }))
+  const guides = guideDirectory(getAllGuides('en'))
 
   return <GuidesIndexPage guides={guides} locale="en" />
 }

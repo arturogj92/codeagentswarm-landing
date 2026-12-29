@@ -6,20 +6,17 @@ export const guide: Guide = {
     locale: 'en',
     title: 'Claude Code Pricing: Every Plan, and Which One You Need for Parallel Agents',
     metaTitle: 'Claude Code Pricing 2026: Plans, Limits, Parallel Agent Cost',
-    metaDescription: 'Claude costs $20 a month on Pro, $100 on Max and $200 on Ultra, with Claude Code and Opus 5.6. See Team and API prices, and the plan you need for 3 or 4 agents.',
-    intro: `Claude Code comes with a Claude subscription. As of December 27, 2026, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic's pricing page</a> lists: Free (no Claude Code), Pro at $20/month, Max at $100/month, Ultra at $200/month, Team from $20/seat and Enterprise. There is also a pay-per-token path through the Anthropic API if you would rather not subscribe. Opus 5.6, available since December 21, is included in every paid plan and did not change their prices.
+    metaDescription: 'Compare Claude Code Pro, Max and Ultra pricing, usage windows and API costs. Estimate how much weekly quota to set aside today with a free calculator.',
+    intro: `Claude Code is included with Claude Pro ($20 a month when billed monthly), Max ($100) and Ultra ($200). See <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic’s US pricing</a> for billing options and team plans. API usage is billed separately.
 
-That is the one-paragraph answer, and it already contains the change most comparison articles miss: <strong>Max 5x and Max 20x are gone from the page</strong>. Max is now one $100 tier with 5x Pro usage, and the $200 tier is Ultra, which gives 10x Pro usage per week and no 5 hour limit for verified accounts.
-
-The details are where the money is. Anthropic publishes multipliers, not token counts, so "5x" is relative to Pro rather than a number you can budget against. Most plans stack two layers, a rolling 5 hour window and a weekly cycle, and Max and Ultra add a separate weekly limit for Fable. Your Claude Code usage and your Claude chat usage draw from the same pool, so a heavy day in the chat app eats your coding budget.
-
-This guide lays out what is known, dates every number, and flags the parts you should re-check on the official pricing page before paying.`,
-    ctaText: 'Running several Claude Code agents against a shared weekly quota is a lot less stressful when you can see it. CodeAgentSwarm shows your real Claude usage per terminal, alongside every other agent you run.',
+Max includes 5× the Pro allowance. Ultra includes 10× the weekly Pro allowance and removes the five-hour limit for verified accounts. The number of sessions you can sustain depends on the work. <a href="#quota-calculator" class="text-neon-cyan hover:text-neon-purple transition-colors">Estimate today’s share</a> from your remaining weekly quota before comparing upgrades.`,
+    ctaText: 'Check Claude’s remaining quota in CodeAgentSwarm and choose when to warn you or pause new work on that account.',
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Plans', 'Pricing'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-27',
+    updatedAt: '2026-12-29',
     alternateSlug: 'planes-y-precios-de-claude-code',
+    relatedSlug: 'claude-code-weekly-limit-daily-budget',
   },
   sections: [
     {
@@ -115,37 +112,43 @@ This guide lays out what is known, dates every number, and flags the parts you s
     },
     {
       id: 'parallel-agents',
-      title: 'The multiplier that actually matters: how many agents you run',
+      title: 'How much quota do parallel agents use?',
       content: [
         {
           type: 'paragraph',
-          text: 'The plan comparison everyone makes is Pro against Max, framed as "do I code enough to justify $100". That is the wrong axis. The question that decides your tier is <strong>how many Claude Code sessions you run at the same time</strong>.',
-        },
-        {
-          type: 'paragraph',
-          text: 'One terminal on Pro is comfortable for most people most days. Four terminals working in parallel burn through a 5 hour window roughly four times faster, because each one is independently reading files, running tools and thinking. Anthropic\'s documentation gives the same rule: <a href="https://code.claude.com/docs/en/agent-view#limitations" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">ten agents in parallel use quota roughly ten times as fast as one</a>.',
-        },
-        {
-          type: 'paragraph',
-          text: 'This is the honest framing for choosing: if you drive one agent at a time and mostly review its output, Pro is enough and Max is money you do not need to spend. If you keep two or three agents busy across different projects, Pro will stop you daily and Max is the real entry point. Ultra is for people running agents more or less continuously: the missing 5 hour limit means a burst of four agents is no longer cut off mid-afternoon, although the weekly limit still applies.',
-        },
-        {
-          type: 'paragraph',
-          text: 'That pattern is exactly what <a href="/en/guides/claude-code-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">the Claude Code agent swarm guide</a> covers. Watching quota still matters because included usage can disappear quickly, but paid plans can now enable <a href="https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">usage credits</a> instead of waiting for a reset.',
+          text: 'Two busy agents draw from the same account. A long refactor and a one-line review can consume very different amounts. <a href="https://code.claude.com/docs/en/agent-view#limitations" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic’s agent view guide</a> explains how parallel sessions share limits.',
         },
         {
           type: 'table',
-          headers: ['Sessions at once', 'Tier that usually holds', 'Why'],
+          headers: ['Before changing plans', 'What to compare'],
           rows: [
-            ['1 session', 'Pro, $20/month', 'The 1x baseline is sized for one agent you drive and review as it works'],
-            ['2 to 3 sessions', 'Max, $100/month', 'Two or three agents drain the same 5 hour window roughly two to three times faster than one, and Max gives 5x Pro on both layers'],
-            ['4 or more sessions', 'Ultra, $200/month', 'Four agents would hit a 5 hour ceiling about four times faster; verified Ultra accounts have none, so only the 10x weekly limit is left to watch'],
+            ['Check <code>/usage</code>', 'Record the weekly and short-window percentages and the reset times.'],
+            ['Run a representative task', 'Keep the model and repository fixed. Record other activity on the account.'],
+            ['Check the same window again', 'A drop from 60% to 54% remaining is six percentage points across the account. Discard a sample that crosses a reset.'],
           ],
-          caption: 'Rule of thumb derived from the multipliers Anthropic publishes, not a session count it promises. Real burn depends on context size, model choice and how much each agent reads before it acts.',
         },
         {
           type: 'paragraph',
-          text: 'Treat that as a starting point rather than a guarantee. Anthropic publishes multipliers, not token counts, so the only honest test is a week on the cheaper tier with <code>/usage</code> open. If you finish the week without hitting a wall, the upgrade is money you do not need to spend. To keep several sessions in view while you run that test, see the <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard guide</a>. If you have not set them up yet, compare <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">five ways to run multiple Claude Code sessions</a>.',
+          text: 'Try it with <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">two Claude sessions</a> or follow the <a href="/en/guides/claude-code-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">multi-agent workflow</a>. A <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">session dashboard</a> helps identify which jobs were running. Check <a href="https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">how usage credits work</a> if you have enabled them.',
+        },
+      ],
+    },
+    {
+      id: 'quota-calculator',
+      title: 'How much of my weekly Claude quota can I use today?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Use the remaining percentage and time to reset at the first reading of your day. If 60% remains, keeping 10 points in reserve leaves 50 to spread over four days. That gives the account 12.5 percentage points for today.',
+        },
+        {
+          type: 'demo',
+          demo: 'quota-calculator',
+          caption: 'Change the example values here. The calculation stays in your browser and does not read or change your account.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The <a href="/en/guides/claude-code-weekly-limit-daily-budget#set-up-a-daily-budget" class="text-neon-cyan hover:text-neon-purple transition-colors">daily budget guide</a> shows how to set a reserve, get an alert or pause new work in CodeAgentSwarm. The calculator shows the initial share, before the one-point minimum or manual extensions. The provider can still enforce other limits.',
         },
       ],
     },
@@ -240,11 +243,11 @@ This guide lays out what is known, dates every number, and flags the parts you s
       content: [
         {
           type: 'paragraph',
-          text: 'Quota systems with rolling windows have one operational problem: you find out you hit the wall when the agent stops. That is annoying with one terminal and genuinely expensive with several, because parallel agents multiply your burn rate against the same shared pool, and an agent that stops mid-refactor leaves you to work out where it got to.',
+          text: 'If a job stops, check which limit was reached. A short-window reset, a weekly reset and a model-specific limit can have different times.',
         },
         {
           type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a>, the desktop workspace for running several AI CLI agents in parallel, reads your real Claude usage and shows it alongside your other agents\' quotas: a usage ring in the navbar and a breakdown per provider. You see the wall approaching while the agents work, instead of discovering it from a stalled terminal.',
+          text: 'In <a href="/en" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a>, open Settings → Usage and check the account and reset time for Claude. If several sessions use this account, the remaining percentage belongs to the account. You cannot attribute that percentage to an individual terminal.',
         },
         {
           type: 'paragraph',
@@ -299,8 +302,8 @@ This guide lays out what is known, dates every number, and flags the parts you s
       answer: 'They are the same thing. There is no Claude Code subscription: Claude Code comes with the Claude plans and draws from the same usage pool as the Claude chat apps. The only separate billing route is an Anthropic API key, which bills per token instead.',
     },
     {
-      question: 'What is the cheapest way to run several Claude Code agents at once?',
-      answer: 'Max at $100/month is the realistic entry point for two or three parallel sessions, because Pro will stop you daily. For four or more, Ultra at $200 removes the 5 hour limit on verified accounts. Cheaper still is spreading the work: keep Claude for the hard parts and move routine tasks to an agent on a separate meter, since the quotas are independent.',
+      question: 'Does running more Claude Code sessions require a higher plan?',
+      answer: 'Session count alone cannot determine a plan. Check /usage before and after a representative task. Compare how often the short and weekly windows actually block your work, then check current plan limits.',
     },
   ],
 }

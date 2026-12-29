@@ -2,10 +2,46 @@
 
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
-import { Info, AlertTriangle, Lightbulb, ImageIcon } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocale } from 'next-intl'
+import { Check, Copy, Info, AlertTriangle, Lightbulb, ImageIcon } from 'lucide-react'
 import type { ContentBlock, GuideSection } from '@/content/guides/types'
 
 const GUIDE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/icons/apps/antigravity-icon.png': { width: 540, height: 540 },
+  '/icons/apps/claude-icon.svg': { width: 512, height: 510 },
+  '/icons/apps/cline-icon.svg': { width: 32, height: 32 },
+  '/icons/apps/codex-icon.svg': { width: 800, height: 800 },
+  '/icons/apps/copilot-icon.svg': { width: 32, height: 32 },
+  '/icons/apps/cursor-icon.svg': { width: 512, height: 512 },
+  '/icons/apps/devin-icon.svg': { width: 425, height: 425 },
+  '/icons/apps/grok-icon.svg': { width: 512, height: 510 },
+  '/icons/apps/kimi-icon.png': { width: 128, height: 128 },
+  '/icons/apps/muse-icon.svg': { width: 64, height: 64 },
+  '/icons/apps/opencode-icon.svg': { width: 512, height: 512 },
+  '/icons/apps/pi-icon.svg': { width: 32, height: 32 },
+  '/images/guides/ai-commit-message.png': { width: 3024, height: 1964 },
+  '/images/guides/cline-agent-picker.webp': { width: 960, height: 610 },
+  '/images/guides/copilot-chat-real.webp': { width: 900, height: 877 },
+  '/images/guides/copilot-cli-resume.webp': { width: 1440, height: 831 },
+  '/images/guides/copilot-history.webp': { width: 1440, height: 831 },
+  '/images/guides/copilot-install.webp': { width: 1200, height: 745 },
+  '/images/guides/copilot-usage-panel.webp': { width: 330, height: 925 },
+  '/images/guides/create_terminal_button_image.png': { width: 218, height: 100 },
+  '/images/guides/enable-notifications-settings.jpg': { width: 1200, height: 520 },
+  '/images/guides/export-skills-entry.png': { width: 1600, height: 923 },
+  '/images/guides/export-skills-modal.png': { width: 1600, height: 923 },
+  '/images/guides/export-skills-result.png': { width: 1600, height: 923 },
+  '/images/guides/git-worktrees-panel.png': { width: 1980, height: 1526 },
+  '/images/guides/mcp-permissions-modal.png': { width: 1900, height: 1190 },
+  '/images/guides/open-terminal-from-kanban.png': { width: 676, height: 1183 },
+  '/images/guides/project-shortcuts.png': { width: 1044, height: 122 },
+  '/images/guides/provider-accounts-multilogin.webp': { width: 1040, height: 330 },
+  '/images/guides/schedule-agent-picker.webp': { width: 960, height: 720 },
+  '/images/guides/schedule-editor-times.webp': { width: 960, height: 720 },
+  '/images/guides/schedule-run-chat.webp': { width: 960, height: 720 },
+  '/images/guides/scheduled-window.webp': { width: 960, height: 720 },
+  '/og-app-store.png': { width: 1200, height: 630 },
   '/images/guides/history-browse-current.webp': { width: 1440, height: 900 },
   '/images/guides/history-button-current.webp': { width: 1440, height: 900 },
   '/images/guides/history-detail-current.webp': { width: 1440, height: 900 },
@@ -40,12 +76,12 @@ const GUIDE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> 
   '/images/guides/opencode-agent-swarm.png': { width: 3020, height: 1768 },
 }
 
-// Interactive 2.4.0 demos (same components as the home section). Client-only and
-// loaded on demand so guides without a demo block never download them.
+// Load only the requested demo. The Git example also works in the initial HTML.
 const GUIDE_DEMOS = {
+  shipping: dynamic(() => import('./ShippingLab')),
+  'quota-calculator': dynamic(() => import('./QuotaCalculator')),
   coordinators: dynamic(() => import('@/components/release240/CoordinatorsDemo'), { ssr: false }),
   'auto-kanban': dynamic(() => import('@/components/release240/AutoKanbanDemo'), { ssr: false }),
-  'daily-budget': dynamic(() => import('@/components/release240/DailyBudgetDemo'), { ssr: false }),
 }
 
 // Image placeholder component (when src is '#' or missing)
@@ -69,20 +105,6 @@ function ImagePlaceholder({ alt, caption }: { alt: string; caption?: string }) {
 
 // Real image component with size variants
 function GuideImage({ src, alt, caption, size = 'full' }: { src: string; alt: string; caption?: string; size?: 'inline' | 'small' | 'medium' | 'full' }) {
-  // Inline: very small, displayed inline with text
-  if (size === 'inline') {
-    return (
-      <span className="inline-block my-2">
-        <img
-          src={src}
-          alt={alt}
-          className="h-12 w-auto rounded-lg border border-white/10"
-          loading="lazy"
-        />
-      </span>
-    )
-  }
-
   // Size classes for figure-based images - responsive: full width on mobile, constrained on larger screens
   const figureSizeClasses = {
     small: 'max-w-full sm:max-w-xs mx-auto',
@@ -90,32 +112,27 @@ function GuideImage({ src, alt, caption, size = 'full' }: { src: string; alt: st
     full: 'w-full',
   }
   const dimensions = GUIDE_IMAGE_DIMENSIONS[src]
-  const sizes = size === 'small'
-    ? '(max-width: 640px) calc(100vw - 2rem), 320px'
-    : size === 'medium'
-      ? '(max-width: 640px) calc(100vw - 2rem), 512px'
-      : '(max-width: 1024px) calc(100vw - 2rem), 820px'
+  const sizes = {
+    inline: dimensions ? Math.ceil(48 * dimensions.width / dimensions.height) + 'px' : '48px',
+    small: '(max-width: 640px) calc(100vw - 2rem), 320px',
+    medium: '(max-width: 640px) calc(100vw - 2rem), 512px',
+    full: '(max-width: 1024px) calc(100vw - 2rem), 820px',
+  }[size]
+  const className = size === 'inline' ? 'h-12 w-auto rounded-lg border border-white/10' : 'w-full h-auto'
+  // Preserve the author-provided source for new assets. The catalog check flags
+  // any missing intrinsic size before publishing a guide.
+  const image = dimensions ? (
+    <Image src={src} alt={alt} {...dimensions} sizes={sizes} className={className} />
+  ) : (
+    <img src={src} alt={alt} className={className} loading="lazy" />
+  )
+
+  if (size === 'inline') return <span className="inline-block my-2">{image}</span>
 
   return (
     <figure className={`my-8 ${figureSizeClasses[size] || ''}`}>
       <div className="relative rounded-xl border border-white/10 overflow-hidden">
-        {dimensions ? (
-          <Image
-            src={src}
-            alt={alt}
-            width={dimensions.width}
-            height={dimensions.height}
-            sizes={sizes}
-            className="w-full h-auto"
-          />
-        ) : (
-          <img
-            src={src}
-            alt={alt}
-            className="w-full h-auto"
-            loading="lazy"
-          />
-        )}
+        {image}
       </div>
       {caption && (
         <figcaption className="mt-3 text-center text-sm text-white/50">
@@ -159,17 +176,57 @@ function Callout({ variant, content }: { variant: 'tip' | 'warning' | 'info'; co
   )
 }
 
-// Code block component
 function CodeBlock({ code, language }: { code: string; language?: string }) {
+  const es = useLocale() === 'es'
+  const snippet = useRef<HTMLElement>(null)
+  const [state, setState] = useState<'static' | 'ready' | 'copied' | 'manual'>('static')
+
+  useEffect(() => {
+    setState('ready')
+  }, [])
+
+  useEffect(() => {
+    if (state !== 'copied' && state !== 'manual') return
+    const timer = window.setTimeout(() => setState('ready'), 3000)
+    return () => window.clearTimeout(timer)
+  }, [state])
+
+  async function copySnippet() {
+    try {
+      await navigator.clipboard.writeText(code)
+      setState('copied')
+    } catch {
+      // Embedded browsers can disable the clipboard. Leave just the example
+      // selected for the native copy menu and never claim the write succeeded.
+      if (snippet.current) window.getSelection()?.selectAllChildren(snippet.current)
+      setState('manual')
+    }
+  }
+
+  const label = {
+    static: '',
+    ready: es ? 'Copiar' : 'Copy',
+    copied: es ? 'Copiado' : 'Copied',
+    manual: es ? 'Copia manual' : 'Copy manually',
+  }[state]
+
   return (
-    <div className="my-6 relative">
-      {language && (
-        <div className="absolute top-0 right-0 px-3 py-1 text-xs text-white/40 bg-white/5 rounded-bl-lg rounded-tr-lg">
-          {language}
-        </div>
-      )}
-      <pre className="p-4 bg-dark-900 rounded-lg border border-white/10 overflow-x-auto">
-        <code className="text-sm text-white/80 font-mono">{code}</code>
+    <div className="my-6 overflow-hidden rounded-lg border border-white/10 bg-dark-900">
+      <div className="flex min-h-11 items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] pl-4">
+        <span className="font-mono text-xs text-white/65">{language === 'text' && es ? 'texto' : language}</span>
+        {state !== 'static' && (
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center gap-2 px-4 text-sm text-neon-cyan hover:text-white focus-visible:outline focus-visible:-outline-offset-2"
+            onClick={copySnippet}
+          >
+            {state === 'copied' ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+            <span aria-live="polite">{label}</span>
+          </button>
+        )}
+      </div>
+      <pre className="p-4 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] sm:whitespace-pre">
+        <code ref={snippet} className="text-sm text-white/80 font-mono">{code}</code>
       </pre>
     </div>
   )

@@ -28,7 +28,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
         },
         {
           type: 'paragraph',
-          text: 'Los dos te dejan tener varios agentes trabajando al mismo tiempo. En lo que no coinciden es en dónde estás tú mientras eso pasa. Paseo da por hecho que puedes estar en cualquier sitio y te pone el móvil como mando. CodeAgentSwarm da por hecho que estás delante del ordenador y se concentra en lo que cabe en una pantalla: terminales, diffs en vivo, notificaciones y un tablero. Si aún estás ubicando la categoría, mira las <a href="/es/guias/mejores-herramientas-agentes-ia-en-paralelo" class="text-neon-cyan hover:text-neon-purple transition-colors">mejores herramientas para agentes de IA en paralelo</a>.',
+          text: 'Con ambas puedes dejar una tarea en marcha y consultarla desde el móvil. Para elegir, prueba dónde quieres ejecutar la sesión y cómo quieres volver a conectarte.',
         },
         {
           type: 'callout',
@@ -65,7 +65,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
         },
         {
           type: 'paragraph',
-          text: 'Es un producto potente y no vamos a disimularlo. Lo del móvil, sobre todo, no es una casilla marcada por marcar: dicen que la app nativa del teléfono tiene todas las funciones de la de escritorio. CodeAgentSwarm ofrece Mobile Connect en alpha, con beta web para todas las cuentas y acceso nativo bajo petición mientras el escritorio sigue abierto. Eso no equivale a los clientes nativos públicos de Paseo.',
+          text: 'Compara los clientes en tus dispositivos. Paseo publica sus <a href="https://paseo.sh/download" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">descargas para iOS y Android</a>. CodeAgentSwarm ofrece una app pública para iOS, un cliente web y una beta de Android. Consulta <a href="/es/guias/app-movil-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">cómo conectar el móvil</a> antes de probarlo.',
         },
       ],
     },
@@ -90,7 +90,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
             'Notificaciones de escritorio cuando un agente termina o se para a preguntarte algo',
             'Historial buscable de los doce agentes, con reanudación cuando el agente la admite',
             'Diffs de ficheros en vivo por terminal, mientras el agente sigue trabajando',
-            'Control de permisos, con un modo Turbo para cuando no quieras aprobar cada paso',
+            'Revisa las solicitudes de varios proveedores en un espacio de trabajo y elige los permisos de cada sesión',
             'Un tablero kanban que los propios agentes actualizan por MCP',
             'Worktrees de git por sesión, para que los agentes en paralelo no se peleen por el mismo directorio',
             'Marketplaces de skills y de MCP, indicador de cuota, mensajes de commit con IA y cambio rápido de proyecto',
@@ -98,7 +98,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
         },
         {
           type: 'paragraph',
-          text: 'Las limitaciones, sin adornos: código cerrado y sin repositorio público, Mobile Connect aún en alpha (beta web para todas las cuentas, acceso nativo para iOS y Android bajo petición y el escritorio debe seguir abierto), todavía en beta, y necesitas tus propias suscripciones para las CLIs que uses. Si necesitas clientes nativos públicos o autoalojamiento, la recomendación honesta es Paseo.',
+          text: 'CodeAgentSwarm es de código cerrado. Pro está incluido durante la beta de escritorio y el consumo de los modelos depende del proveedor. CodeAgentSwarm está disponible para iPhone, iPad y Apple Watch en la <a href="https://apps.apple.com/es/app/codeagentswarm/id6801180696" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">App Store</a>. Para conectarte al escritorio, deja CodeAgentSwarm abierto y el ordenador conectado.',
         },
       ],
     },
@@ -113,12 +113,12 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
             [
               '<strong>Plataformas</strong>',
               'Apps de escritorio para macOS (13 o posterior), Windows y Linux, apps de iOS y Android, app web, CLI y Docker',
-              'App de escritorio para macOS, Windows y Linux. Mobile Connect en alpha: beta web para todas las cuentas, acceso nativo para iOS y Android bajo petición y el escritorio debe seguir abierto',
+              'macOS, Windows y Linux. Mobile Connect para iPhone, iPad, Apple Watch y web. Android en beta.',
             ],
             [
               '<strong>Interfaz</strong>',
               'App de escritorio que incluye su propio daemon, más clientes de móvil, web y CLI que se conectan a un daemon en cualquier máquina',
-              'Workspace de escritorio más Mobile Connect en alpha. El escritorio debe seguir abierto',
+              'Mobile Connect se vincula con el ordenador que ejecuta el Chat. Déjalo conectado.',
             ],
             [
               '<strong>Agentes soportados</strong>',
@@ -133,7 +133,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
             [
               '<strong>Notificaciones</strong>',
               'Notificaciones push, también al móvil (el código de push y de avisos de atención es público en el repo)',
-              'Notificaciones de escritorio cuando un agente termina o necesita intervención',
+              'Avisos en el escritorio y notificaciones push en el móvil al terminar o pedir una respuesta',
             ],
             [
               '<strong>Historial de conversaciones</strong>',
@@ -176,7 +176,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
         {
           type: 'list',
           items: [
-            '<strong>Quieres acceso móvil nativo público hoy.</strong> Paseo tiene apps públicas de iOS y Android. Mobile Connect de CodeAgentSwarm sigue en alpha, el acceso nativo es bajo petición y el escritorio debe permanecer abierto.',
+            '<strong>Necesitas una descarga pública para Android.</strong> Paseo enlaza a Google Play. CodeAgentSwarm ofrece una beta de Android y un cliente web.',
             '<strong>Necesitas autoalojarlo.</strong> Paseo es un daemon que levantas en tu portátil, tu VM o tu servidor. Esa es su arquitectura, no un extra.',
             '<strong>El open source es un requisito.</strong> El código está bajo Apache 2.0: lo puedes leer, hacer un fork y seguir usando pase lo que pase con el proyecto. Con nosotros te toca fiarte.',
             '<strong>Te importan la telemetría y los logins obligatorios.</strong> Paseo declara que no tiene ninguna de las dos cosas, respuesta fácil si te lo pregunta compras.',
@@ -237,7 +237,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
     },
     {
       question: '¿Puedo supervisar CodeAgentSwarm desde el móvil?',
-      answer: 'Sí, mediante Mobile Connect alpha. La beta web está disponible para todas las cuentas, el acceso nativo para iOS y Android se ofrece bajo petición y la app de escritorio debe seguir abierta porque mantiene la fuente de verdad. Paseo sigue ganando en disponibilidad nativa pública y autoalojamiento: sus clientes de iOS, Android y web se conectan a un daemon que ejecutas tú.',
+      answer: 'Sí. Con Mobile Connect puedes leer y responder a las sesiones de Chat de un ordenador vinculado. CodeAgentSwarm está en la App Store para iPhone, iPad y Apple Watch. También hay un cliente web y una beta de Android. Mantén conectado el ordenador que ejecuta la sesión.',
     },
     {
       question: '¿Paseo soporta Antigravity CLI o Kimi Code?',

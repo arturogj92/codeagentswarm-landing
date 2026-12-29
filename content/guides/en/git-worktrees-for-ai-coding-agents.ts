@@ -6,24 +6,20 @@ export const guide: Guide = {
     locale: 'en',
     title: 'Git Worktrees for AI Coding Agents: Give Each Agent Its Own Checkout',
     metaTitle: 'Git Worktrees for AI Coding Agents: Many Agents, One Repo',
-    metaDescription: 'Running several AI agents on one repo means they fight over the same files. Git worktrees give each agent its own checkout on its own branch. Here is how.',
-    intro: `Run more than one AI coding agent on the same repository and you hit a wall fast: they edit the same files and overwrite each other's uncommitted changes. Claude Code is halfway through a refactor, Codex CLI saves over one of those files, and now neither of them has a clean state to work from.
-
-Git worktrees are the clean fix. One repository can have several working trees at once, each checked out on its own branch, all sharing a single <code>.git</code>. Give each agent its own worktree and they stop stepping on each other, without you cloning the repo five times.
-
-In this guide I explain the problem in concrete terms, what a git worktree actually is, how to create one by hand, and how CodeAgentSwarm sets one up per terminal automatically so a parallel agent swarm just works. If you want the broader picture of running several agents at once, start with the <a href="/en/guides/ai-cli-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">AI CLI agent swarm</a> overview.`,
-    ctaText: 'Flip on Git Worktree per terminal in CodeAgentSwarm and every agent gets its own isolated checkout, on its own branch, with no setup and nothing left in your git status.',
+    metaDescription: 'Set up Git worktrees for Claude Code and Codex. Check branch paths, locate missing changes, run an isolation test and verify the combined result before cleanup.',
+    intro: 'Give each writing agent a separate Git worktree. Start both at the same commit, verify the paths and test the combined change before removing either folder. You can try the isolation check below with Git and Node.js, without an AI account.',
+    ctaText: 'Enable Git Worktree for a new session in CodeAgentSwarm and check the folder before the agent writes.',
     ctaAgent: 'multi',
     highlightedWords: ['Git Worktrees', 'AI Coding Agents'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-10-31',
-    relatedSlug: 'auto-kanban-ai-coding-agents',
+    updatedAt: '2026-12-29',
+    relatedSlug: 'ai-cli-agent-swarm',
     alternateSlug: 'git-worktrees-para-agentes-de-ia',
   },
   sections: [
     {
       id: 'the-problem',
-      title: 'The problem: several agents, one working copy',
+      title: 'Check what your agents would share',
       content: [
         {
           type: 'image',
@@ -33,24 +29,31 @@ In this guide I explain the problem in concrete terms, what a git worktree actua
         },
         {
           type: 'paragraph',
-          text: 'A checkout is the set of files sitting in your project folder right now. When one agent runs in that folder, everything is fine. The trouble starts the moment a second agent runs in the same folder at the same time. Both of them read and write the exact same files.',
+          text: 'Open a terminal in each session. If the two root paths match, both sessions see the same working files and staging area. Run the following in each one.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git rev-parse --show-toplevel
+git status --short --branch
+git worktree list`,
         },
         {
           type: 'paragraph',
-          text: 'Say Claude Code is rewriting <code>auth.ts</code> and has not committed yet. In another terminal, Codex CLI opens the same file, makes its own edit, and saves. Claude Code\'s in-progress work is now partly gone, and Codex is building on top of a file that is about to change under it. Neither agent did anything wrong. They just cannot both own one working copy.',
+          text: 'Suppose Claude Code edits <code>auth.ts</code> and Codex writes a test in a different file. In one checkout, Codex could be testing a half-finished change. A branch switch also changes the files that both agents see.',
         },
         {
           type: 'paragraph',
-          text: 'This is not specific to one tool. Whether you run <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a>, <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI</a>, <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opencode</a>, or Antigravity CLI, the second any two of them share one checkout and touch overlapping files, their uncommitted changes collide.',
+          text: 'If the second session should review a stable snapshot, give it a commit ID. If it needs to run tests or make edits independently, give it another checkout of that commit.',
         },
         {
           type: 'callout',
           variant: 'info',
-          content: 'If your agents only ever edit different files, one checkout is fine and you do not need worktrees. The problem is real when agents overlap, or when you want two of them working the same area on separate branches at once.',
+          content: 'Separate folders still share the host. Assign different ports, test databases and output paths when jobs run concurrently.',
         },
         {
           type: 'paragraph',
-          text: 'The obvious workaround is to give each agent its own folder. You could clone the repo several times, but that is heavy and wasteful. Git already has a lighter answer built in: worktrees.',
+          text: 'The examples below assume a repository with at least one commit. Use new branch names and paths that are free on your machine.',
         },
         {
           type: 'paragraph',
@@ -64,67 +67,88 @@ In this guide I explain the problem in concrete terms, what a git worktree actua
       content: [
         {
           type: 'paragraph',
-          text: 'A git repository has exactly one <code>.git</code> directory. That is where the whole history lives: every commit, every branch, the full object store. A <strong>worktree</strong> is a working tree of that repository, a folder of checked-out files, and a repo can have more than one of them at the same time.',
+          text: 'A linked worktree is another checkout of a repository. It has its own files, HEAD and index. In the linked folder, <code>.git</code> is usually a file pointing to Git’s administrative data.',
         },
         {
           type: 'paragraph',
-          text: 'The important part is that all the worktrees share that single <code>.git</code>. There is one history, one set of objects, one remote. What differs is the working copy: each worktree is checked out on its own branch, in its own folder. So you can have <code>main</code> checked out in one folder and <code>feature-login</code> checked out in another, side by side, backed by the same repository.',
+          text: 'Each checkout can stage a different change. The worktrees share objects and most references, including local branches. A commit made in one becomes available to the others without a push.',
         },
         {
           type: 'paragraph',
-          text: 'The command to add one is <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">git worktree</a>:',
+          text: 'Use <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">git worktree add</a> from the original repository to create a branch at your current commit.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# From inside your repo, create a new working tree\n# at ../feature-x, checked out on a new branch feature-x\ngit worktree add ../feature-x -b feature-x',
+          code: `git worktree add -b feature-x ../feature-x HEAD
+git worktree list`,
         },
         {
           type: 'paragraph',
-          text: 'That gives you a second folder, <code>../feature-x</code>, with the project files checked out on a fresh <code>feature-x</code> branch. Edit there and it does not touch your original folder at all. When you are done, you remove it:',
+          text: 'The new folder starts at the committed version. Local unstaged edits and untracked files stay in the original folder. Review the new checkout before removing it.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# List the worktrees this repo has\ngit worktree list\n\n# Remove one when you are finished with it\ngit worktree remove ../feature-x',
+          code: `git -C ../feature-x status --short --branch
+git log --oneline HEAD..feature-x`,
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Why worktrees, not clones',
+          text: 'When is it safe to remove a worktree?',
           id: 'worktrees-vs-clones',
         },
         {
           type: 'paragraph',
-          text: 'You could get isolated folders by running <code>git clone</code> several times, but each clone is a full copy: its own <code>.git</code>, its own duplicated history, its own remote to keep in sync, and its own disk footprint. Worktrees skip all of that. They share the object store of the one repository, so a new worktree only costs the checked-out files, not another copy of the history. For giving five agents five folders, that difference adds up fast.',
+          text: 'If the status lists files, preserve them first. The log shows commits on <code>feature-x</code> missing from your current HEAD. Review those commits before cleanup. Once the work is safe and the folder is clean, run <code>git worktree remove ../feature-x</code>. The branch remains.',
         },
         {
           type: 'callout',
           variant: 'warning',
-          content: 'One rule to know: two worktrees cannot check out the same branch at the same time. Each worktree needs its own branch. That is exactly what you want for parallel agents anyway, one branch per agent, but it is worth knowing before you try to add a worktree on a branch that is already checked out elsewhere.',
+          content: 'By default Git prevents a branch from being checked out twice. Look for its path in <code>git worktree list</code> before creating another branch.',
         },
       ],
     },
     {
       id: 'the-manual-way',
-      title: 'The manual way: one worktree per agent',
+      title: 'Create a worktree for each writing agent',
       content: [
         {
           type: 'paragraph',
-          text: 'Knowing the command, you can build an isolated swarm by hand. Give each agent its own worktree on its own branch, then start the agent inside that folder.',
+          text: 'For an authentication change, give the implementation to one session and tests to another. From the main checkout, create both before either session commits.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# From your repo, one worktree per agent\ngit worktree add ../agent-auth -b agent-auth\ngit worktree add ../agent-tests -b agent-tests\ngit worktree add ../agent-docs -b agent-docs\n\n# Then start an agent in each folder\ncd ../agent-auth && claude\n# (new terminal)\ncd ../agent-tests && codex\n# (new terminal)\ncd ../agent-docs && opencode',
+          code: `git worktree add -b agent-auth ../agent-auth HEAD
+git worktree add -b agent-tests ../agent-tests HEAD
+git -C ../agent-auth rev-parse HEAD
+git -C ../agent-tests rev-parse HEAD`,
         },
         {
           type: 'paragraph',
-          text: 'Now each agent has its own checkout on its own branch. They can all edit <code>auth.ts</code> if they want, because each one is editing a different copy of it. Nothing collides, and you merge the branches back when the work is good.',
+          text: 'The two hashes should match at the start. Give each agent its own folder and the list of files it can edit. Ask both for a commit ID and the checks they ran.',
         },
         {
           type: 'paragraph',
-          text: 'This works, and if you only spin up a swarm occasionally it is perfectly reasonable. The friction is in the bookkeeping. You create a folder and a branch per agent, remember which agent is in which folder, clean up the worktrees when you are done, and keep those extra folders out of your editor and your git status. Do it a few times a day across projects and the setup starts to cost more than it saves.',
+          text: 'The test worktree still contains the original implementation. A passing test there cannot verify the other branch. Try the <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code and Codex exercise</a> to run the test before and after integrating the fix.',
+        },
+      ],
+    },
+    {
+      id: 'missing-changes',
+      title: 'Why is a file missing in the other worktree?',
+      content: [
+        {
+          type: 'table',
+          headers: ['What you find', 'What to check'],
+          rows: [
+            ['The same root in both sessions', 'One session opened the wrong folder. Stop the writers before redirecting it.'],
+            ['A file marked <code>??</code>', 'The file is untracked. Check whether it belongs in Git or should stay local.'],
+            ['A commit exists on the other branch', 'Compare <code>git log --oneline HEAD..agent-auth</code> from the test checkout. Integrate changes deliberately before testing them together.'],
+            ['The app fails to start', 'Check dependencies, local configuration and whether a second server is already listening on the port.'],
+          ],
         },
       ],
     },
@@ -183,7 +207,7 @@ In this guide I explain the problem in concrete terms, what a git worktree actua
       content: [
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm is a desktop app for running a swarm of AI CLI agents in one place. It runs on top of the official CLIs (Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline), so it is not a model provider, it orchestrates the agents you already use. And it can create a worktree per terminal for you, so you get the isolation above without touching a single git command.',
+          text: 'CodeAgentSwarm can prepare the working folder when you start a session. The checks are the same as for a manually created worktree.',
         },
         {
           type: 'heading',
@@ -193,7 +217,7 @@ In this guide I explain the problem in concrete terms, what a git worktree actua
         },
         {
           type: 'paragraph',
-          text: 'In the per-terminal session config there is an OPTIONS row with a <strong>Git Worktree</strong> toggle. For agents that support Turbo Mode it sits right next to Turbo; for opencode only the Git Worktree option shows. Flip it on for a terminal and, when you launch it, that agent starts inside its own worktree instead of the shared checkout.',
+          text: 'For a new session in a Git project, enable Git Worktree in the session options. Check the directory and branch once the session opens.',
         },
         {
           type: 'heading',
@@ -203,30 +227,30 @@ In this guide I explain the problem in concrete terms, what a git worktree actua
         },
         {
           type: 'paragraph',
-          text: 'Each conversation gets a worktree at <code>&lt;repoRoot&gt;/.codeagentswarm/worktrees/&lt;slug&gt;/</code>, checked out on a new branch named <code>cas/&lt;slug&gt;</code> branched from your repo\'s local HEAD. So the agent starts from exactly where you are now, on a fresh branch, in a folder of its own. That is the same <code>git worktree add ... -b ...</code> setup from above, done for you and named consistently.',
+          text: 'For a single repository in version 2.6.0, CodeAgentSwarm creates <code>.codeagentswarm/worktrees/&lt;slug&gt;</code> on a new <code>cas/&lt;slug&gt;</code> branch from local HEAD. Commit any prerequisite changes before starting.',
         },
         {
           type: 'paragraph',
-          text: 'To keep those worktrees from cluttering your repository, CodeAgentSwarm adds <code>.codeagentswarm/</code> to the repo\'s <code>.gitignore</code> automatically. The worktree folders live under there, so they never show up in your git status and never end up in a commit by accident.',
+          text: 'The app adds <code>.codeagentswarm/</code> to the repository’s <code>.gitignore</code> if needed. A project can also specify local files to copy in <code>.worktreeinclude</code>. Check that list before assuming two sessions have the same setup.',
         },
         {
           type: 'callout',
           variant: 'tip',
-          content: 'It is fail-safe. If the directory is not a git repository, or worktree creation fails for any reason, the terminal just opens in the normal directory instead. You never end up with a terminal that refuses to start because of a git problem.',
+          content: 'If the expected folder is missing, pause edits. Verify a first commit exists and compare <code>git rev-parse --show-toplevel</code> with <code>git worktree list</code>.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Always-on and cleanup',
+          text: 'Review and cleanup',
           id: 'always-on-and-cleanup',
         },
         {
           type: 'paragraph',
-          text: 'If you want every terminal to use a worktree without ticking the box each time, there is a global setting in Settings (<code>alwaysUseWorktree</code>, off by default) that turns it on everywhere. And when a piece of work is done, you do not have to drop back to the command line: from Settings you can merge a worktree back or remove it.',
+          text: 'Open Settings and check Worktrees. Review anything that has pending changes or commits outside the main branch.',
         },
         {
           type: 'paragraph',
-          text: 'So the whole lifecycle, create a branch, check out an isolated folder, keep it out of git status, merge or remove at the end, is handled in the app. The manual approach is still there under the hood; CodeAgentSwarm just runs it for you per terminal.',
+          text: 'Keep any files you still need, including local data ignored by Git. A clean status alone cannot tell you whether those files matter.',
         },
         {
           type: 'image',
@@ -238,19 +262,19 @@ In this guide I explain the problem in concrete terms, what a git worktree actua
     },
     {
       id: 'why-it-unlocks-a-swarm',
-      title: 'Why this unlocks a real parallel agent swarm',
+      title: 'Verify the combined result',
       content: [
         {
           type: 'paragraph',
-          text: 'Isolation is what turns "several terminals open" into a swarm you can actually trust. Once each agent has its own worktree on its own branch, they can all run at full speed, on overlapping parts of the codebase, without a single collision on uncommitted work. You stop rationing which agent is allowed to touch which file.',
+          text: 'Review each branch against the starting commit. Merge into a review branch, run the tests on that result and record which combined commit passed.',
         },
         {
           type: 'paragraph',
-          text: 'It also fits how you review work. Each agent lands its changes on its own <code>cas/&lt;slug&gt;</code> branch, so you look at each one as a self-contained diff and merge the good ones. Nothing is entangled in a shared working copy, so a bad run on one branch never poisons the others.',
+          text: 'If two changes touch the same lines, resolve the conflict deliberately. Even a clean merge can change the behavior that the other agent tested.',
         },
         {
           type: 'paragraph',
-          text: 'Worktrees are the isolation layer; the rest of CodeAgentSwarm is the visibility layer on top. You still get desktop notifications when an agent finishes, searchable history across all of them, and per-terminal live diffs, now with the guarantee that the agents are not overwriting each other underneath. If you want to weigh worktrees against just switching branches or cloning the repo, the <a href="/en/guides/git-worktree-vs-branch-parallel-ai-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">git worktree vs branch comparison</a> lays out when each one makes sense.',
+          text: 'For a shorter job, use the <a href="/en/guides/git-worktree-vs-branch-parallel-ai-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">branch, clone and worktree comparison</a> to decide whether you need another checkout at all.',
         },
         {
           type: 'callout',
@@ -263,23 +287,23 @@ In this guide I explain the problem in concrete terms, what a git worktree actua
   faq: [
     {
       question: 'What is a git worktree?',
-      answer: 'A git worktree is an additional working tree of a single repository: a folder of checked-out files on its own branch, backed by the same .git as the original. A repo can have several worktrees at once, each on a different branch, all sharing one history and object store. You create one with git worktree add <path> -b <branch> and remove it with git worktree remove <path>.',
+      answer: 'A linked working directory with its own HEAD and staging area that shares Git objects and most references with the original repository.',
     },
     {
       question: 'How do git worktrees help run multiple AI agents on one repo?',
-      answer: 'Running several agents in one checkout means they read and write the same files, so their uncommitted changes overwrite each other. Give each agent its own worktree on its own branch and they each edit an isolated copy. They can work on the same area of the codebase in parallel with no collisions, and you merge each branch back when it is ready.',
+      answer: 'Each agent can work on a separate checkout. Its unfinished file edits stay local to that folder. You still need to review and test the combined changes.',
     },
     {
       question: 'Are git worktrees better than cloning the repo for each agent?',
-      answer: 'For this purpose, yes, usually. Multiple clones each carry a full copy of the history, their own remote to keep in sync, and their own disk usage. Worktrees share the single object store of one repository, so a new worktree only costs the checked-out files. You get the same folder isolation for a fraction of the weight.',
+      answer: 'Worktrees save object storage on one machine. Choose separate clones when you need independent Git repositories or work on different machines.',
     },
     {
       question: 'How does CodeAgentSwarm use git worktrees?',
-      answer: 'Each terminal has a Git Worktree toggle in its OPTIONS row. Turn it on and that agent runs in a worktree at <repoRoot>/.codeagentswarm/worktrees/<slug>/, on a new branch cas/<slug> branched from your local HEAD. CodeAgentSwarm adds .codeagentswarm/ to your .gitignore so it stays out of git status, and it is fail-safe: if the folder is not a git repo, the terminal just opens normally. A global setting can turn worktrees on for every terminal, and you can merge or remove a worktree from Settings.',
+      answer: 'Enable Git Worktree for a new session. For an individual repository, the app branches from local HEAD. Verify the working path and branch before asking for edits.',
     },
     {
       question: 'Do I always need worktrees to run agents in parallel?',
-      answer: 'No. If your agents only edit different files, one shared checkout works fine and Git handles the merges. Worktrees earn their place when agents overlap on the same files, or when you want two of them working the same area on separate branches at the same time. That is when hard isolation stops collisions before they happen.',
+      answer: 'One checkout is often enough for sequential work or read-only discussion of a fixed commit. Separate checkouts help when either task edits or runs tests that depend on the files on disk.',
     },
   ],
 }

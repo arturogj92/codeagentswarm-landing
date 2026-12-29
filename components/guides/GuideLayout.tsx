@@ -128,6 +128,30 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
               )}
             </header>
 
+            {sections.length > 1 && (
+              <details id="guide-sections" className="lg:hidden mb-8 rounded-lg border border-white/15 bg-white/[0.03]">
+                <summary className="cursor-pointer px-4 py-3 text-neon-cyan font-medium">
+                  {locale === 'es' ? 'Ir a una sección' : 'Jump to a section'}
+                </summary>
+                <nav aria-label={locale === 'es' ? 'Contenido de la guía' : 'Guide contents'}>
+                  {sections.map(section => (
+                    <a
+                      key={section.id}
+                      href={`#${section.id}`}
+                      className="block border-t border-white/10 px-4 py-3 text-sm text-white/85 hover:text-neon-cyan"
+                    >
+                      {section.title}
+                    </a>
+                  ))}
+                  {faq && faq.length > 0 && (
+                    <a href="#faq" className="block border-t border-white/10 px-4 py-3 text-sm text-white/85 hover:text-neon-cyan">
+                      {locale === 'es' ? 'Preguntas frecuentes' : 'FAQ'}
+                    </a>
+                  )}
+                </nav>
+              </details>
+            )}
+
             {/* The block carries the guide's own pitch (ctaText); the inline CTA
                 below then falls back to the agent copy so the page never says it
                 twice. Agents without footage of their own get the compact block:

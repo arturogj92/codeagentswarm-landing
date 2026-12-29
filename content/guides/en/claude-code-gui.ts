@@ -7,17 +7,14 @@ export const guide: Guide = {
     title: 'Claude Code GUI: A Visual Desktop App for Your AI Coding CLIs',
     metaTitle: 'Claude Code GUI: Desktop App for Mac, Windows & Linux (2026)',
     metaDescription: 'Visual Claude Code GUI for macOS, Windows and Linux. Run parallel sessions, inspect live diffs, search history, and track tasks on a Kanban board.',
-    intro: `Claude Code can be used from a terminal or through Anthropic’s desktop interface. A graphical workspace helps you follow sessions and review changes without relying only on terminal tabs.
-
-CodeAgentSwarm is an independent desktop workspace for macOS, Windows and Linux. It brings Claude Code together with other coding agents, project tasks, searchable conversation history, live diffs and notifications. You keep your existing agent accounts and decide which work each session should do.
-
-Choose it when you want shared supervision across providers or projects. For a single session, your existing CLI or Anthropic’s app may be sufficient. CodeAgentSwarm includes Pro during the open beta; provider access and usage are separate.`,
-    ctaText: 'Supervise Claude Code alongside your other agents, with tasks, history, live diffs and notifications in one workspace.',
+    intro: 'Anthropic offers a graphical interface for Claude Code. CodeAgentSwarm is an independent desktop app for macOS, Windows and Linux that also lets you review Claude’s changes alongside Codex and other coding agents. Try one small change to decide which interface works for you.',
+    ctaText: 'Open one project, ask Claude Code for a single-file fix and review the diff before you commit.',
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code GUI', 'desktop app'],
     publishedAt: '2026-06-07',
-    updatedAt: '2026-12-11',
+    updatedAt: '2026-12-29',
     alternateSlug: 'interfaz-grafica-claude-code',
+    relatedSlug: 'claude-code-dashboard',
   },
   sections: [
     {
@@ -32,20 +29,43 @@ Choose it when you want shared supervision across providers or projects. For a s
         },
         {
           type: 'paragraph',
-          text: 'Anthropic offers <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code in its desktop app</a>, including parallel sessions and visual diff review. CodeAgentSwarm is a separate product built by Arturo García, not an official Anthropic app. Its focus is supervising Claude Code and other coding agents in the same workspace.',
+          text: '<a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code Desktop</a> includes parallel sessions and a visual diff. If you only use Claude and its desktop app fits your setup, start there.',
         },
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm is a Claude Code GUI in this sense. It is a desktop app for macOS, Windows and Linux that gives the CLI a real workspace: multiple terminals side by side, a task board, searchable history, live file diffs, native notifications, permission controls, project shortcuts, and a skills and MCP marketplace. None of that replaces the agent. It is a <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard and manager</a> built around the tool you already use. If Codex is your main CLI, the same visual layer exists for it in the <a href="/en/guides/codex-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex GUI guide</a>.',
+          text: 'Choose an independent workspace like CodeAgentSwarm when you also need a <a href="/en/guides/codex-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex GUI</a> or a <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">dashboard for several projects</a>. In List view, find a session by its task and status before opening the changes.',
         },
         {
           type: 'callout',
           variant: 'info',
-          content: 'A GUI is not a different model or a different plan. CodeAgentSwarm runs on top of your existing Claude subscription, and it can drive Codex CLI and Antigravity CLI in the same workspace too. You keep the full CLI power, you just get a visual layer around it.',
+          content: 'Your provider account still sets the model access and usage limits. CodeAgentSwarm includes Pro during the desktop beta.',
         },
         {
           type: 'paragraph',
-          text: 'If you mostly want to run more than one agent at once, the deeper guide is <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">running multiple Claude Code sessions</a>, and the cross-vendor view is the <a href="/en/guides/ai-cli-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">AI CLI agent swarm</a> guide. This page is about the graphical layer itself: what a Claude Code UI gives you that a bare terminal does not.',
+          text: 'For two Claude tasks, see <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">how to run separate sessions</a>. To put a Codex review next to a Claude fix, try the <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">shipping fee exercise</a>.',
+        },
+      ],
+    },
+    {
+      id: 'review-one-change',
+      title: 'Try a one-file review in the GUI',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'In a clean checkout, open your project in CodeAgentSwarm and start Claude Code. Check the folder and permission mode. Choose a Markdown file with a broken link, or make a disposable copy for this exercise.',
+        },
+        {
+          type: 'code',
+          language: 'text',
+          code: 'Check the relative links in README.md. Report one broken link and the file it should point to. Wait for my approval. If I approve, change only that link. Do not commit.',
+        },
+        {
+          type: 'list',
+          items: [
+            '<strong>Before approving,</strong> check that the destination exists. If all links work, a clean diff is the right result.',
+            '<strong>After the edit,</strong> open the file changes and check both the old and new paths. Look for unrelated formatting changes.',
+            '<strong>Before committing,</strong> follow the corrected link from the rendered README. A valid path can still lead to the wrong page.',
+          ],
         },
       ],
     },
@@ -55,7 +75,7 @@ Choose it when you want shared supervision across providers or projects. For a s
       content: [
         {
           type: 'paragraph',
-          text: 'The point of a Claude Code interface is to surface the things the terminal hides. Here is what the visual layer actually gives you, capability by capability.',
+          text: 'Take one change from the first request to the final review. Check these parts of the interface along the way.',
         },
         {
           type: 'heading',
@@ -70,12 +90,12 @@ Choose it when you want shared supervision across providers or projects. For a s
         {
           type: 'heading',
           level: 3,
-          text: 'A task board the agent updates itself',
+          text: 'Connect a task to the session doing the work',
           id: 'task-board',
         },
         {
           type: 'paragraph',
-          text: 'A kanban task board sits over the workspace, and Claude Code updates it over MCP as it works. You create tasks, the agent moves them through in progress and done, and you have a visual record of what got built without reading logs. The <a href="/en/guides/claude-code-task-management" class="text-neon-cyan hover:text-neon-purple transition-colors">task management guide</a> covers how the board and the agent stay in sync.',
+          text: 'With the CodeAgentSwarm MCP connection configured, ask Claude Code to update a task as it works. Keep acceptance criteria on the card so the next reviewer knows what to test. See <a href="/en/guides/claude-code-task-management" class="text-neon-cyan hover:text-neon-purple transition-colors">task management with Claude Code</a>.',
         },
         {
           type: 'heading',
@@ -95,7 +115,7 @@ Choose it when you want shared supervision across providers or projects. For a s
         },
         {
           type: 'paragraph',
-          text: 'You can watch the file changes each session is making, per terminal and at project level, in real time. No more guessing what the agent touched: you see the diff as it happens, and you can review it before committing. The <a href="/en/guides/view-claude-code-changes-real-time" class="text-neon-cyan hover:text-neon-purple transition-colors">real-time changes guide</a> goes into the live diff and Git diff views in detail.',
+          text: 'Open the <a href="/en/guides/view-claude-code-changes-real-time" class="text-neon-cyan hover:text-neon-purple transition-colors">live file diff</a> and compare it with the requested scope. If two sessions can write to the same folder, the diff alone cannot tell you who wrote each line.',
         },
         {
           type: 'heading',
@@ -135,7 +155,7 @@ Choose it when you want shared supervision across providers or projects. For a s
       content: [
         {
           type: 'paragraph',
-          text: 'A GUI is not better than the CLI in some abstract sense. It is the same CLI with a visual layer on top, and that layer is worth more the more sessions you run. Here is the honest comparison.',
+          text: 'Try the same review in both interfaces. Count how often you need to switch windows to find the task, inspect its changes and return to the conversation.',
         },
         {
           type: 'heading',
@@ -176,7 +196,7 @@ Choose it when you want shared supervision across providers or projects. For a s
         },
         {
           type: 'paragraph',
-          text: 'The GUI does not take anything away. Underneath, it is still running real Claude Code in a real terminal, with the same model and the same subscription. What it adds is everything around the prompt: a workspace you can see, a task board, searchable history, live diffs, notifications, and clickable permissions. If you only ever run one session at a time, the raw terminal is fine and you should not overthink it. Once you run several, or you keep losing track of what each one did, the visual layer is what removes that friction.',
+          text: 'A shared workspace is useful when your next action depends on another session. For instance, keep the task card open while reviewing a diff, then find the earlier conversation that explains the expected behavior.',
         },
         {
           type: 'image',
@@ -188,11 +208,11 @@ Choose it when you want shared supervision across providers or projects. For a s
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Because the GUI drives the CLI rather than replacing it, you can switch back to a bare terminal any time. Nothing about CodeAgentSwarm locks the agent in: it is a layer, not a fork.',
+          content: 'Keep scripts in your usual terminal. Choose the visual workspace for jobs that benefit from a task board or review across providers.',
         },
         {
           type: 'paragraph',
-          text: 'The same sessions also reach your phone. If you are looking for a Claude Code mobile app, read <a href="/en/guides/claude-code-mobile-app" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code mobile app: what exists</a>. Need the underlying CLI installed first? See <a href="/en/guides/claude-code-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on Windows</a>, <a href="/en/guides/claude-code-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on Linux</a> or <a href="/en/guides/claude-code-on-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on Mac</a>.',
+          text: 'To follow a session away from your desk, see <a href="/en/guides/claude-code-mobile-app" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code on a phone</a>. For CLI setup, follow the guide for <a href="/en/guides/claude-code-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows</a>, <a href="/en/guides/claude-code-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a> or <a href="/en/guides/claude-code-on-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Mac</a>.',
         },
       ],
     },
@@ -204,11 +224,11 @@ Choose it when you want shared supervision across providers or projects. For a s
     },
     {
       question: 'Does a Claude Code GUI replace the CLI?',
-      answer: 'No. A GUI like CodeAgentSwarm runs Claude Code in a real terminal under the hood and adds a visual layer around it. The agent, the model and your subscription stay exactly the same. The GUI is a dashboard and manager on top of the CLI, not a different tool or a replacement for it.',
+      answer: 'CodeAgentSwarm uses the Claude Code CLI. You can still run commands in your terminal, and Anthropic controls access to the models.',
     },
     {
       question: 'What is the difference between the Claude Code terminal and a Claude Code dashboard?',
-      answer: 'The terminal is a single text window where the agent runs. A dashboard is a graphical layer that surfaces what the terminal hides: several sessions at a glance, a task board, searchable history across days, live file diffs, and desktop notifications. The dashboard does not change how the agent works, it just makes its activity visible and clickable.',
+      answer: 'A terminal gives you a shell for commands and conversations. A dashboard groups session states, tasks, history and file changes across projects.',
     },
     {
       question: 'Does CodeAgentSwarm work with Claude Code on Windows and macOS?',

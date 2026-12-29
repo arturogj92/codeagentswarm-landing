@@ -207,7 +207,7 @@ claude
     },
     {
       question: '¿Cómo hago que Claude Code sea más rápido?',
-      answer: 'Usa YOLO mode o Turbo Mode para operaciones seguras y que Claude se salte las confirmaciones. Retoma conversaciones con claude -c en lugar de volver a explicar el contexto. Usa /compact para liberar la ventana de contexto en sesiones largas. Ejecuta sesiones en paralelo para tareas independientes.',
+      answer: 'Retoma el hilo con claude -c si es el más reciente de esa carpeta. Usa /compact para resumir conversaciones largas. Reparte las investigaciones independientes entre sesiones y comprueba los resultados antes de editar.',
     },
     {
       question: '¿Puede Claude Code hacer revisiones de código?',

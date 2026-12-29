@@ -4,47 +4,103 @@ export const guide: Guide = {
   meta: {
     slug: 'grok-build-en-windows',
     locale: 'es',
-    title: 'Cómo ejecutar Grok Build en Windows',
-    metaTitle: 'Grok Build en Windows (xAI): instalación y setup (2026)',
-    metaDescription: 'Instala Grok Build en Windows con PowerShell o Git Bash, notas de PATH en %USERPROFILE%\\.grok\\bin, tips WSL y CodeAgentSwarm en Windows.',
-    intro: `Grok Build corre en Windows. La vía oficial es el instalador de PowerShell (o bash bajo Git Bash / WSL). Los datos van a <code>%USERPROFILE%\\.grok\\</code> salvo que definas <code>GROK_HOME</code>.
-
-Grok Build es la CLI de código de xAI (<code>grok</code>), no el chat Grok de consumo.`,
-    ctaText: 'CodeAgentSwarm soporta Windows 10/11: instala Grok Build, elígelo en el launcher y supervísalo junto al resto de CLIs.',
+    title: 'Cómo instalar Grok Build en Windows con PowerShell o WSL',
+    metaTitle: 'Grok Build en Windows con PowerShell o WSL',
+    metaDescription: 'Instala la CLI unificada de Grok Build en PowerShell o WSL. Comprueba grok.exe, el orden del PATH y desde qué entorno inicias sesión.',
+    intro: 'Instala Grok Build donde ejecutes el proyecto. Usa PowerShell para proyectos de Windows. Si compilas dentro de Ubuntu en WSL, utiliza el instalador de Linux desde esa distribución.',
+    ctaText: 'Sigue el trabajo de tus agentes en Windows y recibe un aviso cuando necesiten una decisión.',
     ctaAgent: 'grok-build',
     highlightedWords: ['Windows', 'Grok Build'],
     publishedAt: '2026-07-28',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'grok-build-on-windows',
+    relatedSlug: 'como-usar-grok-build',
   },
   sections: [
     {
       id: 'instalar-win',
-      title: 'Instalar en Windows',
+      title: 'Instala la CLI de Windows en PowerShell',
       content: [
-        { type: 'code', language: 'powershell', code: '# PowerShell\nirm https://x.ai/cli/install.ps1 | iex\ngrok --version' },
-        { type: 'paragraph', text: 'El instalador añade <code>%USERPROFILE%\\.grok\\bin</code> al PATH de usuario. Abre un terminal nuevo después. También puedes usar Git Bash con el script curl, o WSL para un entorno tipo Linux. xAI también publica un paquete de WinGet, <code>xAI.GrokBuild</code>. Si instalas por esa vía, actualiza con <code>winget upgrade --id xAI.GrokBuild -e</code> en lugar de <code>grok update</code>, y cuenta con que las versiones nuevas llegan a WinGet unos días después (ver la <a href="https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/01-getting-started.md" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">guía oficial de primeros pasos</a>).' },
-        { type: 'callout', variant: 'tip', content: 'Si no encuentra <code>grok</code>, cierra y abre el terminal, o comprueba que <code>%USERPROFILE%\\.grok\\bin</code> está en el PATH.' },
+        {
+          type: 'paragraph',
+          text: 'Si ya usas Grok o Cursor, revisa las <a href="/es/guias/grok-build-vs-cursor" class="text-neon-cyan hover:text-neon-purple transition-colors">opciones de migración</a>. Para una instalación nueva lee el <a href="https://x.ai/cli/unified/install.ps1" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">script oficial de PowerShell</a>. Este comando lo descarga y lo ejecuta con tu cuenta de Windows.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: 'Invoke-RestMethod https://x.ai/cli/unified/install.ps1 | Invoke-Expression',
+        },
+        {
+          type: 'paragraph',
+          text: 'Abre otra sesión de PowerShell en el directorio del proyecto. Verifica la ruta y la versión antes de iniciar sesión.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command grok -All | Select-Object Name, Source
+grok --version
+grok login`,
+        },
+        {
+          type: 'callout',
+          variant: 'tip',
+          content: 'Si PowerShell no encuentra <code>grok</code>, comprueba la ruta. Si definiste <code>GROK_HOME</code>, cambia la ubicación predeterminada. Esta comprobación muestra la ruta y si existe el archivo.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `$root = if ($env:GROK_HOME) { $env:GROK_HOME } else { Join-Path $HOME '.grok' }
+$exe = Join-Path $root 'bin\\grok.exe'
+$exe
+Test-Path -LiteralPath $exe`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si sale True y Get-Command no encontró nada, revisa el directorio bin en el PATH de usuario. Si sale False, revisa el resultado del instalador y el directorio de instalación.',
+        },
       ],
     },
     {
       id: 'wsl',
-      title: 'WSL vs nativo',
+      title: 'Usa el ejecutable de Linux en WSL',
       content: [
-        { type: 'paragraph', text: 'WSL instala el binario Linux y usa el home Linux para <code>~/.grok</code>. En nativo la config queda en el perfil de Windows. Elige un home por proyecto para no partir el historial.' },
+        {
+          type: 'paragraph',
+          text: 'Abre tu distribución de WSL y sigue la <a href="/es/guias/grok-build-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">instalación de Linux</a>. Comprueba qué ejecutable se abre. Una ruta bajo <code>/mnt/c</code> puede corresponder a Windows.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `type -a grok
+grok --version
+grok login --device-auth`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Usa el código de dispositivo si WSL no puede abrir el navegador. Comprueba el acceso en la distribución donde vas a trabajar.',
+        },
       ],
     },
     {
       id: 'cas-win',
-      title: 'CodeAgentSwarm en Windows',
+      title: 'Comprueba qué CLI usa la app de escritorio',
       content: [
-        { type: 'paragraph', text: 'CodeAgentSwarm en Windows lanza Grok Build si la CLI está en el PATH. Usa el mismo selector de agente que en macOS. Para evitar problemas de rutas con el historial, mantén las rutas de proyecto coherentes (no mezcles rutas de WSL y nativas para el mismo repo).' },
+        {
+          type: 'paragraph',
+          text: 'CodeAgentSwarm 2.6.0 integra Grok Build y Cursor Agent por separado. Su opción de Grok usa el instalador anterior. Revisa la CLI activa en una sesión de Windows antes de probar la <a href="/es/guias/como-usar-grok-build" class="text-neon-cyan hover:text-neon-purple transition-colors">primera tarea</a>. Si tu proyecto ejecuta <code>cursor-agent.cmd</code>, consulta la <a href="/es/guias/cursor-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">instalación de Cursor Agent</a>.',
+        },
       ],
     },
   ],
   faq: [
-    { question: '¿Grok Build soporta Windows?', answer: 'Sí. Usa el instalador de PowerShell, el paquete de WinGet xAI.GrokBuild o Git Bash / WSL con el script bash.' },
-    { question: '¿Dónde está la config en Windows?', answer: 'Normalmente %USERPROFILE%\\.grok salvo GROK_HOME.' },
+    {
+      question: '¿Es obligatorio usar WSL?',
+      answer: 'No. El instalador unificado admite PowerShell nativo. Usa WSL si allí están el repositorio y las herramientas.',
+    },
+    {
+      question: '¿Por qué funciona grok en Ubuntu y falla en PowerShell?',
+      answer: 'Linux y Windows tienen ejecutables independientes. Comprueba Get-Command grok -All desde PowerShell y type -a grok en Ubuntu.',
+    },
   ],
 }
 

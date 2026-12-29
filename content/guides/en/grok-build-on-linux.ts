@@ -1,147 +1,130 @@
 import type { Guide } from '../types'
 
-const link = 'text-neon-cyan hover:text-neon-purple transition-colors'
-
 export const guide: Guide = {
   meta: {
     slug: 'grok-build-on-linux',
     locale: 'en',
-    title: 'How to Install Grok Build on Linux (Ubuntu, Debian, Fedora)',
-    metaTitle: 'How to Install Grok Build on Linux: Setup, Login and Fixes (2026)',
-    metaDescription: 'Install xAI\'s Grok Build CLI on Linux in one line. Requirements, first login, signing in over SSH with a device code, common errors and how to run several Grok Build sessions at once.',
-    intro: `Grok Build, xAI's coding agent for the terminal, runs natively on Linux. Open a terminal, run "curl -fsSL https://x.ai/cli/install.sh | bash", then type "grok" inside a project folder and sign in. The installer ships prebuilt binaries for x64 and ARM64 and needs no sudo and no Node.js.
-
-In this guide we cover the one-line install, what the installer changes on your system, logging in on a server with no browser, and the errors people hit most often on Linux.
-
-Once Grok Build is running, we also show how to go from one terminal to several Grok Build sessions working in parallel on the same Linux machine.`,
-    ctaText: 'CodeAgentSwarm now runs on Linux (deb and AppImage, x64 and ARM64). Download it free and run several Grok Build terminals side by side, with notifications, searchable history and live diffs.',
+    title: 'How to install Grok Build on Linux and sign in over SSH',
+    metaTitle: 'Install Grok Build on Linux – glibc, PATH and SSH login',
+    metaDescription: 'Check CPU and glibc support, install the unified Grok Build CLI on Linux and use a device code over SSH. Fix missing commands and conflicting links.',
+    intro: 'The unified Grok Build CLI supports Linux on x86_64 and ARM64 with glibc 2.28 or newer. Check the environment where the agent will actually run, especially inside a container. You can sign in over SSH with a device code.',
+    ctaText: 'Review agent activity from your Linux desktop, with notifications for tasks that need an answer.',
     ctaAgent: 'grok-build',
     highlightedWords: ['Grok Build', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-29',
     alternateSlug: 'grok-build-en-linux',
+    relatedSlug: 'how-to-use-grok-build',
   },
   sections: [
     {
       id: 'quick-install',
-      title: 'Quick answer: install Grok Build on Linux in one line',
+      title: 'Install the Linux CLI',
       content: [
         {
-          type: 'callout',
-          variant: 'tip',
-          content: 'Quick answer: run the official installer in any terminal. No sudo, no Node.js. When it finishes, open a new terminal, type <code>grok</code> in your project and sign in.',
+          type: 'paragraph',
+          text: 'For a fresh setup, review the <a href="https://x.ai/cli/unified/install.sh" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">unified installer</a> before running it with Bash. If the machine already runs Cursor Agent or Grok, check the <a href="/en/guides/grok-build-vs-cursor" class="text-neon-cyan hover:text-neon-purple transition-colors">migration instructions</a> first.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: `# Official installer
-curl -fsSL https://x.ai/cli/install.sh | bash
-
-# Verify the install
-grok --version
-
-# Start it inside a project
-cd ~/my-project
-grok`,
+          code: 'curl -fsSL https://x.ai/cli/unified/install.sh | bash',
         },
         {
           type: 'paragraph',
-          text: 'Update later with <code>grok update</code>. The commands in this guide come from the <a href="https://docs.x.ai/build/overview" target="_blank" rel="noopener noreferrer" class="' + link + '">official Grok Build documentation</a> and the <a href="https://github.com/xai-org/grok-build" target="_blank" rel="noopener noreferrer" class="' + link + '">official grok-build repository</a>, which hosts the full user guide.',
+          text: 'Open a new terminal as the same user and verify the version.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: 'grok --version',
         },
       ],
     },
     {
       id: 'requirements',
-      title: 'Requirements',
+      title: 'Check your Linux distribution and container',
       content: [
         {
-          type: 'list',
-          items: [
-            'A 64-bit Linux on x64 (x86_64) or ARM64 (aarch64). The installer stops on any other architecture.',
-            '<code>curl</code> or <code>wget</code>, plus Bash to run the install script.',
-            'A grok.com account for the browser login, or an xAI API key from <a href="https://console.x.ai" target="_blank" rel="noopener noreferrer" class="' + link + '">console.x.ai</a>.',
-            'An internet connection.',
-          ],
+          type: 'code',
+          language: 'bash',
+          code: `uname -m
+getconf GNU_LIBC_VERSION`,
+        },
+        {
+          type: 'paragraph',
+          text: 'For example, <code>x86_64</code> and <code>glibc 2.35</code> meet the <a href="https://docs.grok.com/build/overview#install" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official installation guide</a> requirements. Alpine and other musl systems are unsupported. If <code>getconf</code> is missing, check your distribution or base image before drawing conclusions about the C library.',
         },
         {
           type: 'callout',
-          variant: 'info',
-          content: 'You do not need Node.js or root. Grok Build is a native binary and the installer only writes inside your home folder. Plans and usage limits change often, so check the <a href="/en/guides/grok-build-pricing" class="' + link + '">Grok Build pricing and access guide</a> before rolling it out to a team.',
+          variant: 'tip',
+          content: 'A supported Ubuntu host can run an Alpine container. Run both checks inside the environment where the binary will start.',
         },
       ],
     },
     {
       id: 'what-the-installer-does',
-      title: 'What the installer changes on your system',
+      title: 'Find the program behind grok',
       content: [
         {
-          type: 'list',
-          items: [
-            'It downloads the binary for your architecture and links it as <code>~/.grok/bin/grok</code>, plus an <code>agent</code> alias next to it.',
-            'It adds <code>~/.grok/bin</code> to your PATH in <code>~/.bashrc</code>, <code>~/.zshrc</code> or your fish config, depending on your shell, and installs shell completions.',
-            'If <code>~/.local/bin</code> or <code>/usr/local/bin</code> is already on your PATH and writable, it also creates a symlink there, so <code>grok</code> works right away.',
-            'Config, credentials and sessions live under <code>~/.grok/</code>. Set <code>GROK_HOME</code> to move that folder somewhere else.',
-          ],
+          type: 'paragraph',
+          text: 'The installer uses the bin directory under <code>GROK_HOME</code>, normally <code>~/.grok/bin</code>. It can also create links in <code>~/.local/bin</code>. Check for aliases, links and older versions in the order your shell sees them.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `type -a grok agent cursor-agent
+command -v grok
+grok --help`,
+        },
+        {
+          type: 'paragraph',
+          text: 'If <code>cursor-agent</code> also appears, inspect its target before using it with an ACP client. The <a href="/en/guides/cursor-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Cursor CLI guide</a> explains the possible links.',
         },
       ],
     },
     {
       id: 'first-run-and-login',
-      title: 'First run and logging in (also over SSH)',
+      title: 'Sign in over SSH without a local browser',
       content: [
         {
-          type: 'list',
-          items: [
-            'Open a terminal in a project folder and type <code>grok</code>.',
-            'Your browser opens so you can sign in with grok.com. Credentials are saved in <code>~/.grok/auth.json</code> and refresh on their own.',
-            'On a server, over SSH or inside a container, run <code>grok login --device-auth</code>. It prints a URL and a code: open the URL on any other device, enter the code and Grok Build picks up the login.',
-            'For CI or scripts, export <code>XAI_API_KEY</code> instead. Grok Build uses it when there is no active session token.',
-          ],
+          type: 'paragraph',
+          text: 'Run this command on the remote machine as the user who will run the project.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: `# Headless login with a device code
-grok login --device-auth
-
-# Or use an API key
-export XAI_API_KEY="xai-..."
-grok`,
+          code: 'grok login --device-auth',
         },
         {
           type: 'paragraph',
-          text: 'The <a href="https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/02-authentication.md" target="_blank" rel="noopener noreferrer" class="' + link + '">official authentication guide</a> also covers company SSO through OIDC and external auth scripts.',
+          text: 'Open the URL on your own device, verify the site and complete the code prompt. Return to the SSH session, enter a trusted repository and run <code>grok inspect</code>. On a Linux desktop, <code>grok login</code> uses the browser. Check <a href="/en/guides/grok-build-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">the plan and usage limits</a> for the active account.',
         },
       ],
     },
     {
       id: 'troubleshooting',
-      title: 'Common Linux errors and how to fix them',
+      title: 'What to check when Grok will not start',
       content: [
         {
-          type: 'list',
-          items: [
-            '<strong>"grok: command not found" after installing:</strong> your current shell has not read the new PATH yet. Open a new terminal, or run <code>export PATH="$HOME/.grok/bin:$PATH"</code>.',
-            '<strong>"Either curl or wget is required but neither is installed":</strong> minimal images often ship without both. Install one with your package manager and run the installer again.',
-            '<strong>"Unsupported architecture" or "Grok is not yet available for your system":</strong> there is no prebuilt binary for your machine. Only 64-bit x86_64 and aarch64 are published.',
-            '<strong>"Authentication failed":</strong> run <code>grok logout</code> to clear cached credentials, then <code>grok login</code> (or <code>grok login --device-auth</code> over SSH).',
-            '<strong>Broken copy and paste, colors or keys in tmux, over SSH or on Wayland:</strong> run <code>grok doctor</code> in your shell, or <code>/doctor</code> inside Grok Build. It checks your terminal, multiplexer and clipboard and lists the available fixes.',
+          type: 'table',
+          headers: ['Symptom', 'Next step'],
+          rows: [
+            ['<code>grok: command not found</code>', 'Check <code>echo "$PATH"</code> in the failing shell. Verify the installed path before changing a startup file.'],
+            ['Missing GLIBC version', 'Compare the container’s glibc with the minimum version. Use a supported image.'],
+            ['Browser login stalls', 'Start the device flow on the server. Keep codes and keys out of logs.'],
+            ['Works in SSH, fails in CI', 'Check the runner account, PATH and <a href="/en/guides/grok-build-headless-ci" class="text-neon-cyan hover:text-neon-purple transition-colors">CI authentication</a>.'],
           ],
-        },
-        {
-          type: 'callout',
-          variant: 'tip',
-          content: 'Need more detail? Run <code>GROK_LOG_FILE=/tmp/grok.log RUST_LOG=debug grok</code> and read the log with <code>tail -f /tmp/grok.log</code>.',
         },
       ],
     },
     {
       id: 'multiple-sessions-on-linux',
-      title: 'Running several Grok Build sessions on Linux',
+      title: 'Run a second agent from the Linux desktop',
       content: [
         {
           type: 'paragraph',
-          text: 'With Grok Build working, the next limit shows up quickly: one terminal is one task at a time. You hand Grok a job and wait. Opening more tabs in GNOME Terminal or tmux helps, until you lose track of which session finished, which one is waiting for approval and what each one changed.',
+          text: 'On a Linux desktop, CodeAgentSwarm shows each task and its status in List view. Version 2.6.0 uses the earlier Grok installer. Verify which version starts before depending on session history after a channel change.',
         },
         {
           type: 'image',
@@ -151,45 +134,33 @@ grok`,
         },
         {
           type: 'paragraph',
-          text: '<a href="/en" class="' + link + '">CodeAgentSwarm</a> is a desktop app for exactly that, and it now runs on Linux as a .deb (Ubuntu, Debian and derivatives) or an AppImage (Fedora and most other distros), for x64 and ARM64. It is a free download. Pick Grok Build in any terminal and run it next to Claude Code, Codex and other agents, with desktop notifications when an agent finishes or needs input, searchable history across every session and a live diff of what each terminal changed.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Good next steps: <a href="/en/guides/how-to-use-grok-build" class="' + link + '">how to use Grok Build</a> for the commands you will use every day, and <a href="/en/guides/grok-build-headless-ci" class="' + link + '">Grok Build in headless mode and CI</a> if your Linux box is a build server.',
+          text: 'For related changes, use <a href="/en/guides/git-worktrees-for-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">separate Git worktrees</a> and let a second agent check the tests against a specific commit.',
         },
       ],
     },
     {
       id: 'conclusion',
-      title: 'Conclusion',
+      title: 'Verify the first run',
       content: [
         {
           type: 'paragraph',
-          text: 'On Linux, Grok Build is one curl command away, and <code>grok login --device-auth</code> covers servers without a browser. Run <code>grok doctor</code> if anything looks off. When a single terminal stops being enough, CodeAgentSwarm lets you run several at once.',
+          text: 'Try the <a href="/en/guides/how-to-use-grok-build" class="text-neon-cyan hover:text-neon-purple transition-colors">first project task</a> and compare the reported file with the checkout you actually opened. That catches an unexpected working directory before you ask for edits.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: 'Does Grok Build work on Linux?',
-      answer: 'Yes. xAI publishes prebuilt Grok Build binaries for Linux on x64 and ARM64. You install them with the official script at x.ai/cli/install.sh.',
+      question: 'Does Grok Build work on Alpine?',
+      answer: 'The unified CLI requires glibc 2.28 or newer. Alpine normally uses musl. Choose a supported glibc-based distribution or container.',
     },
     {
-      question: 'How do I install Grok Build on Ubuntu?',
-      answer: 'Run "curl -fsSL https://x.ai/cli/install.sh | bash" in a terminal, open a new terminal and type "grok". The same command works on Debian, Fedora and other distributions.',
+      question: 'Do I need a browser on the Linux server?',
+      answer: 'Run grok login --device-auth over SSH. Complete the login on your own device and return to the server.',
     },
     {
-      question: 'How do I log in to Grok Build over SSH?',
-      answer: 'Run "grok login --device-auth" on the server. It prints a URL and a code; open the URL on any other device and enter the code. For scripts and CI you can set the XAI_API_KEY environment variable instead.',
-    },
-    {
-      question: 'Do I need sudo or Node.js to install Grok Build on Linux?',
-      answer: 'No. Grok Build is a native binary and the installer puts it in ~/.grok/bin inside your home folder, so it needs neither root nor Node.js.',
-    },
-    {
-      question: 'Does CodeAgentSwarm work on Linux?',
-      answer: 'Yes. CodeAgentSwarm runs on Linux as a .deb for Ubuntu, Debian and derivatives or as an AppImage for Fedora and most other distros, on x64 and ARM64. It uses your existing Grok Build install and lets you run several sessions in parallel.',
+      question: 'Why are there multiple grok paths?',
+      answer: 'The installer can create links in ~/.local/bin in addition to the bin folder under GROK_HOME. Check the targets and PATH order before removing anything.',
     },
   ],
 }

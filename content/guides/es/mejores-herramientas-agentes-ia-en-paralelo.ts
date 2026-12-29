@@ -63,7 +63,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
           items: [
             '<strong>Revisar cambios y abrir una pull request en un hilo.</strong> <a href="/es/guias/t3-code-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">T3 Code</a> permite hacer ambas cosas y publica su código con licencia MIT.',
             '<strong>Trabajas con doce agentes o más y quieres un espacio con forma de IDE</strong>: Superset, que ahora se llama Paradev. Su propuesta es ejecutar muchos agentes en paralelo, un git worktree por tarea, con revisión, un tablero de tareas y planes de pago para equipos.',
-            '<strong>Quieres supervisar desde el móvil o alojarlo tú mismo</strong>: Paseo. Funciona con un demonio autoalojado y clientes de escritorio, móvil, web y CLI, tiene apps en la App Store de iOS y en Google Play, y su licencia es Apache 2.0.',
+            '<strong>Necesitas un servicio de código abierto con aplicaciones públicas para Android e iOS.</strong> Paseo conecta ambos clientes a un servicio que ejecutas en tu equipo.',
             '<strong>Quieres sandboxes cloud gestionados y colaboración multiplayer</strong>: Conductor. Su app local es solo para macOS, pero sus workspaces cloud siguen ejecutando agentes después de cerrarla.',
             '<strong>Vives en el terminal y quieres tmux y SSH, no una interfaz gráfica</strong>: Claude Squad. Gestiona los agentes como sesiones de tmux, así que funciona por SSH en una máquina sin escritorio.',
             '<strong>Organizar incidencias en un tablero.</strong> Consulta la versión de diciembre y el estado de mantenimiento de <a href="/es/guias/vibe-kanban-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Vibe Kanban</a> antes de adoptarlo.',
@@ -93,7 +93,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
               'CodeAgentSwarm',
               'Sin repo público',
               'Código cerrado',
-              'macOS, Windows y Linux',
+              'macOS, Windows y Linux. Mobile Connect para iPhone, iPad, Apple Watch y web. Android en beta.',
               'Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline',
               'No, propietaria',
             ],
@@ -176,6 +176,29 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
       ],
     },
     {
+      id: 'same-task',
+      title: 'Cómo comparar dos aplicaciones con la misma tarea',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Prueba <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">el ejemplo del envío con tres pruebas</a> en cada herramienta. Parte del mismo commit y usa las mismas cuentas. Comprueba qué ocurre cuando el agente que escribe las pruebas avisa de un fallo antes de que el otro termine.',
+        },
+        {
+          type: 'table',
+          headers: ['Comprobación', 'Qué conviene observar'],
+          rows: [
+            ['Aislamiento', 'Comprueba que cada sesión muestra una carpeta distinta y un cambio de un solo archivo.'],
+            ['Interrupción', 'Pide a una sesión que espere tu respuesta. ¿La encuentras en el <a href="/es/guias/panel-de-control-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">panel de sesiones</a> sin abrir cada chat? Si usas el móvil, prueba a contestar desde allí. Consulta la guía de <a href="/es/guias/app-movil-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex desde el móvil</a>.'],
+            ['Revisión', 'Pregunta qué commit pasó las pruebas. En CodeAgentSwarm puedes <a href="/es/guias/coordinador-agentes-ia#review-handoff" class="text-neon-cyan hover:text-neon-purple transition-colors">pedir una segunda revisión al coordinador</a>. Comprueba que la respuesta identifica la versión revisada y los tres resultados.'],
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'Puedes repetir esta prueba en tu equipo. Los datos de la tabla de productos proceden de sus fuentes públicas. No hemos cronometrado este ejercicio en todas las aplicaciones.',
+        },
+      ],
+    },
+    {
       id: 'popular-vs-alive',
       title: 'Popular no es lo mismo que vivo',
       content: [
@@ -204,7 +227,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
       content: [
         {
           type: 'paragraph',
-          text: 'Esta es nuestra herramienta, así que lee esta sección sabiéndolo. CodeAgentSwarm es una app de escritorio para macOS, Windows y Linux que ejecuta varios CLIs de programación como terminales independientes en un mismo espacio de trabajo. Eliges el agente terminal a terminal, así que Claude Code puede estar con un refactor en uno mientras Codex CLI escribe tests en otro y OpenCode lee un módulo desconocido en un tercero. Cada terminal es su propio proceso y su propia conversación. No comparten nada entre ellos salvo lo que tú compartas.',
+          text: 'Desarrollamos CodeAgentSwarm para macOS, Windows y Linux. Puedes encargar una refactorización a Claude Code, las pruebas a Codex y la lectura de un módulo a OpenCode. Cada terminal tiene su propia conversación. Las sesiones que usan una carpeta comparten sus archivos.',
         },
         {
           type: 'video',
@@ -223,7 +246,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         },
         {
           type: 'paragraph',
-          text: 'Las funciones que existen porque supervisar varios agentes es más difícil que arrancarlos: notificaciones de escritorio cuando un agente termina o se para a preguntarte algo, diffs de ficheros en vivo por terminal para que los cambios solapados se vean antes de convertirse en conflictos, control de permisos con un modo Turbo que aprueba solo las operaciones seguras y frena las peligrosas, un git worktree por sesión para que dos agentes no se peleen por el mismo árbol de trabajo, y un tablero kanban que actualizan los propios agentes por MCP en vez de que copies tú su estado a mano.',
+          text: 'Una notificación de escritorio identifica al agente que necesita una respuesta. Abre su propuesta y comprueba el diff del proyecto. Separa las ediciones simultáneas con worktrees de Git y sigue la integración en el tablero Kanban. Revisa los permisos de cada sesión. En la terminal de Codex, el modo Turbo omite las aprobaciones y el aislamiento.',
         },
         {
           type: 'image',
@@ -258,7 +281,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
           type: 'list',
           items: [
             'Código cerrado, sin repositorio público de la app. Si el open source es un requisito, párate aquí y quédate con T3 Code, Paseo o Nimbalyst.',
-            'Mobile Connect sigue en alpha. La beta web está disponible para todas las cuentas, el acceso nativo para iOS y Android es bajo petición y el escritorio debe permanecer abierto.',
+            'CodeAgentSwarm está disponible para iPhone, iPad y Apple Watch en la <a href="https://apps.apple.com/es/app/codeagentswarm/id6801180696" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">App Store</a>. Con Mobile Connect puedes responder a un Chat desde el móvil mientras el equipo sigue conectado. También hay un cliente web y una beta de Android.',
             'Es software en beta, y a veces se comporta como software en beta.',
             'No es un proveedor de modelos. Traes tus propias suscripciones de Claude, OpenAI, Google, el proveedor que uses con opencode y Kimi, y funciona encima de ellas.',
             'No tiene botón de pull request en un clic. T3 Code sí tiene ese flujo y nosotros no.',
@@ -369,7 +392,7 @@ Somos el equipo de CodeAgentSwarm. <a href="#comparison-table" class="text-neon-
         },
         {
           type: 'paragraph',
-          text: 'Paseo sigue ganando limpiamente en disponibilidad móvil pública y autoalojamiento. Mobile Connect de CodeAgentSwarm está en alpha, con beta web para todas las cuentas y acceso nativo bajo petición, y el escritorio debe permanecer abierto. Paseo ya publica clientes nativos alrededor de un daemon que alojas tú. El resto del intercambio, sobre todo el comportamiento nativo en Windows y el historial transversal, está en <a href="/es/guias/paseo-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Paseo vs CodeAgentSwarm</a>.',
+          text: 'Las dos herramientas permiten responder desde el móvil. Para Android, Paseo enlaza a Google Play y CodeAgentSwarm ofrece una beta. En iOS, ambas están en la App Store. Compara dónde se ejecutan las sesiones y cómo se conectan los dispositivos en <a href="/es/guias/paseo-vs-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Paseo vs CodeAgentSwarm</a>.',
         },
         {
           type: 'paragraph',

@@ -180,24 +180,13 @@ test('about and comparison pages expose current authorship and Mobile Connect fa
   assert.match(guideLayout, /href=\{`\/\$\{locale\}\/about`\}/)
   assert.match(sitemap, /\$\{locale\}\/about/)
 
-  const refreshedComparisons = new Set([
-    '../content/guides/en/best-tools-to-run-multiple-ai-coding-agents.ts',
-    '../content/guides/en/nimbalyst-vs-codeagentswarm.ts',
-    '../content/guides/en/paseo-vs-codeagentswarm.ts',
-    '../content/guides/en/superset-vs-codeagentswarm.ts',
-    '../content/guides/en/t3-code-vs-codeagentswarm.ts',
-    '../content/guides/es/mejores-herramientas-agentes-ia-en-paralelo.ts',
-    '../content/guides/es/nimbalyst-vs-codeagentswarm.ts',
-    '../content/guides/es/paseo-vs-codeagentswarm.ts',
-    '../content/guides/es/superset-vs-codeagentswarm.ts',
-    '../content/guides/es/t3-code-vs-codeagentswarm.ts',
-  ])
-
   for (const file of comparisons) {
     const source = await readFile(new URL(file, import.meta.url), 'utf8')
     assert.match(source, /Mobile Connect/)
     const updatedAt = source.match(/updatedAt: '(\d{4}-\d{2}-\d{2})'/)?.[1]
-    assert.ok(updatedAt >= (refreshedComparisons.has(file) ? '2026-08-31' : '2026-08-25'), file)
+    assert.ok(updatedAt >= '2026-12-29', file)
+    assert.match(source, /apps\.apple\.com\/.+\/id6801180696/, file)
+    assert.doesNotMatch(source, /iOS (?:is )?(?:in |en )?(?:private |closed |por invitaci[oó]n|beta by invitation)|iOS by invitation/i, file)
   }
 })
 
@@ -232,19 +221,56 @@ test('volatile pricing, token and competitor facts retain review dates at least 
   assert.ok(facts.verified_at >= '2026-08-31', 'competitor facts review date went backwards')
 })
 
-test('Codex guides give usable commands and link to existing bilingual destinations', async () => {
-  const load = async (locale, slug) => {
-    const source = await readFile(new URL(`../content/guides/${locale}/${slug}.ts`, import.meta.url), 'utf8')
-    return (await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(source))}`)).guide
+async function loadGuide(locale, slug) {
+  const source = await readFile(new URL(`../content/guides/${locale}/${slug}.ts`, import.meta.url), 'utf8')
+  return (await import(`data:text/javascript,${encodeURIComponent(stripTypeScriptTypes(source))}`)).guide
+}
+
+test('Cursor and Grok install guides keep different channels and shells separate', async () => {
+  const llms = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8')
+  assert.match(llms, /grok agent stdio/)
+  assert.match(llms, /cursor-agent acp/)
+  assert.doesNotMatch(llms, /x\.ai\/cli\/install\./)
+  for (const [slug, installer, platforms] of [
+    ['cursor-agent-cli-acp-codeagentswarm', 'cursor.com/install', ['bash', 'powershell']],
+    ['cursor-cli-on-windows', 'cursor.com/install', ['powershell']],
+    ['cursor-cli-on-linux', 'cursor.com/install', ['bash']],
+    ['how-to-use-grok-build', 'x.ai/cli/unified/install', ['bash', 'powershell']],
+    ['grok-build-on-windows', 'x.ai/cli/unified/install', ['powershell']],
+    ['grok-build-on-linux', 'x.ai/cli/unified/install', ['bash']],
+  ]) {
+    const en = await loadGuide('en', slug)
+    const es = await loadGuide('es', en.meta.alternateSlug)
+    const snippets = guide => guide.sections.flatMap(s => s.content.filter(b => b.type === 'code' && b.language !== 'text'))
+    assert.deepEqual(snippets(en), snippets(es), slug)
+    const installs = snippets(en).filter(b => b.code.includes('https://'))
+    assert.deepEqual(installs.map(b => b.language), platforms, slug)
+    for (const { code, language } of installs) {
+      assert.ok(code.includes('https://' + installer), slug)
+      if (language === 'powershell') {
+        assert.match(code, /(?:\?win32=true|\.ps1)/)
+        assert.doesNotMatch(code, /\| bash/)
+      } else {
+        assert.match(code, /\| bash$/)
+        assert.doesNotMatch(code, /Invoke-Expression/)
+      }
+    }
+    for (const page of [en, es]) {
+      assert.doesNotMatch(JSON.stringify(page), /x\.ai\/cli\/install\./)
+      assert.ok(snippets(page).some(b => b.code.includes('--version')), slug)
+    }
   }
+})
+
+test('Codex guides give usable commands and link to existing bilingual destinations', async () => {
   for (const [en, es] of [
     ['codex-yolo-mode', 'modo-yolo-codex'],
     ['codex-gui', 'interfaz-grafica-codex'],
     ['codex-cli-conversation-history', 'historial-conversaciones-codex'],
     ['claude-code-history-complete-guide', 'guia-completa-historial-claude-code'],
   ]) {
-    const english = await load('en', en)
-    const spanish = await load('es', es)
+    const english = await loadGuide('en', en)
+    const spanish = await loadGuide('es', es)
     assert.equal(english.meta.alternateSlug, es)
     assert.equal(spanish.meta.alternateSlug, en)
     assert.deepEqual(english.sections.map(s => s.content.map(b => b.type)), spanish.sections.map(s => s.content.map(b => b.type)))
@@ -253,7 +279,7 @@ test('Codex guides give usable commands and link to existing bilingual destinati
       assert.ok(page.meta.ctaText && page.meta.ctaAgent)
       const serialized = JSON.stringify(page)
       for (const [, targetLocale, targetSlug] of serialized.matchAll(/href=\\"\/(en|es)\/(?:guides|guias)\/([^\\"#?]+)/g)) {
-        const target = await load(targetLocale, targetSlug)
+        const target = await loadGuide(targetLocale, targetSlug)
         assert.equal(target.meta.slug, targetSlug)
         assert.equal(targetLocale, locale, `cross-language link in ${slug}`)
       }

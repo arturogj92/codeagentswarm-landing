@@ -4,89 +4,84 @@ export const guide: Guide = {
   meta: {
     slug: 'claude-code-weekly-limit-daily-budget',
     locale: 'en',
-    title: 'Claude Code Weekly Limit: A Daily Budget That Makes Your Quota Last All Week',
-    metaTitle: 'Claude Code Weekly Limit: A Daily Budget for Every Agent',
-    metaDescription: 'Stop burning your Claude Code weekly limit in two days. Set a daily budget per provider, spread what is left until the reset, and pause new work at the limit.',
-    intro: `The weekly limit is the one that hurts. The five hour window resets while you grab lunch, but the weekly one does not care about your plans. Run four agents hard on Monday and Tuesday, and by Wednesday morning you are locked out until the reset, with half the week still ahead of you.
-
-The problem is not that the quota is too small. It is that nothing stops you from spending the whole week in a day or two. Parallel agents make this much worse, because each one pulls from the same pool.
-
-CodeAgentSwarm 2.4.0 adds a daily budget for every provider that reports its quota. You decide how much of the week each day may use, either a fixed share or a Smart pace that spreads what is left until the reset. When today's limit is reached, the app can warn you, pause new work, or stop it. This guide covers how it works, how to set it up, and a few habits that keep you working all week.`,
-    highlightedWords: ['Weekly Limit', 'Daily Budget'],
+    title: 'Claude Code weekly limit and daily budget calculator',
+    metaTitle: 'Claude Code weekly limit and daily budget calculator',
+    metaDescription: 'Enter your remaining Claude Code quota, time until reset and reserve. Estimate today’s share and see how to pause new agents when you reach it.',
+    intro: 'If you start the day with 60% of your Claude Code weekly quota left, want to keep 10% in reserve and have four days until reset, your share for today is 12.5% of the week. All sessions using that allowance share those 12.5 points. <a href="#quota-calculator" class="text-neon-cyan hover:text-neon-purple transition-colors">Try the calculator</a> with your own numbers.',
+    highlightedWords: ['weekly limit', 'daily budget calculator'],
     publishedAt: '2026-09-27',
-    updatedAt: '2026-10-31',
-    ctaText: 'Turn on a daily budget for your main agent and keep enough of the week left for Friday.',
+    updatedAt: '2026-12-29',
+    ctaText: 'Set a daily limit in CodeAgentSwarm and choose what happens to your agents when you reach it.',
     ctaAgent: 'multi',
     alternateSlug: 'limite-semanal-claude-code-presupuesto-diario',
+    relatedSlug: 'claude-code-dashboard',
   },
   sections: [
     {
-      id: 'why-the-weekly-limit-runs-out',
-      title: 'Why the weekly limit runs out by Wednesday',
+      id: 'quota-calculator',
+      title: 'How much Claude Code can I use today?',
       content: [
         {
           type: 'paragraph',
-          text: 'Most coding agent subscriptions measure usage in two layers. On Pro and Max, Claude Code has a short rolling window of about five hours and a weekly limit on top of it; verified Ultra accounts keep only the weekly one. Codex Plus works in a similar way, while Codex Pro currently has no five hour limit. Cursor\'s current plans use a weekly pool, and its legacy plans a monthly one. The short window slows you down for an afternoon. The long one can block you for days.',
-        },
-        {
-          type: 'paragraph',
-          text: `The trap is simple. Right after the weekly reset you have plenty of room, so you open more sessions, let agents run longer, and pick the biggest model for everything. Two heavy days later the week is gone. If you want the details of each plan and its windows, the <a href="/en/guides/claude-code-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code plans and pricing guide</a> and the <a href="/en/guides/codex-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex plans guide</a> go through them.`,
+          text: 'Use the remaining percentage from your first reading today. Count the time to the provider’s reset, including fractions of a day. If it is 36 hours away, select 1.5 days. The calculation runs here without connecting your account.',
         },
         {
           type: 'demo',
-          demo: 'daily-budget',
-          caption: 'A daily budget per provider: today\'s limit, what is left this week, and what happens when you reach it.',
+          demo: 'quota-calculator',
+          caption: 'Initial daily share in CodeAgentSwarm 2.6.0, before the one-point minimum or manual extensions.',
         },
         {
           type: 'paragraph',
-          text: 'A daily budget fixes the habit, not the plan. It turns one big weekly pool into a daily allowance, so a busy Monday cannot eat Thursday.',
+          text: 'Subtract the reserve from the remaining percentage, then divide by the days to reset. With less than a day left, only the amount outside the reserve is available. The result is a share of the whole week. It cannot predict how many prompts will fit.',
+        },
+      ],
+    },
+    {
+      id: 'why-the-weekly-limit-runs-out',
+      title: 'Why the weekly limit can run out early',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'A short usage window can reset while the weekly allowance is still depleted. Check which limit the provider reports before budgeting. A long review in another terminal can reduce the same balance you see in the desktop app.',
+        },
+        {
+          type: 'paragraph',
+          text: 'The <a href="/en/guides/claude-code-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code pricing guide</a> covers the limits for each plan. If you also use Codex, check the <a href="/en/guides/codex-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex plans and credits</a> separately.',
         },
       ],
     },
     {
       id: 'how-the-daily-budget-works',
-      title: 'How the daily budget works',
+      title: 'Two ways to set a daily budget',
       content: [
         {
           type: 'paragraph',
-          text: 'The daily budget lives in Settings › Providers, in the Quota Indicator section, under "Usage budget". Each provider that reports a measurable quota gets its own row with its own switch. It is off by default, so nothing changes until you turn it on.',
-        },
-        {
-          type: 'paragraph',
-          text: 'The unit is the provider\'s own percentage. A limit of 15% on Claude means that today may use at most 15 points of the weekly window. There is no conversion to dollars or tokens, because providers do not report those in a reliable way. CodeAgentSwarm reads the provider\'s remaining quota and adds up how much of it went away today.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Each row has a Cap choice with two modes:',
+          text: 'In CodeAgentSwarm, go to Settings → Usage and select the provider. The budget is optional. It uses percentage points of the provider’s quota, so it works without converting usage to dollars or tokens.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Daily: the same limit every day',
           id: 'daily-mode',
+          text: 'Same amount every day',
         },
         {
           type: 'paragraph',
-          text: 'You pick a number and it applies every day. If your week has seven days and you want a little slack, something around 14% or 15% a day is a sensible start. It is predictable and easy to reason about.',
+          text: 'A fixed 14 points a day for seven days adds up to 98 points. A fixed 15 adds up to 105, so it would exceed a full week if you used the whole amount every day.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Smart pace: spread what is left until the reset',
           id: 'smart-pace',
+          text: 'Spread what’s left evenly',
         },
         {
           type: 'paragraph',
-          text: 'Smart pace looks at what is left of the week and how many days remain until the reset, and suggests a daily share: roughly what is left divided by the days left. If Monday was heavy, the suggestion for the rest of the week goes down. If you had a quiet day, it goes up. You can type your own number, and the "auto" button takes you back to the live suggestion.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Smart pace also warns you when your current pace would empty the window before the reset, so you find out on Tuesday instead of on Thursday.',
+          text: 'The app uses the balance and time to reset at the first reading of the day. The split stays fixed as you work. If you spend only eight points today and tomorrow starts at 52% with three days left, the same ten-point reserve gives you 14 points tomorrow.',
         },
         {
           type: 'callout',
-          variant: 'info',
-          content: 'The budget day ends at local midnight, in your system time zone. The provider\'s own reset is separate: the weekly window still resets when the provider says it does.',
+          variant: 'tip',
+          content: 'Your daily budget starts over at local midnight. Check the provider’s reset time separately before scheduling work.',
         },
       ],
     },
@@ -123,45 +118,26 @@ CodeAgentSwarm 2.4.0 adds a daily budget for every provider that reports its quo
     },
     {
       id: 'what-happens-at-the-limit',
-      title: 'What happens when you reach today\'s limit',
+      title: 'What happens when you reach today’s limit?',
       content: [
         {
-          type: 'paragraph',
-          text: 'Each row has an "On limit" choice. It decides what CodeAgentSwarm does when today\'s limit is reached:',
-        },
-        {
           type: 'table',
-          headers: ['On limit', 'What it does'],
+          headers: ['Setting', 'Effect on this account'],
           rows: [
-            ['Notify only', 'Warns you at 80% and at the limit. Nothing is blocked.'],
-            ['Pause new work', 'Running work finishes. New sessions with that provider do not start from the app until midnight, and queued Auto tasks for it wait.'],
-            ['Stop work', 'Same as Pause new work, and it also stops the work that is running with that provider.'],
+            ['Just tell me', 'Show a warning near the limit and another at the limit. Work continues.'],
+            ['Pause new work', 'Running agents finish their turn. New agents, Chat messages and Kanban Auto wait.'],
+            ['Stop all work', 'Also interrupt running agents, even mid-task. Check unfinished changes before resuming.'],
           ],
         },
         {
           type: 'paragraph',
-          text: 'Pause new work is the one most people want. Nothing you are in the middle of gets cut off, but the next session waits for tomorrow. The Auto lane in the Kanban tells you why a task is not starting: it shows the provider as held by the usage cap.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Two limits of the feature are worth knowing up front:',
-        },
-        {
-          type: 'list',
-          items: [
-            'Usage from other apps counts. If you also use Claude Code in another terminal, in the browser or on your phone, that usage comes out of the same quota, so it shows up in today\'s total.',
-            'CodeAgentSwarm can only pause work it launches. It cannot stop a Claude Code session you started somewhere else.',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'You also see today\'s usage without opening Settings. When a provider has a budget, the quota popover in the navbar adds a "Today" line under that provider, next to its weekly numbers.',
+          text: 'The provider’s meter can include usage from other apps on the same account. CodeAgentSwarm can only interrupt work it controls. Readings arrive periodically, so actual usage can pass the daily limit before the app detects it.',
         },
       ],
     },
     {
       id: 'extra-five-percent-and-hard-cap',
-      title: '+5% today and the optional hard cap',
+      title: 'Extra room today and a reserve for the week',
       content: [
         {
           type: 'heading',
@@ -171,17 +147,17 @@ CodeAgentSwarm 2.4.0 adds a daily budget for every provider that reports its quo
         },
         {
           type: 'paragraph',
-          text: 'Sometimes you hit the limit ten minutes before finishing something. When the limit pauses or stops work, the notice offers "+5% today", and the same button appears in the popover and in the Settings row. Each press adds five points to today\'s limit only. Tomorrow starts again from your normal number. With Smart pace, the extra is spread back out: the next days get a little less, and the Settings row shows what the extension costs the rest of the week.',
+          text: 'If you hit a daily limit of 12.5 points with a review still open, “+5% today” raises that limit to 17.5 until local midnight. This changes your budget in CodeAgentSwarm. It cannot add usage to a provider plan or unlock the reserve.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Hard cap: keep part of the week untouched',
+          text: 'Keep a reserve until the reset',
           id: 'hard-cap',
         },
         {
           type: 'paragraph',
-          text: 'The Hard cap field is optional and measures something different. It is a limit on the whole window, not on today. Set it to 80% and the On limit action fires once the provider\'s window is 80% used, even if today still has room. It holds until the provider\'s window resets, not at midnight, and +5% today cannot lift it. Use it when you always want a slice of the week in reserve for an emergency fix.',
+          text: 'Choose a reserve of 10%, 20%, 30%, 40% or 50%. With a 20% reserve, reaching 20% remaining triggers the same action as hitting the daily limit, even if you have room today. The reserve carries over at midnight and clears when the provider resets that window.',
         },
       ],
     },
@@ -192,19 +168,19 @@ CodeAgentSwarm 2.4.0 adds a daily budget for every provider that reports its quo
         {
           type: 'list',
           items: [
-            'Open Settings › Providers and scroll to the Quota Indicator section.',
-            'Find "Usage budget" and turn on the switch for the provider you want to pace, for example Claude.',
-            'Under Cap, choose "Daily" for a fixed share or "Smart pace" to spread what is left until the reset.',
-            'Set the %/day. With Smart pace you can keep the suggestion or type your own.',
-            'Under On limit, choose "Notify only", "Pause new work" or "Stop work". Pause new work is a good default.',
-            'Optional: type a Hard cap if you want a part of the window kept in reserve.',
-            'Repeat for any other provider you use. Each row is independent.',
+            'Open Settings → Usage in the desktop app.',
+            'Select Claude and check which account and reset time the usage reading belongs to.',
+            'Select “Turn on daily limit” to use the even split and pause new work. Select “Choose my own settings” to customize it.',
+            'Choose “Spread what’s left evenly” or enter a percentage under “Same amount every day”.',
+            'Under “At today’s limit”, choose an alert, a pause on new work or a stop for running agents.',
+            'Use “Keep a reserve” if you want to hold back part of the window until the reset.',
+            'Check the estimate for today and repeat for Codex if you also use it. Each provider has its own settings.',
           ],
         },
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Start with Notify only for two or three days. You will see how much a normal day really uses before anything gets paused.',
+          content: 'Try “Just tell me” for two or three working days to learn how much a typical review uses before you enable a pause.',
         },
       ],
     },
@@ -214,7 +190,7 @@ CodeAgentSwarm 2.4.0 adds a daily budget for every provider that reports its quo
       content: [
         {
           type: 'paragraph',
-          text: 'The budget is a tool. These are the habits that get the most out of it.',
+          text: 'Start with a change you can measure, such as a review that normally runs while you are working on a second task.',
         },
         {
           type: 'heading',
@@ -224,7 +200,7 @@ CodeAgentSwarm 2.4.0 adds a daily budget for every provider that reports its quo
         },
         {
           type: 'paragraph',
-          text: 'If Claude is your main agent and Codex is the one you use for reviews or side tasks, give Codex a tight fixed share and Claude a Smart pace. The side work can never eat into the agent you rely on for the hard problems.',
+          text: 'If Claude implements changes and Codex reviews them, try an even split for Claude and a fixed daily limit for Codex. Check the usage readings after one review before queuing the rest. The two providers have separate allowances.',
         },
         {
           type: 'heading',
@@ -244,7 +220,7 @@ CodeAgentSwarm 2.4.0 adds a daily budget for every provider that reports its quo
         },
         {
           type: 'paragraph',
-          text: 'With Pause new work, tasks in the Auto lane for a provider at its limit stay queued. After midnight the new day opens and they start by themselves. You can fill the queue in the evening and let the budget decide how much of it runs today.',
+          text: 'With “Pause new work”, Kanban Auto holds tasks for that account at the daily limit. At local midnight they become eligible again if the reserve, provider limits and other requirements allow it.',
         },
         {
           type: 'heading',
@@ -254,35 +230,35 @@ CodeAgentSwarm 2.4.0 adds a daily budget for every provider that reports its quo
         },
         {
           type: 'paragraph',
-          text: `A <a href="/en/guides/ai-coding-agent-coordinator" class="text-neon-cyan hover:text-neon-purple transition-colors">coordinator</a> can open several worker sessions at once, and each one uses the quota of its provider. A daily budget per provider keeps a big plan from spending the week in one afternoon. For the bigger picture of running agents in parallel, see the <a href="/en/guides/claude-code-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code agent swarm guide</a>.`,
+          text: 'A <a href="/en/guides/ai-coding-agent-coordinator" class="text-neon-cyan hover:text-neon-purple transition-colors">coordinator</a> can start several workers. If all use the same Claude account, a share of 12.5 points covers the group. Check the <a href="/en/guides/claude-code-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code agent swarm guide</a> to split implementation and review across sessions.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: 'What is the Claude Code weekly limit?',
-      answer: 'Claude Code subscriptions have a short rolling window of about five hours and a weekly limit on top of it, except verified Ultra accounts, which have no five hour limit. When the weekly one runs out you have to wait for the reset, even if the five hour window is free. The daily budget in CodeAgentSwarm helps you spread that weekly limit across the week.',
+      question: 'Where do I find my Claude Code weekly limit?',
+      answer: 'Check the usage view for your Claude account and look for the weekly window and its reset time. If you see the percentage used, subtract it from 100 to get the percentage remaining.',
     },
     {
-      question: 'How does the daily budget measure usage?',
-      answer: 'It uses the provider\'s own quota readings. A 15% daily budget on Claude means today may use at most 15 points of the weekly window. There is no conversion to money or tokens.',
+      question: 'Can I turn my remaining percentage into a number of prompts?',
+      answer: 'No fixed conversion applies. The model, context and work done by each agent affect usage. Check the change in your balance after a representative task.',
     },
     {
-      question: 'What is the difference between Daily and Smart pace?',
-      answer: 'Daily applies the same percentage every day. Smart pace divides what is left of the window by the days until the reset, so the daily share adapts to how you actually used the week. You can adjust the Smart pace number or go back to the suggestion with "auto".',
+      question: 'What if the reset is less than a day away?',
+      answer: 'The estimate stops at the remaining percentage minus the reserve. With 20% left, a 10% reserve and 12 hours to go, the initial share is ten points.',
     },
     {
-      question: 'Does usage outside CodeAgentSwarm count?',
-      answer: 'Yes. The budget reads the provider\'s real remaining quota, so usage from other apps or devices counts toward today. But CodeAgentSwarm can only pause work it launched itself.',
+      question: 'Does each agent get its own daily share?',
+      answer: 'Sessions sharing one account and quota draw from the same allowance. CodeAgentSwarm tracks separate accounts individually. Work in another app can affect the reading.',
     },
     {
-      question: 'When does the daily budget reset?',
-      answer: 'At local midnight, in your system time zone. The provider\'s own weekly or monthly reset is separate. The optional Hard cap is the exception: it waits for the provider\'s window reset, not for midnight.',
+      question: 'When does my daily budget reset?',
+      answer: 'At local midnight. The provider controls the reset time of the weekly or monthly window. A reserve still applies after midnight until that window resets.',
     },
     {
-      question: 'Which providers support a daily budget?',
-      answer: 'Every provider that reports a measurable quota: Claude, Codex, Antigravity, Kimi Code, Grok Build, Cursor Agent, Devin CLI, Muse Code and GitHub Copilot CLI. opencode, Pi and Cline have no budget because they do not report a quota percentage.',
+      question: 'Can I use a daily budget with Codex?',
+      answer: 'Yes, when CodeAgentSwarm can read the quota. Select Codex in Settings → Usage and set its daily limit independently from Claude.',
     },
   ],
 }

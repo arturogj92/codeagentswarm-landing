@@ -371,7 +371,7 @@ En esta guía los comparo por capacidad y flujo de trabajo en lugar de perseguir
             '<strong>Títulos dinámicos de terminal</strong> - Cada terminal muestra lo que su agente está haciendo ahora mismo, así lees "Migrando esquema de usuarios" en vez de varias pestañas con el mismo "codex"',
             '<strong>Historial de conversaciones buscable</strong> - Cada conversación de cada terminal se guarda y es buscable, incluso entre agentes distintos',
             '<strong>Diffs de archivos en vivo por terminal</strong> - Mira qué está cambiando cada agente en tiempo real, así las ediciones que se solapan nunca te pillan por sorpresa',
-            '<strong>Turbo Mode más permisos granulares</strong> - Deja a los agentes en full-auto para las operaciones seguras mientras controlas las peligrosas',
+            '<strong>Permisos por sesión.</strong> Comprueba el proveedor y el modo de aprobación antes de empezar. En la terminal de Codex, el modo Turbo omite tanto las aprobaciones como el aislamiento.',
           ],
         },
         {

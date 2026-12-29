@@ -16,7 +16,7 @@ Short version: choose Conductor for cloud sandboxes, multiplayer collaboration a
     ctaAgent: 'comparison',
     highlightedWords: ['Conductor', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'conductor-vs-codeagentswarm',
   },
   sections: [
@@ -88,7 +88,7 @@ Short version: choose Conductor for cloud sandboxes, multiplayer collaboration a
             'Desktop notifications when an agent finishes or stops to ask you something',
             'Searchable conversation history across supported agents and capability-aware resume back into a terminal',
             'Per-terminal live file diffs while the agent is still working',
-            'Permission control, including a Turbo mode when you want to stop approving every step',
+            'Permission modes for each supported agent and a separate rules editor for Claude Code',
             'A kanban task board the agents update themselves over MCP',
             'Git worktrees per session, plus skills and MCP marketplaces',
             'Provider quota indicator, AI commit messages and multi-project switching',
@@ -96,7 +96,7 @@ Short version: choose Conductor for cloud sandboxes, multiplayer collaboration a
         },
         {
           type: 'paragraph',
-          text: 'And the limitations, up front: closed source with no public app repository, Mobile Connect still in alpha (web beta for every account, native iOS and Android access by request, desktop must stay open), still beta software, and you need your own subscriptions for the CLIs you run. Conductor is closed source too, but it is a Mac-native app from a funded company, and if you are a Mac-only shop that focus is worth something.',
+          text: 'CodeAgentSwarm is closed source and includes Pro during the beta. Bring your own provider accounts. You can get CodeAgentSwarm for iPhone, iPad and Apple Watch on the <a href="https://apps.apple.com/us/app/codeagentswarm/id6801180696" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">App Store</a>. Mobile Connect lets you respond to a session that runs on a connected computer. Keep that computer online while you work from your phone.',
         },
       ],
     },
@@ -111,7 +111,7 @@ Short version: choose Conductor for cloud sandboxes, multiplayer collaboration a
             [
               '<strong>Platforms</strong>',
               'macOS app for local work; cloud workspaces; iOS app (since October 2026). No Windows or Linux app',
-              'macOS, Windows and Linux',
+              'macOS, Windows and Linux. Mobile Connect for iPhone, iPad, Apple Watch and web. Android in beta.',
             ],
             [
               '<strong>Interface</strong>',
@@ -131,7 +131,7 @@ Short version: choose Conductor for cloud sandboxes, multiplayer collaboration a
             [
               '<strong>Notifications</strong>',
               'Chat notifications on the Mac; the iOS app follows cloud workspaces and can remote-control the Mac',
-              'Desktop notifications when an agent finishes or needs input',
+              'Desktop alerts and mobile push notifications for completions and requests for input',
             ],
             [
               '<strong>Conversation history</strong>',
@@ -179,7 +179,7 @@ Short version: choose Conductor for cloud sandboxes, multiplayer collaboration a
             '<strong>You want managed cloud agents.</strong> Pro and higher plans can keep agents running in isolated cloud sandboxes after the Mac app closes.',
             '<strong>You like the isolated workspace as a first-class concept.</strong> A branch, a worktree, a run environment and a shared context folder per agent is a clean mental model.',
             '<strong>You want cloud collaboration.</strong> Multiplayer workspace sharing and the beta API give teams remote coordination that CodeAgentSwarm does not currently offer.',
-            '<strong>You want a released iPhone app.</strong> Conductor for iOS is on the App Store and works with cloud workspaces. CodeAgentSwarm Mobile Connect is still in alpha.',
+            '<strong>You want to leave your Mac off.</strong> Conductor can run a job in a managed cloud workspace and let you check it on iPhone. A local CodeAgentSwarm session still needs its host computer online.',
           ],
         },
         {

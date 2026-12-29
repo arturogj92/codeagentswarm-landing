@@ -28,7 +28,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
         },
         {
           type: 'paragraph',
-          text: 'Both let you run several coding agents at once. They disagree about where you are standing while that happens. Paseo assumes you might be anywhere and puts a phone in your pocket as the control surface. CodeAgentSwarm assumes you are at a computer and spends its effort on what one screen can show: terminals, live diffs, notifications and a task board. For the wider field, see the <a href="/en/guides/best-tools-to-run-multiple-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">best tools to run multiple AI coding agents</a>.',
+          text: 'You can leave both apps working on a change and check in from your phone. The difference to test is where you want to run the session and how you want to reconnect.',
         },
         {
           type: 'callout',
@@ -65,7 +65,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
         },
         {
           type: 'paragraph',
-          text: 'That is a strong product and we will not pretend otherwise. The mobile story in particular is not a checkbox: they say the native phone app has full feature parity with the desktop app. CodeAgentSwarm offers Mobile Connect in alpha, with a web beta for every account and native access by request while the desktop stays open. That is not the same as Paseo shipping public native clients.',
+          text: 'Compare the mobile clients on the devices you use. Paseo publishes <a href="https://paseo.sh/download" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">iOS and Android downloads</a>. CodeAgentSwarm offers a public iOS app, a web client and an Android beta. See <a href="/en/guides/claude-code-mobile-app" class="text-neon-cyan hover:text-neon-purple transition-colors">how to connect your phone</a> before you test the workflow.',
         },
       ],
     },
@@ -90,7 +90,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
             'Desktop notifications when an agent finishes or stops to ask you something',
             'Searchable conversation history across all twelve agents and capability-aware resume back into a terminal',
             'Per-terminal live file diffs while the agent is still working',
-            'Permission control, including a Turbo mode when you want to stop approving every step',
+            'Review requests from different providers in the same workspace and choose permissions for each session',
             'A kanban task board the agents update themselves over MCP',
             'Git worktrees per session, so parallel agents do not fight over one working directory',
             'Skills and MCP marketplaces, a provider quota indicator, AI commit messages and multi-project switching',
@@ -98,7 +98,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
         },
         {
           type: 'paragraph',
-          text: 'The limitations, stated plainly: CodeAgentSwarm is closed source with no public app repository, Mobile Connect is still in alpha (web beta for every account, native iOS and Android access by request, desktop must stay open), it is beta software, and it needs your own subscriptions for whichever CLIs you run. If public native mobile access or self-hosting is a hard requirement, Paseo is the honest recommendation.',
+          text: 'CodeAgentSwarm is closed source. Pro is included during the desktop beta and model usage depends on your provider. You can get CodeAgentSwarm for iPhone, iPad and Apple Watch on the <a href="https://apps.apple.com/us/app/codeagentswarm/id6801180696" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">App Store</a>. For the desktop connection, leave CodeAgentSwarm open and the computer online.',
         },
       ],
     },
@@ -113,12 +113,12 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
             [
               '<strong>Platforms</strong>',
               'macOS (13 or newer), Windows and Linux desktop apps, iOS and Android apps, web app, CLI and Docker',
-              'macOS, Windows and Linux desktop app. Mobile Connect alpha: web beta for every account, native iOS and Android access by request, desktop must stay open',
+              'macOS, Windows and Linux. Mobile Connect for iPhone, iPad, Apple Watch and web. Android in beta.',
             ],
             [
               '<strong>Interface</strong>',
               'Desktop app that bundles its own daemon, plus mobile, web and CLI clients that can connect to a daemon on any machine',
-              'Desktop workspace plus Mobile Connect alpha. Web beta for every account; native access by request; desktop must stay open',
+              'Mobile Connect pairs with the computer that runs your Chat. Keep that computer online.',
             ],
             [
               '<strong>Supported agents</strong>',
@@ -133,7 +133,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
             [
               '<strong>Notifications</strong>',
               'Push notifications, including to mobile (push and attention notification code is public in the repo)',
-              'Desktop notifications when an agent finishes or needs input',
+              'Desktop alerts and mobile push notifications for completions and requests for input',
             ],
             [
               '<strong>Conversation history</strong>',
@@ -176,7 +176,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
         {
           type: 'list',
           items: [
-            '<strong>You want public native mobile access today.</strong> Paseo has public iOS and Android apps. CodeAgentSwarm Mobile Connect is still in alpha, native access is by request and the desktop must stay open.',
+            '<strong>You need a public Android download.</strong> Paseo links to Google Play. CodeAgentSwarm offers Android through its beta and has a browser client.',
             '<strong>You need to self-host.</strong> Paseo is a daemon you run on your own laptop, VM or dev server. That is the architecture, not an add-on.',
             '<strong>Open source is a requirement.</strong> The code is public under Apache 2.0, so you can read it, fork it and keep running it whatever happens to the project. With us you take our word for things.',
             '<strong>You care about telemetry and forced logins.</strong> Paseo states it has neither, which is an easy answer if procurement asks.',
@@ -237,7 +237,7 @@ We build CodeAgentSwarm. The first question to ask is where you want the agents 
     },
     {
       question: 'Can I supervise CodeAgentSwarm from my phone?',
-      answer: 'Yes, through Mobile Connect alpha. The web beta is available to every account, while native iOS and Android access is by request, and the desktop app must stay open because it remains the source of truth. Paseo still wins on public native availability and self-hosting: its iOS, Android and web clients connect to a daemon you run.',
+      answer: 'Yes. Mobile Connect lets you read and reply to Chat sessions on a paired computer. CodeAgentSwarm is on the App Store for iPhone, iPad and Apple Watch. A web client and an Android beta are also available. Keep the computer running the session online.',
     },
     {
       question: 'Does Paseo support Antigravity CLI or Kimi Code?',

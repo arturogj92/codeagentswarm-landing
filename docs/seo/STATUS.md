@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-29
 
+## December 29 guide intent and tools
+
+This work was validated locally on `seo/search-dec29` against the website at `e5c4363`. The earlier December 29 publication below predates these changes. Start the measurement window when this revision goes live.
+
+- Kept the 308 canonical URLs and all 816 previous section targets in the 68 edited pages. The guide indexes link directly to the Git exercise and quota calculator. Every guide remains available without client-side search.
+- The [diagnostic and baseline](../diagnostics/search-intent-2026-12.md) records why the GUI, dashboard, pricing and comparison guides need different next steps. Five pairs received single-purpose corrections to permission advice without changing their dates.
+- The Cursor CLI installation query now has an answer in the existing Cursor and Grok Build articles. The two Codex parallel-work guides cover different tasks. The Google UK AI parameter is tracked in the existing aggregate report. Regenerating `llms.txt` alone no longer selects every URL for IndexNow.
+- Recheck indexing after seven complete days and the matched search and download cohorts after 28. January’s announced core update, Christmas and the December 11 download button change complicate a direct before-and-after comparison.
+
 ## December 29 data refresh (second session)
 
 Scheduled automated review. No Search Console credentials on this Windows PC.
@@ -28,7 +37,7 @@ Opus 5.5 references checked in 14 files. Most are contextually correct: Antigrav
 
 Kimi API pricing page section notes K2 series "planned to go offline at the end of December". We are Dec 29. If K2 goes offline, the API pricing section and FAQ in `kimi-code-plans-and-pricing` need updating. Check in the January review.
 
-Conflict and notification claims reviewed in all five remaining guides (`ai-cli-agent-swarm`, `codex-agent-swarm`, `run-multiple-codex-sessions`, `run-multiple-antigravity-cli-sessions`, `git-worktrees-for-ai-coding-agents`). All use accurate, hedged language: conflicts are "yours to resolve" or "still your problem", and CodeAgentSwarm features are described as helping visibility rather than auto-resolving. No changes needed. This closes the December 27 open item.
+The first pass checked the descriptions of merge conflicts. A later check against the [Codex terminal settings](https://learn.chatgpt.com/docs/config-file/config-advanced) and [Antigravity CLI settings](https://antigravity.google/docs/cli/reference/) found that both CLIs support notifications. The guide revision documented above corrects the terminal, history and isolation claims in the five outstanding guides.
 
 Antigravity Claude models verified on Google's pages today: still Claude Opus 5.5 and Sonnet 5.5. No 5.6 models available through Google AI yet.
 
@@ -49,7 +58,7 @@ Evidence: Search Console by query and page from September 28 to December 26, bot
 | Antigravity limits | 15,589 / 154 | Section in the pricing guides, no separate page |
 | "Antigravity Starter Quota" | 1,886 / 4 | Section and FAQ in the pricing guides. Consider a page only if the January review shows impressions without clicks |
 | Codex auto mode | 30,312 / 651 | Update, because Codex changed the default on December 23 |
-| Cursor CLI install | 5,268 / 18 | Later. Lower demand than the others |
+| Cursor CLI install | 5,268 / 18 | Addressed in the later December 29 Cursor and Grok Build guide revision |
 | OpenCode general guide, Claude Code worktrees | Little demand here, or already covered by several guides | Not created |
 
 Changed in English and Spanish:

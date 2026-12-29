@@ -4,27 +4,160 @@ export const guide: Guide = {
   meta: {
     slug: 'enjambre-de-agentes-codex',
     locale: 'es',
-    title: 'Enjambre de agentes Codex: ejecuta varios agentes de Codex CLI en paralelo',
-    metaTitle: 'Enjambre de agentes Codex: ejecuta varios agentes de Codex CLI en paralelo (2026)',
-    metaDescription: 'Un enjambre de agentes Codex ejecuta varios agentes de Codex CLI en paralelo. Aprende 3 formas: pestañas, tmux y CodeAgentSwarm, con modo full-auto y supervisión.',
-    intro: `Un enjambre de agentes Codex no es más que varios agentes de Codex CLI trabajando en paralelo en lugar de uno detrás de otro. Como cada sesión de Codex es su propio proceso, nada te impide tener un puñado funcionando a la vez, cada uno con su tarea.
-
-El truco no está en arrancar los procesos. Está en no perderles la pista cuando ya tienes tres o cuatro agentes editando archivos, pidiendo aprobaciones y terminando en momentos distintos. Ahí es donde suelen romperse los enjambres mal montados.
-
-En esta guía te explico las tres formas reales de ejecutar un enjambre de Codex, las comparo de forma honesta y te muestro dónde empieza a doler cada una. Si quieres la foto completa de todas las CLI, empieza por la visión general del <a href="/es/guias/enjambre-de-agentes-cli-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">enjambre de agentes CLI de IA</a>, y si tu agente principal es Claude Code mira cómo <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">ejecutar varias sesiones de Claude Code</a>.`,
-    ctaText: 'Ejecuta tu enjambre de agentes Codex en CodeAgentSwarm. Varios terminales de Codex CLI en full-auto, con Turbo Mode y permisos por terminal para mantenerlos a raya.',
+    title: 'Enjambre de agentes Codex con subagentes o sesiones independientes',
+    metaTitle: 'Enjambre de agentes Codex con subagentes o sesiones',
+    metaDescription: 'Reparte una revisión entre dos subagentes de Codex. Aísla las ediciones en Git y comprueba el resultado de integrar ambas ramas con tres pruebas.',
+    intro: 'Usa subagentes de Codex si quieres reunir varias revisiones en una respuesta. Si dos agentes van a editar el código, da a cada sesión su propio worktree y decide quién integrará los cambios. Prueba los dos métodos con el mismo error en el <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">ejemplo ejecutable con Git y Node</a>.',
+    ctaText: 'Compara la sesión de pruebas con la de implementación en CodeAgentSwarm. Revisa la carpeta y los cambios antes de aprobar el siguiente paso.',
     ctaAgent: 'codex',
-    highlightedWords: ['enjambre de agentes Codex', 'Codex CLI'],
+    highlightedWords: ['Enjambre de agentes Codex', 'subagentes'],
     publishedAt: '2026-06-07',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     relatedSlug: 'interfaz-grafica-codex',
     alternateSlug: 'codex-agent-swarm',
   },
   sections: [
     {
       id: 'respuesta-corta',
-      title: 'La respuesta corta: sí, puedes montar un enjambre de Codex',
+      title: '¿Quién va a reunir los resultados?',
       content: [
+        {
+          type: 'table',
+          headers: ['Objetivo', 'Reparto del trabajo', 'Comprobación'],
+          rows: [
+            ['Una revisión', 'Un hilo de Codex con dos subagentes', 'Un informe con pruebas de cada hallazgo'],
+            ['Dos commits', 'Dos sesiones con sus propios worktrees', 'Probar cada rama y después la integración'],
+            ['Revisión cruzada', 'Codex implementa y Claude Code revisa', 'Comprobar el mismo commit en ambas sesiones'],
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'Pide a Codex CLI que utilice subagentes y consulta sus hilos con <code>/subagents</code>. El hilo principal reúne los hallazgos. La <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de subagentes de OpenAI</a> explica dónde está disponible. Si quieres retomar cada conversación por separado, puedes <a href="/es/guias/ejecutar-multiples-sesiones-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">abrir varias sesiones de Codex</a>.',
+        },
+      ],
+    },
+    {
+      id: 'review-prompt',
+      title: 'Una petición de revisión para dos agentes que puedes comprobar',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Empieza en el commit inicial de <code>shipping-lab</code>, antes de integrar la corrección o las pruebas. Configura la revisión en modo de solo lectura. El envío es gratis a partir de 5000 céntimos, incluidos.',
+        },
+        {
+          type: 'code',
+          language: 'text',
+          code: `Usa dos subagentes en paralelo. No editéis archivos ni ejecutéis comandos.
+A. Lee shipping.cjs. Calcula el envío para 4999, 5000 y 5001 céntimos.
+B. Deduce los importes esperados solo a partir de la regla.
+   Por debajo de 5000 céntimos el envío cuesta 490. Desde 5000 es gratis.
+Espera ambos informes. Devuelve solo las discrepancias y la prueba
+mínima que reproduciría cada una. Distingue predicciones de ejecuciones.`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Solo debería aparecer una discrepancia. Para <code>5000</code> la implementación original aún cobra <code>490</code> y la regla exige <code>0</code>. Si el informe habla de todos los pedidos superiores al umbral, pide que identifique la comparación exacta del código.',
+        },
+      ],
+    },
+    {
+      id: 'metodo-ventanas-terminal',
+      title: 'Asigna un worktree a cada agente que vaya a editar',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Sigue el <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">ejemplo ejecutable con Git y Node</a> hasta crear los dos worktrees. Después ejecuta un comando en cada terminal desde la carpeta original <code>shipping-lab</code>. Las dos carpetas ya existen.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: 'codex -C ../shipping-fix',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: 'codex -C ../shipping-tests',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'ventanas-terminal-ventajas',
+          text: 'Separa la prueba de la corrección',
+        },
+        {
+          type: 'list',
+          items: [
+            'Limita la primera sesión a <code>shipping.cjs</code>. Pide un cambio de una línea que conserve la tarifa por debajo del umbral.',
+            'Asigna a la segunda solo <code>shipping.test.cjs</code>. Pídele que ejecute las tres pruebas sobre el código original y muestre la aserción que falla.',
+          ],
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'ventanas-terminal-desventajas',
+          text: 'Comprueba qué ha cambiado cada agente',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git -C ../shipping-fix status --short
+git -C ../shipping-tests status --short`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Antes de confirmar los cambios deberías ver la implementación en una carpeta y la prueba nueva en la otra. Si ambas sesiones tocaron la implementación, para y revisa los dos diffs. Los worktrees separan las ediciones y aún puede haber conflictos al fusionar.',
+        },
+      ],
+    },
+    {
+      id: 'metodo-tmux',
+      title: 'Verifica las dos sesiones antes de fusionar',
+      content: [
+        {
+          type: 'heading',
+          level: 3,
+          id: 'tmux-ventajas',
+          text: 'Comprueba las carpetas en tmux',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si usas tmux, ejecuta esto desde una consola de la misma ventana de tmux. Comprueba que cada panel apunte a una carpeta distinta.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: 'tmux list-panes -F \'#{pane_index} #{pane_current_path}\'',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'tmux-desventajas',
+          text: 'Verifica el resultado de la integración',
+        },
+        {
+          type: 'paragraph',
+          text: 'En la rama de la corrección todavía falta el archivo de pruebas. Sigue los <a href="/es/guias/enjambre-de-agentes-cli-ia#verify-both-branches" class="text-neon-cyan hover:text-neon-purple transition-colors">pasos de integración</a> para confirmar y fusionar primero las pruebas. Ejecuta este comando en <code>shipping-lab</code> después de cada fusión.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: 'node --test shipping.test.cjs',
+        },
+        {
+          type: 'callout',
+          variant: 'tip',
+          content: 'Al integrar las pruebas pasan dos y falla la de 5000. Tras integrar la corrección pasan las tres. Si las tres pasan antes de la corrección, comprueba en qué commit se ejecutaron.',
+        },
+      ],
+    },
+    {
+      id: 'metodo-codeagentswarm',
+      title: 'Revisa la entrega en CodeAgentSwarm',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Abre cada worktree como proyecto. Usa Codex en ambos o encarga la revisión a Claude Code. La <a href="/es/guias/interfaz-grafica-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de la interfaz de Codex</a> explica cómo comparar un commit concreto.',
+        },
         {
           type: 'image',
           alt: 'CodeAgentSwarm en modo lista con agentes, estados, actividad y accesos a proyectos',
@@ -32,349 +165,74 @@ En esta guía te explico las tres formas reales de ejecutar un enjambre de Codex
           caption: 'Vista de lista de CodeAgentSwarm: cada sesión muestra su agente, estado y actividad. Tareas de ejemplo.',
         },
         {
-          type: 'paragraph',
-          text: 'Una sesión de <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI</a> es solo un proceso. La arrancas con el comando <code>codex</code>, inicias sesión una vez con <code>codex login</code> y, a partir de ahí, cada sesión tiene su propia conversación, su propio contexto y su propio directorio de trabajo. Dos sesiones no saben nada la una de la otra.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Así que un enjambre de agentes Codex no es un modo especial que desbloqueas. Es simplemente más de un agente de Codex CLI funcionando al mismo tiempo. Abre un segundo terminal, ejecuta <code>codex</code> otra vez y ya tienes dos agentes independientes. Uno puede estar migrando una capa de base de datos mientras el otro escribe tests de integración. Añade un tercero y un cuarto y tienes un pequeño enjambre.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Y no te limita a Codex. Como cada agente es su propio proceso, puedes poner Codex CLI en algunos terminales y Claude Code o Antigravity CLI en otros, todos trabajando sobre el mismo repositorio.',
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          content: 'Cada agente de Codex usa tu cuenta de OpenAI de forma independiente. No hay un plan "de enjambre" aparte ni un sobrecoste por tener varios agentes en paralelo. Pagas por lo que cada agente hace en realidad.',
-        },
-        {
-          type: 'paragraph',
-          text: 'El trabajo de verdad es gestionar el enjambre cuando crece. Los agentes de Codex se paran para pedir aprobaciones, terminan en momentos distintos y a veces tocan los mismos archivos. Los tres métodos de abajo resuelven esa coordinación con muy distinta cantidad de fricción.',
-        },
-      ],
-    },
-    {
-      id: 'metodo-ventanas-terminal',
-      title: 'Método 1: varias ventanas de terminal (gratis, básico)',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'La forma más obvia de montar un enjambre de Codex es abrir varias pestañas de terminal, entrar en tu proyecto en cada una y arrancar Codex CLI. No hay nada que instalar más allá del propio Codex.',
-        },
-        {
-          type: 'code',
-          language: 'bash',
-          code: '# Pestaña 1\ncd ~/mi-proyecto\ncodex\n\n# Pestaña 2\ncd ~/mi-proyecto\ncodex\n\n# Pestaña 3\ncd ~/mi-proyecto\ncodex',
-        },
-        {
-          type: 'paragraph',
-          text: 'Cada pestaña es ahora un agente de Codex independiente. Puedes darle una tarea distinta a cada uno e ir cambiando entre ellos mientras trabajan. Si ejecutas Codex en un modo de aprobación en lugar de full auto, cada pestaña se detendrá a esperar tu aprobación, lo que te obliga a saltar de pestaña en pestaña para que sigan avanzando.',
-        },
-        {
           type: 'heading',
           level: 3,
-          text: 'Ventajas',
-          id: 'ventanas-terminal-ventajas',
-        },
-        {
-          type: 'list',
-          items: [
-            'Gratis, nada que configurar más allá de Codex CLI',
-            'Funciona al instante con herramientas que ya tienes',
-            'Fácil de razonar: una pestaña es un agente',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Desventajas',
-          id: 'ventanas-terminal-desventajas',
-        },
-        {
-          type: 'list',
-          items: [
-            'Pierdes la pista de qué pestaña hace qué casi de inmediato',
-            'Sin aviso cuando un agente de Codex termina o se para a pedir una aprobación',
-            'Sin vista compartida: tienes que entrar en cada pestaña para ver el progreso',
-            'No hay forma de buscar en el historial de conversación de los distintos agentes',
-            'Si dos agentes editan el mismo archivo, desliarlo es cosa tuya',
-            'Con tres pestañas o más todas se ven iguales',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'Para dos agentes va bien. A partir de ahí, el tiempo que pasas buscando la pestaña que necesita una aprobación empieza a comerse la velocidad que ganaste al ir en paralelo.',
-        },
-      ],
-    },
-    {
-      id: 'metodo-tmux',
-      title: 'Método 2: tmux o screen (gratis, avanzado)',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'Si vives en el terminal, <a href="https://github.com/tmux/tmux/wiki" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">tmux</a> te deja dividir una ventana en paneles y mantener sesiones vivas en segundo plano. Puedes ver varios agentes de Codex a la vez sin cambiar de pestaña.',
-        },
-        {
-          type: 'code',
-          language: 'bash',
-          code: '# Inicia una sesión nueva de tmux\ntmux new-session -s codex-swarm\n\n# Divide en horizontal\ntmux split-window -h\n\n# Divide el panel derecho en vertical\ntmux split-window -v\n\n# Ahora tienes 3 paneles - ejecuta codex en cada uno',
-        },
-        {
-          type: 'paragraph',
-          text: 'tmux también te deja desconectarte y volver a conectarte, así que tus agentes de Codex siguen funcionando aunque cierres la ventana del terminal. Eso es muy útil para migraciones o refactors largos que corren en full auto.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Ventajas',
-          id: 'tmux-ventajas',
-        },
-        {
-          type: 'list',
-          items: [
-            'Gratis y disponible en casi cualquier máquina Unix',
-            'Ves varios paneles a la vez, sin cambiar de pestaña',
-            'Las sesiones sobreviven a las desconexiones, ideal para tiradas largas en full auto',
-            'Programable y configurable hasta el último atajo de teclado',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Desventajas',
-          id: 'tmux-desventajas',
-        },
-        {
-          type: 'list',
-          items: [
-            'Curva de aprendizaje real si nunca has usado tmux',
-            'Sigue sin haber aviso de escritorio cuando un agente termina o pide aprobación',
-            'Sin historial de conversación ni búsqueda entre agentes',
-            'Los paneles de solo texto se quedan estrechos pasando de tres o cuatro agentes de Codex',
-            'No hay tablero de tareas ni capa de organización encima',
-            'Rehaces el layout a mano en cada sesión, salvo que lo programes',
-            'Los conflictos entre agentes que tocan el mismo archivo siguen siendo tu problema',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'tmux es un gran multiplexor de propósito general y muchos developers ya lo usan. Pero nunca se diseñó para supervisar agentes de IA en concreto. En el momento en que un agente de Codex en el panel 3 se para en silencio a pedir una aprobación mientras tú lees el panel 1, notas el hueco.',
-        },
-      ],
-    },
-    {
-      id: 'metodo-codeagentswarm',
-      title: 'Método 3: CodeAgentSwarm (visual, completo)',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'CodeAgentSwarm es una app de escritorio hecha justo para esto: ejecutar y supervisar un enjambre de agentes CLI de IA en un solo sitio. Funciona en macOS y en Windows, te da varios terminales en un mismo espacio de trabajo y te deja elegir el agente por terminal. Para un enjambre de Codex solo tienes que elegir "codex cli" en el selector SELECT AI AGENT de cada terminal que quieras con Codex.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Esto es lo que ganas cuando todos los agentes son Codex (o una mezcla):',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Varios agentes de Codex en paralelo',
           id: 'seis-terminales',
+          text: 'Sigue el trabajo por responsabilidad',
         },
         {
-          type: 'paragraph',
-          text: 'Pon cada terminal en "codex cli" para un enjambre 100% Codex, o mezcla Claude Code y Antigravity CLI donde encajen mejor. Cada terminal es un proceso de Codex totalmente independiente, con su propia conversación y contexto de proyecto. CodeAgentSwarm funciona por encima de tus suscripciones actuales, así que no es un proveedor de modelos: solo orquesta los agentes que ya pagas.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Visibilidad en tiempo real con títulos dinámicos',
-          id: 'titulos-dinamicos',
-        },
-        {
-          type: 'paragraph',
-          text: 'Cada terminal actualiza su propio título para reflejar lo que está haciendo su agente de Codex en ese momento. En lugar de varias pestañas etiquetadas todas como "codex", lees títulos como "Migrando esquema de usuarios", "Escribiendo tests de API" o "Refactorizando auth". Sabes qué agente lleva qué tarea sin entrar en ninguno.',
+          type: 'list',
+          items: [
+            '<span id="titulos-dinamicos" class="scroll-mt-24">Pon un nombre a cada tarea.</span> «Regla de envío» y «Pruebas del umbral» se distinguen mejor que dos nombres de proyecto idénticos.',
+            '<span id="notificaciones-escritorio" class="scroll-mt-24">Abre la sesión que pide ayuda.</span> Si el autor de las pruebas pide modificar la implementación, comprueba por qué.',
+            '<span id="historial-conversaciones" class="scroll-mt-24">Recupera el requisito inicial.</span> Busca «5000» en el historial y comprueba si el umbral estaba incluido.',
+          ],
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Notificaciones de escritorio',
-          id: 'notificaciones-escritorio',
-        },
-        {
-          type: 'paragraph',
-          text: 'Esto es lo que más arregla un enjambre. Cuando un agente de Codex termina su tarea o se para a pedir una aprobación, recibes una notificación nativa de escritorio. Dejas de vigilar paneles y dejas que los agentes te llamen cuando de verdad te necesitan, que es justo el sentido de tenerlos en paralelo.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Historial completo de conversaciones, con búsqueda',
-          id: 'historial-conversaciones',
-        },
-        {
-          type: 'paragraph',
-          text: 'Cada conversación de cada terminal se guarda y se puede buscar, también entre agentes distintos. Puedes volver atrás y encontrar qué decidió ayer un agente de Codex, retomarlo o rastrear exactamente qué agente hizo un cambio concreto. Con un enjambre en marcha, ese rastro es lo que mantiene legible todo el conjunto.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Tablero de tareas integrado',
           id: 'tablero-tareas',
+          text: 'Reserva una tarea para integrar',
         },
         {
           type: 'paragraph',
-          text: 'Un tablero kanban de tareas vive junto a tus terminales, y los propios agentes lo actualizan por MCP. Creas tareas, se las pasas a los terminales y ves moverse las tarjetas a medida que cada agente de Codex coge, trabaja y termina. Cuando varios agentes avanzan sobre funcionalidades relacionadas, el tablero mantiene el plan a la vista en lugar de solo en tu cabeza. La capa visual completa, función a función, está en la <a href="/es/guias/interfaz-grafica-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de la interfaz gráfica de Codex</a>.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Turbo Mode y permisos granulares',
-          id: 'turbo-mode',
+          text: 'Encarga a una persona o a un <a href="/es/guias/coordinador-agentes-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">coordinador</a> que compruebe ambos commits. Deja la tarea de revisión a la espera de los dos resultados.',
         },
         {
           type: 'paragraph',
-          text: 'Codex tiene sus propios controles: un sandbox, una política de aprobación y la <a href="/es/guias/modo-yolo-codex#auto-review" class="text-neon-cyan hover:text-neon-purple transition-colors">revisión automática</a>, en la que un agente revisor responde a las aprobaciones dentro del sandbox <code>workspace-write</code>. Desde Codex 0.180.0 es lo normal en las sesiones que cumplen los requisitos, y <code>--approve-for-me</code> la pide de forma explícita. El antiguo flag <code>--full-auto</code> ya no aparece en la <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">referencia oficial de comandos</a>. CodeAgentSwarm se coloca por encima con Turbo Mode y permisos por terminal, así que puedes dejar que los agentes corran en full auto en las operaciones seguras mientras frenas las peligrosas. Esa es la forma práctica de tener un enjambre de Codex rápido sin dejarlo sin supervisión. La <a href="/es/guias/modo-yolo-claude-code-explicado" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de Turbo Mode</a> cubre la configuración.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Diffs de archivos en vivo por terminal',
-          id: 'diffs-archivos',
+          text: '<span id="turbo-mode" class="scroll-mt-24">Comprueba los permisos antes de empezar.</span> Mantén las aprobaciones para cambios fuera del alcance previsto. Comprueba <a href="/es/guias/modo-yolo-codex#auto-review" class="text-neon-cyan hover:text-neon-purple transition-colors">cómo funciona la revisión automática de Codex</a> antes de cambiar el modo de permisos.',
         },
         {
           type: 'paragraph',
-          text: 'Puedes ver en tiempo real los cambios de archivos que va haciendo cada agente de Codex, por terminal y a nivel de proyecto. Cuando dos agentes editan el mismo archivo, lo ves mientras pasa en lugar de descubrirlo más tarde en un diff hecho un lío. Git sigue encargándose del merge, pero esa visibilidad hace que las ediciones solapadas nunca te pillen por sorpresa.',
-        },
-        {
-          type: 'callout',
-          variant: 'tip',
-          content: '¿Es la primera vez que ejecutas varios terminales a la vez? La <a href="/es/guias/como-usar-varios-terminales-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de múltiples terminales</a> repasa el layout y el flujo de trabajo, y se aplica igual tanto si el agente es Codex como Claude Code.',
+          text: '<span id="diffs-archivos" class="scroll-mt-24">Revisa el diff final.</span> Comprueba que nadie haya añadido una segunda regla de tarifas o eliminado una aserción para que pasen las pruebas.',
         },
       ],
     },
     {
       id: 'comparativa',
-      title: 'Comparativa rápida',
+      title: '¿Cuándo compensa usar un segundo agente?',
       content: [
         {
-          type: 'paragraph',
-          text: 'Así quedan las tres formas de ejecutar un enjambre de Codex en lo que de verdad molesta cuando pasas de dos agentes:',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Coste',
-          id: 'comparar-coste',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Pestañas de terminal:</strong> Gratis',
-            '<strong>tmux/screen:</strong> Gratis',
-            '<strong>CodeAgentSwarm:</strong> Todas las funciones Pro son gratis durante la beta abierta. Tu uso de Codex lo factura OpenAI como siempre.',
+          type: 'table',
+          headers: ['Decisión', 'Qué comprobar'],
+          rows: [
+            ['<span id="comparar-coste" class="scroll-mt-24">Consumo</span>', 'Dos agentes del mismo plan pueden compartir cuota. Consulta el <a href="/es/guias/planes-y-precios-de-codex#quota-calculator" class="text-neon-cyan hover:text-neon-purple transition-colors">presupuesto semanal</a> antes de una tarea larga.'],
+            ['<span id="comparar-configuracion" class="scroll-mt-24">Preparación</span>', 'Para un cambio pequeño basta un hilo. Separa la revisión cuando tenga una pregunta propia.'],
+            ['<span id="comparar-notificaciones" class="scroll-mt-24">Avisos</span>', 'Codex incluye <a href="https://learn.chatgpt.com/docs/config-file/config-advanced" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">avisos de terminal</a>. Comprueba de qué sesión procede cada aviso.'],
+            ['<span id="comparar-historial" class="scroll-mt-24">Historial</span>', 'Usa <code>codex resume</code> para recuperar un hilo guardado. Conserva el identificador del commit con el informe.'],
+            ['<span id="comparar-supervision" class="scroll-mt-24">Revisión</span>', 'Si ambos necesitan editar la misma función, asigna un único responsable.'],
+            ['<span id="comparar-aprendizaje" class="scroll-mt-24">Tiempo</span>', 'Mide el tiempo hasta verificar el resultado, incluida la preparación y la integración.'],
           ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Tiempo de configuración',
-          id: 'comparar-configuracion',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Pestañas de terminal:</strong> Cero, solo abrir pestañas y ejecutar codex',
-            '<strong>tmux/screen:</strong> De 10 a 30 minutos para lo básico, más para programar un layout reutilizable',
-            '<strong>CodeAgentSwarm:</strong> Un par de minutos para descargar, abrir y elegir codex cli por terminal',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Notificaciones',
-          id: 'comparar-notificaciones',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Pestañas de terminal:</strong> Ninguna',
-            '<strong>tmux/screen:</strong> Ninguna salvo que programes algo a medida',
-            '<strong>CodeAgentSwarm:</strong> Notificaciones nativas de escritorio cuando un agente termina o necesita una aprobación',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Historial de conversaciones',
-          id: 'comparar-historial',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Pestañas de terminal:</strong> Se pierde al cerrar la pestaña',
-            '<strong>tmux/screen:</strong> Se mantiene mientras la sesión viva, sin búsqueda',
-            '<strong>CodeAgentSwarm:</strong> Guardado de forma permanente y con búsqueda entre todos los agentes',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Supervisión en full-auto',
-          id: 'comparar-supervision',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Pestañas de terminal:</strong> Todo recae en ti, pestaña a pestaña',
-            '<strong>tmux/screen:</strong> Visible en paneles, pero sin guardarraíles ni política por agente',
-            '<strong>CodeAgentSwarm:</strong> Turbo Mode más permisos granulares para que el full-auto siga siendo seguro',
-          ],
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Curva de aprendizaje',
-          id: 'comparar-aprendizaje',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Pestañas de terminal:</strong> Ninguna',
-            '<strong>tmux/screen:</strong> De media a pronunciada, con atajos y archivos de configuración',
-            '<strong>CodeAgentSwarm:</strong> Baja, una interfaz visual con patrones familiares',
-          ],
-        },
-        {
-          type: 'divider',
-        },
-        {
-          type: 'paragraph',
-          text: 'Si nunca necesitas más de dos agentes de Codex a la vez, las pestañas de terminal van perfectamente. Si ya pasas el día dentro de tmux, meter unas cuantas sesiones de Codex en tus paneles es lo natural. Pero en cuanto ejecutas tres o más agentes de Codex en full auto de forma habitual y quieres ver de verdad qué hace cada uno, CodeAgentSwarm te quita la carga de coordinación que las otras dos te dejan encima.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: '¿Qué es un enjambre de agentes Codex?',
-      answer: 'Un enjambre de agentes Codex es simplemente varios agentes de OpenAI Codex CLI funcionando en paralelo en lugar de uno detrás de otro. Cada agente es su propio proceso con su propia conversación y contexto, así que pueden trabajar en tareas distintas dentro del mismo repositorio al mismo tiempo. No es una función especial de Codex, solo una forma de trabajar que puedes montar con pestañas de terminal, con tmux o con una herramienta como CodeAgentSwarm.',
+      question: '¿Codex CLI admite subagentes?',
+      answer: 'Sí. Pide a una sesión interactiva que delegue preguntas independientes. Consúltalas con /subagents. El hilo principal reúne los resultados.',
     },
     {
-      question: '¿Se pueden ejecutar varias sesiones de Codex CLI a la vez?',
-      answer: 'Sí. Cada vez que ejecutas el comando codex obtienes una sesión independiente, así que puedes abrir varios terminales y ejecutar Codex CLI en cada uno. No comparten contexto ni se pisan entre sí salvo que editen los mismos archivos. CodeAgentSwarm admite varios terminales para que supervises todo el enjambre en una sola ventana.',
+      question: '¿Cada subagente de Codex recibe su propia copia del repositorio?',
+      answer: 'Un hilo nuevo puede compartir archivos con otros. Comprueba la carpeta de trabajo. Para mantener los cambios separados, usa worktrees de Git y revisa el diff conjunto.',
     },
     {
-      question: '¿Puedo mezclar Codex CLI y Claude Code en un mismo enjambre?',
-      answer: 'Sí. Como cada agente es solo un proceso aparte, puedes ejecutar Codex CLI en algunos terminales y Claude Code o Antigravity CLI en otros, todos sobre el mismo proyecto. En CodeAgentSwarm eliges el agente por terminal con el selector SELECT AI AGENT, así que un enjambre mixto es lo normal y no un apaño.',
+      question: '¿Puedo combinar Codex y Claude Code en un enjambre?',
+      answer: 'Sí. Ábrelos en sesiones independientes con sus respectivas cuentas. Asigna la implementación a uno y pasa al otro el identificador exacto del commit que debe revisar.',
     },
     {
-      question: '¿Ejecutar varios agentes de Codex cuesta más?',
-      answer: 'No hay recargo por ejecutar agentes en paralelo. Cada agente de Codex usa tu cuenta de OpenAI y se te factura por el trabajo que cada uno hace en realidad, igual que si los ejecutaras uno tras otro. Hacerlo a la vez termina antes, no cambia el coste por agente.',
-    },
-    {
-      question: '¿Enjambre de agentes Codex frente a tmux?',
-      answer: 'tmux puede alojar perfectamente un enjambre de Codex en paneles divididos, y es gratis. Lo que le falta es todo lo pensado para agentes de IA: ningún aviso de escritorio cuando un agente termina o pide una aprobación, ningún historial con búsqueda entre agentes, ningún título dinámico, ningún tablero de tareas y ninguna capa de permisos para las tiradas en full auto. CodeAgentSwarm añade todo eso por encima, que es lo que más importa justo cuando ejecutas varios agentes de Codex a la vez.',
+      question: '¿Cómo sé si ha compensado usar dos agentes?',
+      answer: 'Compara la misma tarea con las mismas pruebas de aceptación. Incluye el tiempo de revisar ambos resultados y resolver conflictos, además del consumo total.',
     },
   ],
 }

@@ -4,39 +4,109 @@ export const guide: Guide = {
   meta: {
     slug: 'grok-build-vs-cursor',
     locale: 'es',
-    title: 'Grok Build vs Cursor: ¿agente CLI o IDE con IA?',
-    metaTitle: 'Grok Build vs Cursor (CLI xAI vs IDE con IA, 2026)',
-    metaDescription: 'Grok Build (agente de terminal xAI) vs IDE Cursor: productos distintos. Cuándo quieres un enjambre CLI frente a un editor con IA, y dónde encaja CodeAgentSwarm.',
-    intro: `Cursor es un IDE nativo de IA. Grok Build es un agente de código en terminal de xAI. Compararlos como si uno sustituyera al otro falla: uno domina la UX del editor, el otro un bucle CLI autónomo que puedes scriptear, usar por SSH y meter en un enjambre.
-
-Grok Build es la CLI de código de xAI (<code>grok</code>), no el chatbot Grok.`,
-    ctaText: 'Quédate con Cursor si amas el IDE. Añade terminales Grok Build en CodeAgentSwarm cuando quieras agentes CLI supervisados en paralelo.',
+    title: 'Grok Build vs Cursor tras el cambio de nombre',
+    metaTitle: 'Grok Build vs Cursor ¿qué cambia en el IDE y la CLI?',
+    metaDescription: 'Cursor pasa a ser la app de escritorio de Grok Build. Identifica qué CLI ejecutas y cuándo conviene migrar o mantener Cursor Agent en tus scripts.',
+    intro: 'El 30 de noviembre de 2026, Cursor pasó a ser la aplicación de escritorio de Grok Build. Puedes seguir usando el editor. Si también usas la terminal, averigua qué ejecutable usan tus scripts antes de cambiar nada.',
+    ctaText: 'Abre una tarea de Cursor Agent junto a una revisión de Codex y comprueba qué archivos ha tocado cada sesión.',
     ctaAgent: 'multi',
     highlightedWords: ['Grok Build', 'Cursor'],
     publishedAt: '2026-07-28',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'grok-build-vs-cursor',
+    relatedSlug: 'cursor-agent-cli-acp-codeagentswarm',
   },
   sections: [
     {
       id: 'categoria',
-      title: 'Categorías distintas',
+      title: '¿Qué ha pasado con Cursor?',
       content: [
-        { type: 'list', items: ['<strong>Cursor:</strong> fork de VS Code con chat/edición IA dentro del editor. También tiene un agente de terminal, <a href="/es/guias/cursor-agent-cli-acp-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Cursor Agent</a>, y xAI indica que <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Grok 4.7</a> está disponible en Cursor en todos los planes.', '<strong>Grok Build:</strong> agente TUI/CLI con tools, headless, multi-sesión, subagentes.', '<strong>CodeAgentSwarm:</strong> supervisor de escritorio para muchos agentes CLI, no un IDE.'] },
+        {
+          type: 'paragraph',
+          text: 'El <a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">anuncio del 30 de noviembre</a> reúne el editor y la terminal bajo una misma marca. El siguiente paso depende de cómo trabajes.',
+        },
+        {
+          type: 'table',
+          headers: ['Qué usas', 'Qué comprobar'],
+          rows: [
+            ['El IDE de Cursor', 'Abre la app de escritorio de Grok Build. El editor y las sesiones siguen ahí.'],
+            ['Una terminal nueva', 'Sigue la <a href="/es/guias/como-usar-grok-build" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de instalación de Grok Build</a> para usar <code>grok</code>.'],
+            ['Un script existente', 'Mira qué ruta resuelve <code>agent</code> y consulta su ayuda. Tras una instalación ese nombre puede abrir otro programa.'],
+            ['Cursor Agent en CodeAgentSwarm 2.6.0', 'La <a href="/es/guias/cursor-agent-cli-acp-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">integración de Cursor</a> ejecuta <code>cursor-agent acp</code>. La CLI unificada documenta <code>grok agent stdio</code> para ACP.'],
+          ],
+        },
       ],
     },
     {
       id: 'cuando',
-      title: 'Cuándo gana cada uno',
+      title: '¿Qué CLI usa mi proyecto?',
       content: [
-        { type: 'paragraph', text: 'Cursor gana cuando quieres completions inline, chat dentro del editor y un único IDE pulido. Grok Build gana con bucles largos en terminal, ejecuciones CI/headless, experimentos con worktrees o varios agentes en paralelo bajo un supervisor.' },
-        { type: 'paragraph', text: 'Mucha gente usa ambos: Cursor para editar de forma interactiva y Grok Build (y compañía) para trabajo multiagente en segundo plano dentro de CodeAgentSwarm.' },
+        {
+          type: 'paragraph',
+          text: 'En Bash o zsh, lista todas las coincidencias. Si solo tienes una CLI es normal que falte algún nombre.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'type -a grok cursor-agent agent',
+        },
+        {
+          type: 'paragraph',
+          text: 'En PowerShell para Windows, mira la columna Source.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command grok, cursor-agent, agent -All -ErrorAction SilentlyContinue |
+  Select-Object Name, CommandType, Source`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Consulta la versión y la ayuda de cada programa que reconozcas. Si el proyecto ejecuta <code>cursor-agent acp</code>, necesitas ese subcomando. Que <code>grok --version</code> responda deja esa duda sin resolver.',
+        },
+      ],
+    },
+    {
+      id: 'migration',
+      title: 'Cuándo cambiar de canal',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Si te interesan las novedades de la terminal, sigue las <a href="https://docs.grok.com/build/whats-new" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">instrucciones oficiales de migración</a> de la CLI que tienes instalada. En cuentas de empresa, el administrador tiene que unificar los planes antes.',
+        },
+        {
+          type: 'table',
+          headers: ['Punto de partida', 'Comando de migración opcional'],
+          rows: [
+            ['Cursor CLI anterior', '<code>cursor-agent update --channel grok</code>'],
+            ['Grok CLI anterior', '<code>grok update --channel unified</code>'],
+          ],
+        },
+        {
+          type: 'callout',
+          variant: 'warning',
+          content: 'Elige solo la fila que corresponde a tu instalación. Termina el trabajo pendiente, apunta la versión anterior y haz una prueba en un proyecto desechable antes de modificar un script compartido. Comprueba el acceso, la primera respuesta y la reanudación por separado.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si quieres revisar un cambio con dos proveedores, conserva la integración que ya funciona y prueba el <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">ejercicio de Git con dos agentes</a>.',
+        },
       ],
     },
   ],
   faq: [
-    { question: '¿Grok Build es alternativa a Cursor?', answer: 'Solo en parte. Es un agente CLI, no un IDE completo. Mucha gente usa ambos.' },
-    { question: '¿CAS sustituye a Cursor?', answer: 'No. CAS supervisa agentes CLI; no es un editor de código.' },
+    {
+      question: '¿Hay que reinstalar el editor Cursor para usar la terminal?',
+      answer: 'La terminal tiene su propio instalador. Puedes conservar el editor e instalar la CLI solo si la necesitas.',
+    },
+    {
+      question: '¿Son agent y grok el mismo programa?',
+      answer: 'Depende del PATH, los alias y el canal de actualización. Comprueba a dónde apunta cada nombre en la terminal que ejecuta tu proyecto.',
+    },
+    {
+      question: '¿Seguirá funcionando mi cliente ACP si migro?',
+      answer: 'Comprueba qué comando inicia el cliente y qué funciones admite. Verifica por separado una conversación nueva y la reanudación de otra.',
+    },
   ],
 }
 

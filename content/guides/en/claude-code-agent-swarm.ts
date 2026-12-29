@@ -241,12 +241,12 @@ export const guide: Guide = {
         {
           type: 'heading',
           level: 3,
-          text: 'Turbo Mode with per-terminal permissions',
+          text: 'Check the permission mode in each session',
           id: 'turbo-mode',
         },
         {
           type: 'paragraph',
-          text: 'Claude Code can skip permission prompts with <code>--dangerously-skip-permissions</code>, which is what makes a swarm flow without constant interruptions and also what makes it risky. CodeAgentSwarm wraps that in Turbo Mode with per-terminal permissions, so you can let the safe agents run unattended while still gating the ones touching production code. The <a href="/en/guides/claude-code-yolo-mode-explained" class="text-neon-cyan hover:text-neon-purple transition-colors">Turbo Mode guide</a> covers the tradeoffs honestly.',
+          text: 'In a Claude Code terminal, CodeAgentSwarm’s Turbo Mode starts Claude with <code>--dangerously-skip-permissions</code>. Many actions can then run without review. Keep normal approvals when you need to inspect writes. Check the <a href="/en/guides/claude-code-yolo-mode-explained" class="text-neon-cyan hover:text-neon-purple transition-colors">permission modes and tool rules</a> before running more workers.',
         },
         {
           type: 'heading',

@@ -241,12 +241,12 @@ export const guide: Guide = {
         {
           type: 'heading',
           level: 3,
-          text: 'Turbo Mode con permisos por terminal',
+          text: 'Comprueba el modo de permisos de cada sesión',
           id: 'turbo-mode',
         },
         {
           type: 'paragraph',
-          text: 'Claude Code puede saltarse las peticiones de permiso con <code>--dangerously-skip-permissions</code>, que es lo que hace que un enjambre fluya sin interrupciones constantes y también lo que lo vuelve peligroso. CodeAgentSwarm envuelve eso en Turbo Mode con permisos por terminal, así dejas correr solos a los agentes seguros y sigues controlando a los que tocan código de producción. La <a href="/es/guias/modo-yolo-claude-code-explicado" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de Turbo Mode</a> cuenta los riesgos sin adornos.',
+          text: 'En una terminal de Claude Code, el modo Turbo de CodeAgentSwarm inicia Claude con <code>--dangerously-skip-permissions</code>. Muchas acciones pueden ejecutarse sin revisión. Mantén las aprobaciones normales si necesitas examinar los cambios. Revisa los <a href="/es/guias/modo-yolo-claude-code-explicado" class="text-neon-cyan hover:text-neon-purple transition-colors">modos de permisos y las reglas por herramienta</a> antes de abrir más sesiones.',
         },
         {
           type: 'heading',

@@ -6,18 +6,17 @@ export const guide: Guide = {
     locale: 'es',
     title: 'Precios de Codex CLI: cada plan y cuál necesitas para agentes en paralelo',
     metaTitle: 'Precios de Codex CLI 2026: planes, límites y coste real',
-    metaDescription: 'Nivel gratuito, Go 8 $, Plus 20 $, Pro de 100 a 500 $, Business y créditos. Y lo que no cuentan: qué plan aguanta 3 o 4 sesiones de Codex a la vez.',
-    intro: `No existe una suscripción a Codex. Codex viaja dentro del plan de ChatGPT que ya tengas, y a 21 de diciembre de 2026 <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">la página de precios de Codex</a> lista: Free (tareas rápidas), Go por 8 $/mes, Plus por 20 $/mes, Pro por 100, 200 o 500 $/mes, Business por 25 $/usuario/mes (20 $ con facturación anual) y Enterprise. Si prefieres no suscribirte, Codex también acepta una clave de API de OpenAI y factura por token.
+    metaDescription: 'Compara Codex en Free, Go, Plus y Pro, créditos y facturación de API. Calcula una cuota diaria orientativa antes de abrir varias sesiones.',
+    intro: `Puedes usar Codex con un plan de ChatGPT o con facturación de API independiente. En EE. UU., <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">los precios de OpenAI</a> incluyen Free, Go (8 USD al mes), Plus (20 USD) y Pro (100, 200 o 500 USD). En Usage puedes ver los límites de tu cuenta.
 
-Esa es la respuesta de un párrafo, y ya contiene lo que casi todos los artículos comparativos se equivocan: <strong>Pro son ahora tres precios distintos</strong>, y de momento ninguno tiene límite de 5 horas. Plus sí lo tiene, con un rango publicado de mensajes por modelo.
-
-El resto del detalle es donde llega la sorpresa: Codex en la web, en la CLI y en el IDE sale de una única asignación del plan, Plus añade un tope semanal encima de la ventana de 5 horas, y quedarte sin ella no te para si tienes créditos en la cuenta.`,
-    ctaText: 'La cuota de Codex se comparte entre la CLI, la web y el IDE, así que se vacía más rápido de lo que esperas cuando hay varias sesiones a la vez. CodeAgentSwarm te enseña lo que gasta cada terminal, junto a todos los demás agentes que ejecutes.',
+Varias sesiones de Codex pueden compartir cuota. <a href="#quota-calculator" class="text-neon-cyan hover:text-neon-purple transition-colors">Calcula la parte de hoy</a> si tu plan muestra un periodo semanal o compara los créditos y las opciones de API.`,
+    ctaText: 'Consulta la cuota de Codex junto a la de tus otros proveedores y decide si quieres pausar las tareas nuevas al alcanzar tu límite diario.',
     ctaAgent: 'codex',
     highlightedWords: ['Codex', 'Planes', 'precios'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-29',
     alternateSlug: 'codex-plans-and-pricing',
+    relatedSlug: 'interfaz-grafica-codex',
   },
   sections: [
     {
@@ -60,19 +59,19 @@ El resto del detalle es donde llega la sorpresa: Codex en la web, en la CLI y en
     },
     {
       id: 'cuota-compartida',
-      title: 'La trampa: una sola cuota para la CLI, la web y el IDE',
+      title: '¿Qué sesiones de Codex comparten cuota?',
       content: [
         {
           type: 'paragraph',
-          text: 'Este es el detalle que pilla a la gente, y merece ir por delante de la mecánica de las ventanas: <strong>el uso de la CLI de Codex sale de la misma asignación del plan que Codex en la web y Codex en tu IDE</strong>. La página de precios de OpenAI dice que los mensajes locales y los chats en la nube comparten la asignación de tu plan, y que ChatGPT Work y Codex también comparten uso.',
+          text: 'Cuando inicias sesión en Codex con ChatGPT, usas la cuota del plan en los clientes compatibles. Una cuenta puede tener actividad desde la CLI, la web y el IDE. Una sesión con clave de API se factura aparte.',
         },
         {
           type: 'paragraph',
-          text: 'En la práctica eso significa que una mañana llevando Codex desde la interfaz web reduce directamente lo que tu terminal puede hacer esa tarde, y que la extensión del IDE funcionando en segundo plano descuenta del agente que creías que tenía la cuota para él solo. Si usas más de una superficie, tu asignación efectiva es más pequeña de lo que sugiere cualquier estimación hecha con una sola.',
+          text: 'Para comparar dos tareas, mira Settings → Usage antes y después de cada una. Anota la cuenta, el modelo, las herramientas y el reinicio. Si trabajaste en otro cliente durante ese tiempo, trata la diferencia como consumo de toda la cuenta.',
         },
         {
           type: 'paragraph',
-          text: 'Añade terminales en paralelo encima y la aritmética se pone dura rápido. Cuatro sesiones de Codex más una extensión de IDE son cinco consumidores en un mismo contador.',
+          text: 'Una terminal inactiva y una tarea larga tienen un consumo distinto. Contar pestañas abiertas no permite predecir cuándo alcanzarás el límite.',
         },
       ],
     },
@@ -101,25 +100,39 @@ El resto del detalle es donde llega la sorpresa: Codex en la web, en la CLI y en
     },
     {
       id: 'agentes-en-paralelo',
-      title: 'Qué plan necesitas cuando tienes varias sesiones de Codex a la vez',
+      title: '¿Cómo reparto la cuota entre sesiones de Codex?',
       content: [
         {
           type: 'paragraph',
-          text: 'Como la CLI, la versión web y la extensión del IDE comparten una única asignación, la pregunta que decide tu nivel no es cuántas horas programas, sino <strong>cuántas sesiones de Codex están consumiendo a la vez</strong>. Cada terminal extra es otro consumidor en el mismo contador, y la extensión del IDE que olvidaste abierta también.',
+          text: 'Antes de abrir <a href="/es/guias/ejecutar-multiples-sesiones-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">varias sesiones de Codex</a>, comprueba cuánto consume cada tipo de tarea. Si <a href="/es/guias/enjambre-de-agentes-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">varios agentes trabajan en paralelo</a>, una revisión breve puede gastar mucho menos que una compilación con muchos reintentos.',
         },
         {
           type: 'table',
-          headers: ['Sesiones a la vez', 'Nivel que suele aguantar', 'Por qué'],
+          headers: ['Qué observas', 'Qué hacer'],
           rows: [
-            ['1 sesión', 'Plus por 20 $/mes, o Go por 8 $/mes para trabajo ligero', 'Plus tiene GPT-6.1 Sol y un rango publicado por modelo; Go está pensado para tareas ligeras'],
-            ['2 o 3 sesiones', 'Pro por 100 $/mes', 'Dos o tres sesiones vaciarían una ventana de 5 horas de Plus dos o tres veces más rápido; Pro no tiene ahora límite de 5 horas'],
-            ['4 o más sesiones', 'Pro por 200 o 500 $/mes', 'Cuatro terminales más una extensión de IDE son cinco consumidores en un contador, así que el límite semanal pasa a ser el muro'],
+            ['Queda poco del periodo corto', 'Consulta la hora de reinicio. Es posible que aún tengas cuota semanal.'],
+            ['Queda poca cuota semanal', 'Calcula un reparto diario y distribuye las tareas más grandes entre los días restantes.'],
+            ['La sesión usa una clave de API', 'Consulta el consumo y la facturación de API del proyecto. La calculadora requiere una cuota expresada en porcentaje.'],
           ],
-          caption: 'Regla aproximada, no un número de sesiones que prometa OpenAI. La página de precios de Codex publica rangos por modelo para Plus y ningún multiplicador por nivel Pro, así que tu elección de modelo también mueve esto.',
+        },
+      ],
+    },
+    {
+      id: 'quota-calculator',
+      title: 'Calcula una parte diaria de la cuota de Codex',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Usa la primera lectura semanal del día. Si te queda un 60 % y reservas 10 puntos, con cuatro días hasta el reinicio te corresponden 12,5 puntos hoy. Es el total para todas las sesiones de Codex de la cuenta.',
+        },
+        {
+          type: 'demo',
+          demo: 'quota-calculator',
+          caption: 'Puedes cambiar los valores del ejemplo. El cálculo se hace en tu navegador sin leer ni modificar tu cuenta.',
         },
         {
           type: 'paragraph',
-          text: 'Antes de subir de nivel, prueba las dos palancas baratas que ya cubre esta guía: baja a un modelo más rápido para el trabajo rutinario, que te compra más peticiones dentro de la misma ventana, y guarda los créditos para la entrega urgente puntual. La mecánica de llevar varios terminales está en <a href="/es/guias/ejecutar-multiples-sesiones-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">ejecutar varias sesiones de Codex</a>, y el flujo completo en <a href="/es/guias/enjambre-de-agentes-codex" class="text-neon-cyan hover:text-neon-purple transition-colors">la guía del enjambre de agentes de Codex</a>.',
+          text: 'La <a href="/es/guias/limite-semanal-claude-code-presupuesto-diario#set-up-a-daily-budget" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de presupuesto diario</a> explica cómo reservar cuota, recibir un aviso o pausar tareas nuevas en CodeAgentSwarm. La calculadora muestra el reparto inicial, antes del mínimo de un punto o las ampliaciones manuales. El proveedor puede aplicar otros límites.',
         },
       ],
     },
@@ -216,7 +229,7 @@ El resto del detalle es donde llega la sorpresa: Codex en la web, en la CLI y en
         },
         {
           type: 'paragraph',
-          text: '<a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a>, el espacio de trabajo de escritorio para ejecutar varios agentes de IA de terminal en paralelo, muestra tu consumo de Codex junto a la cuota de tus otros agentes, para que veas venir el muro mientras trabajan en lugar de descubrirlo por un terminal parado.',
+          text: 'Abre Settings → Usage en <a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> para comparar la cuota restante de los proveedores conectados. Las sesiones de Codex de una cuenta comparten cuota. Consulta el saldo de créditos y los cargos en el proveedor.',
         },
         {
           type: 'paragraph',
@@ -260,7 +273,7 @@ El resto del detalle es donde llega la sorpresa: Codex en la web, en la CLI y en
     },
     {
       question: '¿Qué plan de Codex necesito para llevar varias sesiones en paralelo?',
-      answer: 'Plus por 20 $ lleva una sesión con holgura. Dos o tres suelen pedir Pro por 100 $, que ahora no tiene límite de 5 horas, y cuatro o más apuntan a Pro por 200 o 500 $. Recuerda que la asignación se comparte con Codex en la web y en el IDE, así que esas superficies cuentan como sesiones extra.',
+      answer: 'Parte del uso real. Compara una tarea local habitual y otra más larga en la nube con los límites de Settings → Usage. Influyen el tamaño, el contexto, el modelo y las herramientas. No hay un plan fijo por número de terminales.',
     },
   ],
 }

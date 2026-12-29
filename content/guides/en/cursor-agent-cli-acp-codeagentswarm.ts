@@ -4,36 +4,81 @@ export const guide: Guide = {
   meta: {
     slug: 'cursor-agent-cli-acp-codeagentswarm',
     locale: 'en',
-    title: 'Cursor CLI Guide: Install, Agent Mode and ACP',
-    metaTitle: 'Cursor CLI Guide: Install Cursor Agent and Use ACP',
-    metaDescription: 'Install Cursor CLI, sign in and run cursor-agent through ACP. Use Agent, Plan or Ask mode with streaming, permissions, MCP, Skills and images.',
-    intro: `Cursor Agent CLI can run as a first-class agent inside CodeAgentSwarm through the official Agent Client Protocol (ACP). You keep your Cursor account, models, rules, skills and MCP configuration. CodeAgentSwarm adds a supervised Chat interface for streaming responses, tool activity, permission requests and cancellation.
-
-The important command is <code>cursor-agent</code>. CodeAgentSwarm does not use the generic <code>agent</code> alias because another installed CLI can own that name. Cursor IDE and Cursor Agent CLI belong to the same product, but they are different interfaces: the IDE is the editor, while <code>cursor-agent</code> works from a terminal or an ACP client.`,
+    title: 'How to install Cursor CLI and check Cursor Agent over ACP',
+    metaTitle: 'Install Cursor CLI on Mac, Windows or Linux and check ACP',
+    metaDescription: 'Choose between Cursor Agent and the unified Grok Build CLI. Install cursor-agent, verify login and check whether your version supports ACP Chat and resume.',
+    intro: 'For the Cursor Agent integration in CodeAgentSwarm 2.6.0, you need <code>cursor-agent</code> with the <code>acp</code> command. For a fresh install of the successor to Cursor CLI, use <code>grok</code>. Check which one your project calls before running an installer.',
     ctaText: 'Run Cursor Agent beside your other coding agents with streaming Chat, visible permissions, project history and one place to supervise the work.',
     ctaAgent: 'cursor-agent',
-    highlightedWords: ['Cursor Agent CLI', 'ACP'],
+    highlightedWords: ['Cursor CLI', 'ACP'],
     publishedAt: '2026-08-16',
-    updatedAt: '2026-08-16',
+    updatedAt: '2026-12-29',
     alternateSlug: 'cursor-agent-cli-acp-codeagentswarm',
+    relatedSlug: 'cursor-cli-conversation-history',
   },
   sections: [
     {
       id: 'what',
-      title: 'What the Cursor ACP integration does',
+      title: 'Which Cursor CLI do I need?',
       content: [
-        { type: 'paragraph', text: 'CodeAgentSwarm starts <code>cursor-agent acp</code> over stdio and speaks JSON-RPC. Cursor remains the model and tool provider. The app is the client that presents each turn, tool call and decision in the same workspace as Claude Code, Codex CLI, OpenCode, Kimi Code, Antigravity CLI and Grok Build.' },
-        { type: 'list', items: ['Stream text and tool activity as Cursor produces it', 'Approve or reject command permissions without blocking the session', 'Cancel an active answer', 'Choose Cursor Agent, Plan or Ask mode', 'Choose models exposed by the active Cursor session', 'Attach images when the installed Cursor version advertises image support'] },
+        {
+          type: 'paragraph',
+          text: 'Cursor and Grok Build <a href="/en/guides/grok-build-vs-cursor" class="text-neon-cyan hover:text-neon-purple transition-colors">now share a brand</a>. For a new standalone terminal, use the <a href="/en/guides/how-to-use-grok-build" class="text-neon-cyan hover:text-neon-purple transition-colors">unified Grok Build installer</a>. Its <a href="https://docs.grok.com/build/cli/reference" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">CLI reference</a> lists <code>grok agent stdio</code> for the Agent Client Protocol (ACP).',
+        },
+        {
+          type: 'paragraph',
+          text: 'CodeAgentSwarm 2.6.0 starts <code>cursor-agent acp</code> for Cursor Chat. If you already have Cursor Agent, check its help first. Look for <code>acp</code> in the command list. If it is there, go straight to login.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `cursor-agent --version
+cursor-agent --help`,
+        },
       ],
     },
     {
       id: 'install',
-      title: 'Install and authenticate Cursor Agent CLI',
+      title: 'Install Cursor Agent CLI and sign in',
       content: [
-        { type: 'paragraph', text: 'CodeAgentSwarm detects <code>cursor-agent</code> explicitly and can run Cursor\'s official installer for macOS, Linux or native Windows when the CLI is missing.' },
-        { type: 'code', language: 'bash', code: '# macOS or Linux\ncurl https://cursor.com/install -fsS | bash\n\n# Native Windows PowerShell\nirm \'https://cursor.com/install?win32=true\' | iex\n\ncursor-agent --version\ncursor-agent login\ncursor-agent status' },
-        { type: 'paragraph', text: 'For CI or another non-interactive environment, Cursor also accepts <code>CURSOR_API_KEY</code>. In normal desktop use, the browser login uses your existing Cursor account and its subscription or usage.' },
-        { type: 'callout', variant: 'info', content: 'On Windows, CodeAgentSwarm downloads Cursor\'s official PowerShell installer and verifies the native cursor-agent.cmd before starting Chat. It never falls back to a generic agent command.' },
+        {
+          type: 'callout',
+          variant: 'warning',
+          content: 'The installers below run a downloaded script and may change which executable the short name <code>agent</code> opens. Review the script for your platform and choose one installer.',
+        },
+        {
+          type: 'paragraph',
+          text: 'On macOS or <a href="/en/guides/cursor-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a>, use the <a href="https://cursor.com/install" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Cursor Bash installer</a>.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'curl -fsSL https://cursor.com/install | bash',
+        },
+        {
+          type: 'paragraph',
+          text: 'For <a href="/en/guides/cursor-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">native Windows</a>, use the <a href="https://cursor.com/install?win32=true" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Cursor PowerShell installer</a>.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: 'Invoke-RestMethod \'https://cursor.com/install?win32=true\' | Invoke-Expression',
+        },
+        {
+          type: 'paragraph',
+          text: 'Open a new terminal. Check the version and sign in to the account that should own this session.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `cursor-agent --version
+cursor-agent login
+cursor-agent status`,
+        },
+        {
+          type: 'paragraph',
+          text: 'In a trusted project, start a Cursor Agent Chat and select Ask if available. Ask “Which test covers the main entry point? Name the file and do not edit anything.” Check that an answer appears. If the command is missing, verify your PATH and installer before changing any MCP settings.',
+        },
       ],
     },
     {
@@ -50,7 +95,10 @@ The important command is <code>cursor-agent</code>. CodeAgentSwarm does not use 
       content: [
         { type: 'paragraph', text: 'CodeAgentSwarm reads user and project MCP servers from <code>.cursor/mcp.json</code> without modifying either file. Project entries override same-named user entries, and the merged servers are sent through ACP\'s native <code>mcpServers</code> field. Cursor rules and skills remain owned by Cursor.' },
         { type: 'paragraph', text: 'The ACP adapter also understands Cursor-specific requests for questions, plans, todos, delegated tasks and generated images. They become native CodeAgentSwarm timeline items instead of raw JSON.' },
-        { type: 'paragraph', text: 'Keep installation, mode selection, MCP and Skills on this page. For focused workflows, continue with the guides to <a href="/en/guides/cursor-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Cursor CLI conversation history</a>, <a href="/en/guides/cursor-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">running a Cursor Agent swarm</a> or <a href="/en/guides/cursor-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">using Cursor CLI on Windows</a>.' },
+        {
+          type: 'paragraph',
+          text: 'To check which servers win, compare the entry names in both files. If a tool appears for one repository only, check that project’s configuration first.',
+        },
       ],
     },
     {
@@ -58,7 +106,11 @@ The important command is <code>cursor-agent</code>. CodeAgentSwarm does not use 
       title: 'Conversation history and version compatibility',
       content: [
         { type: 'paragraph', text: 'Cursor versions differ in ACP resume support. CodeAgentSwarm enables ACP <code>session/load</code> only when the handshake reports <code>agentCapabilities.loadSession: true</code>. That avoids a resume button that could never work.' },
-        { type: 'code', language: 'bash', code: 'cursor-agent update\n# cursor-agent upgrade works too' },
+        {
+          type: 'code',
+          language: 'shell',
+          code: 'cursor-agent update',
+        },
         { type: 'callout', variant: 'info', content: 'An older Cursor CLI can still start a new Chat. CodeAgentSwarm shows an update instruction and does not save that Chat as resumable until the capability is available.' },
         { type: 'paragraph', text: 'The dedicated <a href="/en/guides/cursor-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">history and resume guide</a> explains what changes when an older ACP version reports <code>loadSession: false</code>.' },
       ],
@@ -74,11 +126,22 @@ The important command is <code>cursor-agent</code>. CodeAgentSwarm does not use 
     },
   ],
   faq: [
-    { question: 'Does CodeAgentSwarm use the official Cursor Agent CLI?', answer: 'Yes. It launches the official cursor-agent binary in ACP mode over stdio and JSON-RPC.' },
-    { question: 'Does Cursor Agent use my Cursor subscription?', answer: 'Yes. Sign in with cursor-agent login or provide CURSOR_API_KEY. Authentication and usage remain with Cursor.' },
-    { question: 'Does Cursor MCP configuration still work?', answer: 'Yes. CodeAgentSwarm reads user and project .cursor/mcp.json files without modifying them and sends the merged servers through ACP.' },
-    { question: 'Can CodeAgentSwarm resume every Cursor conversation?', answer: 'Only when the installed Cursor CLI advertises ACP loadSession support. Older versions can start new chats but show an update instruction instead of a broken resume action.' },
-    { question: 'Does Cursor Agent CLI work on Windows?', answer: 'Yes. CodeAgentSwarm can install and run Cursor Agent natively on Windows with Cursor\'s official PowerShell installer.' },
+    {
+      question: 'How do I install Cursor CLI on a Mac?',
+      answer: 'If a client requires cursor-agent acp, review the script at cursor.com/install and run it with Bash. Open a new shell and verify cursor-agent --help. For the new standalone CLI use the unified Grok Build installer.',
+    },
+    {
+      question: 'Why does agent work while Cursor Chat fails?',
+      answer: 'The agent command can point to another program. Check cursor-agent --help in the same environment and confirm the acp subcommand exists.',
+    },
+    {
+      question: 'Who pays for the Cursor session?',
+      answer: 'Your signed-in account and its provider plan govern usage. CodeAgentSwarm does not include model credits.',
+    },
+    {
+      question: 'Can I resume every Cursor Chat?',
+      answer: 'A new Chat and a restored Chat use different ACP capabilities. CodeAgentSwarm checks whether your version advertises loadSession before offering resume.',
+    },
   ],
 }
 

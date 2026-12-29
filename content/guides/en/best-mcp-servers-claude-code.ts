@@ -390,7 +390,7 @@ This guide covers the 10 MCP servers that matter most for everyday development, 
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Combine MCP permission controls with <a href="/en/guides/claude-code-yolo-mode-explained" class="text-neon-cyan hover:text-neon-purple transition-colors">Turbo Mode</a> for maximum speed. Set read operations to Allow and write operations to Ask, then enable Turbo Mode for uninterrupted development flow.',
+          content: 'Review the exact MCP tools in Settings → MCP. If you need confirmation before a write, keep the normal approval mode. Check <a href="/en/guides/claude-code-yolo-mode-explained" class="text-neon-cyan hover:text-neon-purple transition-colors">how Turbo Mode changes approval prompts</a> before connecting an account with write access.',
         },
       ],
     },

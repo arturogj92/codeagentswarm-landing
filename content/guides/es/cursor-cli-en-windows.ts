@@ -4,38 +4,67 @@ export const guide: Guide = {
   meta: {
     slug: 'cursor-cli-en-windows',
     locale: 'es',
-    title: 'Cómo instalar y ejecutar Cursor CLI en Windows',
-    metaTitle: 'Cursor CLI en Windows: instalación nativa (2026)',
-    metaDescription: 'Instala Cursor Agent CLI de forma nativa en Windows con PowerShell, inicia sesión, evita el conflicto con agent de Grok y abre un Chat ACP.',
-    intro: `Cursor ofrece un instalador nativo para Cursor Agent CLI en Windows. Ejecuta el comando oficial de PowerShell, verifica el ejecutable explícito <code>cursor-agent</code> e inicia sesión con tu cuenta de Cursor. No necesitas sustituirlo por el comando genérico <code>agent</code>.
-
-Ese nombre de comando importa. En un equipo Windows que también tenga Grok, <code>agent</code> puede pertenecer a Grok. El binario documentado de Cursor es <code>cursor-agent</code>, y CodeAgentSwarm detecta exactamente ese ejecutable.`,
-    ctaText: 'Instala Cursor Agent de forma nativa en Windows y ejecuta su Chat ACP junto a tus otros agentes en CodeAgentSwarm.',
+    title: 'Cómo instalar Cursor CLI en Windows con PowerShell',
+    metaTitle: 'Instalar Cursor CLI en Windows con PowerShell',
+    metaDescription: 'Instala Cursor Agent en PowerShell, comprueba cursor-agent.cmd, resuelve conflictos de PATH e inicia sesión. Incluye la ruta para Grok Build en Windows.',
+    intro: 'Usa el instalador de PowerShell si una app de Windows necesita <code>cursor-agent</code>. WSL tiene su propia instalación de Linux. Iniciar sesión en WSL deja sin comprobar qué comando puede ejecutar la app de Windows.',
+    ctaText: 'Abre un Chat de Cursor Agent en Windows y compara sus permisos y cambios con los de otra CLI.',
     ctaAgent: 'cursor-agent',
     highlightedWords: ['Cursor CLI', 'Windows'],
     publishedAt: '2026-08-16',
-    updatedAt: '2026-08-16',
-    relatedSlug: 'cursor-cli-en-linux',
+    updatedAt: '2026-12-29',
+    relatedSlug: 'cursor-agent-cli-acp-codeagentswarm',
     alternateSlug: 'cursor-cli-on-windows',
   },
   sections: [
     {
       id: 'requisitos',
-      title: 'Qué necesitas antes de instalar Cursor CLI',
+      title: 'Comprueba los comandos de Windows antes de instalar',
       content: [
-        { type: 'list', items: ['Una cuenta de usuario de Windows que pueda ejecutar comandos de PowerShell', 'Una cuenta de Cursor para el inicio de sesión interactivo, o CURSOR_API_KEY', 'Una carpeta de proyecto a la que Cursor Agent pueda acceder', 'CodeAgentSwarm si quieres la interfaz Chat ACP y supervisión de varios agentes'] },
-        { type: 'callout', variant: 'info', content: 'Cursor describe actualmente Cursor Agent CLI como software beta. Los comandos y capacidades pueden cambiar entre versiones, así que consulta la documentación oficial de Cursor cuando actualices.' },
+        {
+          type: 'paragraph',
+          text: 'Si quieres la nueva CLI tras el <a href="/es/guias/grok-build-vs-cursor" class="text-neon-cyan hover:text-neon-purple transition-colors">cambio de nombre de Cursor</a>, sigue los pasos de <a href="/es/guias/grok-build-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Grok Build para Windows</a>. Para usar Cursor Agent en CodeAgentSwarm 2.6.0, abre PowerShell con tu cuenta habitual de Windows.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command grok, cursor-agent, agent -All -ErrorAction SilentlyContinue |
+  Select-Object Name, CommandType, Source`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si no aparece nada, PowerShell no encuentra ninguno de esos nombres. Si ves <code>cursor-agent</code>, comprueba la versión y la ayuda antes de instalar nada.',
+        },
       ],
     },
     {
       id: 'instalar-nativo',
-      title: 'Instala Cursor Agent con el comando oficial de Windows',
+      title: 'Instala Cursor Agent sin WSL',
       content: [
-        { type: 'paragraph', text: 'Abre PowerShell y ejecuta el instalador nativo de Cursor:' },
-        { type: 'code', language: 'powershell', code: "irm 'https://cursor.com/install?win32=true' | iex" },
-        { type: 'paragraph', text: 'Cierra y vuelve a abrir PowerShell si el instalador ha cambiado tu PATH. Después, comprueba el comando instalado:' },
-        { type: 'code', language: 'powershell', code: 'cursor-agent --version\nGet-Command cursor-agent' },
-        { type: 'paragraph', text: 'CodeAgentSwarm puede ejecutar el mismo instalador oficial cuando falta Cursor Agent. La app comprueba el archivo nativo <code>cursor-agent.cmd</code> antes de iniciar Chat.' },
+        {
+          type: 'paragraph',
+          text: 'Revisa el <a href="https://cursor.com/install?win32=true" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">instalador de Cursor para Windows</a> antes de continuar. Este comando descarga y ejecuta un script que puede cambiar el orden del PATH de usuario.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: 'Invoke-RestMethod \'https://cursor.com/install?win32=true\' | Invoke-Expression',
+        },
+        {
+          type: 'paragraph',
+          text: 'Abre una sesión nueva de PowerShell y comprueba el lanzador. Busca <code>acp</code> en la ayuda si usas el Chat de Cursor.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command cursor-agent.cmd -All
+cursor-agent --version
+cursor-agent --help`,
+        },
+        {
+          type: 'paragraph',
+          text: 'La instalación de Cursor Agent en CodeAgentSwarm 2.6.0 comprueba que exista <code>cursor-agent.cmd</code>. Si Windows lo encuentra y la app que tenías abierta no, reinicia la app para que recoja los cambios del PATH.',
+        },
       ],
     },
     {
@@ -49,11 +78,23 @@ Ese nombre de comando importa. En un equipo Windows que también tenga Grok, <co
     },
     {
       id: 'evitar-conflicto-agent',
-      title: 'Evita el conflicto del comando agent con Grok',
+      title: '¿Por qué se abre Grok al escribir agent?',
       content: [
-        { type: 'paragraph', text: 'No uses <code>agent</code> como atajo para Cursor. Otra CLI instalada puede controlar ese comando, y Grok es un ejemplo conocido. Una respuesta correcta de <code>agent --version</code> no demuestra que Cursor esté instalado.' },
-        { type: 'code', language: 'powershell', code: 'Get-Command cursor-agent\nGet-Command agent -ErrorAction SilentlyContinue\n\n# Inicia Cursor de forma explícita\ncursor-agent' },
-        { type: 'callout', variant: 'warning', content: 'Si <code>agent</code> apunta a Grok, déjalo así. Usa <code>cursor-agent</code> para Cursor y permite que cada producto conserve su propio ejecutable.' },
+        {
+          type: 'paragraph',
+          text: 'Varios instaladores registran <code>agent</code>. Compara la primera ruta de cada nombre. Incluso una función de PowerShell puede tener prioridad sobre un archivo con el mismo nombre.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command agent, cursor-agent -All -ErrorAction SilentlyContinue |
+  Format-Table CommandType, Name, Source -AutoSize`,
+        },
+        {
+          type: 'callout',
+          variant: 'tip',
+          content: 'Si un proyecto requiere el lanzador de Cursor, revisa el origen de <code>cursor-agent.cmd</code> y ejecuta <code>cursor-agent.cmd --help</code>. Conserva el resto de rutas hasta saber qué tareas las utilizan.',
+        },
       ],
     },
     {
@@ -69,17 +110,33 @@ Ese nombre de comando importa. En un equipo Windows que también tenga Grok, <co
       id: 'solucion-problemas',
       title: 'Resuelve problemas comunes de Cursor CLI en Windows',
       content: [
-        { type: 'list', items: ['<strong>Windows no reconoce cursor-agent:</strong> vuelve a abrir PowerShell después de instalar y ejecuta <code>Get-Command cursor-agent</code>. Si sigue sin aparecer, repite el instalador oficial.', '<strong>Se abre el agente equivocado:</strong> confirma que has escrito <code>cursor-agent</code>, no <code>agent</code>. Usa <code>Get-Command</code> para ver qué ejecutable resolvió Windows.', '<strong>Falla la autenticación:</strong> ejecuta <code>cursor-agent status</code> y después repite <code>cursor-agent login</code> o comprueba CURSOR_API_KEY.', '<strong>El Historial en Chat agota el tiempo de espera:</strong> ejecuta <code>cursor-agent update</code>. Las versiones ACP antiguas pueden no anunciar <code>loadSession</code>.', '<strong>Faltan herramientas MCP:</strong> comprueba el archivo <code>.cursor/mcp.json</code> del proyecto o del usuario y reinicia la sesión después de corregirlo.'] },
+        {
+          type: 'list',
+          items: [
+            '<strong>Windows no encuentra el comando.</strong> Comprueba <code>Get-Command cursor-agent.cmd -All</code> en una sesión nueva de PowerShell nativo. Revisa si falló el instalador antes de repetirlo.',
+            '<strong>PowerShell bloquea el script.</strong> Verifica su origen y respeta la política de tu organización. Consulta con el administrador si bloquea la instalación.',
+            '<strong>Falla el acceso.</strong> Ejecuta <code>cursor-agent status</code> y revisa la cuenta antes de repetir el inicio de sesión.',
+            '<strong>El Chat se abre pero no se reanuda.</strong> Comprueba si tu versión anuncia <code>loadSession</code>. Prueba con una versión reciente de Cursor Agent antes de cambiar de canal.',
+            '<strong>Falta una herramienta MCP.</strong> Revisa los archivos <code>.cursor/mcp.json</code> de proyecto y usuario y abre una sesión nueva.',
+          ],
+        },
         { type: 'paragraph', text: 'La <a href="/es/guias/historial-conversaciones-cursor-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del historial de Cursor CLI</a> explica por qué la reanudación es condicional. Los detalles sobre planes y uso están en <a href="/es/guias/precios-y-uso-cursor-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">precios y uso de Cursor CLI</a>.' },
       ],
     },
   ],
   faq: [
-    { question: '¿Cursor Agent CLI funciona de forma nativa en Windows?', answer: 'Sí. Cursor ofrece un instalador oficial nativo para PowerShell en https://cursor.com/install?win32=true.' },
-    { question: '¿Qué comando instala Cursor CLI en Windows?', answer: "Ejecuta irm 'https://cursor.com/install?win32=true' | iex en PowerShell, vuelve a abrir la consola y comprueba cursor-agent --version." },
-    { question: '¿Debo ejecutar agent o cursor-agent?', answer: 'Ejecuta cursor-agent. El comando genérico agent puede pertenecer a otro producto como Grok, así que no es una forma fiable de iniciar Cursor.' },
-    { question: '¿Cómo inicio sesión en Cursor CLI en Windows?', answer: 'Ejecuta cursor-agent login y confirma el estado con cursor-agent status. Los entornos no interactivos pueden usar CURSOR_API_KEY.' },
-    { question: '¿Por qué puedo iniciar un Chat nuevo de Cursor pero no reanudar uno?', answer: 'Tu versión instalada de Cursor puede admitir sesiones ACP nuevas sin anunciar loadSession. Ejecuta cursor-agent update y vuelve a comprobarlo.' },
+    {
+      question: '¿Necesito WSL para instalar Cursor CLI en Windows?',
+      answer: 'No. El instalador de Cursor Agent para PowerShell nativo usa la opción win32=true. Sigue las instrucciones de Linux si ejecutas el proyecto dentro de WSL.',
+    },
+    {
+      question: '¿Por qué aparecen dos entradas para cursor-agent?',
+      answer: 'PowerShell puede encontrar un lanzador .ps1 y otro .cmd, o copias en varias rutas. Mira la columna Source y comprueba el que usa tu aplicación.',
+    },
+    {
+      question: '¿Cómo sé si he iniciado sesión?',
+      answer: 'Ejecuta cursor-agent status en el entorno de Windows que usas para el proyecto y comprueba que la cuenta activa es la correcta.',
+    },
   ],
 }
 

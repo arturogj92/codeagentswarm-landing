@@ -371,7 +371,7 @@ This guide compares them on capability and workflow rather than chasing benchmar
             '<strong>Dynamic terminal titles</strong> - Each terminal shows what its agent is doing right now, so you read "Migrating User Schema" instead of several tabs all labelled "codex"',
             '<strong>Searchable conversation history</strong> - Every conversation across every terminal is saved and searchable, even across different agents',
             '<strong>Per-terminal live file diffs</strong> - Watch what each agent is changing in real time, so overlapping edits never surprise you',
-            '<strong>Turbo Mode plus granular permissions</strong> - Let agents run full auto on safe operations while gating the dangerous ones',
+            '<strong>Session permissions.</strong> Check the current provider and approval mode before starting. Turbo Mode in a Codex terminal bypasses both approvals and sandboxing.',
           ],
         },
         {

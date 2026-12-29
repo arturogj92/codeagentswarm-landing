@@ -16,7 +16,7 @@ Resumen rápido: elige Conductor por sus sandboxes cloud, la colaboración multi
     ctaAgent: 'comparison',
     highlightedWords: ['Conductor', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-29',
     alternateSlug: 'conductor-vs-codeagentswarm',
   },
   sections: [
@@ -88,7 +88,7 @@ Resumen rápido: elige Conductor por sus sandboxes cloud, la colaboración multi
             'Notificaciones de escritorio cuando un agente termina o se para a preguntarte algo',
             'Historial buscable de los agentes compatibles, con reanudación cuando el agente la admite',
             'Diffs de ficheros en vivo por terminal, mientras el agente sigue trabajando',
-            'Control de permisos, con un modo Turbo para cuando no quieras aprobar cada paso',
+            'Modos de permisos según el agente y un editor de reglas para Claude Code',
             'Un tablero kanban que los propios agentes actualizan por MCP',
             'Worktrees de git por sesión, además de marketplaces de skills y de MCP',
             'Indicador de cuota, mensajes de commit con IA y cambio rápido entre proyectos',
@@ -96,7 +96,7 @@ Resumen rápido: elige Conductor por sus sandboxes cloud, la colaboración multi
         },
         {
           type: 'paragraph',
-          text: 'Y las limitaciones, por delante: código cerrado sin repositorio público, Mobile Connect aún en alpha (beta web para todas las cuentas, acceso nativo para iOS y Android bajo petición y el escritorio debe seguir abierto), todavía en beta, y necesitas tus propias suscripciones para las CLIs que uses. Conductor también es cerrado, pero es una app nativa de Mac hecha por una empresa financiada, y si trabajas solo en Mac esa concentración vale algo.',
+          text: 'CodeAgentSwarm es de código cerrado e incluye Pro durante la beta. Necesitas tus propias cuentas de los proveedores. CodeAgentSwarm está disponible para iPhone, iPad y Apple Watch en la <a href="https://apps.apple.com/es/app/codeagentswarm/id6801180696" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">App Store</a>. Mobile Connect te permite responder a una sesión que se ejecuta en tu ordenador. Déjalo conectado mientras trabajas desde el móvil.',
         },
       ],
     },
@@ -111,7 +111,7 @@ Resumen rápido: elige Conductor por sus sandboxes cloud, la colaboración multi
             [
               '<strong>Plataformas</strong>',
               'App macOS para local; workspaces cloud; app iOS (desde octubre de 2026). Sin app para Windows ni Linux',
-              'macOS, Windows y Linux',
+              'macOS, Windows y Linux. Mobile Connect para iPhone, iPad, Apple Watch y web. Android en beta.',
             ],
             [
               '<strong>Interfaz</strong>',
@@ -131,7 +131,7 @@ Resumen rápido: elige Conductor por sus sandboxes cloud, la colaboración multi
             [
               '<strong>Notificaciones</strong>',
               'Notificaciones por chat en el Mac; la app iOS sigue los workspaces cloud y puede controlar el Mac a distancia',
-              'Notificaciones de escritorio cuando un agente termina o necesita intervención',
+              'Avisos en el escritorio y notificaciones push en el móvil al terminar o pedir una respuesta',
             ],
             [
               '<strong>Historial de conversaciones</strong>',
@@ -179,7 +179,7 @@ Resumen rápido: elige Conductor por sus sandboxes cloud, la colaboración multi
             '<strong>Quieres agentes cloud gestionados.</strong> Pro y planes superiores mantienen agentes en sandboxes aislados aunque cierres la app de Mac.',
             '<strong>Te convence el workspace aislado como concepto central.</strong> Una rama, un worktree, un entorno de ejecución y una carpeta de contexto compartido por agente es un modelo mental limpio.',
             '<strong>Quieres colaboración cloud.</strong> Compartir workspaces y usar su API beta da al equipo una coordinación remota que CodeAgentSwarm aún no ofrece.',
-            '<strong>Quieres una app de iPhone ya publicada.</strong> Conductor para iOS está en la App Store y funciona con workspaces cloud. Mobile Connect de CodeAgentSwarm sigue en alpha.',
+            '<strong>Quieres apagar el Mac.</strong> Conductor puede ejecutar un trabajo en la nube y dejar que lo consultes desde el iPhone. Una sesión local de CodeAgentSwarm requiere que el ordenador siga conectado.',
           ],
         },
         {

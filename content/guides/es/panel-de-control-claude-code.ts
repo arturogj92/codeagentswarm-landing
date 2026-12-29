@@ -7,38 +7,33 @@ export const guide: Guide = {
     title: 'Panel de control de Claude Code: gestiona todas tus sesiones desde una ventana',
     metaTitle: 'Panel de control de Claude Code: gestiona tus sesiones (2026)',
     metaDescription: 'Un panel de control de Claude Code te deja supervisar y gestionar todas tus sesiones desde una ventana: estado por terminal, tablero kanban, avisos e historial.',
-    intro: `Un panel de control de Claude Code ayuda a ver qué sesiones trabajan, cuáles necesitan respuesta y qué cambios están listos para revisar. Anthropic ofrece su propia interfaz de escritorio con sesiones paralelas; los espacios independientes son otra forma de organizar el trabajo.
-
-CodeAgentSwarm es una app de escritorio independiente para macOS, Windows y Linux. Combina estado de sesiones, tablero de tareas, notificaciones, historial buscable y revisión de cambios entre agentes compatibles. Encaja cuando quieres Claude Code y Codex en un mismo espacio o necesitas supervisar trabajo en varios proyectos.
-
-Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta abierta y tus agentes mantienen sus propias cuentas de proveedor y límites de uso.`,
-    ctaText: 'Pon todas tus sesiones de Claude Code en un solo panel: ve de un vistazo el estado de cada terminal, sus tareas y sus cambios, y deja que las sesiones te avisen cuando te necesiten.',
+    intro: 'Usa el panel de Claude Code para decidir qué sesión abrir primero. En CodeAgentSwarm empieza por las que esperan una decisión y luego revisa los cambios terminados. En la misma lista puedes seguir Claude Code, Codex y otros agentes en macOS, Windows o Linux.',
+    ctaText: 'Abre dos sesiones en la vista de lista. Identifica cuál espera tu respuesta y revisa los cambios de la otra sin cambiar de proyecto.',
     ctaAgent: 'claude-code',
     highlightedWords: ['Panel de control de Claude Code', 'todas tus sesiones'],
     publishedAt: '2026-07-13',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-29',
     alternateSlug: 'claude-code-dashboard',
+    relatedSlug: 'coordinador-agentes-ia',
   },
   sections: [
     {
       id: 'the-status-problem',
-      title: 'El problema del estado: muchas sesiones, cero visibilidad',
+      title: '¿Qué sesión abro primero?',
       content: [
         {
-          type: 'paragraph',
-          text: 'Imagina una tarde normal en paralelo. Una sesión de Claude Code está refactorizando el módulo de auth, otra escribe tests, una tercera migra un esquema de base de datos. En un terminal a secas, las tres parecen iguales: una pestaña llamada "claude" con texto pasando. Para saber cómo va cualquiera de ellas tienes que entrar, leer la última pantalla de salida y reconstruir qué pasó.',
+          type: 'table',
+          headers: ['Qué ves', 'Qué comprobar antes de actuar'],
+          rows: [
+            ['Espera una respuesta', 'Abre la pregunta. Comprueba el proyecto y el comando o archivo propuestos antes de aprobar nada.'],
+            ['Ha terminado', 'Lee el resultado, revisa los cambios y comprueba qué tests se ejecutaron. Un turno puede terminar con tests fallidos.'],
+            ['Sigue trabajando', 'Revisa la actividad y los archivos previstos. Si otra sesión no toca esos archivos, deja que continúe.'],
+            ['Sin actividad reciente', 'Lee el último mensaje y comprueba si hay un comando en curso o un límite del proveedor antes de duplicar la tarea.'],
+          ],
         },
         {
           type: 'paragraph',
-          text: 'Mientras tanto, los fallos se acumulan en silencio. La sesión de tests terminó hace ocho minutos y lleva parada desde entonces. La de la migración se topó con una pregunta de permisos justo después de que cambiaras de pestaña, así que lleva todo ese rato esperando un sí tuyo. De ninguna de las dos te enteras hasta que por casualidad pinchas en la pestaña correcta. Ejecutar agentes en paralelo iba a ahorrarte tiempo, y lo acabas gastando en patrullar pestañas.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Las preguntas útiles son concretas: qué hace cada sesión, cuáles están listas para revisar y cuáles necesitan respuesta. Anthropic también ofrece <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">sesiones paralelas en Claude Code Desktop</a>. CodeAgentSwarm añade un espacio para supervisar agentes de varios proveedores con tareas e historial compartidos por proyecto.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Si lo que buscas en realidad es una explicación de las interfaces gráficas para el CLI en general, esa es otra pregunta y tiene su propia página: <a href="/es/guias/interfaz-grafica-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">la guía de la interfaz gráfica de Claude Code</a>. Esta asume que ya ejecutas sesiones y se centra en supervisarlas a escala.',
+          text: 'Si estás eligiendo entre <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">la interfaz de escritorio de Anthropic</a> y una app independiente, consulta la <a href="/es/guias/interfaz-grafica-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de interfaces gráficas de Claude Code</a>.',
         },
       ],
     },
@@ -48,7 +43,7 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
       content: [
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm pone toda la respuesta en una pantalla. Esto es lo que el panel saca a la luz, capacidad a capacidad.',
+          text: 'La vista de sesiones indica dónde mirar. La tarjeta, la conversación y los cambios de archivos ayudan a decidir el siguiente paso.',
         },
         {
           type: 'heading',
@@ -58,7 +53,7 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
         },
         {
           type: 'paragraph',
-          text: 'Todas tus sesiones corren como terminales dentro de un solo workspace, así que se acabó cazar pestañas. Cada terminal lleva un título dinámico que refleja qué está haciendo el agente ("Refactorizando auth", "Escribiendo tests de la API") más un estado visual: sigue trabajando, terminó o está esperando algo tuyo. Un segundo mirando la rejilla te dice qué terminales necesitan atención. El montaje en sí se explica en <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">ejecutar varias sesiones de Claude Code</a>.',
+          text: 'Abre la vista de lista cuando tengas <a href="/es/guias/ejecutar-multiples-sesiones-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">varias sesiones de Claude Code</a>. Compara el proyecto, título, actividad y estado. Si dos filas tienen títulos parecidos, comprueba la carpeta antes de dar instrucciones.',
         },
         {
           type: 'image',
@@ -75,7 +70,7 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
         },
         {
           type: 'paragraph',
-          text: 'El tablero de tareas es un kanban con cuatro columnas: Pendiente, En progreso, En testing y Completada. Tú creas tareas y las asignas a terminales, y los propios agentes mueven las tarjetas por MCP mientras trabajan: escriben un plan al empezar, dejan un resumen de la implementación al terminar y aparcan la tarjeta en En testing para que la revises. El tablero es tu vista del enjambre a nivel de proyecto, y la <a href="/es/guias/gestion-de-tareas-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de gestión de tareas</a> lo cubre a fondo.',
+          text: 'Usa una tarjeta para guardar el responsable, los archivos previstos y una comprobación que se pueda repetir. Con la conexión MCP de CodeAgentSwarm, los agentes pueden actualizar tarjetas. Consulta cómo <a href="/es/guias/gestion-de-tareas-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">asignar una tarea</a> y <a href="/es/guias/kanban-automatico-agentes-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">poner trabajo en cola con Auto Kanban</a>.',
         },
         {
           type: 'image',
@@ -92,7 +87,7 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
         },
         {
           type: 'paragraph',
-          text: 'Cuando una sesión completa su tarea o se para a preguntarte algo, recibes una notificación de escritorio nativa. Eso le da la vuelta al modelo de gestión: en lugar de ir tú a comprobar las sesiones, las sesiones te avisan a ti. Puedes darle toda tu atención a un terminal y confiar en que el resto levantará la mano cuando termine o se bloquee.',
+          text: 'Configura los <a href="/es/guias/notificaciones-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">avisos de finalización y de solicitudes de respuesta</a>. Haz una prueba con una tarea breve antes de depender de ellos en otra más larga.',
         },
         {
           type: 'heading',
@@ -102,7 +97,7 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
         },
         {
           type: 'paragraph',
-          text: 'Cada conversación de cada terminal se guarda y se puede buscar en un solo sitio. Cuando necesitas saber qué sesión tocó el flujo de pagos el martes pasado, lo buscas, lees la conversación y la retomas si quieres seguir. Un gestor solo es útil si también cubre lo que pasó ayer, y la <a href="/es/guias/historial-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del historial de conversaciones</a> enseña hasta dónde llega.',
+          text: 'Busca un archivo o mensaje de error en las <a href="/es/guias/historial-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">conversaciones guardadas</a>. Comprueba la fecha, el agente y el proyecto. La opción de reanudar depende del proveedor y de la sesión.',
         },
         {
           type: 'heading',
@@ -112,7 +107,7 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
         },
         {
           type: 'paragraph',
-          text: 'Cada terminal expone los cambios de archivos que está haciendo su sesión, en formato diff, por terminal y a nivel de proyecto. Cuando dos sesiones trabajan cerca la una de la otra en el mismo repo, ves el solapamiento formándose en lugar de descubrirlo a la hora del commit.',
+          text: 'Compara el diff con la lista de archivos previstos. Si dos agentes trabajan en la misma carpeta, los cambios pueden solaparse. Comprueba las ramas antes de atribuir una edición a una sesión.',
         },
         {
           type: 'heading',
@@ -132,23 +127,23 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
       content: [
         {
           type: 'paragraph',
-          text: 'Esto es lo que parece un rato de trabajo concreto con el panel delante, en vez de una lista de funciones.',
+          text: 'Imagina que la tienda cobra a veces gastos de envío en pedidos con derecho a envío gratis. Así puedes seguir la corrección entre tres sesiones.',
         },
         {
           type: 'list',
           items: [
-            'Abres CodeAgentSwarm y pulsas dos accesos directos de proyecto: un terminal se abre en tu repo de la API y otro en la web. Añades un tercer terminal en el repo de la API para los tests.',
-            'Creas tres tareas en el tablero y asignas una a cada terminal. Las tres empiezan en Pendiente.',
-            'Los agentes cogen sus tareas, mueven las tarjetas a En progreso y cada uno escribe su plan. Los títulos de los terminales se actualizan para reflejar el trabajo.',
-            'Te centras en el terminal de la web. Veinte minutos después una notificación te dice que el terminal de tests terminó: su tarjeta está en En testing con un resumen de la implementación de lo que cambió.',
-            'Otra notificación: el terminal de la API está esperando una confirmación. Su estado aparece bloqueado, así que entras, respondes y sigue. Nada de tiempo perdido en vacío.',
-            'Antes de revisar el trabajo de los tests, miras los cambios de archivos de ese terminal para ver exactamente qué archivos tocó.',
-            'El resultado tiene buena pinta, así que mueves la tarjeta a Completada. El tablero ahora dice: una Completada, dos En progreso, y sabes exactamente cómo van esas dos.',
+            'Anota el umbral en la tarjeta. El envío es gratis a partir de 5.000 céntimos, inclusive.',
+            'Asigna la función de cálculo a la primera sesión y los tests a la segunda. Abre ambas en worktrees separados desde el mismo commit.',
+            'Deja la tercera en modo de solo lectura. Pídele que compruebe los criterios y espere los identificadores de ambos commits.',
+            'Si los tests terminan primero, abre el resultado. Un fallo justo en 5.000 sobre el código anterior demuestra que el test detecta el error.',
+            'Si la sesión que corrige la función pide editar también los tests, deja esos archivos a cargo de la segunda sesión.',
+            'Revisa ambos cambios, júntalos en una rama de revisión y ejecuta los tests allí. Da a la tercera sesión el identificador del commit combinado.',
+            'Cierra la tarea tras contrastar los tres importes con el requisito.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Nada en ese flujo exigió leer scrollback del terminal para averiguar estados. El estado vino a ti: de los indicadores de los terminales, del tablero, de las notificaciones. Esa es la diferencia entre ejecutar sesiones y gestionarlas.',
+          text: 'Puedes <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">ejecutar los tres tests en local</a> o usar las <a href="/es/guias/coordinador-agentes-ia#review-handoff" class="text-neon-cyan hover:text-neon-purple transition-colors">instrucciones para el coordinador</a> para repetir la revisión.',
         },
         {
           type: 'callout',
@@ -163,7 +158,7 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
       content: [
         {
           type: 'paragraph',
-          text: 'Las pestañas de terminal y los paneles de tmux pueden contener varias sesiones. Lo que no pueden es gestionarlas, porque nunca se construyeron para saber qué está haciendo un agente de IA. La comparación honesta va de supervisión, no de ejecución.',
+          text: 'Los títulos de terminal, tmux y los hooks pueden cubrir gran parte del flujo. Compara cuánto tardas en responder a una pregunta concreta. ¿Qué tarea te espera y qué ha tocado?',
         },
         {
           type: 'heading',
@@ -174,11 +169,11 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
         {
           type: 'list',
           items: [
-            'Estado: el sistema de estado eres tú. Saber si una sesión terminó significa entrar y leer la salida.',
-            'Sesiones bloqueadas: una pregunta de permisos en una pestaña de fondo espera en silencio hasta que la encuentras.',
-            'Seguimiento de tareas: qué sesión lleva qué parte del trabajo vive en tu cabeza o en otra herramienta.',
-            'Historial: Claude Code guarda sus sesiones, mientras que las conversaciones de otros agentes tienen sus propios historiales.',
-            'Cambios: averiguar qué modificó un agente significa leer su salida o tirar de git tú mismo.',
+            '¿Qué actualiza el título o estado de cada tarea?',
+            '¿Qué aviso te indica que una tarea en segundo plano necesita respuesta?',
+            '¿Dónde guardas el responsable y los criterios de aceptación?',
+            '¿Cómo buscas conversaciones anteriores entre proveedores?',
+            '¿Qué rama y cambios corresponden al trabajo que revisas?',
           ],
         },
         {
@@ -192,8 +187,8 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
           items: [
             'El estado por terminal y los títulos dinámicos responden "qué está haciendo cada uno" de un vistazo.',
             'Las notificaciones sacan a la luz las sesiones terminadas y bloqueadas en el momento en que ocurre.',
-            'El tablero liga cada sesión a una tarjeta, con un plan y un resumen escritos por el agente.',
-            'El historial se guarda y se busca en todos los terminales, y las conversaciones se pueden retomar.',
+            'Vincula una tarjeta a la sesión y pide al agente que guarde el plan y el resultado mediante MCP.',
+            'Filtra el historial guardado por proyecto o agente y retoma las conversaciones compatibles.',
             'Los cambios de archivos se ven por terminal y por proyecto, en formato diff.',
           ],
         },
@@ -213,11 +208,11 @@ Esta guía explica ese flujo de supervisión. Pro está incluido durante la beta
         },
         {
           type: 'paragraph',
-          text: 'Llegar a un montaje gestionado lleva unos minutos: abre la app, apunta un terminal a tu proyecto y arranca Claude Code dentro. Añade más terminales según los necesites, crea tareas en el tablero y activa las notificaciones. A partir de ahí la supervisión es ambiental: estados, tarjetas y avisos en lugar de repasar pestañas.',
+          text: 'Activa las notificaciones, abre un proyecto y prueba con una tarea pequeña que necesite tu respuesta. Para contestar desde fuera, <a href="/es/guias/app-movil-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">vincula el móvil con Mobile Connect</a>. Mantén conectado el ordenador que ejecuta el Chat.',
         },
         {
           type: 'paragraph',
-          text: 'Y como cada terminal tiene un selector de agente, el mismo panel gestiona también sesiones de Codex, Antigravity CLI y opencode. Una ventana, todos los agentes, todos los estados.',
+          text: 'Añade otra sesión cuando ya puedas identificar el proyecto y comprobar el resultado de la primera.',
         },
       ],
     },

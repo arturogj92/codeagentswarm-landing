@@ -7,6 +7,7 @@ const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8')
 const moduleUrl = source => 'data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(source))
 const cdn = moduleUrl(await read('lib/cdn.ts'))
 const { pickRelatedGuideMeta } = await import(moduleUrl(await read('content/guides/types.ts')))
+const { filterGuides, guideDirectory } = await import(moduleUrl(await read('content/guides/directory.ts')))
 const catalog = []
 for (const locale of ['en', 'es']) {
   for (const file of await readdir(new URL(`../content/guides/${locale}/`, import.meta.url))) {
@@ -17,6 +18,47 @@ for (const locale of ['en', 'es']) {
 }
 const pathOf = meta => `/${meta.locale}/${meta.locale === 'es' ? 'guias' : 'guides'}/${meta.slug}`
 const paths = new Map(catalog.map(g => [pathOf(g.meta), g]))
+for (const locale of ['en', 'es']) {
+  const base = locale === 'en' ? '/en/guides' : '/es/guias'
+  const guides = catalog.filter(guide => guide.meta.locale === locale)
+  const cards = guideDirectory(guides)
+  const html = await read(`.next/server/app${base}.html`)
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+  assert.equal((markup.match(/<main\b/g) ?? []).length, 1, base)
+  assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, base)
+  assert.ok(markup.includes('<details') && markup.includes('id="topics"'), 'Topic navigation without JS')
+  const links = [...markup.matchAll(/<a\b[^>]* href="(\/[^"]+)"/g)].map(m => m[1])
+  const sections = new Map([...markup.matchAll(/<section id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)].map(m => [m[1], m[2]]))
+  for (const card of cards) {
+    const path = base + '/' + card.slug
+    assert.deepEqual(Object.keys(card).sort(), ['highlightedWords', 'metaDescription', 'slug', 'title', 'topic'])
+    assert.equal(links.filter(link => link === path).length, 1, path)
+    assert.ok(markup.includes(`href="#${card.topic}"`), 'Missing topic link for ' + path)
+    assert.ok(sections.get(card.topic)?.includes(`href="${path}"`), 'Misplaced guide ' + path)
+  }
+  const topic = slug => cards.find(card => card.slug === (locale === 'en' ? slug : paths.get('/en/guides/' + slug).meta.alternateSlug))?.topic
+  for (const [slug, section] of [['ai-cli-agent-swarm', 'shipping-lab'], ['claude-code-weekly-limit-daily-budget', 'quota-calculator']]) {
+    const meta = paths.get('/en/guides/' + slug).meta
+    const destination = base + '/' + (locale === 'en' ? meta.slug : meta.alternateSlug)
+    assert.ok(links.includes(destination + '#' + section), 'Missing shortcut in ' + base)
+    assert.ok(paths.get(destination).sections.some(s => s.id === section), destination + '#' + section)
+  }
+  assert.equal(filterGuides(cards, '   '), cards)
+  assert.equal(filterGuides(cards, 'no_such_tool_1234').length, 0)
+  const found = filterGuides(cards, '  WINDOWS  codex  ')
+  assert.ok(found.some(g => g.slug === (locale === 'es' ? 'codex-cli-en-windows' : 'codex-cli-on-windows')))
+  if (locale === 'es') {
+    assert.ok(filterGuides(cards, 'limite CLAUDE').some(g => g.slug === 'limite-semanal-claude-code-presupuesto-diario'))
+    assert.deepEqual(filterGuides(cards, 'limite'), filterGuides(cards, 'límite'))
+  }
+  for (const slug of ['ai-cli-agent-swarm', 'ai-coding-agent-coordinator', 'auto-kanban-ai-coding-agents']) {
+    assert.equal(topic(slug), 'multi')
+  }
+  assert.equal(topic('best-tools-to-run-multiple-ai-coding-agents'), 'comparison')
+  assert.equal(topic('schedule-claude-code'), 'scheduled')
+  assert.equal(topic('claude-code-dashboard'), 'claude-code')
+  assert.equal(topic('codex-gui'), 'codex')
+}
 const llms = await read('public/llms.txt')
 const entries = /^- \[(.+)\]\(https:\/\/www\.codeagentswarm\.com(\/(?:en\/guides|es\/guias)\/[a-z0-9-]+)\)$/gm
 const listed = new Set()
@@ -26,6 +68,11 @@ for (const [, title, path] of llms.matchAll(entries)) {
   listed.add(path)
 }
 assert.deepEqual([...paths.keys()].filter(path => !listed.has(path)), [], 'Missing guide in llms.txt')
+const site = 'https://www.codeagentswarm.com'
+const sitemap = await read('.next/server/app/sitemap.xml.body')
+const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])
+const published = new Set(sitemapUrls)
+assert.equal(published.size, sitemapUrls.length, 'Duplicate URL in the sitemap')
 const linkedFromArticle = new Set()
 let editorialCount = 0
 for (const guide of catalog) {
@@ -34,7 +81,37 @@ for (const guide of catalog) {
   assert.equal(alternate?.meta.alternateSlug, meta.slug)
   // Count rendered links, including the recommended next guide. Navigation
   // from the directory and language alternates alone do not help a reader here.
-  const html = await read(`.next/server/app${pathOf(meta)}.html`)
+  const path = pathOf(meta)
+  const html = await read(`.next/server/app${path}.html`)
+  for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
+    const src = image.match(/\ssrc="([^"]+)"/)?.[1]
+    assert.ok(src && /\salt="/.test(image), path + ' image without a source or alt attribute')
+    const url = new URL(src.replaceAll('&amp;', '&'), site)
+    if ((url.searchParams.get('url') || url.pathname).startsWith('/images/guides/')) {
+      assert.match(image, /\ssizes="[^"]+"/, path + ' missing responsive sizes')
+      assert.match(image, /\ssrcset="[^"]+\s\d+w,/i, path + ' missing responsive sources')
+    }
+    for (const attribute of ['width', 'height']) {
+      assert.match(image, new RegExp(' ' + attribute + '="[1-9][0-9]*"'), path + ' missing ' + attribute + ' for ' + src)
+    }
+  }
+  const canonical = site + path
+  assert.ok(published.has(canonical), 'Not in sitemap: ' + path)
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1, path)
+  assert.equal((html.match(/<link rel="canonical"/g) ?? []).length, 1, path)
+  assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), path)
+  assert.doesNotMatch(html, /<meta name="(?:robots|googlebot)"[^>]*noindex/i, path)
+  for (const lang of ['en', 'es', 'x-default']) {
+    const target = meta.locale === (lang === 'es' ? 'es' : 'en') ? canonical : site + pathOf(alternate.meta)
+    assert.ok(html.includes(`hrefLang="${lang}" href="${target}"`), path + ' hreflang ' + lang)
+  }
+  if (guide.sections.length > 1) {
+    const menu = html.match(/<details id="guide-sections"[^>]*>([\s\S]*?)<\/details>/)?.[1]
+    assert.ok(menu, path + ' missing mobile contents')
+    for (const section of guide.sections) {
+      assert.ok(menu.includes('href="#' + section.id + '"') && html.includes('id="' + section.id + '"'), path + '#' + section.id)
+    }
+  }
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]+)/g)) {
     if (href !== pathOf(meta) && paths.get(href)?.meta.locale === meta.locale) linkedFromArticle.add(href)
   }
@@ -59,26 +136,36 @@ for (const guide of catalog) {
   }
 }
 assert.deepEqual([...paths.keys()].filter(path => !linkedFromArticle.has(path)), [], 'Missing an incoming link from another guide')
-assert.ok(editorialCount >= 74, 'Expected at least 37 bilingual editorial pairs')
-const corrected = [
-  'claude-code-agent-teams-vs-codeagentswarm', 'agent-teams-de-claude-code-vs-codeagentswarm',
-  'claude-code-agent-swarm', 'enjambre-de-agentes-claude-code',
-  'ai-cli-agent-swarm', 'enjambre-de-agentes-cli-ia',
-  'opencode-on-windows', 'opencode-en-windows',
-  'opencode-on-linux', 'opencode-en-linux',
-  'opencode-agent-swarm', 'enjambre-de-agentes-opencode',
-  'run-multiple-opencode-sessions', 'ejecutar-multiples-sesiones-opencode',
-  'opencode-conversation-history', 'historial-conversaciones-opencode',
-  't3-code-vs-codeagentswarm',
-  'paseo-vs-codeagentswarm', 'vibe-kanban-vs-codeagentswarm', 'nimbalyst-vs-codeagentswarm',
-  'superset-vs-codeagentswarm', 'claude-squad-vs-codeagentswarm',
-  'best-tools-to-run-multiple-ai-coding-agents', 'mejores-herramientas-agentes-ia-en-paralelo',
-]
+assert.ok(editorialCount >= 130, 'Expected at least 65 bilingual editorial pairs')
+// Check the section types in the pairs maintained together. Other translations
+// can have a different structure and still share the same search intent.
+const budgetGuides = new Set([
+  'claude-code-weekly-limit-daily-budget', 'claude-code-plans-and-pricing', 'codex-plans-and-pricing',
+])
+const corrected = new Set([
+  ...budgetGuides,
+  'codex-agent-swarm', 'run-multiple-codex-sessions', 'run-multiple-antigravity-cli-sessions',
+  'claude-code-yolo-mode-explained',
+  'claude-code-agent-teams-vs-codeagentswarm', 'claude-code-agent-swarm',
+  'ai-cli-agent-swarm', 'ai-coding-agent-coordinator', 'claude-code-dashboard',
+  'claude-code-gui', 'codex-gui', 'git-worktrees-for-ai-coding-agents',
+  'git-worktree-vs-branch-parallel-ai-agents', 'cursor-agent-cli-acp-codeagentswarm',
+  'cursor-cli-on-windows', 'cursor-cli-on-linux', 'grok-build-vs-cursor',
+  'how-to-use-grok-build', 'grok-build-on-windows', 'grok-build-on-linux',
+  'opencode-on-windows', 'opencode-on-linux', 'opencode-agent-swarm',
+  'run-multiple-opencode-sessions', 'opencode-conversation-history',
+  't3-code-vs-codeagentswarm', 'paseo-vs-codeagentswarm', 'vibe-kanban-vs-codeagentswarm',
+  'nimbalyst-vs-codeagentswarm', 'superset-vs-codeagentswarm', 'claude-squad-vs-codeagentswarm',
+  'best-tools-to-run-multiple-ai-coding-agents',
+])
 const savedLinks = new Map([
   ['opencode-agent-swarm', 'compare-cost'], ['enjambre-de-agentes-opencode', 'comparar-coste'],
   ['run-multiple-opencode-sessions', 'terminal-windows-cons'], ['ejecutar-multiples-sesiones-opencode', 'ventanas-terminal-desventajas'],
+  ['run-multiple-codex-sessions', 'compare-history'], ['ejecutar-multiples-sesiones-codex', 'comparar-historial'],
+  ['codex-agent-swarm', 'compare-notifications'], ['enjambre-de-agentes-codex', 'comparar-notificaciones'],
+  ['run-multiple-antigravity-cli-sessions', 'compare-mixing'], ['ejecutar-multiples-sesiones-antigravity-cli', 'compare-mixing'],
 ])
-for (const guide of catalog.filter(g => corrected.includes(g.meta.slug))) {
+for (const guide of catalog.filter(g => corrected.has(g.meta.locale === 'en' ? g.meta.slug : g.meta.alternateSlug))) {
   const path = pathOf(guide.meta)
   const html = await read(`.next/server/app${path}.html`)
   const fragment = savedLinks.get(guide.meta.slug)
@@ -89,7 +176,34 @@ for (const guide of catalog.filter(g => corrected.includes(g.meta.slug))) {
   assert.deepEqual(structure(guide), structure(alternate), `Bilingual section structure for ${path}`)
   assert.equal(schemas.find(s => s['@type'] === 'Article').dateModified, guide.meta.updatedAt)
   assert.deepEqual(schemas.find(s => s['@type'] === 'FAQPage').mainEntity.map(q => ({ question: q.name, answer: q.acceptedAnswer.text })), guide.faq)
-  assert.ok(html.includes(`rel="canonical" href="https://www.codeagentswarm.com${path}"`))
+  const englishSlug = guide.meta.locale === 'en' ? guide.meta.slug : guide.meta.alternateSlug
+  assert.doesNotMatch(JSON.stringify(guide), /Turbo(?: mode)? (?:auto-approves|aprueba solo|aprueba automáticamente)/i)
+  if (englishSlug === 'claude-code-yolo-mode-explained') {
+    assert.ok(html.includes('Block selected Git commands') && html.includes('bypassPermissions'))
+    assert.doesNotMatch(html, /Block Dangerous Git|permissions-global-presets\.png/)
+  }
+  if (englishSlug === 'run-multiple-codex-sessions') {
+    for (const command of ['codex --worktree', 'codex resume --all', 'codex agents', 'tui.notifications']) {
+      assert.ok(html.includes(command), path + ' missing ' + command)
+    }
+  }
+  if (englishSlug === 'run-multiple-antigravity-cli-sessions') {
+    assert.ok(html.includes('agy agentview') && html.includes('1.6.0') && html.includes('1.5.29'))
+  }
+  if (budgetGuides.has(englishSlug)) {
+    const section = html.match(/<section id="quota-calculator"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(section, path + ' needs a quota calculator')
+    assert.equal((section.match(/type="range"/g) ?? []).length, 2, path)
+    const result = section.match(/<output[^>]*>([\s\S]*?)<\/output>/)?.[1]
+    assert.ok(result?.includes(guide.meta.locale === 'es' ? '12,5' : '12.5'), 'Initial allowance in ' + path)
+  }
+  if (englishSlug === 'ai-cli-agent-swarm') {
+    for (const [ref, result] of [['lab/tests', '2/3'], ['lab/fix', guide.meta.locale === 'es' ? 'Sin tests' : 'No tests'], ['main', '3/3']]) {
+      const start = html.indexOf('data-snapshot="' + ref + '"')
+      const end = html.indexOf('</table>', start)
+      assert.ok(start > 0 && end > start && html.slice(start, end).includes(result), path + ' missing lab output for ' + ref)
+    }
+  }
   assert.doesNotMatch(JSON.stringify(guide), /agent teams are sub-?agents|agent teams.*sharing that session|Los agent teams.*son subagentes/i)
   assert.ok(html.includes('<details'), 'FAQs usable before hydration')
   assert.ok(html.includes(`href="#${guide.sections[0].id}"`), 'native contents navigation')
@@ -105,4 +219,4 @@ for (const guide of catalog.filter(g => corrected.includes(g.meta.slug))) {
     if (/history|historial/.test(guide.meta.slug)) assert.ok(body.includes('opencode session list'))
   }
 }
-console.log(`${catalog.length} guides: llms.txt links and titles, reciprocal alternates, internal links/fragments, ${editorialCount} editorial next steps, FAQ/schema parity and canonical URLs passed.`)
+console.log(`${catalog.length} guides: directory, sitemap, llms.txt links and titles, reciprocal alternates, mobile navigation, internal links/fragments, ${editorialCount} editorial next steps, FAQ/schema parity and canonical URLs passed.`)

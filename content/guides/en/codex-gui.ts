@@ -7,16 +7,17 @@ export const guide: Guide = {
     title: 'Codex GUI: A Visual Desktop App for OpenAI Codex CLI',
     metaTitle: 'Codex GUI: Desktop App for Codex CLI on Mac, Windows & Linux',
     metaDescription: 'Download a visual Codex GUI for OpenAI Codex CLI on macOS, Windows and Linux. Chat or terminal views, task board, live diffs and searchable history.',
-    intro: 'CodeAgentSwarm is an independent app for working with Codex on macOS, Windows and Linux. Open sessions in Chat or terminal views, find saved conversations and review project changes from one window.\n\nUse your own Codex account. Downloading CodeAgentSwarm does not include model access or replace provider billing. This guide explains when a graphical interface helps and how to get started with your project.',
-    ctaText: 'Open your project and start a Codex session in CodeAgentSwarm. Review one task and its changes before adding more agents. The app is available for macOS, Windows and Linux.',
+    intro: 'A Codex GUI gives you a visual way to review changes and follow conversations. CodeAgentSwarm is an independent app for Mac, Windows and Linux. It can show Codex in Chat or a terminal, with Claude Code in another session. Your own Codex account supplies model access.',
+    ctaText: 'Open a Codex review beside the session that wrote the code. Check both against the same commit.',
     ctaAgent: 'codex',
     highlightedWords: [
       'Codex GUI',
       'desktop app',
     ],
     publishedAt: '2026-07-13',
-    updatedAt: '2026-12-11',
+    updatedAt: '2026-12-29',
     alternateSlug: 'interfaz-grafica-codex',
+    relatedSlug: 'ai-cli-agent-swarm',
   },
   sections: [
     {
@@ -25,7 +26,7 @@ export const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: 'If you need a command or want to continue one session, Codex CLI can do that. CodeAgentSwarm helps when you want to see several sessions, switch projects or find a conversation across agents. It is an independent application. For OpenAI’s own desktop interface, see the <a href="https://learn.chatgpt.com/docs/developer-commands" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official documentation for codex app</a>.',
+          text: 'OpenAI documents the <a href="https://learn.chatgpt.com/docs/cli" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI</a> and <a href="https://learn.chatgpt.com/docs/developer-commands" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">commands in its desktop app</a>. In CodeAgentSwarm you can put a Codex review next to the Claude Code session that made the change.',
         },
         {
           type: 'table',
@@ -36,7 +37,7 @@ export const guide: Guide = {
           rows: [
             [
               'Run a task in the terminal',
-              'Use Codex CLI with the appropriate project and permissions.',
+              '<a href="/en/guides/how-to-use-codex-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">Install Codex CLI and check the first login</a>',
             ],
             [
               'Supervise several sessions',
@@ -46,19 +47,44 @@ export const guide: Guide = {
               'Find and continue a conversation',
               '<a href="/en/guides/codex-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Read the history guide</a>',
             ],
-            [
-              'Get started on Windows',
-              '<a href="/en/guides/codex-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Check the Codex Windows setup</a>',
-            ],
-            [
-              'Get started on Linux',
-              '<a href="/en/guides/codex-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Check the Codex Linux setup (.deb and AppImage)</a>',
-            ],
+            ['Get started on macOS', '<a href="/en/guides/codex-cli-on-mac" class="text-neon-cyan hover:text-neon-purple transition-colors">Set up Codex CLI on macOS</a>'],
+            ['Get started on Windows', '<a href="/en/guides/codex-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Set up Codex CLI on Windows</a>'],
+            ['Get started on Linux', '<a href="/en/guides/codex-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Set up Codex CLI on Linux</a>'],
           ],
         },
         {
           type: 'paragraph',
           text: 'To try the app, download CodeAgentSwarm using the button on this page, open your project and select Codex when creating a session. Choose Chat for an integrated conversation or the terminal if you prefer the CLI interface.',
+        },
+      ],
+    },
+    {
+      id: 'review-a-commit',
+      title: 'Review a specific commit with Codex',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Pick a trusted repository with at least one commit. In the folder you intend to review, record the current commit and check for local changes. These commands only read the repository.',
+        },
+        {
+          type: 'code',
+          language: 'shell',
+          code: `git status --short --branch
+git rev-parse HEAD
+git show --stat --oneline HEAD`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Start Codex with read-only permissions. Replace COMMIT_ID with the hash you just copied. This keeps the question tied to the same change if another agent commits while Codex is reviewing.',
+        },
+        {
+          type: 'code',
+          language: 'text',
+          code: 'Review only commit COMMIT_ID. Find a behavior change with a missing test. Cite the file and line in that commit, a specific input and the result you expect. If you find none, say so. Do not edit files.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Compare each finding with <code>git show COMMIT_ID</code>. The live workspace diff may include unrelated edits or be empty after a commit. For a known example, try the <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">three shipping tests</a>.',
         },
       ],
     },
@@ -176,7 +202,7 @@ export const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'Start with a familiar project and a small task. Check how messages appear, where to find history and how to review the diff. Add a second session once you understand that workflow.',
+          text: 'Try a second session with the same commit and question. Compare the files and lines each reviewer cites. Investigate disagreements before asking either session to edit the code.',
         },
         {
           type: 'paragraph',

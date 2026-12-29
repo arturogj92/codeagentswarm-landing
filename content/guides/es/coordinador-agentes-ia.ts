@@ -4,20 +4,19 @@ export const guide: Guide = {
   meta: {
     slug: 'coordinador-agentes-ia',
     locale: 'es',
-    title: 'Coordinador de agentes IA: un agente que planifica y dirige a los demás',
-    metaTitle: 'Coordinador de agentes IA: un agente dirige a tu equipo (2026)',
-    metaDescription: 'Un agente coordinador divide tu objetivo, abre sesiones con el agente y el modelo adecuados para cada parte y te responde en un solo Chat. Modo proyecto y global.',
-    intro: `Tener cinco agentes en paralelo está genial hasta que te das cuenta de quién los coordina de verdad: tú. Escribes cinco prompts, eliges cinco modelos, llevas cinco contextos en la cabeza y copias respuestas de una sesión a otra.
+    title: 'Cómo coordinar Claude Code, Codex y otros agentes de programación',
+    metaTitle: 'Coordinador de agentes de IA para Claude Code y Codex',
+    metaDescription: 'Pide a Claude Code una corrección y a Codex una revisión desde un Chat. Elige un coordinador de proyecto o global y comprueba los resultados de cada sesión.',
+    intro: `Pide al coordinador de proyecto que encargue a Claude Code corregir un fallo y a Codex revisar el commit que lo resuelve. Puedes leer cada sesión por separado y recibir los resultados en un solo Chat.
 
-CodeAgentSwarm 2.4.0 trae coordinadores. Un coordinador es un Chat con un único trabajo: coger lo que pides, planificarlo y repartir las piezas entre sesiones de trabajo. Elige el agente y el modelo que encajan con cada pieza, abre esas sesiones en segundo plano y tú sigues hablando con una sola conversación. Las sesiones pueden ser de LLM distintos, una de Codex junto a una de Claude junto a una de Kimi, y se pueden hacer preguntas entre ellas cuando lo necesitan.
-
-En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué hace y qué no, y unos cuantos prompts que enseñan para qué sirve.`,
-    highlightedWords: ['Coordinador', 'agentes IA'],
+Usa el coordinador global cuando el cambio afecte a varios proyectos, por ejemplo, la página de pago y la API que calcula los gastos de envío.`,
+    highlightedWords: ['Claude Code', 'Codex'],
     publishedAt: '2026-09-27',
-    updatedAt: '2026-10-31',
-    ctaText: 'Arranca un coordinador, dale un objetivo real y deja que abra él las sesiones de trabajo.',
+    updatedAt: '2026-12-29',
+    ctaText: 'Abre New agent, elige tu proyecto y activa Coordinator. Empieza con un cambio y pide a un segundo proveedor que revise el commit resultante.',
     ctaAgent: 'multi',
     alternateSlug: 'ai-coding-agent-coordinator',
+    relatedSlug: 'enjambre-de-agentes-cli-ia',
   },
   sections: [
     {
@@ -26,7 +25,7 @@ En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué 
       content: [
         {
           type: 'paragraph',
-          text: 'Un coordinador es un Chat normal de CodeAgentSwarm con un papel especial. Le das un objetivo con tus palabras. Él decide qué puede hacer solo y qué conviene pasar a sesiones de trabajo aparte, abre esas sesiones, le manda a cada una su encargo y les sigue la pista. Tú te quedas en una conversación en lugar de ir saltando entre muchas.',
+          text: 'El coordinador es un Chat de CodeAgentSwarm. Puedes pedirle que abra sesiones, dé un encargo a cada una y reúna los resultados. Indica el proveedor si quieres que un agente concreto se ocupe de una parte.',
         },
         {
           type: 'demo',
@@ -80,7 +79,7 @@ En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué 
             'Para un coordinador global, elige "Global coordinator" encima del buscador de proyectos. Para uno de proyecto, elige el proyecto y activa "Coordinator" en las opciones de arranque.',
             'Elige el agente sobre el que corre el coordinador y pulsa "Start coordinator".',
             'Elige el modelo dentro del Chat, como en cualquier otra sesión de Chat.',
-            'Escribe tu objetivo. El primer mensaje de verdad es el objetivo. Un "hola" o una pregunta sobre el propio asistente no cuentan, así que puedes saludar primero sin arrancar ningún plan.',
+            'Indica el resultado, los archivos que puede modificar cada agente y en qué momento quieres revisar el trabajo.',
           ],
         },
         {
@@ -97,12 +96,12 @@ En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué 
         {
           type: 'heading',
           level: 3,
-          text: 'Divide el trabajo y se encarga él de lo pequeño',
+          text: 'Identifica las dependencias',
           id: 'splits-the-work',
         },
         {
           type: 'paragraph',
-          text: 'No todo necesita una sesión nueva. Leer un archivo para contestar una pregunta, un arreglo de una línea o mirar el estado de git lo hace el coordinador solo. Reparte las piezas gordas: implementación que necesita tests, trabajo de horas, partes independientes que pueden ir en paralelo o cualquier cosa que le pidas expresamente en su propia sesión. Si ya hay una sesión abierta que sirve, la reutiliza antes de abrir otra.',
+          text: 'Cambiar una API y traducir un texto suelen ser tareas independientes. Para revisar la API, en cambio, hay que esperar a que el cambio esté disponible. Pide al coordinador que indique la rama o el commit que va a entregar al revisor.',
         },
         {
           type: 'heading',
@@ -132,11 +131,49 @@ En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué 
         },
         {
           type: 'paragraph',
-          text: 'Las sesiones de trabajo guardan sus resultados y sus bloqueos. El coordinador no las vigila en segundo plano: cuando reparte, termina su turno y te espera. Cuando le preguntas "¿cómo va?", revisa las sesiones y te contesta en el mismo Chat. El icono junto al título del Chat abre Coordinator settings, con el proyecto principal, los encargos y las pruebas que ha dejado cada sesión.',
+          text: 'Cuando una sesión que abrió el coordinador termina un turno o necesita tu respuesta, el coordinador puede recibir un aviso en el Chat. Abre <strong>Coordinator settings</strong> junto al título para revisar el encargo, la sesión y las pruebas aportadas. Un turno terminado puede incluir una pregunta o una prueba fallida.',
         },
         {
           type: 'paragraph',
-          text: 'El resto de la app también se maneja desde el Chat. Cualquier agente puede abrir sesiones, crear atajos, cambiar de vista o buscarte una conversación antigua, así que el coordinador puede preparar el espacio de trabajo además del trabajo.',
+          text: 'Puedes pedir un resumen cuando quieras. Si prefieres comprobar varias sesiones por tu cuenta, abre el <a href="/es/guias/panel-de-control-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">panel de sesiones</a>.',
+        },
+      ],
+    },
+    {
+      id: 'review-handoff',
+      title: 'Pide a Codex que revise un cambio concreto de Claude Code',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Puedes <a href="/es/guias/enjambre-de-agentes-cli-ia#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">reproducir el fallo del ejemplo de los envíos</a>. Para después del primer commit. Dale esta instrucción al coordinador del proyecto que contiene <code>shipping.cjs</code>.',
+        },
+        {
+          type: 'code',
+          language: 'text',
+          code: `Pide a Claude Code que corrija shipping.cjs en una rama nueva. El envío cuesta 490 céntimos por debajo de 5000 y es gratis desde 5000. Haz un commit local solo con ese archivo.
+
+Cuando tengas el identificador del commit, pásaselo a Codex para una revisión de solo lectura. Que compruebe los importes 4999, 5000 y 5001 en esa versión. Si no ve el commit, para y avísame.
+
+Devuélveme el identificador, los tres resultados y los problemas pendientes. Yo me encargo de integrar y publicar.`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Los costes esperados son 490, 0 y 0 céntimos. Si el segundo da 490, compara el commit revisado con el que entregó Claude Code. Una copia de trabajo limpia en otra rama todavía puede contener el fallo original.',
+        },
+      ],
+    },
+    {
+      id: 'automatic-reviews',
+      title: '¿Cuándo conviene activar Auto-supervise?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Para un parche corto suele bastar el aviso de fin de turno. Si una suite de pruebas puede quedarse bloqueada, abre <strong>Auto-supervise</strong> encima del cuadro de mensaje del coordinador en el escritorio. Elige una frecuencia y una duración. Por ejemplo, cada 10 minutos durante una hora. También puedes elegir si el final de una sesión adelanta la revisión.',
+        },
+        {
+          type: 'callout',
+          variant: 'info',
+          content: 'Las revisiones periódicas vienen desactivadas y pueden consumir cuota. El móvil sigue el ajuste del escritorio. Comprueba los resultados antes de integrar los cambios.',
         },
       ],
     },
@@ -146,7 +183,7 @@ En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué 
       content: [
         {
           type: 'paragraph',
-          text: 'Los mejores prompts para un coordinador describen el resultado y las condiciones, no los pasos. Cuatro ejemplos:',
+          text: 'Marca un punto de revisión que puedas comprobar. Estos cuatro ejemplos sirven para proyectos distintos.',
         },
         {
           type: 'heading',
@@ -166,7 +203,7 @@ En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué 
         {
           type: 'callout',
           variant: 'tip',
-          content: `Las sesiones de trabajo siguen tu preferencia guardada de Git worktree. Déjala activada cuando dos sesiones tocan el mismo repo, así nunca editan la misma carpeta. La <a href="/es/guias/git-worktrees-para-agentes-de-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de worktrees</a> explica por qué.`,
+          content: 'Si dos sesiones editan el mismo repositorio, comprueba sus carpetas antes de empezar. Usa <a href="/es/guias/git-worktrees-para-agentes-de-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">worktrees de Git distintos</a> para separar los cambios.',
         },
         {
           type: 'heading',
@@ -239,10 +276,10 @@ En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué 
           items: [
             'Cerrar una sesión que sigue trabajando, tiene mensajes en cola o espera una aprobación necesita tu confirmación en la app de escritorio. Un coordinador solo puede cerrar las sesiones que abrió él.',
             'El Chat del coordinador mantiene sus permisos normales de archivos, comandos y aprobaciones. Ser coordinador no le da permisos extra.',
-            'No hace sondeos ni se despierta solo. Entre tus mensajes no pasa nada salvo el trabajo que hacen las sesiones.',
-            'Las correcciones a una sesión en mitad de un turno funcionan de forma nativa con Claude y Codex. Los demás agentes reciben los mensajes del coordinador cuando están libres.',
+            'Puedes activar revisiones periódicas con Auto-supervise en el Chat de escritorio. Las revisiones pueden consumir cuota del modelo.',
+            'Si cambias el encargo a mitad de una tarea, comprueba en el Chat de esa sesión cuándo llega la corrección. Algunos agentes la reciben en el siguiente turno.',
             'Cerrar el Chat del coordinador termina su papel. Las sesiones en marcha no se interrumpen y la conversación queda en History.',
-            'Los coordinadores se ejecutan en tu ordenador. Los hosts de CAS Cloud y las máquinas remotas emparejadas no los ofrecen.',
+            'Si una sesión se ejecuta en otro ordenador, comprueba qué proyecto y qué equipo ha elegido el coordinador.',
           ],
         },
         {
@@ -268,7 +305,7 @@ En esta guía te explico los dos tipos de coordinador, cómo arrancar uno, qué 
     },
     {
       question: '¿El coordinador revisa las sesiones automáticamente?',
-      answer: 'No. Después de repartir, espera a tu siguiente mensaje. Las sesiones guardan sus informes y, cuando le pides novedades, el coordinador las revisa y te contesta en el mismo Chat.',
+      answer: 'El coordinador puede recibir un aviso cuando una sesión que abrió termina un turno o necesita tu respuesta. Las revisiones periódicas son opcionales. Abre Auto-supervise en el Chat del coordinador en el escritorio para ajustar frecuencia y duración.',
     },
     {
       question: '¿Un coordinador puede cerrar mis sesiones?',

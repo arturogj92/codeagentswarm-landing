@@ -4,20 +4,19 @@ export const guide: Guide = {
   meta: {
     slug: 'ai-coding-agent-coordinator',
     locale: 'en',
-    title: 'AI Coding Agent Coordinator: One Agent That Plans and Runs the Others',
-    metaTitle: 'AI Coding Agent Coordinator: One Agent Runs Your Team (2026)',
-    metaDescription: 'A coordinator agent splits your goal, opens worker sessions with the right agent and model for each job, and reports back in one Chat. Project and global modes.',
-    intro: `Running five agents in parallel is great until you notice who is really coordinating them: you. You write five prompts, pick five models, keep five contexts in your head, and copy answers from one session into another.
+    title: 'How to coordinate Claude Code, Codex and other coding agents',
+    metaTitle: 'AI coding agent coordinator for Claude Code and Codex',
+    metaDescription: 'Give Claude Code a fix and Codex a review in one Chat. Choose a project or global coordinator, check worker results and set optional automatic reviews.',
+    intro: `Ask a project coordinator to give Claude Code a bug and Codex a review of the exact commit that fixes it. You can read both sessions separately and get the results in one Chat.
 
-CodeAgentSwarm 2.4.0 adds coordinators. A coordinator is a Chat with one job: take what you ask for, plan it, and hand the pieces to worker sessions. It picks the agent and model that fit each piece, opens the workers in the background, and you keep talking to one conversation. Workers can be different LLMs, a Codex session next to a Claude session next to a Kimi session, and they can ask each other questions when they need to.
-
-This guide explains the two kinds of coordinator, how to start one, what it does and does not do, and a few prompts that show what it is good at.`,
-    highlightedWords: ['Coordinator', 'AI Coding Agent'],
+Use a global coordinator when a change spans several projects, such as a checkout page and the API that calculates its shipping fee.`,
+    highlightedWords: ['Claude Code', 'Codex'],
     publishedAt: '2026-09-27',
-    updatedAt: '2026-10-31',
-    ctaText: 'Start a coordinator, give it one real goal, and let it open the worker sessions for you.',
+    updatedAt: '2026-12-29',
+    ctaText: 'Choose New agent, select your project and turn on Coordinator. Start with one change and ask a second provider to review the resulting commit.',
     ctaAgent: 'multi',
     alternateSlug: 'coordinador-agentes-ia',
+    relatedSlug: 'ai-cli-agent-swarm',
   },
   sections: [
     {
@@ -26,7 +25,7 @@ This guide explains the two kinds of coordinator, how to start one, what it does
       content: [
         {
           type: 'paragraph',
-          text: 'A coordinator is a normal CodeAgentSwarm Chat with a special role. You give it a goal in plain words. It decides what it can do itself and what should go to separate worker sessions, then opens those workers, sends each one its assignment and keeps track of them. You stay in one conversation instead of juggling many.',
+          text: 'A coordinator is a Chat in CodeAgentSwarm. You can ask it to open sessions, give each worker its own assignment and collect their results. Specify a provider when you want a particular agent to handle one part of the task.',
         },
         {
           type: 'demo',
@@ -80,7 +79,7 @@ This guide explains the two kinds of coordinator, how to start one, what it does
             'For a global coordinator, choose "Global coordinator" above the project search. For a project coordinator, choose the project and enable "Coordinator" in the launch options.',
             'Pick the agent the coordinator runs on and click "Start coordinator".',
             'Choose the model inside the Chat, like any other Chat session.',
-            'Write your goal. The first real message is the objective. A "hi" or a question about the assistant itself does not count, so you can say hello first without starting a plan.',
+            'Describe the outcome, the files each agent can change and the point where they should stop for review.',
           ],
         },
         {
@@ -97,12 +96,12 @@ This guide explains the two kinds of coordinator, how to start one, what it does
         {
           type: 'heading',
           level: 3,
-          text: 'It splits the work, and does the small parts itself',
+          text: 'It identifies dependencies',
           id: 'splits-the-work',
         },
         {
           type: 'paragraph',
-          text: 'Not everything needs a new session. Reading a file to answer a question, a one line fix or a git status check the coordinator does on its own. It delegates the substantial pieces: implementation that needs tests, work that takes hours, independent parts that can run in parallel, or anything you explicitly ask to run in its own session. If a suitable session is already open, it reuses it before opening another.',
+          text: 'An API change and a translation can often proceed independently. A review of the new API must wait until the reviewer can see the change. Ask the coordinator to name the branch or commit it will pass on.',
         },
         {
           type: 'heading',
@@ -132,11 +131,49 @@ This guide explains the two kinds of coordinator, how to start one, what it does
         },
         {
           type: 'paragraph',
-          text: 'Workers save their results and blockers. The coordinator does not watch them in the background: after it delegates, it ends its turn and waits for you. When you ask "how is it going?", it checks the workers and answers in the same Chat. The icon next to the Chat title opens Coordinator settings, with the home project, the assignments and the evidence each worker reported.',
+          text: 'When a worker the coordinator opened finishes a turn or needs your answer, the coordinator can get a notice in Chat. Open <strong>Coordinator settings</strong> beside the title to check the assignment, the worker and its evidence. A finished turn can still contain a question or a failing test.',
         },
         {
           type: 'paragraph',
-          text: 'The rest of the app is reachable from Chat too. Any agent can open sessions, create shortcuts, switch views or find an old conversation for you, so the coordinator can set up the workspace as well as the work.',
+          text: 'You can ask for an update at any time. To check several sessions yourself, use the <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">dashboard</a>.',
+        },
+      ],
+    },
+    {
+      id: 'review-handoff',
+      title: 'Have Codex review a specific Claude Code change',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'You can <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">reproduce the failure in the shipping example</a>. Stop after the baseline commit. Give the coordinator this instruction in the project that contains <code>shipping.cjs</code>.',
+        },
+        {
+          type: 'code',
+          language: 'text',
+          code: `Ask Claude Code to fix shipping.cjs on a new branch. Shipping costs 490 cents below 5000 and zero from 5000 upward. Commit only this file locally.
+
+Once you have the commit ID, give Codex that ID for a read-only review. Ask it to check 4999, 5000 and 5001 cents against that version. If it cannot see the commit, stop and tell me.
+
+Return the commit ID, the three results and any unresolved issues. Leave the merge and push to me.`,
+        },
+        {
+          type: 'paragraph',
+          text: 'The expected fees are 490, 0 and 0 cents. If the second fee is 490, compare the commit in the review with the one Claude Code reported. A clean working folder on another branch can still contain the original bug.',
+        },
+      ],
+    },
+    {
+      id: 'automatic-reviews',
+      title: 'When does Auto-supervise help?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'A completion notice is usually enough for a short patch. For a test run that may stall, open <strong>Auto-supervise</strong> above the desktop coordinator composer. Choose a review interval and a duration. For example, check every 10 minutes for one hour. You can also choose whether finished workers trigger an earlier check.',
+        },
+        {
+          type: 'callout',
+          variant: 'info',
+          content: 'Periodic checks start turned off. They can use provider quota. The mobile app follows the desktop setting. Check the reported results before you merge.',
         },
       ],
     },
@@ -146,7 +183,7 @@ This guide explains the two kinds of coordinator, how to start one, what it does
       content: [
         {
           type: 'paragraph',
-          text: 'The best coordinator prompts describe the result and the constraints, not the steps. Four examples:',
+          text: 'Give the coordinator a stopping point you can verify. Here are four examples for different projects.',
         },
         {
           type: 'heading',
@@ -166,7 +203,7 @@ This guide explains the two kinds of coordinator, how to start one, what it does
         {
           type: 'callout',
           variant: 'tip',
-          content: `Workers follow your saved Git worktree preference. Keep worktrees on when two workers touch the same repo, so they never edit the same folder. The <a href="/en/guides/git-worktrees-for-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">worktrees guide</a> explains why.`,
+          content: 'When two workers edit the same repository, check their working folders before they begin. Use <a href="/en/guides/git-worktrees-for-ai-coding-agents" class="text-neon-cyan hover:text-neon-purple transition-colors">separate Git worktrees</a> for independent changes.',
         },
         {
           type: 'heading',
@@ -239,10 +276,10 @@ This guide explains the two kinds of coordinator, how to start one, what it does
           items: [
             'Closing a worker that is still working, has queued messages or is waiting for an approval needs your confirmation in the desktop app. A coordinator can only close workers it opened.',
             'The coordinator\'s own Chat keeps its normal file, command and approval permissions. Being a coordinator does not grant extra ones.',
-            'It does not poll or wake itself up. Nothing happens between your messages except the work the workers are doing.',
-            'Corrections to a worker in the middle of a turn work natively with Claude and Codex. Other agents receive the coordinator\'s messages when they are idle.',
+            'You can turn on periodic reviews with Auto-supervise in the desktop Chat. They can consume model quota.',
+            'If you redirect a worker mid-task, check the worker Chat to see when the correction arrives. Some agents apply it on the next turn.',
             'Closing the coordinator Chat ends its role. Running workers are not interrupted, and the conversation stays in History.',
-            'Coordinators run on your desktop. CAS Cloud hosts and paired remote machines do not offer them.',
+            'For a worker on another computer, first check which project and computer the coordinator selected.',
           ],
         },
         {
@@ -268,7 +305,7 @@ This guide explains the two kinds of coordinator, how to start one, what it does
     },
     {
       question: 'Does the coordinator check on workers automatically?',
-      answer: 'No. After delegating, it waits for your next message. Workers save their reports, and when you ask for an update the coordinator checks them and answers in the same Chat.',
+      answer: 'A coordinator can receive a notice when a worker it opened finishes a turn or needs your input. Periodic reviews are optional. Open Auto-supervise in the desktop coordinator Chat to set their frequency and duration.',
     },
     {
       question: 'Can a coordinator close my sessions?',

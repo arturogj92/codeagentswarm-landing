@@ -93,7 +93,7 @@ Somos el equipo de CodeAgentSwarm. Ambas aplicaciones admiten OpenCode. Si solo 
             [
               'Acceso desde el móvil',
               'Usa T3 Connect para recibir avisos y aprobar solicitudes desde el móvil.',
-              'Vincula el móvil con Mobile Connect para seguir las sesiones y responder mientras el ordenador siga conectado.',
+              'Con Mobile Connect puedes seguir sesiones de Chat y responder desde un dispositivo vinculado mientras el ordenador sigue conectado. CodeAgentSwarm está disponible para iPhone, iPad y Apple Watch en la <a href="https://apps.apple.com/es/app/codeagentswarm/id6801180696" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">App Store</a>.',
             ],
             [
               'Agentes compatibles',

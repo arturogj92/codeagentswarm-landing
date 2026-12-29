@@ -207,7 +207,7 @@ claude
     },
     {
       question: 'How do I make Claude Code faster?',
-      answer: 'Use YOLO/Turbo mode for safe operations so Claude skips confirmations. Resume conversations with claude -c instead of re-explaining context. Use /compact to free up the context window on long sessions. Run parallel sessions for independent tasks.',
+      answer: 'Resume a saved conversation with claude -c when it is the most recent one for that directory. Use /compact to summarize long sessions. Split independent research tasks across sessions and check their results before editing.',
     },
     {
       question: 'Can Claude Code do code reviews?',

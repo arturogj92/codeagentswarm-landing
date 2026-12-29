@@ -93,7 +93,7 @@ We build CodeAgentSwarm. Both apps support OpenCode. If you only need one agent,
             [
               'Phone access',
               'Use T3 Connect for mobile push notifications and approvals.',
-              'Pair your phone with Mobile Connect to follow sessions and reply while the desktop stays online.',
+              'With Mobile Connect, follow Chat sessions and reply on a paired device while the computer stays online. You can get CodeAgentSwarm for iPhone, iPad and Apple Watch on the <a href="https://apps.apple.com/us/app/codeagentswarm/id6801180696" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">App Store</a>.',
             ],
             [
               'Supported agents',
