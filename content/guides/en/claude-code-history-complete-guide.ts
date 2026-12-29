@@ -72,7 +72,7 @@ This guide covers listing, finding, archiving and backing up conversations. If y
         },
         {
           type: 'paragraph',
-          text: 'Claude Code has no <code>claude list</code> or <code>claude sessions</code> command. If you want a plain list in the terminal, list the session files. The newest comes first, and each file name is the session ID:',
+          text: 'Claude Code has no <code>claude list</code> or <code>claude sessions</code> command. If you want a plain list in the terminal, list the session files. The newest comes first, and each file name without <code>.jsonl</code> is the session ID:',
         },
         {
           type: 'code',
@@ -86,11 +86,12 @@ ls -lt ~/.claude/projects/*/*.jsonl | head -20`,
           code: `# Windows PowerShell
 Get-ChildItem "$env:USERPROFILE\\.claude\\projects\\*\\*.jsonl" |
   Sort-Object LastWriteTime -Descending |
-  Select-Object -First 20 LastWriteTime, FullName`,
+  Select-Object -First 20 |
+  Format-Table LastWriteTime, BaseName, @{n="Project"; e={$_.Directory.Name}} -AutoSize -Wrap`,
         },
         {
           type: 'paragraph',
-          text: 'Copy an ID and open that session from any folder with <code>claude --resume SESSION_ID</code>. This also opens the sessions that the list leaves out: the ones created with <code>claude -p</code> or the Agent SDK, and the ones that began with <code>/loop</code>.',
+          text: 'Copy an ID, which on Windows is in the <code>BaseName</code> column, and open that session from any folder with <code>claude --resume SESSION_ID</code>. This also opens the sessions that the list leaves out: the ones created with <code>claude -p</code> or the Agent SDK, and the ones that began with <code>/loop</code>.',
         },
       ],
     },

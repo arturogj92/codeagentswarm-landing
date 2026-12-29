@@ -60,6 +60,8 @@ Still to check:
 - Google did not have these pages on December 28. Unknown: `claude-code-en-mac`, `coordinador-agentes-ia` and `tareas-programadas-github-copilot-cli` in Spanish. The owner can request them by hand in Search Console. Crawled but not indexed: `git-worktrees-for-ai-coding-agents`, `git-worktree-vs-branch-parallel-ai-agents` and `antigravity-cli-vs-gemini-cli` in English, and four Spanish guides.
 - The December 27 note on conflict and notification claims is still open for `ai-cli-agent-swarm`, `codex-agent-swarm`, `run-multiple-codex-sessions`, `run-multiple-antigravity-cli-sessions` and `git-worktrees-for-ai-coding-agents`.
 
+Validation passed on Windows with Node 22.14.0, commit `1bf4e78`: type check, production build, the nine static check scripts and 45 node tests. A script compared the 34 changed pages of that build with their content files: titles, descriptions, canonical and language links, code blocks, dates, the FAQ in the page and in the structured data, the sitemap and `llms.txt`. The 24 main pages were opened on the Vercel preview at phone and desktop width, with no horizontal overflow, raw code or broken images. Three commands were run on Windows PowerShell 5.1: the PATH repair, `winget show OpenAI.Codex` and the list of Claude Code sessions. That list cut the session ID. The next commit fixes it, and it shows every ID at 80 and 120 columns.
+
 ## December 28 review of the December 11 titles, and two corrections
 
 Evidence: Search Console to December 26 and Umami to December 25. The Search Console windows have 15 days each: November 26 to December 10, and December 12 to 26. Fourteen days with matched weekdays give the same result. Christmas falls in the second window, so compare the groups with each other.

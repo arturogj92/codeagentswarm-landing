@@ -72,7 +72,7 @@ Esta guía explica cómo ver, encontrar, archivar y respaldar conversaciones. Si
         },
         {
           type: 'paragraph',
-          text: 'Claude Code no tiene ningún comando <code>claude list</code> ni <code>claude sessions</code>. Si quieres una lista simple en el terminal, lista los archivos de sesión. El más reciente sale primero, y el nombre de cada archivo es el ID de la sesión:',
+          text: 'Claude Code no tiene ningún comando <code>claude list</code> ni <code>claude sessions</code>. Si quieres una lista simple en el terminal, lista los archivos de sesión. El más reciente sale primero, y el nombre de cada archivo, sin <code>.jsonl</code>, es el ID de la sesión:',
         },
         {
           type: 'code',
@@ -86,11 +86,12 @@ ls -lt ~/.claude/projects/*/*.jsonl | head -20`,
           code: `# Windows PowerShell
 Get-ChildItem "$env:USERPROFILE\\.claude\\projects\\*\\*.jsonl" |
   Sort-Object LastWriteTime -Descending |
-  Select-Object -First 20 LastWriteTime, FullName`,
+  Select-Object -First 20 |
+  Format-Table LastWriteTime, BaseName, @{n="Project"; e={$_.Directory.Name}} -AutoSize -Wrap`,
         },
         {
           type: 'paragraph',
-          text: 'Copia un ID y abre esa sesión desde cualquier carpeta con <code>claude --resume SESSION_ID</code>. Así también se abren las sesiones que no salen en la lista: las creadas con <code>claude -p</code> o con el Agent SDK, y las que empezaron con <code>/loop</code>.',
+          text: 'Copia un ID, que en Windows está en la columna <code>BaseName</code>, y abre esa sesión desde cualquier carpeta con <code>claude --resume SESSION_ID</code>. Así también se abren las sesiones que no salen en la lista: las creadas con <code>claude -p</code> o con el Agent SDK, y las que empezaron con <code>/loop</code>.',
         },
       ],
     },
