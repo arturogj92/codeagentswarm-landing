@@ -184,7 +184,7 @@ This guide covers how Kimi Code sessions actually work, the three practical ways
           items: [
             '<strong>Dynamic titles:</strong> each terminal shows what its session is working on right now, instead of three tabs all labelled "kimi"',
             '<strong>Desktop notifications:</strong> a native notification when a session finishes or stops to ask for a permission, so no more babysitting tabs',
-            '<strong>Searchable history:</strong> CodeAgentSwarm reads Kimi Code\'s locally stored sessions, so you can search and resume conversations across every terminal and every agent',
+            '<strong>Session titles.</strong> Filter by project, search available Kimi titles and open the result to check the messages. <a href="/en/guides/claude-code-history#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">Compare the searchable fields</a>.',
             '<strong>Quota indicator:</strong> a live view of the Kimi Code quota windows shared by all sessions',
             '<strong>Live file diffs:</strong> watch what each session changes in real time, per terminal and per project',
             '<strong>Task board:</strong> a kanban next to your terminals that the agents themselves update over MCP',

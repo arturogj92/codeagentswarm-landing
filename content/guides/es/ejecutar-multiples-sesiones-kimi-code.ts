@@ -184,7 +184,7 @@ Esta guía cubre cómo funcionan de verdad las sesiones de Kimi Code, las tres f
           items: [
             '<strong>Títulos dinámicos:</strong> cada terminal muestra en qué está su sesión ahora mismo, en lugar de tres pestañas etiquetadas "kimi"',
             '<strong>Notificaciones de escritorio:</strong> aviso nativo cuando una sesión termina o se para a pedir un permiso, se acabó hacer de niñera de pestañas',
-            '<strong>Historial buscable:</strong> CodeAgentSwarm lee las sesiones que Kimi Code guarda en local, así que buscas y retomas conversaciones de todos los terminales y todos los agentes',
+            '<strong>Títulos de sesión.</strong> Filtra por proyecto, busca entre los títulos disponibles de Kimi y abre el resultado para revisar los mensajes. <a href="/es/guias/historial-claude-code#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">Compara los campos de búsqueda</a>.',
             '<strong>Indicador de cuota:</strong> una vista en vivo de las ventanas de cuota que comparten las sesiones de Kimi Code',
             '<strong>Diffs de archivos en vivo:</strong> mira lo que cambia cada sesión en tiempo real, por terminal y por proyecto',
             '<strong>Tablero de tareas:</strong> un kanban junto a tus terminales que los propios agentes actualizan por MCP',

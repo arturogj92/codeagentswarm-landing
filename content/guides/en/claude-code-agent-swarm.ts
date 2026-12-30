@@ -231,12 +231,12 @@ export const guide: Guide = {
         {
           type: 'heading',
           level: 3,
-          text: 'Searchable history across every agent',
+          text: 'Find a decision across projects',
           id: 'history',
         },
         {
           type: 'paragraph',
-          text: 'Every conversation in every terminal is saved and searchable, including across agents from different vendors. You can find what an agent decided yesterday, resume it, or trace which agent made a given change. See the <a href="/en/guides/claude-code-history-complete-guide" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code history guide</a> for how the underlying sessions are stored.',
+          text: 'In CodeAgentSwarm 2.6.0, search the available local Claude Code and Codex messages by file or error. <a href="/en/guides/claude-code-history#session-finder" class="text-neon-cyan hover:text-neon-purple transition-colors">Try finding the session that wrote a test</a>. If the chat is missing, check <a href="/en/guides/claude-code-history-complete-guide" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code storage and retention</a>.',
         },
         {
           type: 'heading',

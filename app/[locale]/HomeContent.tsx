@@ -54,7 +54,7 @@ export default function HomeContent({ swarm }: { swarm: boolean }) {
       ? [
           'Ejecuta varios agentes de programación con IA en paralelo',
           'Notificaciones de escritorio cuando un agente termina o necesita ayuda',
-          'Historial de conversaciones buscable de todos los agentes',
+          'Historial local por proyecto con búsqueda en mensajes de Claude Code y Codex',
           'Diffs de archivos en vivo para cada agente',
           'Control de permisos y modo YOLO',
           'Tablero kanban que los agentes actualizan por MCP',
@@ -64,7 +64,7 @@ export default function HomeContent({ swarm }: { swarm: boolean }) {
       : [
           'Run multiple AI coding agents in parallel',
           'Desktop notifications when an agent finishes or needs input',
-          'Searchable conversation history across all agents',
+          'Local history by project with message search for Claude Code and Codex',
           'Live file diffs for every agent',
           'Permission and YOLO mode control',
           'Kanban task board that agents update over MCP',

@@ -4,170 +4,161 @@ export const guide: Guide = {
   meta: {
     slug: 'run-multiple-claude-chats',
     locale: 'en',
-    title: 'Can You Run Multiple Claude Chats at Once?',
-    metaTitle: 'Run Multiple Claude Chats at Once: Web & CLI (2026)',
-    metaDescription: 'Yes. Run several Claude chats in browser tabs or Claude Code sessions in parallel. Compare web chats, terminals, Projects, and shared-file risks.',
-    intro: `Yes, you can run multiple Claude chats at once, and there are two different ways depending on what you mean. If you mean the claude.ai web app, you can open several conversations at the same time in separate browser tabs, and Projects let you keep each chat organized around its own files and context. If you mean Claude Code in your terminal, each session is an independent process, so you can run several in parallel on the same machine, with no special plan needed.
+    title: 'Can you run multiple Claude chats at once?',
+    metaTitle: 'Run multiple Claude chats at once on web and in Claude Code',
+    metaDescription: 'Open two chats on claude.ai, check what memory they share, or start two Claude Code sessions in separate Git worktrees and verify their folders.',
+    intro: `Yes. On claude.ai, open a second tab and start a new chat. Duplicating the tab alone opens the same conversation. In Claude Code, start another session in a second terminal. If both sessions can edit your repository, give each one a separate working directory.
 
-These are two separate questions that share the same search, so this guide answers both. The web app section is short because the answer is simple: open more tabs. The terminal section goes deeper, because running several Claude Code sessions in parallel is where it gets genuinely useful, and where a tool like CodeAgentSwarm makes the difference.
-
-Pick the path that matches what you are trying to do. If you are chatting in the browser, read the next section. If you are coding in the terminal, jump to the developer section below.`,
-    ctaText: 'Run multiple Claude Code sessions in parallel in one CodeAgentSwarm workspace, with notifications, searchable history and live diffs so nothing gets lost.',
+<a href="#web-app" class="text-neon-cyan hover:text-neon-purple transition-colors">Two web chats</a> · <a href="#developer" class="text-neon-cyan hover:text-neon-purple transition-colors">Two coding sessions</a>`,
+    ctaText: 'See which Claude Code session needs a reply, check the project and review both sets of changes in CodeAgentSwarm.',
     ctaAgent: 'claude-code',
     highlightedWords: ['multiple Claude chats', 'at once'],
     publishedAt: '2026-06-07',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-30',
     alternateSlug: 'varios-chats-de-claude-a-la-vez',
+    relatedSlug: 'run-multiple-claude-code-sessions',
   },
   sections: [
     {
       id: 'short-answer',
-      title: 'Short answer: yes, both ways',
+      title: 'What do two Claude chats share?',
       content: [
         {
-          type: 'image',
-          alt: 'CodeAgentSwarm in List mode with agents, statuses, current activities and project shortcuts',
-          src: '/images/guides/workspace-list.webp',
-          caption: 'CodeAgentSwarm List view: each session shows its agent, status and current activity. Sample tasks shown.',
-        },
-        {
-          type: 'paragraph',
-          text: 'There are two things people mean by "running multiple Claude chats at once", and both are possible.',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>The claude.ai web app:</strong> open multiple conversations in separate browser tabs, or use Projects to keep each chat tied to its own files and instructions. Each conversation is independent.',
-            '<strong>Claude Code in the terminal:</strong> each session is its own process with its own conversation and context, so you can run several side by side on one machine and have them work in parallel.',
+          type: 'table',
+          headers: ['Where you started', 'Separate', 'Can still be shared'],
+          rows: [
+            ['Two web chats', 'Conversation threads', 'Project files, instructions and context from memory, depending on settings'],
+            ['Two terminals in one folder', 'Claude Code sessions', 'Files on disk, the current Git branch and running services'],
+            ['Two Git worktrees', 'Working copies and checked-out branches', 'Account limits, local ports and external services'],
           ],
         },
         {
-          type: 'callout',
-          variant: 'info',
-          content: 'There is no special "multi-chat" plan and no fee per conversation. Whether in the browser or the terminal, all of them spend from the same usage limits, so several at once use up your plan faster.',
-        },
-        {
           type: 'paragraph',
-          text: 'The rest of this page splits by audience. If you are working in the browser, the next section is for you. If you are coding in the terminal, skip ahead to the developer section, where parallel sessions actually start to pay off.',
+          text: 'Opening another tab does not give your account a new allowance. If both tasks draw from the same plan, check usage before starting a long run. Try the <a href="/en/guides/claude-code-weekly-limit-daily-budget#quota-calculator" class="text-neon-cyan hover:text-neon-purple transition-colors">weekly budget calculator</a> with your remaining percentage.',
         },
       ],
     },
     {
       id: 'web-app',
-      title: 'If you mean the claude.ai web app',
+      title: 'How to open two chats on claude.ai',
       content: [
         {
-          type: 'paragraph',
-          text: 'On <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">claude.ai</a>, every conversation is independent, so running several at once is just a matter of opening more of them.',
-        },
-        {
           type: 'heading',
           level: 3,
-          text: 'Use separate browser tabs',
           id: 'separate-tabs',
+          text: 'Start a new chat in the second tab',
         },
         {
-          type: 'paragraph',
-          text: 'The simplest way is to open claude.ai in a second tab and start a new chat there. Each tab holds its own conversation with its own context, and they do not share memory. You can have one tab drafting an email while another helps you plan a trip, switching between them like any other browser tabs.',
+          type: 'list',
+          items: [
+            'Keep the first chat open. Ask it to draft a release note from a short list of changes.',
+            'In another tab, open <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">claude.ai</a> and select New chat. Give it the same list and ask for a checklist of things to test.',
+            'After sending the first message in each tab, compare the conversation URLs. They should be different.',
+          ],
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Use Projects to keep chats organized',
           id: 'projects',
+          text: 'Check project files and memory',
         },
         {
           type: 'paragraph',
-          text: 'If you keep coming back to the same topic, Projects are a better fit than loose tabs. A Project groups related conversations and lets you attach files and custom instructions that every chat in that Project can see. You can run several Projects at once, each its own workspace, so a chat about your finances does not bleed into a chat about your novel.',
-        },
-        {
-          type: 'callout',
-          variant: 'tip',
-          content: 'One thing to know: separate conversations do not share context. If you want two chats to know the same background, you either repeat the context in each one or put the shared material in a Project so every chat inside it can see it.',
+          text: 'For repeated work, put the release checklist in <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">project knowledge</a>. Each chat in that project can then use the same reference. Include any requirement that must be followed in both tasks.',
         },
         {
           type: 'paragraph',
-          text: 'That is really all there is to the web app. Multiple chats at once means multiple tabs or multiple Projects. If that answers your question, you are done. If you are actually here about coding in the terminal, keep reading.',
+          text: 'Separate chats can still draw on earlier context through <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">chat search and memory</a>. Check which options your account or organization enables. If you want an independent review, check Memory in the + menu before the first message and review the files and instructions attached to the project.',
         },
       ],
     },
     {
       id: 'developer',
-      title: 'If you mean Claude Code in the terminal',
+      title: 'How to run two Claude Code sessions without overwriting files',
       content: [
         {
           type: 'paragraph',
-          text: 'This is where parallel sessions get genuinely powerful. <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a> is the command-line coding agent, and each session you start with <code>claude</code> is its own independent process. It has its own conversation thread, its own context window, and its own working state. Nothing is shared between sessions.',
+          text: 'In a Git repository you trust, check that your version lists <code>--worktree</code> in <code>claude --help</code>. If this is your first session in that repository, open <code>claude</code> there first to review the trust prompt. Start both terminals in the original repository.',
         },
         {
           type: 'paragraph',
-          text: 'That means you can open a second terminal, run <code>claude</code> again, and now have two completely separate Claude Code sessions running at the same time. One can refactor your auth module while the other writes tests for your API layer. They do not know about each other, and that is exactly what makes parallel work possible.',
+          text: 'In the first terminal, start a session to write a failing test. Use a new worktree name.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Terminal tab 1\ncd ~/my-project\nclaude\n\n# Terminal tab 2 (a second, independent session)\ncd ~/my-project\nclaude',
+          code: 'claude --worktree shipping-tests',
         },
         {
           type: 'paragraph',
-          text: 'For just two sessions, plain terminal tabs work fine. The friction shows up once you run three or more: you lose track of which tab is doing what, you have to click into each one to check progress, many terminals do not notify you when a session finishes or needs input, and overlapping edits to the same file can catch you off guard. The full breakdown of the free options versus a dedicated tool is in the <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">multiple Claude Code sessions guide</a>.',
+          text: 'In the second terminal, start a session to fix the shipping calculation.',
         },
         {
-          type: 'heading',
-          level: 3,
-          text: 'Where CodeAgentSwarm fits',
-          id: 'codeagentswarm',
-        },
-        {
-          type: 'paragraph',
-          text: 'CodeAgentSwarm is a desktop app built specifically for running parallel AI coding sessions with real visibility. It gives you multiple terminals in one workspace, and it runs on top of your existing subscription, so it is not a model provider. Here is what it adds over a pile of terminal tabs.',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Multiple terminals in parallel:</strong> run several Claude Code sessions at once, and pick a different agent per terminal if you want to mix in Codex CLI or Antigravity CLI.',
-            '<strong>Dynamic titles:</strong> each terminal shows what its session is doing right now, like "Refactoring Auth" or "Writing API Tests", instead of several identical tabs.',
-            '<strong>Desktop notifications:</strong> when a session finishes or stops to ask you something, you get a native notification, so you can focus on one terminal and let the rest call you.',
-            '<strong>Searchable history:</strong> every conversation across all terminals is saved and searchable, so you can trace what a session did yesterday or resume it later.',
-            '<strong>Live file diffs:</strong> watch the changes each session is making in real time, per terminal and at project level, so overlapping edits are visible before they become a merge problem.',
-          ],
+          type: 'code',
+          language: 'bash',
+          code: 'claude --worktree shipping-fix',
         },
         {
           type: 'paragraph',
-          text: 'Because every conversation is saved, you can step away from a session and pick it back up later, or go digging through what an earlier chat actually did. The <a href="/en/guides/claude-code-history" class="text-neon-cyan hover:text-neon-purple transition-colors">conversation history guide</a> goes deeper on how that history works across parallel sessions. For the same workflow with another CLI, see <a href="/en/guides/run-multiple-codex-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">multiple Codex sessions</a> or <a href="/en/guides/run-multiple-opencode-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">multiple OpenCode sessions</a>. To mix Claude Code, Codex and other agents in one setup, see the <a href="/en/guides/ai-cli-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">AI CLI agent swarm guide</a>. To watch every Claude Code session from one screen, see the <a href="/en/guides/claude-code-dashboard" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code dashboard guide</a>.',
+          text: 'From a shell in the original repository, check for two different folders and branches.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'git worktree list',
         },
         {
           type: 'callout',
           variant: 'tip',
-          content: 'When two sessions edit the same file in the same folder, the later change can undo the earlier one and Git does not warn you. The live diffs in CodeAgentSwarm let you see overlapping edits early. To avoid them, <a href="/en/guides/run-multiple-claude-code-sessions#avoid-overwrites" class="text-neon-cyan hover:text-neon-purple transition-colors">give each session its own worktree</a>.',
+          content: 'If both agents still report the same directory, pause the edits. Even with separate folders, two development servers can compete for the same port. Give each a different port and configure dependencies in both copies.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Each worktree starts with its own files. The fix cannot see the other session’s new test until you bring the changes together. Follow the <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">shipping example</a> to check the fee at 4,999, 5,000 and 5,001 cents. Read <a href="https://code.claude.com/docs/en/worktrees" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code’s worktree documentation</a> before removing a working directory.',
+        },
+        {
+          type: 'paragraph',
+          text: 'To repeat the experiment with another agent, use the commands for <a href="/en/guides/run-multiple-codex-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">parallel Codex sessions</a> or <a href="/en/guides/run-multiple-opencode-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">separate OpenCode sessions</a>. Check which folder each process opened before asking it to edit.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'codeagentswarm',
+          text: 'How to tell the two sessions apart in CodeAgentSwarm',
+        },
+        {
+          type: 'paragraph',
+          text: 'In List view, check which task needs your reply. Before approving a change, check the folder and diff. The test session should touch <code>shipping.test.cjs</code> and the fix should touch <code>shipping.cjs</code>.',
+        },
+        {
+          type: 'image',
+          alt: 'List view in CodeAgentSwarm showing project names, agent tasks and statuses',
+          src: '/images/guides/workspace-list.webp',
+          caption: 'Sample tasks. Match the project and activity before replying.',
+        },
+        {
+          type: 'paragraph',
+          text: 'If you closed a coding session, look for a distinctive file name in the available local history. <a href="/en/guides/claude-code-history#session-finder" class="text-neon-cyan hover:text-neon-purple transition-colors">Try finding the shipping test</a> in a sample where Codex wrote the test and Claude Code wrote the fix. For other ways to manage parallel work, see <a href="/en/guides/run-multiple-claude-code-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">multiple Claude Code sessions</a>.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: 'Can you run multiple Claude chats at once?',
-      answer: 'Yes. In the claude.ai web app you can open multiple conversations in separate browser tabs, or use Projects to keep each chat organized around its own files. With Claude Code in the terminal, each session is an independent process, so you can run several in parallel on the same machine.',
+      question: 'Does duplicating a browser tab create a new chat?',
+      answer: 'No. It usually opens the same conversation URL. Start a new chat in the second tab and compare the two URLs after sending a message.',
     },
     {
-      question: 'Can I run two Claude chats at once?',
-      answer: 'Yes. In the browser, open claude.ai in a second tab and start a new conversation, and you have two independent chats. In the terminal, open a second terminal and run claude again to get a second independent Claude Code session.',
+      question: 'Can one Claude chat remember another?',
+      answer: 'Yes, depending on your settings. Check the memory and chat search options for your account. Files in project knowledge are also available to chats in that project.',
     },
     {
-      question: 'Can I have multiple Claude conversations at once?',
-      answer: 'Yes. On claude.ai every conversation is independent, so multiple tabs or multiple Projects give you as many parallel conversations as you want. Note that separate conversations do not share context unless you put shared material in a Project.',
+      question: 'Can both Claude Code sessions use the same repository?',
+      answer: 'Yes. When both can write files, use a different Git worktree for each. Check the paths with git worktree list and run the combined tests after integration.',
     },
     {
-      question: 'How do I run Claude in parallel for coding?',
-      answer: 'Open more than one terminal and run claude in each. Each Claude Code session is its own process with its own context, so they run in parallel without interfering. CodeAgentSwarm makes this easier by giving you multiple terminals in one workspace, with notifications, searchable history and live file diffs.',
-    },
-    {
-      question: 'Can Claude run multiple chats at the same time?',
-      answer: 'Yes. Whether you mean browser conversations or terminal sessions, Claude handles each one independently. You do not need a special plan or pay per chat, but all of them spend from the same usage limits.',
-    },
-    {
-      question: 'Do separate Claude chats share memory or context?',
-      answer: 'No. Each conversation on claude.ai is independent and does not see what other chats discussed, and each Claude Code session in the terminal has its own context window. If you need shared context in the web app, use a Project so every chat inside it can see the same files and instructions.',
+      question: 'Does an extra session increase my usage allowance?',
+      answer: 'No. Check which account and billing method each session uses. Two sessions on one plan can consume the same allowance.',
     },
   ],
 }

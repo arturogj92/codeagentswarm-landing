@@ -14,11 +14,11 @@ export const guide: Guide = {
 This guide helps you choose between the two. It also covers the first sign-in, updates, how to uninstall agy and the errors that appear on a Mac, such as "zsh: command not found: agy".
 
 Once agy is running, we also show how to keep several Antigravity sessions working at the same time on one Mac.`,
-    ctaText: 'CodeAgentSwarm runs on macOS, on Apple Silicon and Intel. Download it free and keep several Antigravity CLI terminals in one window, with the status of each session, notifications and searchable history.',
+    ctaText: 'Keep Antigravity and Codex in one window on macOS. Follow task status, see which session needs input and check the files each agent changed.',
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'Mac'],
     publishedAt: '2026-12-29',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'antigravity-cli-en-mac',
     relatedSlug: 'run-multiple-antigravity-cli-sessions',
   },
@@ -61,7 +61,7 @@ agy`,
           items: [
             'A Mac with Apple Silicon or Intel. Google publishes a build for each, and both install methods pick the right one.',
             'macOS 12 or later if you install with Homebrew. Google gives no minimum version for the CLI. Its desktop app needs macOS 13.',
-            'A Google account. There is a free plan, and the paid Google AI plans raise the limits: see <a href="/en/guides/antigravity-plans-and-pricing" class="' + link + '">Antigravity plans and pricing</a>.',
+            'A Google account. Free and Google AI Plus have weekly limits. Paid Pro and Ultra add a five-hour window and a weekly cap. <a href="/en/guides/antigravity-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Compare plans and prices</a>.',
             'Git is optional, but keep your project in a repository. You can then review and undo every change the agent makes.',
           ],
         },
@@ -125,6 +125,10 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
           ],
         },
         {
+          type: 'paragraph',
+          text: 'With your personal Google account, run <a href="https://antigravity.google/docs/cli/commands/usage/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors"><code>agy usage</code></a> in the same Terminal window after signing in. Check the reset time beside the active model group. If two percentages appear, <a href="/en/guides/antigravity-plans-and-pricing#quota-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">check which quota runs out first</a> before starting another job.',
+        },
+        {
           type: 'heading',
           level: 3,
           id: 'rendering-mode',
@@ -142,12 +146,12 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
         },
         {
           type: 'paragraph',
-          text: 'You can also pay for usage with a Gemini API key. Add <code>"modelProvider": "gemini"</code> to <code>~/.gemini/antigravity-cli/settings.json</code> and the line below to <code>~/.zshrc</code>. Without that setting, the variable has no effect.',
+          text: 'To use API billing, set <code>"modelProvider": "gemini"</code> in <code>~/.gemini/antigravity-cli/settings.json</code>. Load <code>GEMINI_API_KEY</code> in this shell through your secret manager. The check below reports whether it is set without displaying the value. With an API key, monitor usage in Google AI Studio.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: 'export GEMINI_API_KEY="your-api-key"',
+          code: 'if [ -n "${GEMINI_API_KEY:-}" ]; then echo "Key set"; else echo "Key missing"; fi',
         },
       ],
     },
@@ -158,7 +162,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
         {
           type: 'list',
           items: [
-            '<strong>Sandbox:</strong> agy can run commands inside <code>sandbox-exec</code>, which comes with macOS, so there is nothing else to install. Personal accounts start in <code>auto</code> mode, which uses the sandbox and asks you before a risky command runs outside it.',
+            'Check the <a href="/en/guides/antigravity-yolo-mode" class="text-neon-cyan hover:text-neon-purple transition-colors">permission modes</a> before running commands. Auto mode depends on sandbox availability and account eligibility. Open <code>/permissions</code> to inspect the rules.',
             '<strong>Shortcuts:</strong> where Google\'s docs say Alt, press Option. It works without changing your terminal settings.',
             '<strong>Files:</strong> settings and conversations are in <code>~/.gemini/antigravity-cli</code>, MCP servers in <code>~/.gemini/config/mcp_config.json</code> and your instructions for every project in <code>~/.gemini/GEMINI.md</code>.',
           ],
@@ -301,7 +305,7 @@ brew uninstall --cask antigravity-cli`,
       content: [
         {
           type: 'paragraph',
-          text: 'Each <code>agy</code> you open is a separate process, so you can give each one its own task. Tabs in Terminal or iTerm2 are enough for two or three. With more, it gets hard to see which session has finished and which one is waiting for your approval.',
+          text: 'For a shared task, use <a href="/en/guides/antigravity-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">/swarm</a> if your version supports it. For independent tasks, open one session per project. If you have two writers on one repository, put each in a different Git worktree.',
         },
         {
           type: 'image',
@@ -311,7 +315,7 @@ brew uninstall --cask antigravity-cli`,
         },
         {
           type: 'paragraph',
-          text: '<a href="/en" class="' + link + '">CodeAgentSwarm</a> is a desktop app for macOS that shows those sessions in one window. It runs the agy you have just installed, with your own Google account. Each session has its own status, you get a macOS notification when an agent finishes or needs you, and you can search the history of all of them.',
+          text: 'CodeAgentSwarm uses the CLI installed on your Mac. Open an Antigravity task beside a Codex review and follow the status of each. Use the available local Antigravity titles in CodeAgentSwarm 2.6.0 to find an earlier task. To locate a conversation by a word inside a message, <a href="/en/guides/claude-code-history#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">check which agents support that search</a>.',
         },
         {
           type: 'paragraph',
@@ -351,7 +355,7 @@ brew uninstall --cask antigravity-cli`,
     },
     {
       question: 'Can I run several Antigravity sessions at once on a Mac?',
-      answer: 'Yes. Each agy session is its own process. CodeAgentSwarm runs on macOS and shows them in one window, with the status of each session, notifications and searchable history.',
+      answer: 'Yes. Open each session in its own project folder. On macOS, CodeAgentSwarm can show several terminals side by side, with a separate status for each and desktop notifications.',
     },
   ],
 }

@@ -53,6 +53,58 @@ async function prepare(browser, userAgent, width = 1440, architecture, touchPoin
   page.on('pageerror', error => errors.push(error.message))
   return { context, page }
 }
+
+// Guide exercises run locally. A single event records a use, never the
+// search text or amounts, even when the visitor makes several edits.
+async function checkGuideExamples(browser, locale) {
+  const { page, context } = await prepare(browser, iphone, 390)
+  const es = locale === 'es'
+  const guides = base + (es ? '/es/guias/' : '/en/guides/')
+  const uses = () => page.evaluate(() => window.guideEvents
+    .filter(event => event.name === 'guide_example_used').map(event => event.data))
+  const sample = 'local-only-test-490'
+  const leaks = []
+  page.on('request', request => {
+    const data = decodeURIComponent(request.url()) + (request.postData() || '')
+    if (data.includes(sample) || data.includes('91,34')) leaks.push(request.resourceType())
+  })
+  try {
+    await page.goto(guides + (es ? 'historial-claude-code' : 'claude-code-history') + '#session-finder')
+    const history = page.locator('[data-history-example]')
+    const search = history.locator('input[type=search]')
+    await history.locator('fieldset:enabled').waitFor()
+    assert.deepEqual(await uses(), [])
+    assert.equal(await history.locator('details').count(), 3)
+    await history.locator('select').first().selectOption('shop')
+    assert.equal(await history.locator('details').count(), 2)
+    await search.fill('490')
+    await history.locator('summary').tap()
+    assert.match(await history.locator('details[open]').innerText(), /shipping-tests/)
+    await search.fill(sample)
+    assert.equal(await history.locator('details').count(), 0)
+    assert.equal(await page.evaluate(text => JSON.stringify([location.href, localStorage,
+      sessionStorage, document.cookie, window.guideEvents]).includes(text), sample), false)
+    assert.deepEqual(await uses(), [{ example: 'history-search' }])
+
+    await page.goto(guides + (es ? 'planes-y-precios-de-antigravity#precio-por-pais' : 'antigravity-plans-and-pricing#price-by-country'))
+    const prices = page.locator('[data-regional-prices]')
+    const quota = page.locator('[data-quota-windows]')
+    await prices.locator('select:enabled').first().waitFor()
+    assert.deepEqual(await uses(), [])
+    await prices.locator('select').first().selectOption('ES')
+    await prices.locator('select').last().selectOption('12')
+    assert.match(await prices.locator('output').innerText(), /936 EUR/)
+    await quota.locator('select').selectOption('1')
+    assert.match(await quota.locator('[data-quota-period=short] output').innerText(), /20%/)
+    await quota.locator('input[type=checkbox]').tap()
+    assert.equal(await quota.locator('output').count(), 1)
+    await quota.locator('input[type=text]').first().fill('91,34')
+    assert.match(await quota.locator('output').innerText(), es ? /20,66%/ : /20\.66%/)
+    assert.deepEqual(await uses(), [{ example: 'regional-prices' }, { example: 'quota-windows' }])
+    assert.deepEqual(leaks, [])
+  } finally { await context.close() }
+}
+
 async function screenshot(page, name, selector = '[data-guide-product-block]') {
   const block = page.locator(selector)
   await page.evaluate(() => document.fonts.ready)
@@ -350,6 +402,7 @@ async function submit(page) {
       assert.ok((await footer.innerText()).includes(text))
       await context.close()
     }
+    for (const locale of ['en', 'es']) await checkGuideExamples(browser, locale)
     assert.deepEqual(errors, [])
     const result = {
       ok: true, platforms, placements: ['home:feature_videos', 'guides_index:after_first_group', 'guide:final'],

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 import { stripTypeScriptTypes } from 'node:module'
+import { checkHomeGuides } from './home-guide-checks.mjs'
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8')
 const base = 'https://www.codeagentswarm.com'
@@ -36,6 +37,7 @@ for (const [i, locale] of ['en', 'es'].entries()) {
   }
   for (const page of pages) {
     const html = await read(`.next/server/app/${page.path}.html`)
+    if (page.path === locale) checkHomeGuides(html, locale)
     const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
     const text = plain(visible)
     const url = `${base}/${page.path}`

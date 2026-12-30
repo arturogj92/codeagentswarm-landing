@@ -14,11 +14,11 @@ export const guide: Guide = {
 This guide covers the install commands for PowerShell and Command Prompt, the first sign-in, updates and the errors people hit most on Windows. It also helps you choose between native Windows and WSL and shows where the CLI keeps its files.
 
 Once agy is running, we also show how to keep several Antigravity sessions working at the same time on one PC.`,
-    ctaText: 'CodeAgentSwarm runs on Windows. Download it free and keep several Antigravity CLI terminals in one window, with the status of each session, notifications and searchable history.',
+    ctaText: 'Keep Antigravity and Codex in one window on Windows. Follow task status, see which session needs input and check the files each agent changed.',
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'Windows'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'antigravity-cli-en-windows',
     relatedSlug: 'run-multiple-antigravity-cli-sessions',
   },
@@ -67,7 +67,7 @@ agy`,
           items: [
             'Windows 10 or 11, 64-bit, on an x64 or ARM64 processor. The installer detects yours and downloads the matching build.',
             'PowerShell or Command Prompt, both included with Windows.',
-            'A Google account. There is a free plan, and the paid Google AI plans raise the limits: see <a href="/en/guides/antigravity-plans-and-pricing" class="' + link + '">Antigravity plans and pricing</a>.',
+            'A Google account. Free and Google AI Plus have weekly limits. Paid Pro and Ultra add a five-hour window and a weekly cap. <a href="/en/guides/antigravity-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Compare plans and prices</a>.',
             'Windows 11 24H2 with the August 2026 update or later, only if you want the terminal sandbox and <code>auto</code> mode. On older versions agy works, but it does not offer them.',
           ],
         },
@@ -117,16 +117,12 @@ irm https://antigravity.google/cli/install.ps1 | iex`,
         },
         {
           type: 'paragraph',
-          text: 'You can also pay for usage with a Gemini API key. Add <code>"modelProvider": "gemini"</code> to <code>%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json</code> and save the key in an environment variable. Without that setting, the variable has no effect.',
+          text: 'For API billing, set <code>"modelProvider": "gemini"</code> in <code>%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json</code>. Supply <code>GEMINI_API_KEY</code> to the current PowerShell session through your secret manager. Check that the variable exists without printing its value. This test only checks whether it is set.',
         },
         {
           type: 'code',
           language: 'powershell',
-          code: `# For the current PowerShell window
-$env:GEMINI_API_KEY = "your-api-key"
-
-# For every new window
-setx GEMINI_API_KEY "your-api-key"`,
+          code: 'if ($env:GEMINI_API_KEY) { "Key set" } else { "Key missing" }',
         },
       ],
     },
@@ -281,15 +277,15 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
     },
     {
       id: 'quota-display',
-      title: 'Check your quota, and why a widget may say Antigravity is not running',
+      title: 'Why is the Windows quota display empty or out of date?',
       content: [
         {
           type: 'paragraph',
-          text: 'Inside agy, type <code>/usage</code> to see how much you have left for each group of models. From PowerShell, <code>agy usage</code> prints the same information without opening a session.',
+          text: 'For a personal Google account, run <code>agy login --status</code> and <a href="https://antigravity.google/docs/cli/commands/usage/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors"><code>agy usage</code></a> in the same PowerShell or WSL environment where you run the agent. Compare the model group and reset time with <code>/usage</code> in the active session. If your plan shows both limits, <a href="/en/guides/antigravity-plans-and-pricing#quota-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">check which quota runs out first</a>. Gemini API key usage appears in Google AI Studio.',
         },
         {
           type: 'paragraph',
-          text: 'Some third-party quota widgets read those numbers from a small server that Antigravity runs on your PC. A widget that looks for the server with macOS and Linux tools finds nothing on Windows, and says that Antigravity is off while it is working. You can see the same message when your login has expired. Run <code>agy login --status</code> first, then check that the widget supports Windows.',
+          text: 'In CodeAgentSwarm 2.6.0, if neither local Antigravity service responds, the app can request the CLI’s usage report. It caches a successful fallback for three minutes. For an immediate reading after a long task, use the CLI directly. If only WSL finds <code>agy</code>, check the Windows installation separately.',
         },
       ],
     },
@@ -309,7 +305,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
       content: [
         {
           type: 'paragraph',
-          text: 'Each <code>agy</code> you open is a separate process, so you can run one per project or per task. With several PowerShell windows, the hard part is knowing which one has finished and which one is waiting for your approval.',
+          text: 'For a shared task, use <a href="/en/guides/antigravity-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">/swarm</a> if your version supports it. For independent tasks, open one session per project. If you have two writers on one repository, put each in a different Git worktree.',
         },
         {
           type: 'image',
@@ -319,7 +315,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
         },
         {
           type: 'paragraph',
-          text: '<a href="/en" class="' + link + '">CodeAgentSwarm</a> is a desktop app that runs on Windows and puts those sessions in one window. Each one shows its status, you get a Windows notification when an agent finishes or needs you, and you can search the history of all of them.',
+          text: 'In CodeAgentSwarm on Windows, confirm that both sessions point to the intended folders before you assign the work. Use the available local Antigravity titles in CodeAgentSwarm 2.6.0 to find an earlier task. To locate a conversation by a word inside a message, <a href="/en/guides/claude-code-history#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">check which agents support that search</a>.',
         },
         {
           type: 'paragraph',
@@ -359,7 +355,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
     },
     {
       question: 'Can I run several Antigravity sessions at once on Windows?',
-      answer: 'Yes. Each agy session is its own process. CodeAgentSwarm runs on Windows and shows them in one window, with the status of each session, notifications and searchable history.',
+      answer: 'Yes. Open each session in its own project folder. On Windows, CodeAgentSwarm can show several terminals side by side, with a separate status for each and desktop notifications.',
     },
   ],
 }

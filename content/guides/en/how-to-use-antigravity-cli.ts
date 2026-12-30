@@ -5,18 +5,16 @@ export const guide: Guide = {
     slug: 'how-to-use-antigravity-cli',
     locale: 'en',
     title: 'How to Use Antigravity CLI (agy): Install, Commands, and Multiple Sessions',
-    metaTitle: 'Antigravity CLI (agy): Install, Commands & Setup (2026)',
-    metaDescription: 'One-line agy install for macOS, Linux and Windows, essential agy commands, Gemini CLI migration, MCP config, and running parallel Antigravity sessions.',
-    intro: `If you used Gemini CLI and went looking for it recently, you found it gone. On June 18, 2026 Google stopped serving Gemini CLI for free and Google AI Pro and Ultra accounts and moved those users to Antigravity CLI, the <code>agy</code> command. This guide is the practical walkthrough: what Antigravity CLI actually is, how to install it on macOS, Linux, and Windows, the commands you will use every day, and how it picks up your old Gemini config on the first run.
+    metaTitle: 'How to use Antigravity CLI (agy) from install to first task',
+    metaDescription: 'Install agy on Windows, macOS or Linux. Check login and quota, resume a missing chat, verify MCP servers and split a code change between two sessions.',
+    intro: `Install Antigravity CLI with the script for your operating system. Open a new terminal in your project and run agy --version, then agy. After signing in, use agy models to check access and agy usage to see your personal quota.
 
-Antigravity CLI is a single compiled binary with no Node or Python runtime to manage, and it offers Gemini and Claude models in the same terminal instead of Gemini alone. It is also multi-agent by default, so a single agy session dispatches and coordinates its own sub-agents inside a task rather than running as one linear chat.
-
-By the end you will be comfortable using Antigravity CLI on its own, and you will know how to run several independent agy sessions in parallel when one terminal stops being enough.`,
-    ctaText: 'Run multiple Antigravity CLI sessions in one CodeAgentSwarm workspace, each on its own project, with desktop notifications the moment a session finishes and searchable history across all of them.',
+If you already use Gemini CLI, check which settings and MCP servers migrated before starting your first task. The command agy install only works once your terminal can already find agy.`,
+    ctaText: 'Run Antigravity and Codex side by side in CodeAgentSwarm. Check which task needs an answer and review the files each session changed.',
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'agy'],
     publishedAt: '2026-06-29',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'como-usar-antigravity-cli',
     relatedSlug: 'run-multiple-antigravity-cli-sessions',
   },
@@ -31,7 +29,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'Three things make Antigravity CLI different from the tool it replaces, and they are worth understanding before you install it.',
+          text: 'Before you migrate, check the executable, the models your account can use and how you want to split the work.',
         },
         {
           type: 'heading',
@@ -41,7 +39,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'Antigravity CLI ships as a single compiled binary. There is no Node.js or Python to install first, no version mismatch to chase, no global npm package to keep updated. You drop in one executable and run it. That alone removes most of the setup pain people had with the old CLI.',
+          text: 'The installer supplies a single executable called <code>agy</code>, or <code>agy.exe</code> on Windows. The CLI itself runs without Node.js or Python. Projects and MCP servers can still require their own dependencies.',
         },
         {
           type: 'heading',
@@ -51,22 +49,22 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'Gemini CLI had Gemini models. Antigravity CLI has Gemini and Claude models, and the list depends on your plan. On December 29, 2026 the <a href="https://antigravity.google/docs/models" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">official model list</a> has Gemini Helium and Gemini Hydrogen on every plan. Paid Google AI Pro and Ultra add Gemini Neon, Gemini Carbon, Claude Sonnet 5.5, Claude Opus 5.5 and Orchestrator, which plans with one model and works with another. Switch models with <code>/model</code> or <code>--model</code>, and run <code>agy models</code> to see the list for your account. The <a href="/en/guides/antigravity-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity pricing guide</a> has the limits of each plan.',
+          text: 'Run <code>agy models</code> after signing in. Free and Google AI Plus include Gemini Helium and Gemini Hydrogen. Paid Pro and Ultra add models from Google and partners. A trial can have a smaller selection. Compare the output with the <a href="https://antigravity.google/docs/models/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">model catalog</a> and <a href="/en/guides/antigravity-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">the plans and quotas</a>.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Multi-agent by default',
+          text: 'One change or several independent tasks?',
           id: 'multi-agent-default',
         },
         {
           type: 'paragraph',
-          text: 'A single agy session is not a single linear chat. By default it dispatches and coordinates sub-agents within a task, breaking the work into pieces and managing them itself. You give it a goal and it organizes the steps under the hood. That is a real shift from the one-thread mental model most CLIs use.',
+          text: 'One session can delegate subtasks. For a shipping bug, ask one agent to find the fee calculation and another to locate the tests. Ask both for file names and line numbers before anyone edits.',
         },
         {
           type: 'callout',
           variant: 'info',
-          content: 'Multi-agent inside one task is different from running several sessions at once. agy coordinates its own sub-agents for the job in front of it. When you want to work on several independent projects or tasks at the same time, you run several independent agy sessions in parallel, which is exactly what <a href="/en/guides/ai-cli-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">an AI CLI agent swarm</a> is about. More on that in the last section.',
+          content: 'If the tasks need separate edits, choose who owns each file. <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">Try splitting the shipping fix and its regression test</a> before you start a second writer.',
         },
       ],
     },
@@ -77,12 +75,12 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         {
           type: 'heading',
           level: 3,
-          text: 'agy install: the short version',
+          text: 'Do I download agy or run agy install?',
           id: 'agy-install',
         },
         {
           type: 'paragraph',
-          text: 'On macOS and Linux, run <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code>. On Windows, run <code>irm https://antigravity.google/cli/install.ps1 | iex</code> in PowerShell, which installs the binary under <code>%LOCALAPPDATA%</code>. Then open a new terminal and run <code>agy</code>. That is the whole agy install: there is no Node or Python runtime to set up first.',
+          text: 'Start with the installer for your system below. On Windows we checked <code>agy install --help</code> with version 1.5.29. The <code>install</code> subcommand configures paths and shell settings once the executable is already present. If your shell cannot find <code>agy</code>, open a new terminal after installation and check <code>agy --version</code>.',
         },
         {
           type: 'heading',
@@ -129,7 +127,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         {
           type: 'callout',
           variant: 'tip',
-          content: 'No Node, no Python, no package manager. If you have scripts or CI that still install Gemini CLI through npm and sign in with a personal Google account, that path no longer works. Swap it for the install script above and call <code>agy</code> instead of <code>gemini</code>.',
+          content: 'The commands above download and run scripts. Check the source against <a href="https://antigravity.google/docs/cli/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Google’s CLI documentation</a> and inspect the script before running it. On a managed computer use your organization’s approved installation method.',
         },
         {
           type: 'heading',
@@ -173,14 +171,14 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         {
           type: 'list',
           items: [
-            '<code>~/.gemini</code>: the shared home directory Antigravity reuses, so your existing data and history are right where you left them',
+            '<code>~/.gemini</code> contains data for several Google tools. Check each tool’s own directory before moving or cleaning files.',
             '<code>~/.gemini/GEMINI.md</code>: your global instructions file, read on every session, the same way the old CLI used it',
             '<code>~/.gemini/antigravity-cli/settings.json</code>: the Antigravity CLI settings file, where the agy-specific configuration is stored',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Because <code>GEMINI.md</code> is still the global instructions file, any project conventions or persona you wrote for Gemini CLI keep working under agy with zero changes. Drop your rules there and every session reads them.',
+          text: 'Review the instructions in <code>GEMINI.md</code> and check which tools and extensions came across. Keep the original configuration until your first project works.',
         },
         {
           type: 'callout',
@@ -195,12 +193,14 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
       content: [
         {
           type: 'paragraph',
-          text: 'You can do almost everything with a handful of commands and flags. Here are the ones worth knowing from day one.',
+          text: 'From a new terminal, check the installed version, available options and login status. We verified these options in the Windows help for agy 1.5.29. With a Google account, a signed-out status means you need to sign in before checking quota.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: '# Start a new session in the current project\nagy\n\n# Continue your last conversation\nagy -c\n\n# Resume a specific conversation by id\nagy --conversation <id>\n\n# Ask one question and print the answer\nagy -p "Explain what this project does"\n\n# Turbo mode: auto-approve actions, no confirmation prompts\nagy --dangerously-skip-permissions',
+          code: `agy --version
+agy --help
+agy login --status`,
         },
         {
           type: 'heading',
@@ -210,21 +210,21 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'Plain <code>agy</code> starts a new session in whatever directory you are in. <code>agy -c</code> picks up the most recent conversation in that directory right where it ended, which is the one you will reach for most. When you have several conversations and want a specific older one, <code>agy --conversation &lt;id&gt;</code> resumes it by id. <code>agy -p</code> answers one prompt and closes, which is useful in scripts.',
+          text: 'Open the original project folder. Use <code>agy</code> to start, <code>agy -c</code> to continue the most recent conversation there or <code>/resume</code> inside a session to choose one. If the list looks incomplete, <a href="/en/guides/antigravity-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">find a missing agy session</a>. The shell command <code>agy conversations list</code> defaults to the 20 largest conversations, which can hide yesterday’s short chat.',
         },
         {
           type: 'heading',
           level: 3,
-          text: 'Turbo mode (skip permissions)',
+          text: 'Choose what agy can approve',
           id: 'turbo-skip-permissions',
         },
         {
           type: 'paragraph',
-          text: 'The <code>--dangerously-skip-permissions</code> flag is the turbo, auto-approve mode. agy stops asking for confirmation and just runs. It is the fastest way to work, and it is exactly as risky as the name says, so use it on trusted tasks where you are happy for the agent to act without a checkpoint on every step.',
+          text: 'Check <code>/permissions</code> before the first edit. For a review, try <code>agy --mode=plan</code> and ask for the files and tests the change would affect. Review the proposed steps before switching modes.',
         },
         {
           type: 'paragraph',
-          text: 'You may not need it. On a personal account agy starts in <code>auto</code> mode if the sandbox is available: it approves the edits in your project, runs commands inside the sandbox and asks you about the risky ones. Press <strong>Shift+Tab</strong> to change the mode. <code>accept-edits</code> approves edits and asks about commands, and <code>default</code> asks about both.',
+          text: 'The <code>accept-edits</code> mode can approve workspace edits. <code>auto</code> requires a supported sandbox and an eligible account. The separate <code>--dangerously-skip-permissions</code> option requests broad tool approval. Leave it off during setup. <a href="/en/guides/antigravity-yolo-mode" class="text-neon-cyan hover:text-neon-purple transition-colors">Compare the modes and explicit rules</a>.',
         },
         {
           type: 'heading',
@@ -234,7 +234,11 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'You do not have to pass a model flag: agy starts with a default, and whatever you pick persists for the rest of the conversation. To change it, type <code>/model</code> inside a session or start with <code>agy --model &lt;id&gt;</code>. Run <code>agy models</code> to see the ids your plan includes, since the list differs between the free tier and paid Google AI plans.',
+          text: 'Select a model with <code>/model</code> inside a session. To request a specific model at startup, use <code>agy --model &lt;id&gt;</code> with an ID from <code>agy models</code>. For one question in a script, <code>agy -p "Explain the test command"</code> prints the answer and exits. Model calls can consume quota.',
+        },
+        {
+          type: 'paragraph',
+          text: 'With a personal Google account, run <code>agy usage</code>. Read the remaining amount and reset time for the group that contains your model. If two limits appear, <a href="/en/guides/antigravity-plans-and-pricing#quota-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">compare your five-hour and weekly balances</a> before starting another job. With a Gemini API key, check Google AI Studio instead. See Google’s <a href="https://antigravity.google/docs/cli/commands/usage/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">quota guide</a>.',
         },
         {
           type: 'heading',
@@ -244,16 +248,17 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'Antigravity CLI supports MCP servers, and if you imported your Gemini CLI config they are already wired in. Global servers live in <code>~/.gemini/config/mcp_config.json</code> and per-project ones in <code>.agents/mcp_config.json</code>. Add one with <code>agy mcp add</code> or edit the JSON directly, then type <code>/mcp</code> inside a session to check its status.',
+          text: 'After a migration, list configured servers before adding another copy. Global definitions live in <code>~/.gemini/config/mcp_config.json</code>. Check the project’s <code>.agents/mcp_config.json</code> too. Review the command and source of each server before enabling it.',
         },
         {
           type: 'code',
-          language: 'json',
-          code: '// ~/.gemini/config/mcp_config.json\n{\n  "mcpServers": {\n    "my-server": {\n      "command": "npx",\n      "args": ["-y", "@my/mcp-server"]\n    }\n  }\n}',
+          language: 'bash',
+          code: `agy mcp list
+agy mcp add --help`,
         },
         {
           type: 'paragraph',
-          text: 'Once a server is in that file, agy connects to it on the next session and its tools become available inside the agent. The <code>mcpServers</code> format is the one Gemini CLI used. For a remote server, put the address in <code>serverUrl</code> (<code>url</code> also works). Antigravity does not read the old <code>httpUrl</code> and <code>sseUrl</code> keys.',
+          text: 'Use <code>/mcp</code> in the session to check which servers actually connected. If a migrated remote server is missing, verify its URL field and authentication. Keep the output private if it contains internal server names.',
         },
       ],
     },
@@ -263,7 +268,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
       content: [
         {
           type: 'paragraph',
-          text: 'One agy session coordinates sub-agents for the task in front of it. But often you want to push on several fronts at once: a feature in one project, a bug fix in another, docs in a third. Each of those is its own agy session, its own process, with its own conversation and context. Running them at the same time is where a visual workspace earns its place.',
+          text: 'For a shared task, use <code>/swarm</code> if your version offers it. For independent tasks, open a session in each working directory. Before editing the same repository in parallel, use separate Git worktrees and check which files each task will touch.',
         },
         {
           type: 'image',
@@ -273,21 +278,21 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         },
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm is a desktop app for macOS, Windows and Linux built for exactly this. It gives you multiple terminals in one window, and in the SELECT AI AGENT picker you choose the agent per terminal: claude-code, codex cli, or antigravity. Set several terminals to antigravity and you have a control room for parallel agy sessions, all in one place.',
+          text: 'In CodeAgentSwarm on macOS, Windows or Linux, choose Antigravity in one terminal and Codex in another. Point them to their respective folders. Give the first agent the implementation and the second the test.',
         },
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm is not a model provider. Each agy session keeps using your own Google sign-in and your own Antigravity install. The app just gives the sessions a home and adds the things that matter once you are running more than one:',
+          text: 'Each CLI keeps its own sign-in. Two Antigravity sessions under one account can share the same quota. CodeAgentSwarm helps you follow the work in both terminals.',
         },
         {
           type: 'list',
           items: [
             'Per-terminal dynamic titles, so instead of identical "agy" tabs you see what each session is actually doing right now',
             'Desktop notifications the moment a session finishes or stops to ask you something, so you stop babysitting tabs (more in the <a href="/en/guides/codeagentswarm-notifications" class="text-neon-cyan hover:text-neon-purple transition-colors">notifications guide</a>)',
-            'Searchable conversation history across every session, so you can trace what any agy session did and resume it later (see the <a href="/en/guides/claude-code-history" class="text-neon-cyan hover:text-neon-purple transition-colors">conversation history guide</a>)',
+            'In CodeAgentSwarm 2.6.0, search the available local Antigravity titles. For a file buried in a message, <a href="/en/guides/claude-code-history#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">check which other agents support message search</a>.',
             'A kanban board your sessions update themselves over MCP, keeping the big picture in one view',
             'Review approvals for each task. Check the <a href="/en/guides/antigravity-yolo-mode" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI permission modes</a> before allowing unattended work.',
-            'Per-terminal live file diffs, so overlapping edits between sessions never surprise you (see the <a href="/en/guides/view-claude-code-changes-real-time" class="text-neon-cyan hover:text-neon-purple transition-colors">real-time changes guide</a>)',
+            'Review <a href="/en/guides/view-claude-code-changes-real-time" class="text-neon-cyan hover:text-neon-purple transition-colors">file changes</a> before merging and rerun the tests on the combined result.',
           ],
         },
         {
@@ -297,7 +302,7 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
         {
           type: 'callout',
           variant: 'tip',
-          content: 'Start with one agy session to get a feel for the multi-agent behavior. When you find yourself wanting a second and a third going at once, open them as separate terminals in CodeAgentSwarm and let the dynamic titles and notifications keep you oriented. The <a href="/en/guides/antigravity-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity agent swarm guide</a> covers that workflow end to end: worktree isolation, why approval mode does not scale past one agent, and how to keep every session supervisable.',
+          content: 'If both agents change the same file, stop one and check the diff. <a href="/en/guides/antigravity-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Compare native /swarm, Agent View and separate worktrees</a> with the same two-file task.',
         },
       ],
     },
@@ -317,11 +322,11 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
     },
     {
       question: 'Is agy the same thing as Antigravity CLI?',
-      answer: 'Yes. agy is the command you type; Antigravity CLI is the tool it runs. Google ships Antigravity CLI as a single binary called agy, so "agy install" and "install Antigravity CLI" mean the same thing. On Windows the file is agy.exe, in %LOCALAPPDATA%\\agy\\bin.',
+      answer: 'Yes. The executable is agy on macOS and Linux and agy.exe on Windows. Download it first. In agy 1.5.29 the command agy install configures paths and shell settings for the executable you already have.',
     },
     {
       question: 'Is Antigravity CLI free?',
-      answer: 'Yes. You sign in with a Google account and get a free weekly quota, while Google AI Pro and Ultra add higher limits that refresh every five hours. CodeAgentSwarm does not change that, since it is not a model provider. Each agy session keeps using your own Google sign-in, whether you run one session or several in parallel.',
+      answer: 'Yes. Free and Google AI Plus have weekly limits. Paid Google AI Pro and Ultra have both a five-hour limit and a weekly cap. Some Pro trials have lower allowances. With a personal Google account, check agy usage for each model group.',
     },
     {
       question: 'Does Antigravity CLI replace Gemini CLI?',
@@ -329,11 +334,11 @@ By the end you will be comfortable using Antigravity CLI on its own, and you wil
     },
     {
       question: 'What models does Antigravity CLI support?',
-      answer: 'It depends on your plan. Every plan has Gemini Helium and Gemini Hydrogen. Paid Google AI Pro and Ultra add Gemini Neon, Gemini Carbon, Orchestrator, Claude Sonnet 5.5 and Claude Opus 5.5. Switch with /model or --model, and run agy models to see the list for your account.',
+      answer: 'Run agy models after signing in. Free and Google AI Plus include Gemini Helium and Gemini Hydrogen. Paid Pro and Ultra add frontier Gemini models and partner models. Availability varies by account.',
     },
     {
       question: 'How do I run multiple Antigravity CLI sessions at once?',
-      answer: 'Each agy session is an independent process, so you can open several at the same time, one per project or task. The cleanest way is CodeAgentSwarm, a desktop app where you set each terminal to antigravity in the SELECT AI AGENT picker and get dynamic titles, desktop notifications, and searchable history across all of them in one workspace.',
+      answer: 'Open a session in each project directory. For concurrent edits in one repository, separate the files with Git worktrees. Use /swarm for coordinated work if supported, or CodeAgentSwarm to follow Antigravity and other CLIs in one window.',
     },
     {
       question: 'Does Antigravity CLI work on Windows?',

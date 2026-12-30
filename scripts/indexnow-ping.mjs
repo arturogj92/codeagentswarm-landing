@@ -33,6 +33,11 @@ export function changedUrls(files, sitemap) {
       const [, locale, slug] = guide
       urls.add(`${ORIGIN}/${locale}/${locale === 'es' ? 'guias' : 'guides'}/${slug}`)
       urls.add(`${ORIGIN}/${locale}/${locale === 'es' ? 'guias' : 'guides'}`)
+    } else if (file === 'content/antigravity-prices.json') {
+      // The regional dataset is rendered in two articles. It also changes
+      // when a country outside their hand-picked example tables changes.
+      urls.add(ORIGIN + '/en/guides/antigravity-plans-and-pricing')
+      urls.add(ORIGIN + '/es/guias/planes-y-precios-de-antigravity')
     } else if (file === 'content/guides/index.ts' || file === 'content/guides/directory.ts') {
       urls.add(`${ORIGIN}/en/guides`)
       urls.add(`${ORIGIN}/es/guias`)

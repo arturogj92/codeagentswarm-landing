@@ -240,12 +240,12 @@ En esta guía te explico las tres formas reales de montar un enjambre de Kimi Co
         {
           type: 'heading',
           level: 3,
-          text: 'Historial de conversación completo y buscable',
+          text: 'Busca la sesión de Kimi Code por título',
           id: 'historial-conversacion',
         },
         {
           type: 'paragraph',
-          text: 'Kimi Code guarda sus sesiones en local como archivos planos, y CodeAgentSwarm los lee, así que cada conversación de Kimi queda guardada y buscable, incluso entre agentes y CLI distintas. Puedes volver atrás y encontrar lo que un agente decidió ayer, retomarlo o rastrear exactamente qué agente hizo un cambio concreto. Con un enjambre en marcha, ese rastro de auditoría es lo que mantiene todo legible.',
+          text: 'Usa <code>/title</code> en Kimi Code para incluir la función o el archivo en el nombre de la sesión. En CodeAgentSwarm 2.6.0, busca el título local de Kimi y abre el resultado para leer los mensajes disponibles. Consulta <a href="/es/guias/historial-claude-code#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">la búsqueda de mensajes por agente</a> si también usas Codex.',
         },
         {
           type: 'heading',
@@ -347,9 +347,9 @@ En esta guía te explico las tres formas reales de montar un enjambre de Kimi Co
         {
           type: 'list',
           items: [
-            '<strong>Pestañas de terminal:</strong> Está en disco, pero sin nada con qué buscarlo',
-            '<strong>tmux/screen:</strong> Igual, más el scrollback mientras vive el panel',
-            '<strong>CodeAgentSwarm:</strong> Lee las sesiones locales de Kimi Code y las hace buscables entre todos los agentes',
+            '<strong>Pestañas de terminal.</strong> Usa <code>kimi --session</code> para elegir un hilo guardado.',
+            '<strong>tmux o screen.</strong> También puedes revisar la salida conservada en un panel abierto.',
+            '<strong>CodeAgentSwarm.</strong> Filtra por proyecto y busca los títulos disponibles de Kimi Code.',
           ],
         },
         {

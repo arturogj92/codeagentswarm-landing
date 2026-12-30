@@ -90,6 +90,12 @@ test('IndexNow keeps guide and directory changes scoped when llms.txt is regener
   assert.deepEqual(changedUrls(['public/llms.txt', 'messages/es.json'], sitemap), sitemap)
 })
 
+test('a regional price update selects only the two Antigravity pricing articles', () => {
+  const pages = [origin + '/en/guides/antigravity-plans-and-pricing', origin + '/es/guias/planes-y-precios-de-antigravity']
+  const sitemap = [origin + '/en', origin + '/es/guias', origin + '/en/guides/other', ...pages]
+  assert.deepEqual(changedUrls(['scripts/antigravity-prices.mjs', 'content/antigravity-prices.json'], sitemap), pages)
+})
+
 test('IndexNow dry-run cannot send and a missing key prevents submission', async (t) => {
   t.mock.method(console,'log',()=>{})
   const fetch = t.mock.method(globalThis,'fetch',async () => { throw new Error('must not send') })

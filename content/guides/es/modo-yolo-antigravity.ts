@@ -4,205 +4,160 @@ export const guide: Guide = {
   meta: {
     slug: 'modo-yolo-antigravity',
     locale: 'es',
-    title: 'Modo YOLO de Antigravity: cómo funciona de verdad --dangerously-skip-permissions',
-    metaTitle: 'Modo YOLO de Antigravity (agy): saltar permisos (2026)',
-    metaDescription: 'Cómo ejecutar Antigravity CLI en modo YOLO con --dangerously-skip-permissions, qué se salta en realidad, cuándo compensa y cómo acotar el radio de daño.',
-    intro: `El modo YOLO de Antigravity es un flag: <code>agy --dangerously-skip-permissions</code>. Desactiva la confirmación en cada acción que toma el agente, así que <code>agy</code> deja de preguntar y simplemente ejecuta.
+    title: 'Modo YOLO de Antigravity y permisos que agy sigue comprobando',
+    metaTitle: 'Modo YOLO en Antigravity CLI y permisos de agy',
+    metaDescription: 'Comprueba qué hace agy --dangerously-skip-permissions, cuándo elegir auto o accept-edits y por qué algunas acciones siguen bloqueadas. Incluye ejemplos.',
+    intro: `En Antigravity CLI, el llamado modo YOLO se activa con <code>agy --dangerously-skip-permissions</code>. Solicita la aprobación automática de las herramientas. Google denomina <code>always-proceed</code> a este ajuste. Las reglas explícitas siguen importando. Si solo quieres revisar menos ediciones o trabajar en paralelo, prueba las opciones de la tabla.
 
-El nombre no es marketing. Google podría haberlo llamado auto-aprobar, y otros proveedores lo hacen, pero el flag está escrito así a propósito para que no puedas teclearlo por accidente ni dejarlo en un script sin enterarte. Esa honestidad merece respeto: este es el modo en el que el agente edita, borra, instala y ejecuta sin punto de control.
-
-Esta guía cubre qué se salta el flag en realidad, por qué cambia lo rápido que se siente Antigravity y no lo capaz que es, las tres situaciones en las que se gana su sitio de verdad, y las estrategias de contención que lo hacen lo bastante seguro como para dejarlo corriendo.`,
-    ctaText: 'El modo YOLO es más rápido cuando hay varios agentes a la vez y ninguno se para a preguntar. CodeAgentSwarm ejecuta todo un enjambre de sesiones de Antigravity en paralelo, con una notificación en cuanto cualquiera de ellas termina.',
+<a href="#por-que-importa" class="text-neon-cyan hover:text-neon-purple transition-colors">Comparar modos</a> · <a href="#contencion" class="text-neon-cyan hover:text-neon-purple transition-colors">Revisar un comando bloqueado</a>`,
+    ctaText: 'Sigue las preguntas pendientes de cada sesión de Antigravity en CodeAgentSwarm. Revisa los permisos de cada terminal antes de repartir el trabajo.',
     ctaAgent: 'antigravity',
-    highlightedWords: ['Antigravity', 'modo', 'YOLO'],
+    highlightedWords: ['Modo YOLO', 'Antigravity'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-09-01',
+    updatedAt: '2026-12-30',
     alternateSlug: 'antigravity-yolo-mode',
+    relatedSlug: 'enjambre-de-agentes-antigravity',
   },
   sections: [
     {
       id: 'el-flag',
-      title: 'El flag, y qué hace en realidad',
+      title: 'Comprueba qué admite tu versión de agy',
       content: [
-        {
-          type: 'heading',
-          level: 3,
-          text: 'agy --dangerously-skip-permissions: qué salta la bandera',
-          id: 'agy-skip-permissions',
-        },
-        {
-          type: 'paragraph',
-          text: '<code>agy --dangerously-skip-permissions</code> se salta la confirmación en cada acción que cambia algo: escribir un fichero, borrarlo, ejecutar un comando de shell, instalar una dependencia. agy deja de preguntar y simplemente ejecuta. Es el mismo agente tomando las mismas decisiones, así que lo que quita la bandera es tu derecho a veto, no la prudencia del agente.',
-        },
         {
           type: 'code',
           language: 'bash',
-          code: '# Normal: agy pregunta antes de actuar\nagy\n\n# YOLO / turbo: aprueba todo automáticamente, sin confirmaciones\nagy --dangerously-skip-permissions',
+          code: `agy --version
+agy --help`,
         },
         {
           type: 'paragraph',
-          text: 'Por defecto, <code>agy</code> se detiene antes de las acciones que cambian algo y espera a que las apruebes. Leer un fichero es gratis; escribir uno, borrarlo, ejecutar un comando de shell o instalar una dependencia, no. Cada una de esas cosas para al agente hasta que dices que sí.',
+          text: 'La ayuda de agy 1.5.29 en Windows incluía <code>--mode</code>, <code>--sandbox</code> y <code>--dangerously-skip-permissions</code>. Comprobamos la lista sin activar la aprobación automática. La <a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">referencia actual de la CLI</a> describe comportamientos adicionales que dependen de la cuenta y el equipo.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'agy-skip-permissions',
+          text: 'Qué se omite con --dangerously-skip-permissions',
         },
         {
           type: 'paragraph',
-          text: '<code>--dangerously-skip-permissions</code> elimina esa barrera por completo. El agente sigue decidiendo qué hacer exactamente igual y es exactamente igual de capaz que antes. <strong>Lo que cambia es la latencia entre su decisión y la acción</strong>, y por tanto hasta dónde puede llegar sin ti.',
+          text: 'Una herramienta puede ejecutar un comando, hacer una petición web o usar un servicio MCP conectado sin esperar tu confirmación. Una regla explícita de tipo ask puede seguir pidiendo permiso y una de tipo deny puede bloquear la operación. Revisa las reglas activas con <code>/permissions</code>.',
         },
         {
           type: 'callout',
           variant: 'warning',
-          content: 'El flag no hace al agente más agresivo, ni más autónomo al planificar, ni más dispuesto a intentar cosas arriesgadas. Solo elimina tu derecho a veto. Un agente que iba a proponer borrar el directorio equivocado lo sigue proponiendo; lo que pasa es que tú no estás para decir que no.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Esa distinción importa al decidir si usarlo. La pregunta no es "¿me fío más del agente en este modo?", porque es el mismo agente. La pregunta es "¿voy a cazar una acción mala en el aviso, o le habría dado a sí de todas formas?".',
+          content: 'El historial de Git no puede deshacer un mensaje enviado a otro servicio ni un cambio en una base de datos compartida. Mantén la aprobación automática desactivada si hay credenciales de producción, datos privados o scripts que no conoces.',
         },
       ],
     },
     {
       id: 'por-que-importa',
-      title: 'Por qué las confirmaciones cuestan más de lo que parecen costar',
+      title: 'Cuándo elegir plan, accept-edits, auto o Turbo',
       content: [
         {
-          type: 'paragraph',
-          text: 'Responder a una confirmación lleva un segundo. La razón de que el modo YOLO se sienta transformador y no marginalmente cómodo es que el coste no es el segundo, es la <strong>interrupción</strong>.',
+          type: 'table',
+          headers: ['Qué quieres hacer', 'Opción que revisar', 'Límite importante'],
+          rows: [
+            ['Investigar antes de editar', '<code>agy --mode=plan</code>', 'Pide análisis y planificación. Mantén los controles de acceso.'],
+            ['Revisar las ediciones propuestas', 'Request review en <code>/config</code>', 'Comprueba también las reglas y el perfil activo.'],
+            ['Reducir avisos de edición local', '<code>agy --mode=accept-edits</code>', 'Aprueba ediciones en el proyecto. Los comandos siguen las reglas de herramientas.'],
+            ['Usar el aislamiento del terminal y comprobaciones automáticas', '<code>agy --mode=auto</code>', 'Requiere aislamiento compatible y una cuenta que lo admita. Puede volver al modo predeterminado.'],
+            ['Entender una sesión que ya usa Turbo', '<code>always-proceed</code>', 'Aprobación amplia. Revisa las reglas ask y deny.'],
+          ],
         },
         {
           type: 'paragraph',
-          text: 'Un agente sacando adelante una refactorización puede tocar treinta ficheros. En modo de aprobación eso son treinta momentos en los que el agente está parado esperando a un humano, y treinta momentos en los que tú no puedes estar haciendo otra cosa porque el agente está bloqueado en ti. El agente trabaja al ritmo de tu atención en vez de al suyo.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Esto empeora muchísimo con agentes en paralelo, que es el caso que motiva el flag de verdad. Cuatro sesiones de Antigravity en modo de aprobación no te dan cuatro veces el rendimiento; te dan un humano dando vueltas entre cuatro procesos bloqueados, y los agentes se pasan la mayor parte del tiempo esperando. <strong>El modo de aprobación no escala más allá de un agente.</strong> Ese es el argumento real a favor de YOLO, y es el mismo que aplica en <a href="/es/guias/enjambre-de-agentes-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">la guía del enjambre de agentes de Antigravity</a>.',
-        },
-        {
-          type: 'paragraph',
-          text: 'La otra cara es honesta: en modo de aprobación ves cada acción antes de que ocurra, que es un proceso de revisión de verdad. YOLO cambia la revisión continua por una única revisión al final, y ese cambio solo sale bien si el estado final es algo que puedas revisar de verdad.',
+          text: 'Los <a href="https://antigravity.google/docs/cli/modes/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">modos de ejecución de Google</a> distinguen el modo de trabajo del perfil de permisos. Al iniciar <code>agy</code> sin opciones adicionales, puede estar activo el modo automático. Mira el indicador y <code>/config</code> en esa sesión.',
         },
       ],
     },
     {
       id: 'cuando-usarlo',
-      title: 'Las tres situaciones en las que YOLO se gana su sitio',
+      title: 'Cómo reducir las interrupciones al editar',
       content: [
         {
           type: 'paragraph',
-          text: 'Los consejos genéricos en cualquiera de las dos direcciones no sirven aquí. Estos son los casos en los que el intercambio compensa:',
+          text: 'Supón que quieres que el agente actualice una etiqueta y quieres revisar el comando de pruebas. Mira primero en <code>/permissions</code> si ya hay reglas para comandos. En un proyecto de prueba de confianza, prueba este modo de edición.',
         },
         {
-          type: 'list',
-          items: [
-            '<strong>Trabajo mecánico con una meta clara.</strong> Renombrar un símbolo en todo el código, migrar una API obsoleta, actualizar imports después de mover ficheros. El agente va a hacer decenas de ediciones casi idénticas, las habrías aprobado todas, y el diff final es fácil de leer.',
-            '<strong>Cualquier cosa con una suite de tests como red de seguridad.</strong> Si la barrera real es que los tests pasen en verde, la confirmación es una versión peor de la misma comprobación. Deja trabajar al agente y que juzguen los tests.',
-            '<strong>Sesiones en paralelo.</strong> En cuanto llevas más de un agente, el modo de aprobación deja de ser una función de seguridad y pasa a ser un cuello de botella que mantiene parados a todos los agentes.',
-          ],
+          type: 'code',
+          language: 'bash',
+          code: 'agy --mode=accept-edits',
         },
         {
           type: 'paragraph',
-          text: 'Y los casos en los que no:',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Trabajo exploratorio</strong>, cuando todavía estás decidiendo cuál es el cambio correcto. Los avisos son donde diriges.',
-            '<strong>Cualquier cosa que toque infraestructura, credenciales o producción</strong>. El radio de daño de una acción equivocada no lo acota <code>git</code>.',
-            '<strong>Un código que no conoces</strong>, donde todavía no sabes distinguir una edición razonable de una que no lo es leyendo el diff.',
-          ],
+          text: 'Pide únicamente el cambio de la etiqueta. Revisa las diferencias y solicita el comando de pruebas en texto. Lee el script del proyecto antes de autorizar su ejecución. Editar el archivo y ejecutar una prueba son decisiones independientes.',
         },
       ],
     },
     {
       id: 'contencion',
-      title: 'Acotar el radio de daño',
+      title: 'Por qué agy sigue preguntando o bloquea un comando',
       content: [
         {
-          type: 'paragraph',
-          text: 'El modo YOLO es seguro en proporción a lo fácil que te sea deshacerlo. Tres costumbres hacen casi todo el trabajo, y ninguna consiste en fiarte más del agente.',
+          type: 'list',
+          items: [
+            'Identifica la regla aplicable. La <a href="https://antigravity.google/docs/permissions/?tab=cli" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">referencia de permisos de Antigravity</a> indica que deny tiene prioridad sobre ask, y ask sobre allow.',
+            'Comprueba el modo efectivo. Auto depende del aislamiento y del tipo de cuenta. Una cuenta gestionada puede aplicar otras políticas.',
+            'Distingue una decisión de permisos de un error de ejecución. La ausencia de un programa, una restricción del sistema o un servicio caído también pueden impedir el comando.',
+          ],
         },
         {
           type: 'paragraph',
-          text: '<strong>Haz commit antes de empezar.</strong> Esta es toda la estrategia en una línea. Un árbol de trabajo limpio antes de una ejecución sin supervisión significa que toda la salida del agente es un diff que puedes leer, preparar selectivamente o tirar con un solo comando. Cuesta cinco segundos y convierte "qué le ha hecho a mis ficheros" en una revisión de código normal.',
-        },
-        {
-          type: 'paragraph',
-          text: '<strong>Dale a cada agente su propio worktree.</strong> Si varias sesiones YOLO comparten un mismo checkout, se van a editar los ficheros entre ellas y no vas a poder saber de quién era cada cambio. Un worktree de git por agente le da a cada uno un directorio aislado en su propia rama, y eso lo cubre <a href="/es/guias/git-worktrees-para-agentes-de-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">la guía de worktrees</a>.',
-        },
-        {
-          type: 'paragraph',
-          text: '<strong>Acota la tarea, no los permisos.</strong> Una tarea bien especificada es mejor mecanismo de seguridad que una confirmación sobre una tarea vaga. "Actualiza estos cuatro ficheros para usar el cliente nuevo" falla de forma segura. "Limpia el código" no, en ningún modo.',
-        },
-        {
-          type: 'callout',
-          variant: 'tip',
-          content: 'No metas --dangerously-skip-permissions en un alias de shell para agy. El flag es largo a propósito, y esconderlo tras un alias corto significa que tarde o temprano vas a lanzar una sesión exploratoria en modo YOLO sin darte cuenta. Deja el coste de teclearlo; está haciendo su trabajo.',
+          text: 'La opción <code>--sandbox</code> necesita un entorno de aislamiento disponible. Un <a href="/es/guias/git-worktrees-para-agentes-de-ia" class="text-neon-cyan hover:text-neon-purple transition-colors">worktree de Git</a> separa archivos y sigue compartiendo el equipo, las credenciales accesibles y la red. Comprueba qué recursos puede usar el proceso.',
         },
       ],
     },
     {
       id: 'flags-de-sesion',
-      title: 'Los otros flags que conviene conocer al lado',
+      title: 'Cómo volver a una sesión sin añadir el indicador',
       content: [
+        {
+          type: 'paragraph',
+          text: 'Revisa la carpeta de trabajo y los permisos actuales. Elige la conversación con <code>/resume</code> o sustituye <code>ID</code> por su identificador.',
+        },
         {
           type: 'code',
           language: 'bash',
-          code: '# Empezar una sesión nueva en el proyecto actual\nagy\n\n# Continuar tu conversación más reciente\nagy -c\n\n# Retomar una conversación concreta por id\nagy --conversation <id>',
+          code: 'agy --conversation ID',
         },
         {
           type: 'paragraph',
-          text: 'Estos importan para YOLO en concreto porque una ejecución sin supervisión es justo el tipo de sesión a la que vas a querer volver. <code>agy -c</code> retoma la conversación más reciente de ese directorio donde la dejaste, que es la que vas a buscar después de revisar un diff y decidir que el agente necesita otra pasada.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Cuando tengas varias sesiones y necesites una más antigua, <code>agy --conversation &lt;id&gt;</code> la retoma por id. Encontrar ese id es un problemilla aparte, y lo cubre <a href="/es/guias/historial-conversaciones-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">la guía del historial de conversaciones de Antigravity</a>.',
+          text: 'Vuelve a revisar el modo y las reglas. Quitar una opción de inicio no revierte acciones previas. En la <a href="/es/guias/historial-conversaciones-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del historial de Antigravity</a> puedes localizar el identificador de un chat.',
         },
       ],
     },
     {
       id: 'varios-a-la-vez',
-      title: 'Ejecutar varios agentes YOLO sin perder el hilo',
+      title: '¿Hace falta aprobar todo para trabajar en paralelo?',
       content: [
         {
           type: 'paragraph',
-          text: 'El momento en que el modo YOLO compensa es también el momento en que se vuelve difícil de supervisar. Los agentes que nunca se paran a preguntar tampoco se anuncian, así que una sesión que terminó hace veinte minutos tiene exactamente la misma pinta que una que sigue trabajando, y una sesión que ha salido mal tiene exactamente la misma pinta que una que va bien.',
+          text: 'No. En una tarea coordinada, consulta las peticiones del <a href="/es/guias/enjambre-de-agentes-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">tablero de /swarm</a>. Para sesiones independientes, usa <a href="/es/guias/ejecutar-multiples-sesiones-antigravity-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">Agent View en versiones compatibles</a> o los terminales originales.',
         },
         {
           type: 'paragraph',
-          text: '<a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a>, el espacio de trabajo de escritorio para ejecutar varios agentes de IA de terminal en paralelo, le da a cada sesión de Antigravity su propio terminal con estado en vivo, así que ves de un vistazo qué agentes trabajan, cuáles esperan y cuáles han terminado, y lanza una notificación de escritorio en cuanto cualquiera acaba. Junto con un worktree por agente, eso es lo que convierte un enjambre de sesiones YOLO en algo supervisable y no solo rápido.',
+          text: 'En CodeAgentSwarm 2.6.0, activar Turbo en un terminal nuevo de Antigravity añade <code>--dangerously-skip-permissions</code>. Déjalo desactivado si quieres mantener la revisión habitual. Usa las <a href="/es/guias/notificaciones-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">notificaciones</a> para volver a la sesión que necesite respuesta.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: '¿Qué es el modo YOLO en Antigravity CLI?',
-      answer: 'Es el modo de aprobación automática, que se activa con agy --dangerously-skip-permissions. Antigravity deja de pedir confirmación antes de las acciones que cambian cosas (escribir ficheros, ejecutar comandos, instalar dependencias) y simplemente las ejecuta.',
+      question: '¿Cuál es la opción de modo YOLO en Antigravity?',
+      answer: 'La opción es --dangerously-skip-permissions. Solicita aprobación automática amplia. Comprueba las reglas explícitas de tipo ask y deny antes de confiar en su comportamiento.',
     },
     {
-      question: '¿El modo YOLO hace a Antigravity más capaz?',
-      answer: 'No. Es exactamente el mismo agente tomando exactamente las mismas decisiones. Lo único que cambia es que se elimina tu paso de aprobación, así que el agente llega más lejos sin esperarte. No se vuelve más agresivo ni más autónomo al planificar.',
+      question: '¿Es lo mismo Auto que Turbo?',
+      answer: 'No. Auto utiliza el aislamiento del terminal en equipos y cuentas compatibles. Turbo corresponde a una aprobación automática más amplia mediante always-proceed.',
     },
     {
-      question: '¿Es seguro --dangerously-skip-permissions?',
-      answer: 'Es tan seguro como tu capacidad de deshacerlo. Haz commit antes de empezar para que la salida del agente sea un diff revisable, dale a cada agente su propio worktree de git para que las sesiones en paralelo no choquen, y mantén la tarea bien acotada. No lo uses en infraestructura, credenciales, producción, ni en un código que no puedas revisar leyendo el diff.',
+      question: '¿Puedo reducir los avisos de edición y revisar los comandos?',
+      answer: 'Comprueba agy --mode=accept-edits. Aprueba ediciones del proyecto y mantiene las reglas de comandos y herramientas. Revisa la configuración activa.',
     },
     {
-      question: '¿Cómo ejecuto agy con --dangerously-skip-permissions?',
-      answer: 'Teclea la bandera entera al iniciar la sesión: agy --dangerously-skip-permissions. A partir de ahí agy aprueba automáticamente cada acción de esa tirada. Haz commit antes de empezar para que la salida sea un diff revisable, mantén la tarea bien acotada y dale a cada sesión en paralelo su propio worktree de git.',
-    },
-    {
-      question: '¿Existe una bandera agy skip permissions?',
-      answer: 'Sí, y es --dangerously-skip-permissions, no hay otra. No existe una opción más corta: la bandera está escrita así a propósito para que no puedas teclearla por accidente ni dejarla en un script sin enterarte. Se salta la confirmación al escribir ficheros, borrarlos, ejecutar comandos de shell e instalar dependencias.',
-    },
-    {
-      question: '¿Por qué el flag tiene un nombre tan alarmante?',
-      answer: 'A propósito, para que no puedas teclearlo por accidente ni dejarlo en un script sin enterarte. Por eso mismo no deberías esconderlo tras un alias de shell: el coste de teclearlo está haciendo su trabajo.',
-    },
-    {
-      question: '¿Cuándo compensa de verdad el modo YOLO?',
-      answer: 'Tres casos: trabajo mecánico con meta clara (renombrados masivos, migraciones de API), cualquier cosa donde la barrera real sea una suite de tests, y siempre que ejecutes más de un agente a la vez. El modo de aprobación no escala más allá de un solo agente, porque un humano no puede desbloquear cuatro procesos en espera.',
-    },
-    {
-      question: '¿Cómo ejecuto varias sesiones YOLO de Antigravity a la vez?',
-      answer: 'Cada sesión de agy es un proceso independiente, así que puedes abrir varias. Dale a cada una su propio worktree de git para que no se editen los ficheros entre ellas, y usa un espacio de trabajo como CodeAgentSwarm para mantener todas las sesiones visibles con su estado y recibir una notificación cuando alguna termine.',
+      question: '¿Un worktree de Git aísla a un agente desatendido?',
+      answer: 'Un worktree separa copias de trabajo. No aísla el sistema, las credenciales ni los servicios activos. Mantén los recursos sensibles fuera del alcance del agente.',
     },
   ],
 }

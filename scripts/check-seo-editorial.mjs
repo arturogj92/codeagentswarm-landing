@@ -46,6 +46,13 @@ for (const locale of ['en', 'es']) {
     const markup = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
     assert.equal((markup.match(/<main\b/g) ?? []).length, 1, locale + route)
     assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, locale + route)
+    if (route !== '/beta' && route !== '/ios') {
+      const header = markup.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? ''
+      for (const id of ['feature-videos', 'pricing', 'faq', 'download']) {
+        const href = `href="/${locale}#${id}"`
+        assert.equal(header.split(href).length - 1, 2, locale + route + ' desktop and mobile ' + href)
+      }
+    }
     assert.doesNotMatch(markup, /\b(?:beta|survey|header|common|footer|localeSwitcher)\.[\w.]+/, locale + route)
   }
   const base = locale === 'en' ? '/en/guides' : '/es/guias'
@@ -66,7 +73,12 @@ for (const locale of ['en', 'es']) {
     assert.ok(sections.get(card.topic)?.includes(`href="${path}"`), 'Misplaced guide ' + path)
   }
   const topic = slug => cards.find(card => card.slug === (locale === 'en' ? slug : paths.get('/en/guides/' + slug).meta.alternateSlug))?.topic
-  for (const [slug, section] of [['ai-cli-agent-swarm', 'shipping-lab'], ['claude-code-weekly-limit-daily-budget', 'quota-calculator']]) {
+  for (const [slug, section] of [
+    ['ai-cli-agent-swarm', 'shipping-lab'],
+    ['claude-code-weekly-limit-daily-budget', 'quota-calculator'],
+    ['claude-code-history', 'session-finder'],
+    ['antigravity-plans-and-pricing', locale === 'es' ? 'precio-por-pais' : 'price-by-country'],
+  ]) {
     const meta = paths.get('/en/guides/' + slug).meta
     const destination = base + '/' + (locale === 'en' ? meta.slug : meta.alternateSlug)
     assert.ok(links.includes(destination + '#' + section), 'Missing shortcut in ' + base)
@@ -184,6 +196,13 @@ const corrected = new Set([
   'how-to-use-grok-build', 'grok-build-on-windows', 'grok-build-on-linux',
   'opencode-on-windows', 'opencode-on-linux', 'opencode-agent-swarm',
   'run-multiple-opencode-sessions', 'opencode-conversation-history',
+  'claude-code-history', 'claude-code-history-complete-guide',
+  'codex-cli-conversation-history', 'antigravity-cli-conversation-history',
+  'kimi-code-conversation-history', 'grok-build-conversation-history',
+  'run-multiple-claude-chats', 'cursor-cli-conversation-history',
+  'opencode-vs-cursor', 'opencode-yolo-mode',
+  'antigravity-plans-and-pricing', 'antigravity-yolo-mode', 'antigravity-agent-swarm',
+  'how-to-use-antigravity-cli', 'antigravity-cli-on-windows', 'antigravity-cli-on-mac', 'antigravity-cli-on-linux',
   't3-code-vs-codeagentswarm', 'paseo-vs-codeagentswarm', 'vibe-kanban-vs-codeagentswarm',
   'nimbalyst-vs-codeagentswarm', 'superset-vs-codeagentswarm', 'claude-squad-vs-codeagentswarm',
   'best-tools-to-run-multiple-ai-coding-agents',
@@ -207,6 +226,76 @@ for (const guide of catalog.filter(g => corrected.has(g.meta.locale === 'en' ? g
   assert.equal(schemas.find(s => s['@type'] === 'Article').dateModified, guide.meta.updatedAt)
   assert.deepEqual(schemas.find(s => s['@type'] === 'FAQPage').mainEntity.map(q => ({ question: q.name, answer: q.acceptedAnswer.text })), guide.faq)
   const englishSlug = guide.meta.locale === 'en' ? guide.meta.slug : guide.meta.alternateSlug
+  const examples = guide.sections.flatMap(s => s.content.filter(b => b.type === 'code'))
+  if (englishSlug === 'opencode-yolo-mode') {
+    const config = examples.find(b => b.language === 'json')
+    assert.ok(config, path)
+    const { permissions } = JSON.parse(config.code)
+    assert.deepEqual(permissions.map(rule => [rule.action, rule.resource, rule.effect]), [
+      ['shell', '*', 'ask'],
+      ['shell', 'git status --short --branch', 'allow'],
+      ['shell', 'git push *', 'deny'],
+    ])
+  }
+  if (englishSlug === 'opencode-vs-cursor') {
+    const cost = guide.meta.locale === 'es' ? 'comparativa-precios' : 'comparison-pricing'
+    assert.ok(html.includes('id="' + cost + '"'), 'Saved cost link for ' + path)
+    assert.ok(html.includes('node --test shipping.test.cjs') && html.includes('#shipping-lab'))
+  }
+  if (englishSlug === 'run-multiple-claude-chats') {
+    assert.deepEqual(examples.map(b => b.code), ['claude --worktree shipping-tests', 'claude --worktree shipping-fix', 'git worktree list'])
+  }
+  if (englishSlug === 'cursor-cli-conversation-history') {
+    assert.ok(html.includes('agentCapabilities.loadSession: true') && html.includes('grok sessions search'))
+    assert.ok(examples.every(b => !b.code.includes('cursor-agent update')), 'Diagnose before updating')
+  }
+  if (englishSlug === 'how-to-use-antigravity-cli' || englishSlug.startsWith('antigravity-cli-on-')) {
+    const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+    for (const text of ['agy login --status', 'agy usage', 'Google AI Studio', 'Google AI Plus',
+      '#quota-windows"', '#search-coverage"']) assert.ok(markup.includes(text), path + ' needs ' + text)
+    assert.ok(examples.every(b => !b.code.includes('--dangerously-skip-permissions')), path)
+    if (englishSlug === 'how-to-use-antigravity-cli') {
+      assert.ok(markup.includes('agy install --help') && markup.includes('agy mcp list'), path)
+    }
+  }
+  if (englishSlug === 'antigravity-agent-swarm') {
+    assert.ok(html.includes('/swarm board') && html.includes('/agents') && html.includes('shipping.test.cjs'))
+  }
+  if (englishSlug === 'antigravity-yolo-mode') {
+    assert.ok(html.includes('agy --mode=accept-edits') && html.includes('/permissions'))
+    assert.ok(examples.every(b => !b.code.includes('--dangerously-skip-permissions')))
+  }
+  if (englishSlug === 'antigravity-plans-and-pricing') {
+    const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+    const prices = markup.match(/<fieldset[^>]*data-regional-prices[^>]*>([\s\S]*?)<\/fieldset>/)?.[1]
+    const windows = markup.match(/<fieldset[^>]*data-quota-windows[^>]*>([\s\S]*?)<\/fieldset>/)?.[1]
+    const catalog = JSON.parse(await read('content/antigravity-prices.json'))
+    const es = guide.meta.locale === 'es'
+    const { comparePrices, priceText } = await import(moduleUrl(await read('components/guides/regional-prices.ts')))
+    const section = guide.sections.find(s => s.id === (es ? 'precio-por-pais' : 'price-by-country'))
+    const regionCount = catalog.rows.length + (es ? ' regiones' : ' regions')
+    assert.ok(guide.meta.metaDescription.includes(regionCount), path)
+    assert.ok(section.content.some(block => block.text?.includes(regionCount)), path)
+    // Keep the readable fallback table in sync after a regional price refresh.
+    const listed = section.content.find(block => block.type === 'table').rows
+    for (const [country, pro, ultra] of listed) {
+      const rate = catalog.rows.find(item => item[guide.meta.locale] === country)
+      assert.ok(rate, 'Unknown territory: ' + country)
+      assert.deepEqual([pro, ultra], [rate.pro, rate.ultra].map(n => priceText(n, rate.currency, es)), country)
+    }
+    assert.ok(prices?.includes(catalog.date) && windows, path)
+    const options = prices.match(/<select[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? ''
+    assert.equal((options.match(/<option\b/g) ?? []).length, catalog.rows.length, path)
+    const row = catalog.rows.find(item => item.code === (es ? 'ES' : 'US'))
+    const { difference } = comparePrices(row, 1)
+    assert.ok(prices.includes(priceText(difference, row.currency, es)), 'Local monthly default: ' + path)
+    for (const months of [1, 12]) {
+      const amount = priceText(comparePrices(row, months).difference, row.currency, es).split(' ')[0]
+      const local = es ? amount + ' €' : '$' + amount
+      assert.ok(section.content.some(block => block.text?.includes(local)), 'Update the price example for ' + path)
+    }
+    assert.ok(windows.includes('44%') && windows.includes(es ? '4 puntos' : '4 percentage points'))
+  }
   assert.doesNotMatch(JSON.stringify(guide), /Turbo(?: mode)? (?:auto-approves|aprueba solo|aprueba automáticamente)/i)
   if (englishSlug === 'claude-code-yolo-mode-explained') {
     assert.ok(html.includes('Block selected Git commands') && html.includes('bypassPermissions'))
@@ -219,6 +308,25 @@ for (const guide of catalog.filter(g => corrected.has(g.meta.locale === 'en' ? g
   }
   if (englishSlug === 'run-multiple-antigravity-cli-sessions') {
     assert.ok(html.includes('agy agentview') && html.includes('1.6.0') && html.includes('1.5.29'))
+  }
+  if (englishSlug === 'claude-code-history') {
+    const example = html.match(/<section id="session-finder"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(example?.includes('data-history-example'), path + ' needs the history exercise')
+    assert.equal((example.match(/<summary\b/g) ?? []).length, 3, path + ' initial matches without JS')
+    for (const folder of ['shipping-tests', 'shipping-fix', 'tutorial']) assert.ok(example.includes(folder))
+    assert.match(example, /<input[^>]*type="search"[^>]*value="shipping\.cjs"/)
+    const coverage = html.match(/<section id="search-coverage"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(coverage?.includes('2.6.0'))
+    for (const name of ['Claude Code', 'Codex CLI', 'Pi', 'Devin CLI', 'Muse Code', 'Cline', 'GitHub Copilot CLI',
+      'Antigravity CLI', 'OpenCode 1', 'Kimi Code', 'Grok Build', 'Cursor Agent']) {
+      assert.ok(coverage.includes(name), 'Missing agent from history table: ' + name)
+    }
+  }
+  if (['claude-code-history-complete-guide', 'codex-cli-conversation-history',
+    'opencode-conversation-history', 'antigravity-cli-conversation-history'].includes(englishSlug)) {
+    const demo = paths.get('/en/guides/claude-code-history').meta
+    const slug = guide.meta.locale === 'en' ? demo.slug : demo.alternateSlug
+    assert.ok(html.includes('href="' + pathOf({ locale: guide.meta.locale, slug }) + '#session-finder"'), path)
   }
   if (budgetGuides.has(englishSlug)) {
     const section = html.match(/<section id="quota-calculator"[^>]*>([\s\S]*?)<\/section>/)?.[1]

@@ -34,8 +34,8 @@
       "eyebrow": "Core capabilities",
       "terminals": "Parallel AI Agents",
       "terminalsDesc": "Multiple coding agents working side by side",
-      "searchableChats": "Search Everything",
-      "searchableChatsDesc": "Full conversation history, never lose context",
+      "searchableChats": "Search History",
+      "searchableChatsDesc": "Find a session by project and agent",
       "codePreview": "Real-Time Visibility",
       "codePreviewDesc": "Live diffs and change tracking",
       "kanban": "Agentic Task Board",
@@ -133,7 +133,7 @@
       "git": "Integrated Git panel with live diffs and commit context.",
       "kanban": "MCP-powered Kanban your agents can read and update.",
       "mcp": "MCP Marketplace: GitHub, Notion, Slack, Supabase, Brave Search, Playwright, PostgreSQL, and more.",
-      "history": "Full AI CLI conversation history. Search any session instantly.",
+      "history": "Search available local sessions and preview the messages before reopening a chat.",
       "fileTracking": "Real-time change tracking so you always know what each agent modified."
     }
   },
@@ -161,8 +161,8 @@
         "description": "Live diffs while Claude edits. Dynamic titles showing what each agent is doing. Know exactly what changed without checking git afterwards."
       },
       "history": {
-        "title": "Full Conversation History",
-        "description": "Every decision, every explanation, every snippet - searchable. Recover context from 3 weeks ago in seconds. Never repeat a prompt because it 'got lost'."
+        "title": "Find a past conversation",
+        "description": "Search for a filename in Claude Code and Codex messages. Filter by project to see which agent wrote the test and which one fixed the bug."
       },
       "turboMode": {
         "title": "Turbo Mode (Skip Permissions)",
@@ -262,8 +262,8 @@
         "subtitle": "Live diffs. No surprises. Always know what Claude touched."
       },
       "search": {
-        "title": "Find Any Chat",
-        "subtitle": "That prompt from 2 weeks ago? Still there. Search it."
+        "title": "Find a Chat",
+        "subtitle": "Search available conversations by title."
       }
     },
     "title": "Loved by",
@@ -299,7 +299,7 @@
         "tasks": "Assign tasks. Agents read and execute them on their own.",
         "notifications": "Alerts when they're done. Stop watching agent windows.",
         "diffs": "See what changes as they work. Zero surprises.",
-        "history": "That prompt from 3 weeks ago? Still there. Search it."
+        "history": "Compare a Codex test with the Claude Code fix in another conversation."
       }
     },
     "stats": {
@@ -467,7 +467,7 @@
         "description": "Expand beyond Claude to support multiple AI CLI agents.",
         "features": {
           "codex": "Codex CLI integration",
-          "grokBuild": "Run multiple Grok Build agents with searchable history and real-time change tracking in a single app.",
+          "grokBuild": "Run Grok Build alongside your other agents. Find a saved title and review the current changes.",
           "antigravity": "Antigravity CLI compatibility",
           "opencode": "opencode support",
           "orchestration": "Unified agent orchestration"
@@ -542,20 +542,20 @@
       "a3": "Yes. CodeAgentSwarm shows live file changes and session status, so you can follow what each agent is doing and review its changes. Review the diff and run the relevant checks before committing or merging.",
       "q4": "Does CodeAgentSwarm support notifications for every AI coding agent?",
       "a4": "Yes. CodeAgentSwarm sends a desktop notification when any agent finishes a task, needs your input or encounters an error.",
-      "q5": "How does conversation history work?",
-      "a5": "CodeAgentSwarm saves the full conversation history of every supported CLI across sessions. Search any past chat, decision, or code snippet instantly. Session history is fully searchable, so you never lose context or have to repeat explanations.",
+      "q5": "How do I search conversations across coding agents?",
+      "a5": "Open Conversation History, enter a filename or error, then filter by project and agent. In CodeAgentSwarm 2.6.0 you can search messages in local Claude Code and Codex sessions. For agents such as Kimi Code and Antigravity, find the title and open the preview. Results depend on the files and formats available on this computer.",
       "q6": "Can I control what my AI CLI agents have access to?",
-      "a6": "Yes. Visual permission settings control the files and actions available to each agent. You can approve sensitive operations while Turbo Mode handles the safe routine ones within the limits you set.",
+      "a6": "Yes. Review permissions for the agent you are using. The available controls vary by CLI. Turbo Mode can skip approval prompts, so check the project and permission scope before turning it on.",
       "q7": "Does CodeAgentSwarm support MCP tools and the MCP marketplace?",
       "a7": "CodeAgentSwarm includes an MCP marketplace for configuring integrations such as GitHub, Notion, Supabase and Playwright. Available tools and configuration options depend on the selected agent and MCP server.",
       "q8": "Does CodeAgentSwarm help prevent context loss in AI CLI agents?",
-      "a8": "Yes. CodeAgentSwarm keeps searchable conversation history across agent sessions, shows each agent's changes in real time and ties every session to its project. Past work stays easy to find and resume.",
+      "a8": "Yes. Preview a saved conversation, check the project and compare the current files with the last result before you resume. CodeAgentSwarm reads supported local history. Keep a separate backup for conversations you need to retain.",
       "q9": "Why not just use tmux?",
       "a9": "tmux is a good fit when you want terminal panes and are comfortable configuring your own workflow. CodeAgentSwarm adds project tasks, session status, notifications, searchable conversation history and file-change review in a desktop app. Choose it when you want those controls together or use agents from several providers.",
       "q10": "Can I run Claude Code and Codex CLI at the same time?",
       "a10": "Yes. Each agent session is an independent process, so Claude Code and Codex CLI can run at the same time. Pick the agent for each session and run as many as your plan allows.",
       "q11": "Does CodeAgentSwarm work with Antigravity CLI?",
-      "a11": "Yes. CodeAgentSwarm runs Antigravity CLI (agy), Google's official successor to the retired Gemini CLI, alongside the other supported agents, with shared notifications, searchable history and live diffs for every agent.",
+      "a11": "Yes. Run Antigravity CLI (agy) beside your other coding agents, receive notifications and review file changes. In Conversation History, find the saved title and open its available messages.",
       "q12": "Can I mix different AI CLI agents in one swarm?",
       "a12": "Yes. A single CodeAgentSwarm workspace can run Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline side by side. Use the best agent for each task and supervise all of them from one place.",
       "q13": "What is an AI CLI agent swarm?",
@@ -563,11 +563,11 @@
       "q14": "Does CodeAgentSwarm work with OpenCode?",
       "a14": "Yes. CodeAgentSwarm runs OpenCode alongside the other supported agents. Add one or several OpenCode sessions to the same swarm.",
       "q15": "Does CodeAgentSwarm work with Kimi Code?",
-      "a15": "Yes. Kimi Code CLI by Moonshot is a first-class agent in CodeAgentSwarm, alongside the other supported agents. Pick Kimi Code from the launcher like any other agent and it gets the same notifications, searchable conversation history and live diffs. You can run a full swarm of Kimi Code sessions or mix it with the other CLIs.",
+      "a15": "Yes. Choose Kimi Code from the launcher to run one or several sessions, alone or with other agents. Follow notifications, review file changes and find saved conversations by title.",
       "q16": "What is an Agentic Development Environment (ADE), and is CodeAgentSwarm one?",
       "a16": "An Agentic Development Environment is a workspace built around delegating software tasks to AI coding agents, running them in isolated or parallel sessions and reviewing their results. CodeAgentSwarm is an ADE: it lets you direct your coding agents from one place while keeping tasks, notifications, history and permissions visible.",
       "q17": "Does CodeAgentSwarm work with Grok Build?",
-      "a17": "Yes. CodeAgentSwarm runs xAI's Grok Build CLI (the grok command) as a first-class agent, so you can supervise several Grok Build agents alongside Claude Code, Codex or any other supported CLI. You install and log into Grok Build yourself, and CodeAgentSwarm adds desktop notifications, live diffs for every agent, searchable history and per-project switching.",
+      "a17": "Yes. Install and sign in to Grok Build by xAI, then select it in CodeAgentSwarm. You can run several sessions, follow notifications, review file changes and find saved conversation titles across projects.",
       "q18": "Does CodeAgentSwarm work with Cursor Agent CLI?",
       "a18": "Yes. CodeAgentSwarm connects to the official cursor-agent CLI through ACP. It streams text and tool activity, exposes Agent, Plan and Ask modes, handles permissions and cancellation, respects .cursor/mcp.json and enables resume only when the installed Cursor version advertises loadSession support.",
       "q19": "Is CodeAgentSwarm free, and which operating systems does it support?",
@@ -663,7 +663,7 @@
   "beta": {
     "hero": {
       "headline": "Join the Open Beta",
-      "subheadline": "Join the Open Beta and run Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline in parallel, with live status, notifications and full conversation history. Pro is included during the beta.",
+      "subheadline": "Join the Open Beta and run Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline in parallel, with live status, notifications and conversation history. Pro is included during the beta.",
       "microcopy": "Works on macOS 12+, Windows 10/11 and Linux. Cursor Agent runs natively on Windows.",
       "primaryCta": "Join Beta Now",
       "primaryCtaHint": "(Step 1)",
@@ -703,12 +703,12 @@
         "description": "See code changes in real time with live diffs. Dynamic agent titles show what each AI agent is doing."
       },
       "point5": {
-        "title": "Full Conversation History",
-        "description": "Complete AI CLI conversation history across all sessions. Search any past decision or code snippet instantly."
+        "title": "Find a past conversation",
+        "description": "Search for a filename in Claude Code and Codex messages. Filter by project to see which agent wrote the test and which one fixed the bug."
       },
       "point6": {
         "title": "Permissions & Turbo Mode",
-        "description": "Manage AI CLI permissions and file access visually. Turbo Mode auto-approves safe actions while you control sensitive operations."
+        "description": "Review the permissions for the agent you plan to use. Check what it can run without asking before starting a task."
       }
     },
     "form": {
@@ -805,7 +805,7 @@
   "guides": {
     "sectionTitle": "Get started with",
     "sectionHighlight": "CodeAgentSwarm",
-    "sectionSubtitle": "Choose a guide for the agent you already use.",
+    "sectionSubtitle": "Open a guide for your agent or try an example in your browser.",
     "readGuide": "Read guide",
     "featured": {
       "0": {
@@ -826,8 +826,8 @@
       "title": "Skip the manual setup: this is what it looks like in CodeAgentSwarm",
       "copy": "Claude Code, Codex, opencode, Kimi Code and Antigravity in one supervised workspace. No tmux, no window juggling, zero context switching.",
       "history": {
-        "title": "Find that conversation. Pick up where you left off.",
-        "copy": "Search conversation content, filter by project and agent, and resume beside your other terminals."
+        "title": "Find the conversation behind a change",
+        "copy": "Filter available conversations by project and agent. Preview the messages before reopening a session."
       },
       "parallel": {
         "title": "Keep your parallel agents in view",
@@ -838,7 +838,7 @@
         "copy": "Use a Git worktree per terminal to separate file edits, then review the changes before merging."
       },
       "agentTitle": "Your {agent} sessions, in one window.",
-      "agentCopy": "Run {agent} alongside your other agents. Search their history and see when a session needs your attention.",
+      "agentCopy": "Run {agent} alongside your other agents. Check file changes and see which session needs your attention.",
       "workspaceLabel": "Your agent workspace",
       "workspaceAlt": "CodeAgentSwarm in List mode with ten agent sessions, current activities and project shortcuts",
       "workspaceCaption": "Ten agents, one list. See what each session is working on.",
@@ -859,16 +859,16 @@
       "context": {
         "claudeCode": "Run multiple Claude Code agents with searchable history and real-time change tracking in a single app.",
         "codex": "Run multiple Codex CLI agents with searchable history and real-time change tracking in a single app.",
-        "opencode": "Run OpenCode sessions side by side in CodeAgentSwarm. Search past conversations and check file changes by project.",
-        "kimiCode": "Run multiple Kimi Code agents with searchable history and real-time change tracking in a single app.",
-        "grokBuild": "Run multiple Grok Build agents with searchable history and real-time change tracking in a single app.",
+        "opencode": "Open two OpenCode sessions in CodeAgentSwarm. Review file changes in each project and see which session needs your input.",
+        "kimiCode": "Run Kimi Code sessions side by side. Find a conversation by title and review file changes by project.",
+        "grokBuild": "Run Grok Build alongside your other agents. Find a saved title and review the current changes.",
         "cursorAgent": "Run Cursor Agent CLI through ACP with streaming Chat, visible permissions and project history in a single app.",
         "devin": "Use Devin CLI in CodeAgentSwarm for macOS, Windows and Linux. Provider access and billing are separate.",
         "pi": "Use Pi in CodeAgentSwarm for macOS, Windows and Linux. Provider access and billing are separate.",
         "muse": "Use Muse Code in CodeAgentSwarm for macOS, Windows and Linux. Provider access and billing are separate.",
         "copilot": "Use GitHub Copilot CLI in CodeAgentSwarm for macOS, Windows and Linux. Your GitHub Copilot plan or BYOK provider is billed separately.",
         "cline": "Use Cline in CodeAgentSwarm for macOS, Windows and Linux, in beta. Your model provider or Cline account is billed separately.",
-        "antigravity": "Run multiple Antigravity CLI agents with searchable history and real-time change tracking in a single app.",
+        "antigravity": "View Antigravity CLI sessions in one workspace. Check each project, review diffs and find past conversations by title.",
         "multi": "Give Claude Code and Codex a task each. Follow both sessions in CodeAgentSwarm, review the changes and see which one needs your input.",
         "comparison": "Try CodeAgentSwarm with two tasks in the same project. Compare file changes, approvals and conversation history. Pro is free during beta."
       },

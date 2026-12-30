@@ -14,11 +14,11 @@ export const guide: Guide = {
 En esta guía vemos los comandos de instalación para PowerShell y el símbolo del sistema, el primer inicio de sesión, las actualizaciones y los errores más habituales en Windows. También te ayudamos a elegir entre Windows nativo y WSL y te decimos dónde guarda sus archivos.
 
 Cuando agy esté funcionando, te enseñamos a tener varias sesiones de Antigravity trabajando a la vez en el mismo PC.`,
-    ctaText: 'CodeAgentSwarm funciona en Windows. Descárgalo gratis y ten varios terminales de Antigravity CLI en una sola ventana, con el estado de cada sesión, notificaciones e historial buscable.',
+    ctaText: 'Abre Antigravity y Codex en la misma ventana en Windows. Sigue el estado de cada tarea, mira qué sesión necesita ayuda y comprueba los archivos que cambió cada agente.',
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'Windows'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'antigravity-cli-on-windows',
     relatedSlug: 'ejecutar-multiples-sesiones-antigravity-cli',
   },
@@ -67,7 +67,7 @@ agy`,
           items: [
             'Windows 10 u 11 de 64 bits, con procesador x64 o ARM64. El instalador detecta el tuyo y descarga la versión que le corresponde.',
             'PowerShell o el símbolo del sistema. Los dos vienen con Windows.',
-            'Una cuenta de Google. Hay un plan gratis, y los planes de pago de Google AI suben los límites: míralos en <a href="/es/guias/planes-y-precios-de-antigravity" class="' + link + '">planes y precios de Antigravity</a>.',
+            'Una cuenta de Google. El plan gratuito y Google AI Plus tienen límites semanales. Pro de pago y Ultra tienen un límite de cinco horas y otro semanal. <a href="/es/guias/planes-y-precios-de-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">Compara los planes y precios</a>.',
             'Windows 11 24H2 con la actualización de agosto de 2026 o una posterior, solo si quieres el sandbox del terminal y el modo <code>auto</code>. En versiones anteriores agy funciona, pero no los ofrece.',
           ],
         },
@@ -117,16 +117,12 @@ irm https://antigravity.google/cli/install.ps1 | iex`,
         },
         {
           type: 'paragraph',
-          text: 'También puedes pagar el uso con una API key de Gemini. Añade <code>"modelProvider": "gemini"</code> a <code>%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json</code> y guarda la clave en una variable de entorno. Sin ese ajuste, la variable no tiene efecto.',
+          text: 'Si usas facturación por API, configura <code>"modelProvider": "gemini"</code> en <code>%USERPROFILE%\\.gemini\\antigravity-cli\\settings.json</code>. Carga <code>GEMINI_API_KEY</code> en la sesión actual de PowerShell desde tu gestor de secretos. Este comando comprueba si la variable tiene un valor sin mostrarlo. No valida la clave.',
         },
         {
           type: 'code',
           language: 'powershell',
-          code: `# Para esta ventana de PowerShell
-$env:GEMINI_API_KEY = "tu-api-key"
-
-# Para todas las ventanas nuevas
-setx GEMINI_API_KEY "tu-api-key"`,
+          code: 'if ($env:GEMINI_API_KEY) { "Clave presente" } else { "Falta la clave" }',
         },
       ],
     },
@@ -281,15 +277,15 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
     },
     {
       id: 'indicador-de-cuota',
-      title: 'Mira tu cuota, y por qué un widget puede decir que Antigravity no está en marcha',
+      title: '¿Por qué la cuota en Windows aparece vacía o desactualizada?',
       content: [
         {
           type: 'paragraph',
-          text: 'Dentro de agy, escribe <code>/usage</code> para ver cuánto te queda en cada grupo de modelos. Desde PowerShell, <code>agy usage</code> muestra lo mismo sin abrir una sesión.',
+          text: 'Con una cuenta personal de Google, ejecuta <code>agy login --status</code> y <a href="https://antigravity.google/docs/cli/commands/usage/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors"><code>agy usage</code></a> en el mismo entorno de PowerShell o WSL donde trabajas. Compara el grupo de modelos y la hora de renovación con <code>/usage</code> en la sesión activa. Si ves los dos límites, <a href="/es/guias/planes-y-precios-de-antigravity#quota-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">comprueba qué cuota se agotará antes</a>. Para una clave de la API de Gemini, consulta Google AI Studio.',
         },
         {
           type: 'paragraph',
-          text: 'Algunos widgets de cuota de terceros leen esos números de un pequeño servidor que Antigravity abre en tu PC. Un widget que busca ese servidor con herramientas de macOS y Linux no encuentra nada en Windows, y dice que Antigravity está apagado mientras trabaja. Puedes ver el mismo mensaje cuando tu sesión ha caducado. Ejecuta primero <code>agy login --status</code> y después comprueba que el widget funciona en Windows.',
+          text: 'En CodeAgentSwarm 2.6.0, si ninguno de los servicios locales de Antigravity responde, la aplicación puede solicitar el informe de la CLI. Guarda durante tres minutos el resultado correcto de esa consulta alternativa. Para ver el saldo justo después de una tarea larga, consulta la CLI. Si solo encuentras <code>agy</code> en WSL, revisa por separado la instalación de Windows.',
         },
       ],
     },
@@ -309,7 +305,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
       content: [
         {
           type: 'paragraph',
-          text: 'Cada <code>agy</code> que abres es un proceso aparte, así que puedes tener uno por proyecto o por tarea. Con varias ventanas de PowerShell, lo difícil es saber cuál ha terminado y cuál espera tu aprobación.',
+          text: 'Para un objetivo compartido, usa <a href="/es/guias/enjambre-de-agentes-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">/swarm</a> si lo admite tu versión. Para tareas independientes, abre una sesión por proyecto. Si dos agentes editan el mismo repositorio, dale a cada uno su propio worktree de Git.',
         },
         {
           type: 'image',
@@ -319,7 +315,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
         },
         {
           type: 'paragraph',
-          text: '<a href="/es" class="' + link + '">CodeAgentSwarm</a> es una app de escritorio que funciona en Windows y pone esas sesiones en una sola ventana. Cada una muestra su estado, recibes una notificación de Windows cuando un agente termina o te necesita, y puedes buscar en el historial de todas.',
+          text: 'En CodeAgentSwarm para Windows, comprueba que las dos sesiones apuntan a las carpetas adecuadas antes de asignar el trabajo. Busca una tarea anterior por los títulos locales disponibles de Antigravity en CodeAgentSwarm 2.6.0. Si recuerdas una palabra del mensaje, <a href="/es/guias/historial-claude-code#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">consulta qué agentes permiten buscar por contenido</a>.',
         },
         {
           type: 'paragraph',
@@ -359,7 +355,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
     },
     {
       question: '¿Puedo tener varias sesiones de Antigravity a la vez en Windows?',
-      answer: 'Sí. Cada sesión de agy es su propio proceso. CodeAgentSwarm funciona en Windows y las muestra en una sola ventana, con el estado de cada sesión, notificaciones e historial buscable.',
+      answer: 'Sí. Abre cada sesión en la carpeta de su proyecto. En Windows, CodeAgentSwarm permite ver varias terminales en paralelo, cada una con su estado y con avisos de escritorio.',
     },
   ],
 }

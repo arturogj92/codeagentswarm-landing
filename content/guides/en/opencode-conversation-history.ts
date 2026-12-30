@@ -4,180 +4,211 @@ export const guide: Guide = {
   meta: {
     slug: 'opencode-conversation-history',
     locale: 'en',
-    title: 'How to list, search and resume OpenCode sessions',
-    metaTitle: 'OpenCode history | List, search and resume sessions',
-    metaDescription: 'Use opencode session list, --continue or --session to reopen a conversation. Check the project and worktree, find missing sessions and search by file name.',
-    intro: `Run <code>opencode --continue</code> in your project to resume the last session. To pick an older one, run <code>opencode session list</code>, copy its ID and use <code>opencode --session ID</code>. If OpenCode is already open, enter <code>/sessions</code>.
+    title: 'How to list, find and resume OpenCode sessions',
+    metaTitle: 'OpenCode history | List and resume missing sessions',
+    metaDescription: 'Find an OpenCode session by ID, switch projects in /sessions and check why a conversation appears in the CLI but is missing in CodeAgentSwarm 2.6.0.',
+    intro: `Run <code>opencode session list</code> in the project, copy the session ID and run <code>opencode --session ID</code>. If OpenCode is already running, enter <code>/sessions</code>. In OpenCode 2, Ctrl+A in that list switches between the current directory and all projects.
 
-When you have several checkouts, confirm the directory before asking the agent to edit a file.`,
-    ctaText: 'Remember a file name but forgot which session changed it? Search for it in CodeAgentSwarm, filter by project and preview the conversation before reopening it.',
+<a href="#the-problem" class="text-neon-cyan hover:text-neon-purple transition-colors">Missing from the list?</a> · <a href="#searchable-history-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 1 and 2 compatibility</a>`,
+    ctaText: 'When running two OpenCode sessions in CodeAgentSwarm, keep their projects visible and review the diff in each working folder. Use the native picker for OpenCode 2 history in version 2.6.0.',
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'sessions'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-30',
     alternateSlug: 'historial-conversaciones-opencode',
     relatedSlug: 'run-multiple-opencode-sessions',
   },
   sections: [
     {
       id: 'what-is-opencode-history',
-      title: 'Which command opens the right conversation?',
+      title: 'Which OpenCode command reopens a chat?',
       content: [
         {
           type: 'table',
-          headers: ['What you remember', 'What to use'],
+          headers: ['What you remember', 'Where to start'],
           rows: [
-            ['The last session', '<code>opencode --continue</code> or <code>opencode -c</code>'],
-            ['A session title', '<code>opencode session list -n 10</code> in the project'],
-            ['The exact ID', '<code>opencode --session ID</code> or <code>opencode -s ID</code>'],
-            [
-              'You already have the terminal interface open',
-              '<code>/sessions</code> in <a href="https://opencode.ai/docs/cli/tui/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">OpenCode’s terminal interface</a>',
-            ],
-            [
-              'A file mentioned in a message',
-              '<a href="#searchable-history-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Search the conversation text</a> in CodeAgentSwarm.',
-            ],
+            ['Last session', '<code>opencode --continue</code>'],
+            ['Title or approximate date', '<code>opencode session list -n 20</code>'],
+            ['Exact ID', '<code>opencode --session ID</code>'],
+            ['Another project', '<code>/sessions</code> then Ctrl+A in <a href="https://opencode.ai/docs/cli/tui/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 2</a>'],
+            ['Session in another app', '<a href="#searchable-history-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Check which history your reader can access</a>'],
           ],
+        },
+        {
+          type: 'paragraph',
+          text: 'Use <code>--continue</code> only when the last conversation is the one you want. If two terminals were active, an ID lets you choose deliberately.',
         },
       ],
     },
     {
       id: 'native-opencode-history',
-      title: 'List sessions in the current project',
+      title: 'List recent sessions in the current project',
       content: [
         {
           type: 'paragraph',
-          text: 'Run the following commands in your project directory. The list shows the most recently updated top-level sessions first. OpenCode 2 defaults to 100 results. Use <code>-n</code> to change the limit and <code>--format json</code> if you need to inspect the IDs outside the table.',
+          text: 'Both major versions use the same executable name. Start with the version and the session list. The JSON form is useful when a narrow terminal cuts off an ID.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: `opencode session list -n 10
-opencode session list -n 10 --format json`,
+          code: `opencode --version
+opencode session list --max-count 20 --format json`,
         },
-        { type: 'heading', level: 3, id: 'opencode-resume-session', text: 'Resume a specific OpenCode session by ID' },
         {
           type: 'paragraph',
-          text: 'Replace <code>ID</code> with the value you copied from the list. Use the same project folder where you ran the original session. If the ID is new, the CLI can start a fresh conversation with that ID, so a blank thread is a reason to double-check it.',
+          text: 'These list flags appear in OpenCode 1.18.23 help on Windows and the <a href="https://opencode.ai/docs/cli/commands/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 2 command reference</a>. In version 2 the list defaults to 100 top-level sessions for the current project, newest first. Increase the count if needed.',
         },
-        { type: 'code', language: 'bash', code: 'opencode --session ID' },
         {
-          type: 'callout',
-          variant: 'tip',
-          content: 'Use <code>opencode --help</code> and <code>opencode session list --help</code> to check the flags in your installed version. For a new task, enter <code>/new</code> in the terminal interface.',
+          type: 'heading',
+          level: 3,
+          id: 'opencode-resume-session',
+          text: 'Resume a specific OpenCode session by ID',
+        },
+        {
+          type: 'paragraph',
+          text: 'Replace <code>ID</code> with the complete value from the list, including its prefix. Run this from the original directory.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'opencode --session ID',
+        },
+        {
+          type: 'paragraph',
+          text: 'If an empty chat appears, stop before sending a prompt. The <a href="https://github.com/anomalyco/opencode/blob/dev/packages/cli/src/commands/commands.ts" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 2 command definition</a> allows a new session to be created for an unused ID. Check the ID and server again.',
         },
       ],
     },
     {
       id: 'the-problem',
-      title: 'Why is a session missing from the list?',
+      title: 'Why is an OpenCode session missing?',
       content: [
         {
           type: 'list',
           items: [
-            '<strong>Different project.</strong> Return to the repository where you started. In Git, <code>git rev-parse --show-toplevel</code> prints the root of your current checkout.',
-            '<strong>Different environment.</strong> A native Windows terminal and a WSL terminal can use different home directories. Return to the environment where you worked.',
-            '<strong>Older session.</strong> Increase the limit with <code>opencode session list -n 200</code>.',
-            '<strong>Child session.</strong> The list shows top-level sessions. Look for the parent conversation that asked the <a href="/en/guides/opencode-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">subagent</a> to do the work.',
+            '<strong>Wrong directory.</strong> In OpenCode 2, widen the project list with Ctrl+A inside <code>/sessions</code>. Use <code>git worktree list</code> to identify other checkouts of the same repository.',
+            '<strong>Different environment.</strong> Native <a href="/en/guides/opencode-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows</a> and <a href="/en/guides/opencode-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux or WSL</a> can have separate data directories. Return to the shell that started the session.',
+            '<strong>Another server.</strong> OpenCode 2 normally connects to a background service. If you specified a server, check the original connection. Use <code>opencode session --help</code> to check its server options.',
+            '<strong>Scripted run.</strong> OpenCode 2 can start a run with <code>opencode run --archived</code>. Check <code>opencode session list</code> even if it is missing from the inbox.',
+            '<strong>Child session.</strong> Look for the parent chat that asked a <a href="/en/guides/opencode-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">subagent</a> to do the work.',
           ],
         },
       ],
     },
     {
       id: 'searchable-history-codeagentswarm',
-      title: 'Search OpenCode history in CodeAgentSwarm',
+      title: 'Why the CLI shows a session that CodeAgentSwarm 2.6.0 misses',
       content: [
         {
           type: 'paragraph',
-          text: 'Imagine that checkout totals were rounded twice. Three conversations have similar titles and you only remember discussing <code>roundTotal</code>. Start with that exact term.',
+          text: '<strong>For OpenCode 2 history, use the native session list with this release of CodeAgentSwarm.</strong> The 2.6.0 local reader looks for the older OpenCode session tables. The CLI can still find a new conversation that this reader cannot see.',
         },
-        {
-          type: 'image',
-          alt: 'Current conversation history with agent filters and sample conversations grouped by date',
-          src: '/images/guides/history-browse-current.webp',
-          caption: 'Sample conversations from several projects, grouped by date with agent and project indicators.',
-          size: 'full',
-        },
-        { type: 'heading', level: 3, id: 'full-text-search', text: 'Search for a distinctive phrase' },
         {
           type: 'paragraph',
-          text: 'Enter the function name, a file name or part of an error in Conversation History. A phrase from a message can find a conversation even when the title says only “Checkout bug”.',
+          text: 'We ran the 2.6.0 reader against three temporary SQLite databases. We put a fictional tax question in the version 1 tables and a shipping question in the version 2 tables. For each match we checked the ID, working folder and first message.',
         },
-        { type: 'heading', level: 3, id: 'filter-by-project', text: 'Narrow the results by project' },
+        {
+          type: 'table',
+          headers: ['Test data', 'What the 2.6.0 reader returned'],
+          rows: [
+            ['OpenCode 1 only', 'Tax conversation'],
+            ['OpenCode 2 only', 'No conversations'],
+            ['Both sets of tables', 'Tax conversation only'],
+          ],
+        },
         {
           type: 'paragraph',
-          text: 'Select the project that owns the checkout code. Compare the project path and date with the branch you meant to change.',
-        },
-        { type: 'heading', level: 3, id: 'across-agents', text: 'Check which agent had the discussion' },
-        {
-          type: 'paragraph',
-          text: 'Filter by OpenCode first. If you also used <a href="/en/guides/claude-code-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a> or Codex on this bug, clear the agent filter and look for the same phrase in their indexed conversations.',
-        },
-        { type: 'heading', level: 3, id: 'resume-any-terminal', text: 'Preview the last exchange' },
-        {
-          type: 'paragraph',
-          text: 'Check whether the agent proposed a fix or already applied it. The next step depends on the files in the working directory today.',
+          text: 'This test covers the reader with synthetic data. It does not measure a full migration. Before changing versions, keep a backup and follow the <a href="https://opencode.ai/docs/migrate-v1/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode migration guide</a>. Leave the database intact while checking the native session list.',
         },
       ],
     },
     {
       id: 'how-to-open-history',
-      title: 'Open Conversation History from the workspace',
+      title: 'Find a conversation from a supported local history',
       content: [
         {
+          type: 'heading',
+          level: 3,
+          id: 'full-text-search',
+          text: 'Search the title, then read the transcript',
+        },
+        {
           type: 'paragraph',
-          text: 'Select Conversation History in the top toolbar. Choose the project, find the conversation and open its preview. CodeAgentSwarm reads supported local OpenCode conversations, so start on the machine that holds that history.',
+          text: 'Open Conversation History from the top toolbar. In 2.6.0 the search checks OpenCode 1 titles. If you remember a filename mentioned only in the messages, find the title first and open the preview. The <a href="/en/guides/claude-code-history#session-finder" class="text-neon-cyan hover:text-neon-purple transition-colors">interactive search example</a> includes an OpenCode 1 chat with <code>shipping.cjs</code> in the title of a tutorial.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'filter-by-project',
+          text: 'Check the project',
+        },
+        {
+          type: 'paragraph',
+          text: 'Narrow the results to the project that owns the code. Check whether the session refers to a local checkout, a second worktree or documentation.',
         },
         {
           type: 'image',
-          alt: 'Conversation History button in the current List workspace toolbar',
-          src: '/images/guides/history-button-current.webp',
-          caption: 'Open Conversation History from the top toolbar in any workspace view. Sample sessions shown.',
+          alt: 'Conversation list showing sample project and agent labels',
+          src: '/images/guides/history-browse-current.webp',
+          caption: 'Read the project name and the matching message together.',
           size: 'full',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'across-agents',
+          text: 'Clear the agent filter to find the test',
+        },
+        {
+          type: 'paragraph',
+          text: 'When Codex wrote the test and OpenCode documented the behavior, the same filename can match a Codex message and an OpenCode 1 title.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'resume-any-terminal',
+          text: 'Review the previous result',
+        },
+        {
+          type: 'paragraph',
+          text: 'Read the last command and its output. A suggested change in the conversation may still be missing from the files.',
         },
       ],
     },
     {
       id: 'resume-an-opencode-conversation',
-      title: 'Reopen the session in the right folder',
+      title: 'Reopen a session without mixing worktrees',
       content: [
         {
           type: 'paragraph',
-          text: 'Choose the CLI or Chat option offered for that conversation. Before requesting edits, check the project path. In a repository with <a href="/en/guides/run-multiple-opencode-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">several worktrees</a>, two folders can contain the same file on different branches.',
+          text: 'When the desktop history shows the right conversation, choose the available opening mode. For an OpenCode 2 session in CodeAgentSwarm 2.6.0, use <code>opencode --session ID</code> in the correct terminal.',
         },
         {
-          type: 'image',
-          alt: 'Conversation preview with the CLI and Chat reopening menu open',
-          src: '/images/guides/history-reopen-current.webp',
-          caption: 'After selecting a conversation, choose CLI or Chat when the agent supports it. Sample conversation shown.',
-          size: 'full',
+          type: 'heading',
+          level: 3,
+          id: 'why-history-matters',
+          text: 'Check the branch before editing',
         },
-      ],
-    },
-    {
-      id: 'why-history-matters',
-      title: 'Check the working tree after resuming',
-      content: [
         {
           type: 'code',
           language: 'bash',
-          code: `git status --short --branch
-git diff --stat HEAD`,
+          code: `git rev-parse --show-toplevel
+git status --short --branch
+git worktree list`,
         },
         {
           type: 'paragraph',
-          text: 'The transcript describes what happened earlier. Git shows the branch and the changes that exist now. If the branch moved, ask the agent to read the current file before it continues.',
+          text: 'If the repository has <a href="/en/guides/run-multiple-opencode-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">two active working folders</a>, compare their paths with the saved session. Resuming a chat does not restore an earlier Git state.',
         },
-      ],
-    },
-    {
-      id: 'native-vs-codeagentswarm',
-      title: 'When is the CLI enough?',
-      content: [
+        {
+          type: 'heading',
+          level: 3,
+          id: 'native-vs-codeagentswarm',
+          text: 'Export one conversation for review',
+        },
         {
           type: 'paragraph',
-          text: 'If you know the project and the session ID, the <a href="https://opencode.ai/docs/cli/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">OpenCode CLI</a> can take you straight back. When you remember the bug but have forgotten the project or agent, <a href="/en" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> lets you search across local conversations before opening one.',
+          text: 'OpenCode 2 supports <code>opencode session export ID --sanitize</code>. Replace the ID first. Check <code>opencode session export --help</code> for your version and review the output privately before sharing anything.',
         },
       ],
     },
@@ -185,15 +216,15 @@ git diff --stat HEAD`,
   faq: [
     {
       question: 'How do I resume the last OpenCode session?',
-      answer: 'Run opencode --continue or opencode -c from the project directory. If you want an older conversation, list the sessions and copy its ID.',
+      answer: 'Use opencode --continue or opencode -c. If you have been switching projects, pick the right ID with opencode session list first.',
     },
     {
-      question: 'Where does OpenCode store conversation history?',
-      answer: 'In a standard local setup, OpenCode uses a SQLite database named opencode.db in its data directory. On Linux the usual location is ~/.local/share/opencode/opencode.db unless XDG_DATA_HOME changes it. Use the CLI to read or export a session.',
+      question: 'Where does CodeAgentSwarm look for the OpenCode database?',
+      answer: 'In 2.6.0 the local reader looks under XDG_DATA_HOME or, by default, ~/.local/share/opencode/opencode.db. A remote server can hold its data elsewhere. Use the CLI to read sessions.',
     },
     {
-      question: 'How can I export one session?',
-      answer: 'Copy its ID and replace ID in opencode session export ID. The output is JSON and may contain private messages or code. Review it before sharing and check opencode session export --help for the options in your release.',
+      question: 'Can OpenCode 1 and 2 use the same command?',
+      answer: 'Yes. Run opencode --version in the terminal that launched the task. The result tells you which version that shell resolves.',
     },
   ],
 }

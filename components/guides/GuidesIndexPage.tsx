@@ -2,9 +2,10 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react'
 import GuideProductBlock from './GuideProductBlock'
-import { BookOpen, ArrowRight, Calculator, ChevronDown, GitBranch, Search, X } from 'lucide-react'
+import { BookOpen, ArrowRight, ChevronDown, Search, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import GuideExamples from './GuideExamples'
 import { filterGuides, type GuideSummary, type GuideTopic } from '@/content/guides/directory'
 import GuidesHeader from './GuidesHeader'
 
@@ -97,8 +98,6 @@ export default function GuidesIndexPage({ guides, locale }: GuidesIndexPageProps
   const backToTopics = isSpanish ? 'Volver al índice' : 'Back to topics'
   const readMoreText = isSpanish ? 'Leer guía' : 'Read guide'
   const guidesBasePath = isSpanish ? '/es/guias' : '/en/guides'
-  const shipping = isSpanish ? 'enjambre-de-agentes-cli-ia' : 'ai-cli-agent-swarm'
-  const budget = isSpanish ? 'limite-semanal-claude-code-presupuesto-diario' : 'claude-code-weekly-limit-daily-budget'
   const clearFilter = () => {
     setQuery('')
     search.current?.focus()
@@ -219,18 +218,7 @@ export default function GuidesIndexPage({ guides, locale }: GuidesIndexPageProps
                 ? (isSpanish ? `${matches.length} de ${guides.length} guías` : `${matches.length} of ${guides.length} guides`)
                 : (isSpanish ? 'No hay resultados. Prueba con «Codex» o «Git».' : 'No results. Try “Codex” or “Git”.'))}
             </p>
-            {!filtering && (
-              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5 text-sm font-medium text-neon-cyan sm:gap-x-8">
-                <Link prefetch={false} href={`${guidesBasePath}/${shipping}#shipping-lab`} className="inline-flex min-h-11 items-center gap-2 hover:underline">
-                  <GitBranch className="h-4 w-4" aria-hidden="true" />
-                  {isSpanish ? 'Ejemplo con Git' : 'Try the Git example'}
-                </Link>
-                <Link prefetch={false} href={`${guidesBasePath}/${budget}#quota-calculator`} className="inline-flex min-h-11 items-center gap-2 hover:underline">
-                  <Calculator className="h-4 w-4" aria-hidden="true" />
-                  {isSpanish ? 'Calcular mi cuota' : 'Calculate my quota'}
-                </Link>
-              </div>
-            )}
+            {!filtering && <GuideExamples isSpanish={isSpanish} />}
           </nav>
         )}
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { checkHomeGuides } from './home-guide-checks.mjs'
 
 // Sample fresh HTML responses only. No JS, media, tracking or form submissions.
 const origin = new URL(process.env.GUIDE_TEST_URL || 'http://127.0.0.1:3016')
@@ -13,6 +14,7 @@ for (const locale of ['es', 'en']) {
     assert.equal(response.headers.get('set-cookie'), null)
     assert.match(response.headers.get('cache-control') ?? '', /no-store/)
     const html = await response.text()
+    checkHomeGuides(html, locale)
     const variants = [...html.matchAll(/data-home-hero="(classic|swarm)"/g)]
     assert.equal(variants.length, 1, 'Only the assigned variant should be in the DOM')
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1)

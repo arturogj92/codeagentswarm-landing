@@ -9,7 +9,7 @@ const guide: Guide = {
     title: 'Cline conversation history: find, search and resume sessions',
     metaTitle: 'Cline History: Find, Search and Resume Cline CLI Sessions',
     metaDescription: 'Where Cline CLI stores its sessions, how cline history and --id work, and how to search and reopen Cline conversations next to your other agents.',
-    intro: 'Cline saves every session, but finding the one where you fixed that bug last week is another matter. This guide shows where Cline CLI keeps its history, the commands to list and resume sessions, and how CodeAgentSwarm 2.5.0, with Cline in beta, puts those sessions in one searchable history with your other agents. Cline facts were checked against the CLI reference on October 31, 2026.',
+    intro: 'Use <code>cline history</code> to find a saved session. Check the original project and its ID before continuing. In CodeAgentSwarm 2.6.0, you can also search the available local Cline messages alongside Claude Code and Codex.',
     ctaText: 'Search every Cline session in CodeAgentSwarm and reopen the right one in Chat or the terminal in two clicks.',
     ctaAgent: 'cline',
     highlightedWords: ['Cline'],
@@ -62,7 +62,7 @@ const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: 'CodeAgentSwarm reads the same Cline index, read-only, and lists your Cline sessions in Conversation History next to every other agent. Filter by agent to see only Cline, filter by project, or search inside the messages. Titles come from Cline\'s own session data.',
+          text: 'In CodeAgentSwarm 2.6.0, open Conversation History and filter by Cline and project. Search for a file or error in the available local messages. Check <a href="/en/guides/claude-code-history#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">the search fields for other agents</a> if you need to trace a change across tools.',
         },
         {
           type: 'image',
@@ -119,7 +119,7 @@ const guide: Guide = {
     },
     {
       question: 'Can I search Cline conversations?',
-      answer: 'Not across tools from the CLI. CodeAgentSwarm searches the messages of your Cline sessions together with those of your other agents.',
+      answer: 'CodeAgentSwarm 2.6.0 can search available local Cline messages. Check the original machine and project if you cannot find a conversation.',
     },
   ],
 }

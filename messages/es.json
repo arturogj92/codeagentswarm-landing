@@ -34,8 +34,8 @@
       "eyebrow": "Capacidades clave",
       "terminals": "Agentes de IA en Paralelo",
       "terminalsDesc": "Varios agentes trabajando a la vez",
-      "searchableChats": "Búsqueda Total",
-      "searchableChatsDesc": "Historial completo, nunca pierdas contexto",
+      "searchableChats": "Busca en el historial",
+      "searchableChatsDesc": "Encuentra una sesión por proyecto y agente",
       "codePreview": "Visibilidad en Tiempo Real",
       "codePreviewDesc": "Diffs en vivo y seguimiento de cambios",
       "kanban": "Tablero Agentic",
@@ -133,7 +133,7 @@
       "git": "Panel Git integrado con diffs en vivo.",
       "kanban": "Kanban que los agentes pueden leer y actualizar automáticamente.",
       "mcp": "Integraciones MCP: GitHub, Notion, Slack, Supabase, Brave Search, Playwright, PostgreSQL...",
-      "history": "Historial completo de conversaciones. Búsqueda instantánea.",
+      "history": "Busca entre las sesiones locales disponibles y lee los mensajes antes de retomar el chat.",
       "fileTracking": "Seguimiento en tiempo real de los archivos que modifica cada agente."
     }
   },
@@ -161,8 +161,8 @@
         "description": "Diffs en vivo mientras Claude edita. Títulos dinámicos que muestran qué está haciendo cada agente. Sabes exactamente qué se modificó sin revisar git después."
       },
       "history": {
-        "title": "Historial Completo de Conversaciones",
-        "description": "Cada decisión, cada explicación, cada snippet - buscable. Recupera contexto de hace 3 semanas en segundos. Nunca repitas un prompt porque 'se perdió'."
+        "title": "Encuentra una conversación",
+        "description": "Busca un archivo en los mensajes de Claude Code y Codex. Filtra por proyecto para ver quién escribió la prueba y quién corrigió el fallo."
       },
       "turboMode": {
         "title": "Modo Turbo (Saltar Permisos)",
@@ -262,8 +262,8 @@
         "subtitle": "Diffs en vivo. Sin sorpresas. Siempre sabes qué tocó Claude."
       },
       "search": {
-        "title": "Encuentra Cualquier Chat",
-        "subtitle": "El prompt de hace 2 semanas sigue ahí. Búscalo."
+        "title": "Busca un chat",
+        "subtitle": "Busca por título en las conversaciones disponibles."
       }
     },
     "title": "Elegido por",
@@ -299,7 +299,7 @@
         "tasks": "Asignas tareas. Los agentes las leen y ejecutan solos.",
         "notifications": "Te avisa cuando terminan. Deja de vigilar ventanas.",
         "diffs": "Ves qué cambia mientras trabajan. Cero sorpresas.",
-        "history": "El prompt de hace 3 semanas sigue ahí. Búscalo."
+        "history": "Compara la prueba de Codex con el arreglo de Claude Code en otro hilo."
       }
     },
     "stats": {
@@ -467,7 +467,7 @@
         "description": "Mas alla de Claude: soporte para multiples AI CLI agents.",
         "features": {
           "codex": "Integracion Codex CLI",
-          "grokBuild": "Ejecuta varios agentes de Grok Build con historial buscable y cambios en tiempo real en una sola app.",
+          "grokBuild": "Abre Grok Build junto a tus otros agentes. Busca un título guardado y comprueba los cambios actuales.",
           "antigravity": "Compatibilidad Antigravity CLI",
           "opencode": "Soporte opencode",
           "orchestration": "Orquestacion unificada de agentes"
@@ -542,20 +542,20 @@
       "a3": "Sí. CodeAgentSwarm muestra los cambios de archivos en vivo y el estado de las sesiones para que puedas seguir el trabajo de cada agente y revisar sus cambios. Revisa el diff y ejecuta las comprobaciones necesarias antes de hacer commit o integrar el trabajo.",
       "q4": "¿CodeAgentSwarm envía notificaciones para todos los agentes de IA?",
       "a4": "Sí. CodeAgentSwarm envía una notificación de escritorio cuando cualquier agente termina una tarea, necesita tu input o encuentra un error.",
-      "q5": "¿Cómo funciona el historial de conversaciones?",
-      "a5": "CodeAgentSwarm guarda el historial completo de conversaciones de todas las CLIs soportadas entre sesiones. Busca cualquier chat, decisión o fragmento de código al instante. El historial es buscable, así que no pierdes contexto ni repites explicaciones.",
+      "q5": "¿Cómo busco conversaciones entre distintos agentes de programación?",
+      "a5": "Abre Conversation History, escribe un archivo o un error y filtra por proyecto y agente. CodeAgentSwarm 2.6.0 busca en los mensajes de las sesiones locales de Claude Code y Codex. Para agentes como Kimi Code y Antigravity, busca el título y abre la vista previa. Los resultados dependen de los archivos y formatos disponibles en el equipo.",
       "q6": "¿Puedo controlar a qué tienen acceso mis agentes AI CLI?",
-      "a6": "Sí. Los permisos visuales controlan los archivos y acciones disponibles para cada agente. Puedes aprobar operaciones sensibles mientras el Modo Turbo gestiona las rutinarias dentro de los límites que definas.",
+      "a6": "Sí. Revisa los permisos del agente que uses. Los controles disponibles dependen de la CLI. El modo Turbo puede omitir confirmaciones. Comprueba el proyecto y el alcance de los permisos antes de activarlo.",
       "q7": "¿Soporta CodeAgentSwarm herramientas MCP y el marketplace MCP?",
       "a7": "CodeAgentSwarm incluye un marketplace MCP para configurar integraciones como GitHub, Notion, Supabase y Playwright. Las herramientas y opciones disponibles dependen del agente y del servidor MCP elegidos.",
       "q8": "¿Ayuda CodeAgentSwarm a evitar la pérdida de contexto en agentes AI CLI?",
-      "a8": "Sí. CodeAgentSwarm mantiene un historial buscable entre sesiones, muestra los cambios de cada agente en tiempo real y vincula cada sesión con su proyecto. El trabajo anterior queda fácil de encontrar y retomar.",
+      "a8": "Sí. Lee una conversación guardada, comprueba el proyecto y compara los archivos actuales con el último resultado antes de continuar. CodeAgentSwarm lee el historial local compatible. Guarda una copia de las conversaciones que debas conservar.",
       "q9": "¿Por qué no usar tmux?",
       "a9": "tmux encaja si quieres paneles de terminal y prefieres configurar tu propio flujo. CodeAgentSwarm reúne tareas por proyecto, estado de sesiones, notificaciones, historial buscable y revisión de cambios en una app de escritorio. Elígelo cuando quieras esos controles juntos o uses agentes de varios proveedores.",
       "q10": "¿Puedo ejecutar Claude Code y Codex CLI a la vez?",
       "a10": "Sí. Cada sesión de agente es un proceso independiente, así que Claude Code y Codex CLI pueden ejecutarse al mismo tiempo. Elige el agente de cada sesión y abre tantas como permita tu plan.",
       "q11": "¿Funciona CodeAgentSwarm con Antigravity CLI?",
-      "a11": "Sí. CodeAgentSwarm ejecuta Antigravity CLI (agy), el sucesor oficial de Google del ya retirado Gemini CLI, junto a los demás agentes compatibles, con notificaciones compartidas, historial buscable y diffs en vivo para cada agente.",
+      "a11": "Sí. Ejecuta Antigravity CLI (agy) junto a otros agentes, recibe notificaciones y revisa cambios en los archivos. En Conversation History, busca el título guardado y abre los mensajes disponibles.",
       "q12": "¿Puedo mezclar distintos agentes AI CLI en un mismo enjambre?",
       "a12": "Sí. Un mismo espacio de trabajo puede ejecutar Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline a la vez. Usa el agente que mejor encaje en cada tarea y supervisa todos desde un solo sitio.",
       "q13": "¿Qué es un enjambre de agentes AI CLI?",
@@ -563,11 +563,11 @@
       "q14": "¿CodeAgentSwarm funciona con OpenCode?",
       "a14": "Sí. CodeAgentSwarm ejecuta OpenCode junto a los demás agentes compatibles. Añade una o varias sesiones de OpenCode al mismo enjambre.",
       "q15": "¿CodeAgentSwarm funciona con Kimi Code?",
-      "a15": "Sí. Kimi Code CLI de Moonshot es un agente de primera clase en CodeAgentSwarm, junto a los demás agentes compatibles. Eliges Kimi Code en el lanzador como cualquier otro agente y tiene las mismas notificaciones, historial de conversaciones buscable y diffs en vivo. Puedes montar un enjambre entero de sesiones de Kimi Code o mezclarlo con las otras CLIs.",
+      "a15": "Sí. Elige Kimi Code en el lanzador para abrir una o varias sesiones, en solitario o junto a otros agentes. Recibe avisos, revisa los cambios y busca conversaciones guardadas por título.",
       "q16": "¿Qué es un entorno de desarrollo agéntico (ADE) y por qué CodeAgentSwarm es uno?",
       "a16": "Un entorno de desarrollo agéntico (Agentic Development Environment, ADE) está pensado para delegar tareas de software a agentes de programación con IA, ejecutarlos en sesiones aisladas o en paralelo y revisar sus resultados. CodeAgentSwarm es un ADE: permite dirigir tus agentes de programación desde un solo lugar, con tareas, notificaciones, historial y permisos siempre visibles.",
       "q17": "¿CodeAgentSwarm funciona con Grok Build?",
-      "a17": "Sí. CodeAgentSwarm ejecuta la CLI Grok Build de xAI (el comando grok) como agente de primera clase, así que puedes supervisar varios agentes de Grok Build junto a Claude Code, Codex o cualquier otra CLI compatible. Tú instalas e inicias sesión en Grok Build, y CodeAgentSwarm añade notificaciones, diffs en vivo para cada agente, historial buscable y cambio de proyecto.",
+      "a17": "Sí. Instala Grok Build de xAI, inicia sesión y elígelo en CodeAgentSwarm. Puedes abrir varias sesiones, recibir avisos, revisar los cambios y buscar títulos de conversaciones por proyecto.",
       "q18": "¿CodeAgentSwarm funciona con Cursor Agent CLI?",
       "a18": "Sí. CodeAgentSwarm se conecta a la CLI oficial cursor-agent mediante ACP. Muestra texto y herramientas en streaming, expone los modos Agent, Plan y Ask, gestiona permisos y cancelación, respeta .cursor/mcp.json y solo habilita la reanudación cuando la versión instalada anuncia soporte para loadSession.",
       "q19": "¿CodeAgentSwarm es gratis y en qué sistemas operativos funciona?",
@@ -663,7 +663,7 @@
   "beta": {
     "hero": {
       "headline": "Únete a la Open Beta",
-      "subheadline": "Ejecuta Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline en paralelo, con estado en vivo, notificaciones e historial completo. Pro está incluido durante la beta.",
+      "subheadline": "Ejecuta Claude Code, Codex, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI y Cline en paralelo, con estado en vivo, notificaciones e historial de conversaciones. Pro está incluido durante la beta.",
       "microcopy": "Funciona en macOS 12+, Windows 10/11 y Linux. Cursor Agent funciona de forma nativa en Windows.",
       "primaryCta": "Unirse a la Beta",
       "primaryCtaHint": "(Paso 1)",
@@ -703,12 +703,12 @@
         "description": "Ve los cambios de código en tiempo real con diffs en vivo. Los títulos dinámicos muestran qué hace cada agente."
       },
       "point5": {
-        "title": "Historial Completo de Conversaciones",
-        "description": "Historial completo de conversaciones AI CLI en todas las sesiones. Busca cualquier decisión o código pasado al instante."
+        "title": "Encuentra una conversación",
+        "description": "Busca un archivo en los mensajes de Claude Code y Codex. Filtra por proyecto para ver quién escribió la prueba y quién corrigió el fallo."
       },
       "point6": {
         "title": "Permisos y Modo Turbo",
-        "description": "Gestiona permisos AI CLI y acceso a archivos visualmente. Modo Turbo auto-aprueba acciones seguras mientras tú controlas operaciones sensibles."
+        "description": "Revisa los permisos del agente que vayas a usar. Comprueba qué puede ejecutar sin pedir confirmación antes de iniciar la tarea."
       }
     },
     "form": {
@@ -805,7 +805,7 @@
   "guides": {
     "sectionTitle": "Primeros pasos con",
     "sectionHighlight": "CodeAgentSwarm",
-    "sectionSubtitle": "Elige una guía para el agente que ya usas.",
+    "sectionSubtitle": "Elige la guía de tu agente o prueba un ejemplo en el navegador.",
     "readGuide": "Leer guía",
     "featured": {
       "0": {
@@ -826,8 +826,8 @@
       "title": "Sáltate el montaje manual: así se ve en CodeAgentSwarm",
       "copy": "Claude Code, Codex, opencode, Kimi Code y Antigravity en un espacio de trabajo supervisado. Sin tmux, sin malabares con ventanas, cero cambios de contexto.",
       "history": {
-        "title": "Encuentra esa conversación y retómala",
-        "copy": "Busca por contenido, filtra por proyecto y agente y retoma la conversación junto a tus otros terminales."
+        "title": "Encuentra el hilo de un cambio",
+        "copy": "Filtra las conversaciones disponibles por proyecto y agente. Lee los mensajes antes de retomar una sesión."
       },
       "parallel": {
         "title": "Ten a la vista tus agentes en paralelo",
@@ -838,7 +838,7 @@
         "copy": "Usa un worktree de Git por terminal para separar los cambios y revísalos antes de fusionarlos."
       },
       "agentTitle": "Tus sesiones de {agent}, en una sola ventana.",
-      "agentCopy": "Usa {agent} junto a tus otros agentes. Busca en su historial y ve cuándo una sesión necesita tu atención.",
+      "agentCopy": "Usa {agent} junto a tus otros agentes. Revisa los cambios y descubre qué sesión necesita tu atención.",
       "workspaceLabel": "Tu espacio de trabajo",
       "workspaceAlt": "CodeAgentSwarm en modo lista con diez sesiones, sus actividades y accesos a proyectos",
       "workspaceCaption": "Diez agentes en una lista. Mira en qué trabaja cada sesión.",
@@ -859,16 +859,16 @@
       "context": {
         "claudeCode": "Ejecuta varios agentes de Claude Code con historial buscable y cambios en tiempo real en una sola app.",
         "codex": "Ejecuta varios agentes de Codex CLI con historial buscable y cambios en tiempo real en una sola app.",
-        "opencode": "Abre sesiones de OpenCode en paralelo en CodeAgentSwarm. Busca conversaciones anteriores y revisa los cambios por proyecto.",
-        "kimiCode": "Ejecuta varios agentes de Kimi Code con historial buscable y cambios en tiempo real en una sola app.",
-        "grokBuild": "Ejecuta varios agentes de Grok Build con historial buscable y cambios en tiempo real en una sola app.",
+        "opencode": "Abre dos sesiones de OpenCode en CodeAgentSwarm. Compara los cambios por proyecto y comprueba qué sesión necesita tu respuesta.",
+        "kimiCode": "Abre sesiones de Kimi Code en paralelo. Busca una conversación por título y revisa los cambios por proyecto.",
+        "grokBuild": "Abre Grok Build junto a tus otros agentes. Busca un título guardado y comprueba los cambios actuales.",
         "cursorAgent": "Ejecuta Cursor Agent CLI por ACP con Chat en streaming, permisos visibles e historial por proyecto en una sola app.",
         "devin": "Usa Devin CLI en CodeAgentSwarm para macOS, Windows y Linux. El acceso y la facturación del proveedor son independientes.",
         "pi": "Usa Pi en CodeAgentSwarm para macOS, Windows y Linux. El acceso y la facturación del proveedor son independientes.",
         "muse": "Usa Muse Code en CodeAgentSwarm para macOS, Windows y Linux. El acceso y la facturación del proveedor son independientes.",
         "copilot": "Usa GitHub Copilot CLI en CodeAgentSwarm para macOS, Windows y Linux. Tu plan de GitHub Copilot o tu proveedor BYOK se facturan aparte.",
         "cline": "Usa Cline en CodeAgentSwarm para macOS, Windows y Linux, en beta. Tu proveedor de modelos o tu cuenta de Cline se facturan aparte.",
-        "antigravity": "Ejecuta varios agentes de Antigravity CLI con historial buscable y cambios en tiempo real en una sola app.",
+        "antigravity": "Reúne tus sesiones de Antigravity CLI en un espacio de trabajo. Revisa cada proyecto, comprueba los cambios y busca conversaciones por título.",
         "multi": "Asigna una tarea a Claude Code y otra a Codex. Sigue ambas en CodeAgentSwarm, revisa los cambios y mira cuál necesita tu respuesta.",
         "comparison": "Prueba CodeAgentSwarm con dos tareas del mismo proyecto. Compara los cambios, los permisos y el historial de conversaciones. Pro es gratis durante la beta."
       },

@@ -4,347 +4,234 @@ export const guide: Guide = {
   meta: {
     slug: 'claude-code-history',
     locale: 'en',
-    title: 'Search and Resume Any Claude Code Conversation with CodeAgentSwarm History',
-    metaTitle: 'Search Claude Code History Across Projects | CodeAgentSwarm',
-    metaDescription: 'Search Claude Code history across every project, preview conversations, and resume a session in one click with CodeAgentSwarm\'s local conversation history.',
-    intro: `Claude Code already keeps a history of your conversations. Every session is stored locally in ~/.claude/projects/, and you can resume the most recent one with "claude --continue" or pick an older session with "claude --resume". The native picker already supports search and previews.
+    title: 'Search Claude Code and Codex history across projects',
+    metaTitle: 'Search Claude Code and Codex history by file or error',
+    metaDescription: 'Try a sample search across five chats. Find the failing test, tell it apart from the fix and reopen the right project in CodeAgentSwarm.',
+    intro: `You remember the filename <code>shipping.cjs</code>. Did Claude Code fix it or did Codex only write the test? Search for the filename, then check the project and the working folder before reopening the conversation.
 
-The history view in CodeAgentSwarm brings this workflow alongside your other agents. Every time you work with a Claude Code terminal, it stores what you write, what Claude replies, which project you were in and when it happened, and makes all of it searchable.
-
-The bottom line: your Claude Code history is already on your machine. CodeAgentSwarm turns it into a long term memory you can search, filter and resume from any terminal.`,
-    ctaText: 'Use conversation history next time you resume a project. You\'ll instantly notice how comfortable it is not having to explain everything from scratch to Claude.',
+<a href="#session-finder" class="text-neon-cyan hover:text-neon-purple transition-colors">Try the search</a> · <a href="#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">Check your agent</a>`,
+    ctaText: 'Open Conversation History in CodeAgentSwarm and try a filename from one of your projects. Preview the match before you resume.',
     ctaAgent: 'claude-code',
-    highlightedWords: ['history', 'Claude Code'],
+    highlightedWords: ['history', 'Claude Code', 'Codex'],
     publishedAt: '2026-02-10',
-    updatedAt: '2026-09-05',
+    updatedAt: '2026-12-30',
     alternateSlug: 'historial-claude-code',
+    relatedSlug: 'ai-cli-agent-swarm',
   },
   sections: [
     {
+      id: 'session-finder',
+      title: 'Which conversation contains the failing test?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Select <strong>shop</strong> to exclude the tutorial. Then replace the filename with <strong>490</strong>, the fee the customer still paid. Open the result to see the folder.',
+        },
+        {
+          type: 'demo',
+          demo: 'history-search',
+          caption: 'Five fictional conversations. This example matches literal terms in your browser and has no access to your chats.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'why-history-matters',
+          text: 'Why the filename returns three results',
+        },
+        {
+          type: 'paragraph',
+          text: 'OpenCode mentions the file in a tutorial. Codex found a 490-cent fee on an order of exactly 5,000 cents in <code>shipping-tests</code>. Claude Code changed the comparison in <code>shipping-fix</code>. Both agents can be right because each is looking at a different copy of the code.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Reset the example, select Claude Code and open the match. You can <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">run the same three tests in Git</a> to see why the failure persists until you combine the changes.',
+        },
+      ],
+    },
+    {
       id: 'what-is-history',
-      title: 'What is Claude Code history in CodeAgentSwarm',
+      title: 'When to use the native picker',
       content: [
         {
-          type: 'callout',
-          variant: 'tip',
-          content: 'Quick answer: to see your Claude Code history right now, run <code>claude --continue</code> to resume your most recent conversation, or <code>claude --resume</code> to pick from recent sessions. The raw history lives in <code>~/.claude/projects/</code> as JSONL files. The rest of this guide shows how to make all of it searchable.',
-        },
-        {
-          type: 'code',
-          language: 'bash',
-          code: `claude --continue        # resume the most recent conversation
-claude --resume          # pick from a list of recent sessions
-ls ~/.claude/projects/   # where the raw history (JSONL files) lives`,
+          type: 'paragraph',
+          text: 'If you know which agent you used, start there. Run <code>claude --resume</code> for <a href="/en/guides/claude-code-history-complete-guide" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code sessions and archives</a> or <code>codex resume --all</code> for <a href="/en/guides/codex-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex sessions across directories</a>.',
         },
         {
           type: 'paragraph',
-          text: 'Claude Code history in CodeAgentSwarm is the feature that automatically stores all your conversations with Claude: what you write, what it replies, which project you were in and when it happened.',
-        },
-        {
-          type: 'paragraph',
-          text: 'In practice, it is a long term memory of everything you have been building with the AI, organized by project and date so you can search, filter and resume any conversation in seconds.',
-        },
-        {
-          type: 'paragraph',
-          text: 'If you already use <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a>, you have probably used "claude --continue" or "claude --resume" to get back into a past session. The <a href="https://code.claude.com/docs/en/sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">native session picker</a> supports search, previews and other projects. CodeAgentSwarm integrates history into your multi-agent workspace: full text search, project filters, a global view of all your conversations and the ability to resume any conversation from any project in any terminal.',
+          text: 'In CodeAgentSwarm 2.6.0, local search covers titles and messages for Claude Code and Codex. For OpenCode 1 and Antigravity, search the title and open the result to read its messages. A missing result can mean a different computer, profile or storage format. Check <a href="/en/guides/opencode-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode version support</a> before relying on its results.',
         },
       ],
     },
     {
-      id: 'why-history-matters',
-      title: 'Why history is so important',
+      id: 'search-coverage',
+      title: 'Which agents support message search in 2.6.0?',
       content: [
         {
           type: 'paragraph',
-          text: 'Claude is not just a chat that spits out answers. When you keep using the same conversation for a specific part of your system, that thread accumulates:',
+          text: 'We checked how the local search in CodeAgentSwarm 2.6.0 handles a title and a message for each of the 12 agents. The table assumes the conversation is available in the app. A profile, archive or format the reader cannot open can still be absent.',
         },
         {
-          type: 'list',
-          items: [
-            'Design decisions',
-            'Explanations you already gave',
-            'Functional context',
-            'Domain details you do not want to repeat',
+          type: 'table',
+          headers: ['Where the term can appear', 'Local agent history'],
+          rows: [
+            ['Title or message', 'Claude Code, Codex CLI, Pi, Devin CLI, Muse Code, Cline, GitHub Copilot CLI'],
+            ['Title or displayed first prompt', '<a href="/en/guides/antigravity-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI</a>, <a href="/en/guides/opencode-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 1</a>, <a href="/en/guides/kimi-code-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Kimi Code</a>, <a href="/en/guides/grok-build-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Grok Build</a>, <a href="/en/guides/cursor-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Cursor Agent</a>'],
           ],
         },
         {
           type: 'paragraph',
-          text: 'If you lose that conversation, you have to explain the module again from scratch, rework previous logic, and risk taking different decisions without noticing.',
-        },
-        {
-          type: 'paragraph',
-          text: 'With CodeAgentSwarm history, you can go back to those conversations and keep building on top of what you already did instead of restarting every time.',
-        },
-        {
-          type: 'paragraph',
-          text: 'On a small project this might not feel essential. But on large projects, where there are complex modules and giving Claude context about a specific part of the system can take several messages, history becomes indispensable. It is the difference between wasting 10 minutes explaining the same thing again or resuming in seconds exactly where you left off.',
-        },
-      ],
-    },
-    {
-      id: 'how-history-is-organized',
-      title: 'How history is organized by project and date',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'To avoid a giant flat list of chats, history is organized like this:',
-        },
-        {
-          type: 'list',
-          items: [
-            'By project',
-            'By date, with the most recent first',
-            'By conversation chain, grouping continuations together',
-            'With colors per project so you can recognize them quickly',
-          ],
-        },
-        {
-          type: 'image',
-          alt: 'Current conversation history with agent filters and sample conversations grouped by date',
-          src: '/images/guides/history-browse-current.webp',
-          caption: 'Sample conversations from several projects, grouped by date with agent and project indicators.',
-          size: 'full',
+          text: 'Use a title if the error was only mentioned in a tool result. If you are browsing a paired computer, its list searches the displayed titles. Open a row to read the conversation.',
         },
       ],
     },
     {
       id: 'how-to-access-history',
-      title: 'How to open history from any terminal',
+      title: 'Open Conversation History in CodeAgentSwarm',
       content: [
         {
           type: 'paragraph',
-          text: 'No matter which terminal you are in, history is always one click away:',
-        },
-        {
-          type: 'list',
-          items: [
-            'In any Claude Code terminal, click the "History" button.',
-            'A modal opens with your recent conversations.',
-            'From there you can search, filter and open conversations.',
-          ],
+          text: 'Select <strong>Conversation History</strong> in the top toolbar. Start with all agents and all projects. The Resume option you see when opening a project already narrows the list to a project and agent.',
         },
         {
           type: 'image',
-          alt: 'Conversation History button in the current List workspace toolbar',
+          alt: 'Conversation History control in the workspace toolbar',
           src: '/images/guides/history-button-current.webp',
-          caption: 'Open Conversation History from the top toolbar in any workspace view. Sample sessions shown.',
+          caption: 'Use this shortcut when you are unsure which project to open.',
+          size: 'full',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'how-history-is-organized',
+          text: 'Read the agent and project on each row',
+        },
+        {
+          type: 'image',
+          alt: 'History grouped by date with an agent icon and project on each row',
+          src: '/images/guides/history-browse-current.webp',
+          caption: 'Check the project before picking the most recent result.',
           size: 'full',
         },
       ],
     },
     {
       id: 'searching-past-conversations',
-      title: 'How to search past conversations by text and project',
+      title: 'Search messages and narrow the results',
       content: [
         {
           type: 'paragraph',
-          text: 'The history search does not only look at titles. It can search inside the content of your conversations.',
-        },
-        {
-          type: 'paragraph',
-          text: 'You can search by:',
-        },
-        {
-          type: 'list',
-          items: [
-            'Things you wrote - like "Add dark mode" or "Fix auth bug"',
-            'Functional concepts - like "authentication" or "database migration"',
-            'Domain specific module names - like "Skills Marketplace"',
-            'And you can filter by project if you work on several at once',
-          ],
+          text: 'Try <code>EADDRINUSE</code> in the example. It appears in an Antigravity title. Searching for <code>3000</code> returns nothing because the port is only in the message. If you get several matches, select a project. Switch on <strong>Match whole word only</strong> to keep <code>ship</code> from matching <code>shipping</code>. Clear that option when you remember only part of a name.',
         },
         {
           type: 'image',
-          alt: 'History filtered to sample conversations from memois',
+          alt: 'Project filter open above the conversation list',
           src: '/images/guides/history-filter-current.webp',
-          caption: 'Select a project to narrow the history results.',
+          caption: 'Remove the project filter if a different repository may contain the answer.',
           size: 'full',
         },
-      ],
-    },
-    {
-      id: 'real-example-mcp-marketplace',
-      title: 'Example: searching for Skills Marketplace conversations',
-      content: [
         {
-          type: 'paragraph',
-          text: 'This sample project includes work on the Skills Marketplace.',
+          type: 'heading',
+          level: 3,
+          id: 'real-example-mcp-marketplace',
+          text: 'What a matching title leaves out',
         },
         {
           type: 'paragraph',
-          text: 'It is a fairly complex area of the code: integrations, business rules, data models. Not something you want to explain from scratch to Claude every week.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Instead of opening a brand new chat and rewriting the whole story, the ideal flow is:',
-        },
-        {
-          type: 'list',
-          items: [
-            'Open history from a terminal.',
-            'Search for "Skills Marketplace".',
-            'See all the conversations where you already worked on that module.',
-            'Open the conversation that makes the most sense.',
-            'Keep working from there.',
-          ],
+          text: 'In this second example, searching for <code>skills marketplace</code> finds a Codex conversation. Read the matching messages to tell whether the agent discussed an idea, changed a file or verified the result.',
         },
         {
           type: 'image',
-          alt: 'History search results for skills marketplace in a sample project',
+          alt: 'Codex conversation matching skills marketplace in the search results',
           src: '/images/guides/history-search-current.webp',
-          caption: 'Search a module name to find its previous conversation. This example searches for skills marketplace.',
+          caption: 'A shared term can lead to the right thread even if another agent wrote it.',
           size: 'full',
         },
       ],
     },
     {
       id: 'resuming-old-conversations',
-      title: 'What happens when you select a conversation',
+      title: 'Preview a conversation before resuming',
       content: [
         {
           type: 'paragraph',
-          text: 'When you select a conversation, if you used the search bar, you will see the messages where your search terms appear. This lets you quickly confirm it is the right conversation before opening it.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Once you choose the conversation you want to continue:',
-        },
-        {
-          type: 'list',
-          items: [
-            'CodeAgentSwarm opens a new terminal with all the previous context loaded.',
-            'Claude remembers what you decided and what you built in that conversation.',
-            'You keep working as if no time had passed.',
-          ],
+          text: 'Select the result and read the last test output or the last proposed step. If all you need is the reason for a decision, you can stop at the preview.',
         },
         {
           type: 'image',
-          alt: 'Conversation preview with sample user and assistant messages',
+          alt: 'Message preview of a selected conversation',
           src: '/images/guides/history-detail-current.webp',
-          caption: 'Read the conversation preview before reopening it. Messages shown are sample content.',
+          caption: 'Look for evidence that the change actually ran.',
           size: 'full',
         },
-      ],
-    },
-    {
-      id: 'selecting-conversation-on-resume',
-      title: 'How to select which conversation to resume when opening a project',
-      content: [
         {
-          type: 'paragraph',
-          text: 'When you open a project, you can choose between normal mode (new conversation) or resume mode. If you choose resume mode, CodeAgentSwarm shows you a view with all your recent conversations from that project so you can pick which one to continue.',
+          type: 'heading',
+          level: 3,
+          id: 'selecting-conversation-on-resume',
+          text: 'Choose how to reopen it',
         },
         {
           type: 'paragraph',
-          text: 'From this view you can:',
-        },
-        {
-          type: 'list',
-          items: [
-            'See all your previous conversations organized by date',
-            'Search for specific conversations by text',
-            'Choose exactly which conversation to continue',
-            'Or start a new conversation if you prefer',
-          ],
+          text: 'Use the available CLI or Chat option for that agent. If the project is missing, open one conversation at a time and choose its folder. If the session is already running, check its existing tab first.',
         },
         {
           type: 'image',
-          alt: 'Conversation preview with the CLI and Chat reopening menu open',
+          alt: 'Options to reopen a conversation in CLI or Chat',
           src: '/images/guides/history-reopen-current.webp',
-          caption: 'After selecting a conversation, choose CLI or Chat when the agent supports it. Sample conversation shown.',
+          caption: 'Available modes depend on the agent.',
           size: 'full',
-        },
-        {
-          type: 'paragraph',
-          text: 'This gives you full control over your context. You do not have to guess where your needed conversation is - you search for it, select it and keep working.',
         },
       ],
     },
     {
       id: 'real-benefits',
-      title: 'Real benefits of using history properly',
+      title: 'Verify the files you have now',
       content: [
         {
           type: 'paragraph',
-          text: 'Using Claude Code history like this has a direct impact on your everyday work:',
+          text: 'Before you ask for another edit, run these read-only commands in the reopened project.',
         },
         {
-          type: 'list',
-          items: [
-            'You never lose context on important parts of the system',
-            'You stop re-explaining the same modules to Claude every week',
-            'Architecture decisions stay consistent over time',
-            'Handling multiple projects at once becomes much more manageable',
-            'The time you spend "bringing the AI up to speed" drops a lot',
-            'You save tokens by not having to repeat context that already exists in previous conversations',
-          ],
+          type: 'code',
+          language: 'bash',
+          code: `git status --short --branch
+git worktree list
+git log -1 --oneline -- shipping.cjs`,
         },
         {
-          type: 'paragraph',
-          text: 'When you master history, working with multiple sessions becomes much easier. To learn how to set up several terminals, see this guide: <a href="/en/guides/how-to-use-multiple-claude-code-terminals" class="text-neon-cyan hover:text-neon-purple transition-colors">How to Use Multiple Claude Code Terminals (Without Losing Your Head)</a>.',
-        },
-      ],
-    },
-    {
-      id: 'typical-use-cases',
-      title: 'Typical use cases',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'Some classic scenarios where Claude Code history shines:',
-        },
-        {
-          type: 'list',
-          items: [
-            '"How did we fix that auth bug three days ago?" - Search "auth" and see exactly what you did.',
-            '"I want to continue what I was doing yesterday." - Open History, pick the latest relevant conversation and continue.',
-          ],
+          type: 'heading',
+          level: 3,
+          id: 'typical-use-cases',
+          text: 'The folder was removed or the branch changed',
         },
         {
           type: 'paragraph',
-          text: 'To see exactly what changed in a particular session or across the entire project before you resume work, see this guide: <a href="/en/guides/view-claude-code-changes-real-time" class="text-neon-cyan hover:text-neon-purple transition-colors">How to view Claude Code changes in real time (and know what the AI is doing)</a>.',
+          text: 'Check the worktree list and compare the last commit that touched the file with the conversation. A blank log can mean this branch never tracked that path. Review the <a href="/en/guides/view-claude-code-changes-real-time" class="text-neon-cyan hover:text-neon-purple transition-colors">current file changes</a> before you ask the agent to repeat a fix.',
         },
-      ],
-    },
-    {
-      id: 'conclusion',
-      title: 'Conclusion',
-      content: [
         {
-          type: 'paragraph',
-          text: 'Claude Code history in CodeAgentSwarm is not just a pile of old chats. It is your living memory of how you have been building your projects with AI.',
+          type: 'heading',
+          level: 3,
+          id: 'conclusion',
+          text: 'Leave a clue for the next search',
         },
         {
           type: 'paragraph',
-          text: 'Next time you have to work on some functionality, instead of explaining everything to Claude from scratch, use the conversation history and pick up where you left off.',
-        },
-        {
-          type: 'paragraph',
-          text: 'And if you also want to work on multiple parts of the project in parallel, check out the guide <a href="/en/guides/how-to-use-multiple-claude-code-terminals" class="text-neon-cyan hover:text-neon-purple transition-colors">How to use multiple Claude Code terminals without the hassle</a>.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Working with OpenAI Codex CLI instead of, or alongside, Claude Code? The same searchable history and resume workflow applies there too: see <a href="/en/guides/codex-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI conversation history and resume</a>.',
+          text: 'End the session with a short note such as “shipping.cjs, lab/tests, 5,000 still charged 490”. That gives you three ways to find the test next time you have <a href="/en/guides/how-to-use-multiple-claude-code-terminals" class="text-neon-cyan hover:text-neon-purple transition-colors">several terminals open</a>.',
         },
       ],
     },
   ],
   faq: [
     {
-      question: 'Do I have to manually mark what gets stored?',
-      answer: 'No. CodeAgentSwarm automatically stores your Claude Code conversations, associated with project, date and conversation chain.',
+      question: 'Does this page read my local conversations?',
+      answer: 'No. It filters five fictional examples in your browser. Use the desktop app to search your available local sessions.',
     },
     {
-      question: 'Can I search by things Claude wrote, not just what I wrote?',
-      answer: 'Yes. The search engine looks at the full content of the conversation.',
+      question: 'Why can I see a title but no matching messages?',
+      answer: 'Titles can match on their own. A paired computer may only provide titles for search. Check the original computer and open the conversation there to inspect its messages.',
     },
     {
-      question: 'What if I work on many projects at once?',
-      answer: 'Even better. History is organized by project, so it is easy to see what belongs where.',
-    },
-    {
-      question: 'Does history disappear if I close the app?',
-      answer: 'No. It is persistent. Close the app, shut down your laptop, come back tomorrow. Everything will still be there.',
+      question: 'Will resuming restore my branch or deleted files?',
+      answer: 'No. Reopening the conversation gives the agent its saved context. Use Git and your backups to check or recover the files.',
     },
   ],
 }

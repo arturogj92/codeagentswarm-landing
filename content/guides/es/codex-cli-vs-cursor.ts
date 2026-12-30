@@ -369,7 +369,7 @@ En esta guía los comparo por capacidad y flujo de trabajo en lugar de perseguir
             '<strong>Varios agentes en paralelo</strong> - Ejecuta varias sesiones de Codex CLI a la vez, cada una un proceso independiente con su propia tarea y contexto',
             '<strong>Notificaciones de escritorio</strong> - Recibe un aviso cuando un agente termina o se para a pedir una aprobación, para dejar de estar pendiente de los terminales',
             '<strong>Títulos dinámicos de terminal</strong> - Cada terminal muestra lo que su agente está haciendo ahora mismo, así lees "Migrando esquema de usuarios" en vez de varias pestañas con el mismo "codex"',
-            '<strong>Historial de conversaciones buscable</strong> - Cada conversación de cada terminal se guarda y es buscable, incluso entre agentes distintos',
+            '<strong>Historial.</strong> Busca en los mensajes locales de Codex o comprueba el título de Cursor Agent. Consulta <a href="/es/guias/historial-claude-code#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">el alcance de la búsqueda por agente</a>.',
             '<strong>Diffs de archivos en vivo por terminal</strong> - Mira qué está cambiando cada agente en tiempo real, así las ediciones que se solapan nunca te pillan por sorpresa',
             '<strong>Permisos por sesión.</strong> Comprueba el proveedor y el modo de aprobación antes de empezar. En la terminal de Codex, el modo Turbo omite tanto las aprobaciones como el aislamiento.',
           ],

@@ -4,71 +4,133 @@ export const guide: Guide = {
   meta: {
     slug: 'historial-conversaciones-cursor-cli',
     locale: 'es',
-    title: 'Historial de Cursor CLI: cómo encontrar y reanudar sesiones',
-    metaTitle: 'Historial de Cursor CLI y reanudación de sesiones (2026)',
-    metaDescription: 'Encuentra el historial de Cursor CLI, comprueba la reanudación ACP y vuelve a abrir sesiones compatibles de Cursor Agent en CodeAgentSwarm.',
-    intro: `Cursor Agent CLI conserva sesiones a las que puedes volver más tarde. La compatibilidad con la reanudación mediante ACP depende de la versión instalada de Cursor. Una versión reciente puede anunciar <code>agentCapabilities.loadSession: true</code> y volver a abrir una sesión en Chat. Las versiones antiguas todavía pueden iniciar chats nuevos, pero no deberían ofrecer una acción de reanudación que terminará agotando el tiempo de espera.
-
-CodeAgentSwarm comprueba esa capacidad antes de activar la reanudación en Chat. Puedes consultar las conversaciones de Cursor junto al historial de tus otros agentes y volver a abrir una sesión compatible, o continuar en un terminal cuando sea necesario actualizar la CLI instalada.`,
-    ctaText: 'Mantén las sesiones de Cursor Agent visibles junto a tus otros agentes, con controles de reanudación adaptados a la capacidad que anuncia la CLI instalada.',
+    title: 'Cómo recuperar y reanudar una conversación de Cursor CLI',
+    metaTitle: 'Historial de Cursor CLI y cómo retomar sesiones anteriores',
+    metaDescription: 'Localiza un chat antiguo de Cursor Agent y comprueba por qué puede fallar la reanudación. Distingue las sesiones de Cursor CLI de las de Grok Build.',
+    intro: 'Si usabas <code>cursor-agent</code>, comprueba ese comando en el proyecto original y busca la conversación en el historial de Cursor Agent. En CodeAgentSwarm, la posibilidad de retomarla en Chat depende también de las funciones que indique ese ejecutable. Puede que aún puedas abrirla en Terminal.',
+    ctaText: 'Busca el proyecto y el título, revisa los mensajes disponibles y comprueba si Cursor Agent puede retomar el chat.',
     ctaAgent: 'cursor-agent',
-    highlightedWords: ['Cursor CLI', 'Historial', 'Reanudar'],
+    highlightedWords: ['Cursor CLI', 'reanudar'],
     publishedAt: '2026-08-16',
-    updatedAt: '2026-08-16',
+    updatedAt: '2026-12-30',
     alternateSlug: 'cursor-cli-conversation-history',
+    relatedSlug: 'historial-conversaciones-grok-build',
   },
   sections: [
     {
       id: 'como-funciona-historial',
-      title: 'Cómo funciona el historial de conversaciones de Cursor CLI',
+      title: '¿Con qué comando empezaste la sesión?',
       content: [
-        { type: 'callout', variant: 'tip', content: 'Respuesta rápida: CodeAgentSwarm encuentra los registros de sesión de Cursor en el historial local. ACP carga la sesión elegida en Chat solo cuando el saludo inicial de la CLI confirma la capacidad <code>loadSession</code>.' },
-        { type: 'paragraph', text: 'Una sesión guardada de Cursor Agent contiene el contexto acumulado durante una conversación. Volver a abrirla puede evitar que repitas el objetivo del proyecto, las decisiones anteriores y el trabajo que ya se completó.' },
-        { type: 'paragraph', text: 'CodeAgentSwarm presenta las sesiones de Cursor en la misma vista de historial que tus otros agentes compatibles. Así tienes un lugar donde encontrar trabajo por proyecto y fecha, mientras Cursor sigue siendo responsable de la sesión y del uso del modelo.' },
+        {
+          type: 'paragraph',
+          text: 'La <a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">aplicación de escritorio de Cursor pasó a llamarse Grok Build</a> en noviembre de 2026. El icono actual no indica qué CLI guardó una conversación antigua. Comprueba el comando y la carpeta de origen.',
+        },
+        {
+          type: 'table',
+          headers: ['Comando original', 'Dónde empezar'],
+          rows: [
+            ['<code>cursor-agent</code>', 'Comprueba la instalación local de Cursor Agent como se indica abajo.'],
+            ['<code>grok</code>', 'Utiliza <code>grok sessions search</code> y la <a href="/es/guias/historial-conversaciones-grok-build" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del historial de Grok Build</a>.'],
+          ],
+        },
       ],
     },
     {
       id: 'comprobar-reanudacion',
-      title: 'Comprueba si tu Cursor CLI puede reanudar mediante ACP',
+      title: 'Cómo comprobar Cursor Agent antes de cambiar la instalación',
       content: [
-        { type: 'paragraph', text: 'Los clientes ACP conocen la compatibilidad con la reanudación durante el saludo inicial. CodeAgentSwarm busca <code>agentCapabilities.loadSession: true</code>. No presupone que todas las versiones instaladas de Cursor admiten <code>session/load</code>.' },
-        { type: 'code', language: 'bash', code: 'cursor-agent --version\ncursor-agent status\ncursor-agent update' },
-        { type: 'callout', variant: 'info', content: 'Si la reanudación en Chat está desactivada, actualiza Cursor Agent y vuelve a abrir el Historial. Los chats nuevos siguen funcionando en versiones antiguas, así que la falta de esta capacidad no impide usar Cursor Agent.' },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `cursor-agent --version
+cursor-agent --help`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Busca <code>resume</code> o <code>--resume</code> en la ayuda de tu versión. Si conoces el identificador de sesión y aparece la opción, sustituye <code>ID</code> por ese valor.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'cursor-agent --resume ID',
+        },
+        {
+          type: 'paragraph',
+          text: 'CodeAgentSwarm 2.6.0 usa esta forma para retomar una sesión por ID en Terminal. Chat usa <code>cursor-agent acp</code>. Al iniciar la conexión mediante Agent Client Protocol (ACP), la CLI debe indicar <code>agentCapabilities.loadSession: true</code> para que la aplicación solicite <code>session/load</code>.',
+        },
+        {
+          type: 'callout',
+          variant: 'tip',
+          content: 'Si no aparece el comando, comprueba el equipo y la consola de origen. Consulta las <a href="/es/guias/cursor-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">comprobaciones para Windows</a> o la <a href="/es/guias/cursor-agent-cli-acp-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">configuración de Cursor Agent</a>.',
+        },
       ],
     },
     {
       id: 'reanudar-codeagentswarm',
-      title: 'Reanuda una sesión de Cursor Agent en CodeAgentSwarm',
+      title: 'Cómo retomar el hilo correcto en CodeAgentSwarm',
       content: [
-        { type: 'list', items: ['Abre el Historial desde un terminal de CodeAgentSwarm.', 'Elige una conversación de Cursor Agent.', 'Selecciona Chat cuando la reanudación esté disponible, o Terminal cuando la CLI instalada no la anuncie.', 'Continúa con el contexto anterior después de que Cursor cargue la sesión.'] },
-        { type: 'paragraph', text: 'La comprobación de capacidad evita el tiempo de espera agotado de <code>session/load</code> que aparece con versiones antiguas de Cursor. Cuando no se puede reanudar en Chat, la app explica que debes ejecutar <code>cursor-agent update</code> en lugar de dejar la sesión esperando.' },
-        { type: 'paragraph', text: 'Para consultar la instalación, la autenticación, los modos y el comportamiento de MCP, lee la <a href="/es/guias/cursor-agent-cli-acp-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de Cursor Agent CLI mediante ACP</a>.' },
+        {
+          type: 'list',
+          items: [
+            'Abre Conversation History en el equipo donde trabajaste.',
+            'Filtra por proyecto y Cursor Agent. Busca una palabra del título y revisa la fecha.',
+            'Abre el resultado y revisa los mensajes disponibles antes de continuar.',
+            'Elige Chat si está disponible. Si está desactivado, prueba Terminal con una instalación compatible de Cursor Agent.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'Antes de editar, comprueba la rama actual y los archivos sin confirmar. El proyecto puede haber cambiado desde esa conversación.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'git status --short --branch',
+        },
       ],
     },
     {
       id: 'historial-enjambre',
-      title: 'Mantén un historial útil al ejecutar varios agentes',
+      title: 'Por qué puede faltar una frase de una respuesta',
       content: [
-        { type: 'paragraph', text: 'El historial gana valor cuando un proyecto tiene varias sesiones activas. Da a cada Cursor Agent una tarea concreta y usa el contexto del proyecto y de la sesión para volver al hilo correcto en vez de abrir otro chat vacío.' },
-        { type: 'paragraph', text: 'La <a href="/es/guias/enjambre-de-agentes-cursor-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">guía del enjambre de Cursor Agent</a> explica cómo repartir trabajo entre sesiones. Si estás configurando otro equipo, la guía de <a href="/es/guias/cursor-cli-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Cursor CLI en Windows</a> cubre el instalador nativo y el conflicto de comandos que puede afectar a la detección.' },
+        {
+          type: 'paragraph',
+          text: 'Imagina un chat titulado «Corregir el pago» con una respuesta posterior que menciona <code>shipping.cjs</code>. En CodeAgentSwarm 2.6.0, busca <code>pago</code> para encontrar el título de Cursor Agent. Si buscas solo el archivo, el hilo puede no aparecer. Compara los <a href="/es/guias/historial-claude-code#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">campos de búsqueda por agente</a>.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si vas a <a href="/es/guias/enjambre-de-agentes-cursor-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">trabajar con varias sesiones</a>, incluye la tarea o el nombre de un archivo reconocible en la primera petición.',
+        },
       ],
     },
     {
       id: 'privacidad-propiedad',
-      title: 'Quién controla la sesión y su uso',
+      title: 'Qué guardar antes de actualizar la CLI',
       content: [
-        { type: 'paragraph', text: 'Cursor autentica tu cuenta mediante <code>cursor-agent login</code> o <code>CURSOR_API_KEY</code>. Sus modelos, la suscripción y el uso permanecen en Cursor. CodeAgentSwarm actúa como cliente ACP que muestra y supervisa la conversación.' },
-        { type: 'paragraph', text: 'La configuración MCP del usuario y del proyecto sigue procediendo de <code>.cursor/mcp.json</code>. Reanudar una sesión no exige duplicar esa configuración en CodeAgentSwarm.' },
-        { type: 'paragraph', text: 'Para conocer los planes actuales y los límites de la información pública sobre el uso, consulta <a href="/es/guias/precios-y-uso-cursor-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">precios y uso de Cursor CLI</a>.' },
+        {
+          type: 'paragraph',
+          text: 'Anota en privado la versión, la ruta de origen y el identificador. Guarda los cambios importantes y consulta las notas de versión por si cambia el almacenamiento. Una actualización puede cambiar los comandos disponibles sin garantizar que se abra un hilo antiguo.',
+        },
+        {
+          type: 'paragraph',
+          text: 'La CLI sigue usando sus propias credenciales para las consultas al modelo. Comprueba la cuenta activa antes de continuar una tarea larga. Consulta <a href="/es/guias/precios-y-uso-cursor-cli" class="text-neon-cyan hover:text-neon-purple transition-colors">el consumo y los precios de Cursor</a>.',
+        },
       ],
     },
   ],
   faq: [
-    { question: '¿Puede Cursor CLI reanudar conversaciones antiguas?', answer: 'Puede hacerlo cuando la versión instalada de Cursor anuncia la capacidad ACP loadSession. CodeAgentSwarm la comprueba antes de activar la reanudación en Chat.' },
-    { question: '¿Por qué está desactivada la reanudación en Chat para una conversación de Cursor?', answer: 'Es posible que tu Cursor CLI no anuncie agentCapabilities.loadSession. Ejecuta cursor-agent update y vuelve a abrir el Historial. Mientras tanto, puedes iniciar un Chat nuevo de Cursor.' },
-    { question: '¿Debo proteger el trabajo importante antes de actualizar Cursor Agent?', answer: 'Sí. Haz commit o guarda un punto de control de los cambios importantes y consulta las notas de Cursor si te preocupa conservar las sesiones. Cursor controla el almacenamiento; CodeAgentSwarm no lo reescribe durante la actualización.' },
-    { question: '¿Puedo ver las sesiones de Cursor junto a conversaciones de otros agentes?', answer: 'Sí. CodeAgentSwarm presenta las sesiones de Cursor Agent en su historial común junto a los demás agentes compatibles.' },
-    { question: '¿Una sesión reanudada consume el uso de mi plan de Cursor?', answer: 'Sí. La autenticación y el uso del modelo permanecen en tu cuenta de Cursor o CURSOR_API_KEY, tanto al iniciar una sesión nueva como al reanudar una compatible.' },
+    {
+      question: '¿Por qué veo la sesión de Cursor pero no puedo abrirla en Chat?',
+      answer: 'Listar registros y cargar una sesión son operaciones distintas. CodeAgentSwarm 2.6.0 comprueba si ACP admite loadSession antes de pedir que se reanude en Chat.',
+    },
+    {
+      question: '¿Puedo abrir automáticamente un ID de Cursor Agent con Grok Build?',
+      answer: 'Comprueba qué ejecutable y proyecto crearon el hilo antes de reutilizar un identificador. Para conversaciones creadas con grok, usa grok sessions list.',
+    },
+    {
+      question: '¿Al iniciar otro chat se recupera el anterior?',
+      answer: 'No. Si necesitas el contexto anterior, localiza primero su título e identificador. Comprueba la rama actual antes de seguir.',
+    },
   ],
 }
 

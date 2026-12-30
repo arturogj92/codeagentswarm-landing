@@ -28,19 +28,19 @@ export default function GuidesHeader({ slug, alternateSlug }: GuideHeaderProps) 
   return (
     <header className="fixed left-0 right-0 top-0 z-40 py-3 bg-black/95 border-b border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-1">
-        <Link href="/" prefetch={false} className="flex items-center gap-2 sm:gap-3">
+        <Link href="/" prefetch={false} className="flex min-h-11 items-center gap-2 sm:gap-3">
           <Image
             src="/isotipo.png"
-            alt="CodeAgentSwarm Logo"
+            alt=""
             width={32}
             height={32}
-            className="drop-shadow-lg"
+            className="max-[359px]:h-7 max-[359px]:w-7 drop-shadow-lg"
             priority
           />
-          <LogoText className="text-sm sm:text-base lg:text-lg" />
+          <LogoText className="text-xs min-[360px]:text-sm sm:text-base lg:text-lg" />
         </Link>
 
-        <div className="flex items-center gap-1 lg:gap-2">
+        <div className="flex shrink-0 items-center gap-1 lg:gap-2">
           <a
             href="mailto:hello@codeagentswarm.com"
             className="hidden lg:flex items-center gap-2 px-3 py-2 rounded-full glass border border-white/10 hover:border-neon-cyan/30 transition-all text-white/70 hover:text-white"

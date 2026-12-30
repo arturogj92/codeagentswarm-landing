@@ -79,9 +79,42 @@ const GUIDE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> 
 // Load only the requested demo. The Git example also works in the initial HTML.
 const GUIDE_DEMOS = {
   shipping: dynamic(() => import('./ShippingLab')),
+  'history-search': dynamic(() => import('./HistorySearch')),
+  'quota-windows': dynamic(() => import('./QuotaWindows')),
+  'regional-prices': dynamic(() => import('./AntigravityPrices')),
   'quota-calculator': dynamic(() => import('./QuotaCalculator')),
   coordinators: dynamic(() => import('@/components/release240/CoordinatorsDemo'), { ssr: false }),
   'auto-kanban': dynamic(() => import('@/components/release240/AutoKanbanDemo'), { ssr: false }),
+}
+
+type DemoBlock = Extract<ContentBlock, { type: 'demo' }>
+
+function GuideDemo({ block }: { block: DemoBlock }) {
+  const Demo = GUIDE_DEMOS[block.demo]
+  const recorded = useRef(false)
+  // Count a deliberate action once per mounted exercise. Analytics already
+  // records the page. Never pass search text, control values or result data.
+  function recordUse() {
+    if (recorded.current || !window.umami) return
+    recorded.current = true
+    window.umami.track('guide_example_used', { example: block.demo })
+  }
+
+  const exercise = ['shipping', 'history-search', 'quota-calculator', 'quota-windows', 'regional-prices'].includes(block.demo)
+  return (
+    <figure
+      className="my-10 not-prose"
+      onChangeCapture={exercise ? recordUse : undefined}
+      onClickCapture={block.demo === 'history-search' ? event => {
+        if (event.target instanceof Element && event.target.closest('summary')) recordUse()
+      } : undefined}
+    >
+      <Demo />
+      {block.caption && (
+        <figcaption className="mt-3 text-center text-sm text-white/60">{block.caption}</figcaption>
+      )}
+    </figure>
+  )
 }
 
 // Image placeholder component (when src is '#' or missing)
@@ -410,19 +443,8 @@ function renderBlock(block: ContentBlock, index: number) {
         </figure>
       )
 
-    case 'demo': {
-      const Demo = GUIDE_DEMOS[block.demo]
-      return (
-        <figure key={index} className="my-10 not-prose">
-          <Demo />
-          {block.caption && (
-            <figcaption className="mt-3 text-center text-sm text-white/50">
-              {block.caption}
-            </figcaption>
-          )}
-        </figure>
-      )
-    }
+    case 'demo':
+      return <GuideDemo key={index} block={block} />
 
     default:
       return null

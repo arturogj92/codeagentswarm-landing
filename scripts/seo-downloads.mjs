@@ -31,12 +31,17 @@ export async function guideDownloads(range, paths, read) {
     x: name, y: typeof pageviews === 'string' && /^\d+$/.test(pageviews) ? Number(pageviews) : pageviews,
   }))).reduce((n, { x, y }) => n + (guidePath.test(x) && (!selected.size || selected.has(x)) ? y : 0), 0)
   const clicks = { windows: 0, mac: 0, linux: 0 }
+  // Only count recorded interactions. An older window without an event
+  // cannot distinguish zero uses from a page that lacked instrumentation.
+  const interactions = { exampleUses: null, relatedGuideClicks: null }
   // Event names already distinguish guides from the index, homepage and demo.
   // For a subset request each path explicitly so other articles cannot leak in.
   for (const path of selected.size ? selected : ['']) {
     const filter = path ? `&path=${encodeURIComponent(path)}` : ''
     const events = metricRows(await read(`${base}?${query}&type=event${filter}`))
     for (const { x, y } of events) {
+      if (x === 'guide_example_used') interactions.exampleUses = (interactions.exampleUses ?? 0) + y
+      if (x === 'guide_related_click') interactions.relatedGuideClicks = (interactions.relatedGuideClicks ?? 0) + y
       const match = DOWNLOAD_EVENT.exec(x)
       if (match?.[1] !== 'guide') continue
       const target = match[2]
@@ -48,6 +53,7 @@ export async function guideDownloads(range, paths, read) {
   return {
     from: date(range.startAt), through: date(range.endAt), views, ...clicks, total,
     clicksPer100Views: views ? Number((100 * total / views).toFixed(2)) : null,
+    ...interactions,
   }
 }
 

@@ -150,7 +150,7 @@ We build CodeAgentSwarm. Try one task in each tool and check how you find it aft
           items: [
             '<strong>You want to be told, not to check.</strong> Desktop notifications fire when an agent finishes or needs input, so you can go do something else instead of watching a pane.',
             '<strong>You use twelve agent CLIs.</strong> Claude Code, Codex CLI, Antigravity CLI, OpenCode, Kimi Code, Grok Build, Cursor Agent, Muse Code, Pi, Devin CLI, GitHub Copilot CLI and Cline are all supported directly. Antigravity, Kimi and Grok Build are not listed among the agents in the Claude Squad README as of November 23, 2026.',
-            '<strong>You want history you can search.</strong> Every conversation from every agent is searchable in one place, and you can resume any of them where you left it.',
+            '<strong>You want to recover a decision.</strong> Search local Claude Code or Codex messages by filename, preview the result and resume compatible sessions. <a href="/en/guides/claude-code-history#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">Check other agents</a>.',
             '<strong>You want to watch the diffs live.</strong> Per-terminal file diffs update as the agent edits, so overlapping work is visible early rather than at review time.',
             '<strong>You want the work tracked.</strong> The kanban board is updated by the agents themselves over MCP, so the board reflects what actually happened.',
             '<strong>You are on Windows.</strong> CodeAgentSwarm is a first-class Windows app, while Claude Squad publishes Windows binaries but does not document a native Windows setup on its site as of November 23, 2026, and its installer points Windows users to WSL for tmux.',

@@ -85,7 +85,9 @@ test('shared navigation sends content-page section links to the localized home',
   const footer = await readFile(new URL('./Footer.tsx', import.meta.url), 'utf8')
 
   assert.match(header, /homeSectionHref/)
-  assert.match(header, /if \(!link\.href\.startsWith\('#'\)\) return/)
+  // Both desktop and mobile links must allow the browser to follow localized URLs.
+  assert.equal((header.match(/href=\{link\.href\}/g) ?? []).length, 2)
+  assert.doesNotMatch(header, /\.preventDefault\(/)
   assert.match(footer, /homeSectionHref/)
 })
 

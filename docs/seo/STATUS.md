@@ -1,6 +1,15 @@
 # SEO status
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
+
+## December 30 history, pricing and bilingual navigation
+
+Local follow-up on `seo/search-dec29`. The [measurement notes](../diagnostics/guide-history-search.md) record the exact paths, dates, version checks and decisions. No new URLs or new live Search Console export. The December 26 query cutoff still applies.
+
+- Revised 26 guide pairs since the first local review. Combined scope is 54 distinct pairs. Reuse the native history pages for recovery, the combined history page for cross-project search and the Antigravity pricing page for both limits and regional prices. Recheck overlapping queries before splitting pages.
+- In 92 complete days through December 29, Umami recorded 73 download clicks on 7,335 Google views of the four native history topics. The Antigravity pricing and installation articles recorded 233 on 9,819. These precede the new exercises. Example uses have separate attribution.
+- The [page-weight investigation](../diagnostics/guide-page-weight.md) covers the common layout. With all copy changes included, mean HTML fell from 31,654 to 18,838 gzip bytes across 294 guides. All 308 canonical addresses and all 3,698 earlier article targets were verified locally.
+- On the next pricing review compare the country selector with `node scripts/antigravity-prices.mjs`. Start the 7-day indexing and 28-day search and download comparisons on publication. The January core update was still at the announcement stage on December 30.
 
 ## December 29 guide intent and tools
 

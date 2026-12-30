@@ -14,11 +14,11 @@ export const guide: Guide = {
 En esta guía vemos los requisitos (el que importa es tu versión de glibc), qué hace el instalador, cómo iniciar sesión en un escritorio, por SSH o con una API key, y los errores de Linux más habituales.
 
 Cuando lo tengas funcionando, también te enseñamos a pasar de un terminal a varias sesiones de Antigravity trabajando en paralelo en la misma máquina Linux.`,
-    ctaText: 'CodeAgentSwarm ya funciona en Linux (deb y AppImage, x64 y ARM64). Descárgalo gratis y ejecuta varios terminales de Antigravity CLI en paralelo, con notificaciones, historial buscable y diffs en tiempo real.',
+    ctaText: 'Abre Antigravity y Codex en la misma ventana en Linux. Sigue el estado de cada tarea, mira qué sesión necesita ayuda y comprueba los archivos que cambió cada agente.',
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-30',
     alternateSlug: 'antigravity-cli-on-linux',
     relatedSlug: 'enjambre-de-agentes-antigravity',
   },
@@ -58,7 +58,7 @@ agy`,
             'Un Linux de 64 bits en x64 o ARM64.',
             'glibc 2.28 o superior y glibcxx 3.4.25 o superior. Google pone como ejemplo Ubuntu 20, Debian 10, Fedora 36 y RHEL 8.',
             'Bash o Zsh, y <code>curl</code> para lanzar el instalador.',
-            'Una cuenta de Google. Antigravity tiene un plan gratuito, y los planes de pago de Google AI suben los límites. En máquinas sin interfaz puedes usar una API key de Gemini.',
+            'Una cuenta de Google. El plan gratuito y Google AI Plus tienen límites semanales. Pro de pago y Ultra tienen un límite de cinco horas y otro semanal. <a href="/es/guias/planes-y-precios-de-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">Compara los planes y precios</a>.',
           ],
         },
         {
@@ -95,13 +95,13 @@ agy`,
           items: [
             'Abre un terminal en la carpeta de un proyecto y escribe <code>agy</code>. El primer arranque te pregunta el esquema de colores, el modo de renderizado y si confías en el espacio de trabajo.',
             'En un escritorio Linux, agy guarda tus credenciales en el keyring del sistema mediante Secret Service (GNOME Keyring o KWallet). Según el caso, inicia sesión sin preguntarte o abre el navegador con el login de Google.',
-            'Por SSH, agy muestra una URL de inicio de sesión. Ábrela en el navegador de tu ordenador y pega en el terminal el código que te da.',
-            'En servidores sin interfaz o en CI, exporta <code>GEMINI_API_KEY</code> y pon <code>{"modelProvider": "gemini"}</code> en <code>~/.gemini/antigravity-cli/settings.json</code>.',
+            'Si usas SSH y el servidor no tiene navegador, ejecuta <code>agy login --no-browser</code>. Abre el enlace de acceso en tu dispositivo e introduce el código de autorización solo en la terminal que lo solicitó.',
+            'En integración continua, carga <code>GEMINI_API_KEY</code> desde el gestor de secretos y configura <code>"modelProvider": "gemini"</code> en <code>~/.gemini/antigravity-cli/settings.json</code>. Consulta el consumo de esa clave en Google AI Studio.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Para cerrar sesión, ejecuta <code>/logout</code> dentro de agy. Desconecta tu cuenta y borra las credenciales guardadas.',
+          text: 'Después de iniciar sesión con Google, ejecuta <code>agy login --status</code> con el mismo usuario de Linux en esa sesión SSH. Consulta <a href="https://antigravity.google/docs/cli/commands/usage/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors"><code>agy usage</code></a> para esa cuenta. Si aparecen límites de cinco horas y semanales, <a href="/es/guias/planes-y-precios-de-antigravity#quota-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">comprueba qué cuota se agotará antes</a>. Usa <code>agy logout</code> cuando quieras eliminar el acceso guardado.',
         },
       ],
     },
@@ -130,7 +130,7 @@ agy`,
       content: [
         {
           type: 'paragraph',
-          text: 'Una sesión de agy ya coordina sus propios subagentes para la tarea que tiene delante. Pero un terminal sigue siendo una sola tarea. Cuando quieres una funcionalidad en un proyecto y un arreglo en otro, abres más pestañas en GNOME Terminal o en tmux, y enseguida pierdes la cuenta de qué sesión ha terminado, cuál espera tu aprobación y qué ha cambiado cada una.',
+          text: 'Para un objetivo compartido, usa <a href="/es/guias/enjambre-de-agentes-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">/swarm</a> si lo admite tu versión. Para tareas independientes, abre una sesión por proyecto. Si dos agentes editan el mismo repositorio, dale a cada uno su propio worktree de Git.',
         },
         {
           type: 'image',
@@ -140,7 +140,7 @@ agy`,
         },
         {
           type: 'paragraph',
-          text: '<a href="/es" class="' + link + '">CodeAgentSwarm</a> es una app de escritorio pensada justo para eso, y ya funciona en Linux como .deb (Ubuntu, Debian y derivadas) o AppImage (Fedora y la mayoría de las demás distros), en x64 y ARM64. Pone varios terminales de Antigravity uno al lado del otro y añade notificaciones cuando un agente termina o necesita algo, historial buscable de todas las sesiones y un diff en tiempo real de lo que ha cambiado cada terminal. Puedes combinar agy con Claude Code, Codex y otros agentes en la misma ventana, y cada sesión sigue usando tu propia cuenta de Google.',
+          text: 'En un escritorio Linux, CodeAgentSwarm está disponible en formato .deb o AppImage para x64 y ARM64. Puedes seguir Antigravity y Codex en una ventana y revisar los archivos modificados. Busca una tarea anterior por los títulos locales disponibles de Antigravity en CodeAgentSwarm 2.6.0. Si recuerdas una palabra del mensaje, <a href="/es/guias/historial-claude-code#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">consulta qué agentes permiten buscar por contenido</a>.',
         },
         {
           type: 'paragraph',
@@ -174,7 +174,7 @@ agy`,
     },
     {
       question: '¿Puedo usar Antigravity CLI en un servidor Linux por SSH?',
-      answer: 'Sí. Instálalo igual y ejecuta "agy". Por SSH muestra una URL de inicio de sesión que abres en el navegador de tu ordenador, y luego pegas el código en el terminal. Para un uso totalmente sin interfaz, define la variable de entorno GEMINI_API_KEY y elige el proveedor gemini en ~/.gemini/antigravity-cli/settings.json.',
+      answer: 'Sí. Si usas SSH de forma interactiva, ejecuta agy login --no-browser y termina el acceso desde tu dispositivo. Para integración continua sin intervención, configura el proveedor gemini y carga GEMINI_API_KEY desde el gestor de secretos.',
     },
     {
       question: '¿CodeAgentSwarm funciona en Linux?',

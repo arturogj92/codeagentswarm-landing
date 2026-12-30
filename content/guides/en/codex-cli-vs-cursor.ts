@@ -369,7 +369,7 @@ This guide compares them on capability and workflow rather than chasing benchmar
             '<strong>Multiple agents in parallel</strong> - Run several Codex CLI sessions side by side, each an independent process with its own task and context',
             '<strong>Desktop notifications</strong> - Get pinged when an agent finishes or stops for an approval, so you stop babysitting terminals',
             '<strong>Dynamic terminal titles</strong> - Each terminal shows what its agent is doing right now, so you read "Migrating User Schema" instead of several tabs all labelled "codex"',
-            '<strong>Searchable conversation history</strong> - Every conversation across every terminal is saved and searchable, even across different agents',
+            '<strong>History.</strong> Search local Codex messages or check the Cursor Agent title. See <a href="/en/guides/claude-code-history#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">search coverage by agent</a>.',
             '<strong>Per-terminal live file diffs</strong> - Watch what each agent is changing in real time, so overlapping edits never surprise you',
             '<strong>Session permissions.</strong> Check the current provider and approval mode before starting. Turbo Mode in a Codex terminal bypasses both approvals and sandboxing.',
           ],

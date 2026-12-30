@@ -1,7 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
@@ -19,7 +18,7 @@ export default function Header({ swarm = false }: { swarm?: boolean }) {
   const locale = useLocale()
   const pathname = usePathname()
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const menu = useRef<HTMLDetailsElement>(null)
 
   // Check if we're on beta page (no banner)
   const isBetaPage = pathname?.includes('/beta')
@@ -92,40 +91,34 @@ export default function Header({ swarm = false }: { swarm?: boolean }) {
     >
       <div className={cn('mx-auto flex items-center justify-between', swarm ? 'w-[92%] max-w-[1390px] h-10 md:h-[38px]' : 'max-w-7xl px-4 sm:px-6')}>
         {/* Logo - Always links to main landing */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div>
           <Link
             href="/"
-            className="flex items-center gap-2 sm:gap-3 group"
+            prefetch={false}
+            className="flex min-h-11 items-center gap-2 sm:gap-3 group"
           >
             <div className="relative">
               <Image
                 src="/isotipo.png"
-                alt="CodeAgentSwarm Logo"
+                alt=""
                 width={swarm ? 34 : isScrolled ? 32 : 38}
                 height={swarm ? 34 : isScrolled ? 32 : 38}
-                className="drop-shadow-lg transition-all duration-300"
+                className="max-[359px]:w-7 max-[359px]:h-7 drop-shadow-lg transition-all duration-300"
                 priority
               />
             </div>
             <LogoText className={cn(
-              "transition-all duration-300",
-              swarm ? "text-[13px] min-[370px]:text-[15px] md:text-[17px]" : isScrolled ? "text-sm sm:text-base lg:text-lg" : "text-base sm:text-lg lg:text-xl"
+              'transition-all duration-300',
+              swarm ? 'text-[13px] min-[370px]:text-[15px] md:text-[17px]' : isScrolled ? 'text-[13px] min-[370px]:text-sm sm:text-base lg:text-lg' : 'text-[13px] min-[370px]:text-base sm:text-lg lg:text-xl'
             )} />
           </Link>
-        </motion.div>
+        </div>
 
         {/* Desktop Navigation */}
-        <motion.nav
+        <nav
           className={cn('hidden lg:flex items-center', swarm ? 'gap-2' : 'gap-1')}
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
         >
-          {navLinks.map((link, index) => (
+          {navLinks.map(link => (
             <a
               key={link.name}
               href={link.href}
@@ -134,22 +127,17 @@ export default function Header({ swarm = false }: { swarm?: boolean }) {
                   window.umami?.track('nav_section_click', { section: link.name })
                 }
               }}
-              className="relative px-3 py-2 text-sm text-white/60 hover:text-white transition-colors group"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="relative px-3 py-2 text-sm text-white/75 hover:text-white transition-colors group"
+
             >
               {link.name}
               <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300" />
             </a>
           ))}
-        </motion.nav>
+        </nav>
 
         {/* CTA Buttons + Contact + Locale Switcher (Desktop) */}
-        <motion.div
-          className="hidden lg:flex items-center gap-2"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
+        <div className="hidden lg:flex items-center gap-2">
           <a
             href="/discord"
             target="_blank"
@@ -196,57 +184,44 @@ export default function Header({ swarm = false }: { swarm?: boolean }) {
               {tCommon('downloadFree')}
             </span>
           </a>
-        </motion.div>
+        </div>
 
-        {/* Mobile Right Side - Menu */}
-        <div className="flex lg:hidden items-center gap-2">
-          {swarm && <a className="text-sm text-white/80 p-2" href={locale === 'es' ? '/en' : '/es'} hrefLang={locale === 'es' ? 'en' : 'es'}>{locale === 'es' ? 'EN' : 'ES'}</a>}
-          <button
-            className="p-2 text-white/70 hover:text-white transition-colors"
-            onClick={() => {
-              const newState = !isMobileMenuOpen
-              setIsMobileMenuOpen(newState)
-              if (newState && typeof window !== 'undefined') {
-                window.umami?.track('mobile_menu_open')
+        <div className="flex lg:hidden items-center">
+          <LocaleSwitcher />
+          <details
+            ref={menu}
+            className="group"
+            onToggle={event => {
+              if (event.currentTarget.open) window.umami?.track('mobile_menu_open')
+            }}
+            onKeyDown={event => {
+              if (event.key === 'Escape' && event.currentTarget.open) {
+                event.currentTarget.open = false
+                event.currentTarget.querySelector('summary')?.focus()
               }
             }}
-            aria-label={locale === 'es' ? 'Menú' : 'Menu'}
-            aria-expanded={isMobileMenuOpen}
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="lg:hidden bg-black border-t border-white/5"
-          >
-            <nav className="flex flex-col p-6 gap-4">
-              {navLinks.map((link) => (
+            <summary
+              className="grid h-11 w-11 cursor-pointer list-none place-items-center text-white/80 hover:text-white [&::-webkit-details-marker]:hidden"
+              aria-label={locale === 'es' ? 'Menú' : 'Menu'}
+              role="button"
+            >
+              <Menu aria-hidden="true" className="h-6 w-6 group-open:hidden" />
+              <X aria-hidden="true" className="hidden h-6 w-6 group-open:block" />
+            </summary>
+            <nav
+              className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-8rem)] flex-col gap-2 overflow-y-auto overscroll-contain border-y border-white/10 bg-black p-5 shadow-xl"
+              onClick={event => {
+                if (event.target instanceof Element && event.target.closest('a') && menu.current) {
+                  menu.current.open = false
+                }
+              }}
+            >
+              {navLinks.map(link => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-lg text-white/70 hover:text-white transition-colors py-2"
-                  onClick={(e) => {
-                    setIsMobileMenuOpen(false)
-                    if (!link.href.startsWith('#')) return
-                    e.preventDefault()
-                    // Scroll after menu closes
-                    setTimeout(() => {
-                      const targetId = link.href.replace('#', '')
-                      const element = document.getElementById(targetId)
-                      if (element) {
-                        element.scrollIntoView({ behavior: 'smooth' })
-                      }
-                    }, 100)
-                  }}
+                  className="flex min-h-11 items-center text-lg text-white/80 hover:text-white transition-colors"
                 >
                   {link.name}
                 </a>
@@ -255,7 +230,7 @@ export default function Header({ swarm = false }: { swarm?: boolean }) {
                 href="/discord"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-lg text-white/70 hover:text-neon-cyan transition-colors py-2"
+                className="flex items-center gap-3 text-lg text-white/70 hover:text-neon-cyan transition-colors min-h-11 py-2"
                 onClick={() => {
                   if (typeof window !== 'undefined') {
                     window.umami?.track('discord_join_home', { placement: 'mobile_menu' })
@@ -269,7 +244,7 @@ export default function Header({ swarm = false }: { swarm?: boolean }) {
               </a>
               <a
                 href="mailto:hello@codeagentswarm.com"
-                className="flex items-center gap-3 text-base sm:text-lg text-white/70 hover:text-neon-cyan transition-colors py-2"
+                className="flex items-center gap-3 text-base sm:text-lg text-white/70 hover:text-neon-cyan transition-colors min-h-11 py-2"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="20" height="16" x="2" y="4" rx="2"/>
@@ -277,31 +252,16 @@ export default function Header({ swarm = false }: { swarm?: boolean }) {
                 </svg>
                 <span className="[overflow-wrap:anywhere]">hello@codeagentswarm.com</span>
               </a>
-              {/* Language Switcher in Mobile Menu */}
-              <div className="py-2">
-                <LocaleSwitcher />
-              </div>
               <a
                 href={downloadHref}
-                className="mt-4 py-3 px-6 text-center text-black font-semibold rounded-full bg-white hover:bg-neutral-200 transition-colors"
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false)
-                  if (!downloadHref.startsWith('#')) return
-                  e.preventDefault()
-                  setTimeout(() => {
-                    const element = document.getElementById('download')
-                    if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' })
-                    }
-                  }, 100)
-                }}
+                className="mt-2 py-3 px-6 text-center text-black font-semibold rounded-full bg-white hover:bg-neutral-200 transition-colors"
               >
                 {tCommon('downloadFree')}
               </a>
             </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </details>
+        </div>
+      </div>
     </header>
   )
 }

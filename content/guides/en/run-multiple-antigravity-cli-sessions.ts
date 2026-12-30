@@ -172,7 +172,7 @@ agy`,
           items: [
             '<span id="dynamic-titles" class="scroll-mt-24">Name the two tasks.</span> Use the API field and the client test so the list shows where each request belongs.',
             '<span id="desktop-notifications" class="scroll-mt-24">Choose your alerts.</span> The CLI’s <code>notifications</code> setting is off by default. It can notify you of a question, approval or completed turn. Compare the <a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Antigravity CLI settings</a> with <a href="/en/guides/codeagentswarm-notifications" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm alerts</a> if you get duplicates.',
-            '<span id="conversation-history" class="scroll-mt-24">Find the sample response.</span> Search the saved conversation for the field name.',
+            '<span id="conversation-history" class="scroll-mt-24">Find the sample response.</span> Search Antigravity titles in CodeAgentSwarm 2.6.0. If the field appears only in a message, try <a href="/en/guides/antigravity-cli-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Agent View</a> with <code>agy agentview</code> on version 1.6.0 or later.',
           ],
         },
         {

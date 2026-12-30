@@ -4,263 +4,242 @@ export const guide: Guide = {
   meta: {
     slug: 'codex-cli-conversation-history',
     locale: 'en',
-    title: 'How to Find and Resume Your Codex CLI Conversation History',
-    metaTitle: 'Codex CLI History: Find & Resume Past Sessions (2026)',
-    metaDescription: 'Find Codex CLI conversation history in ~/.codex/sessions, resume sessions with codex resume, and search every conversation by keyword across projects.',
-    intro: 'Run codex resume to pick a saved conversation, codex resume --last to continue the most recent, or codex resume --all to include other projects. Transcripts are stored in $CODEX_HOME/sessions, which defaults to ~/.codex/sessions.\n\nThis guide explains how to resume a session and bring conversations from different agents into one view in CodeAgentSwarm.',
-    ctaText: 'Search your Codex conversations by content and filter by project in CodeAgentSwarm. Open the session you need alongside your other tasks. Available for macOS, Windows and Linux.',
+    title: 'How to find, resume and unarchive Codex CLI sessions',
+    metaTitle: 'Codex CLI history | Resume missing and archived sessions',
+    metaDescription: 'Find a missing Codex chat with resume --all. Include codex exec runs, check CODEX_HOME, unarchive a saved session by ID and choose the right working folder.',
+    intro: `Run <code>codex resume</code> in your project to choose a saved conversation. If the list looks empty, run <code>codex resume --all</code> to include other folders. For a saved <code>codex exec</code> run, add <code>--include-non-interactive</code>.
+
+<a href="#unarchive" class="text-neon-cyan hover:text-neon-purple transition-colors">Restore an archived session</a> · <a href="/en/guides/claude-code-history#session-finder" class="text-neon-cyan hover:text-neon-purple transition-colors">Find a test by its error</a>`,
+    ctaText: 'To trace a fix across Codex and Claude Code, search the error in Conversation History and compare the two projects before reopening either chat.',
     ctaAgent: 'codex',
     highlightedWords: ['history', 'Codex CLI', 'resume'],
     publishedAt: '2026-06-24',
-    updatedAt: '2026-12-11',
+    updatedAt: '2026-12-30',
     alternateSlug: 'historial-conversaciones-codex',
+    relatedSlug: 'claude-code-history',
   },
   sections: [
     {
       id: 'what-is-codex-history',
-      title: 'What is Codex CLI conversation history',
+      title: 'Which Codex resume command should I use?',
       content: [
-        {
-          type: 'paragraph',
-          text: 'To return to a conversation, open the session picker:',
-        },
         {
           type: 'code',
           language: 'bash',
           code: 'codex resume',
         },
         {
-          type: 'paragraph',
-          text: 'If the conversation is missing, try <code>codex resume --all</code> to remove the current-directory filter. Also check that you are using the same <code>CODEX_HOME</code> configuration.',
+          type: 'table',
+          headers: ['Situation', 'Command'],
+          rows: [
+            ['Choose a chat in this folder', '<code>codex resume</code>'],
+            ['Continue the latest here', '<code>codex resume --last</code>'],
+            ['Show other working directories', '<code>codex resume --all</code>'],
+            ['Include saved non-interactive runs too', '<code>codex resume --all --include-non-interactive</code>'],
+            ['Open a known ID', '<code>codex resume SESSION_ID</code>'],
+            ['Start a separate thread from that chat', '<code>codex fork SESSION_ID</code>'],
+          ],
         },
         {
           type: 'paragraph',
-          text: 'To search conversations across agents from one window, see the <a href="/en/guides/codex-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex GUI</a>. To continue several tasks at once, follow the <a href="/en/guides/run-multiple-codex-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">parallel Codex sessions guide</a>.',
+          text: 'Replace <code>SESSION_ID</code> with the saved ID. Avoid combining <code>--all</code> and <code>--last</code> if you have several repositories open. That can select the newest conversation from another folder without showing the picker.',
+        },
+        {
+          type: 'paragraph',
+          text: 'We checked the flags in Codex CLI 0.177.4 on Windows against the <a href="https://learn.chatgpt.com/docs/cli/reference#codex-resume" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI reference</a>. If your version rejects a flag, compare <code>codex --version</code> and <code>codex resume --help</code> in the shell where you started the work.',
+        },
+      ],
+    },
+    {
+      id: 'unarchive',
+      title: 'How to unarchive a Codex session',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'An archived thread can remain on disk even when the picker omits it. Check the original account and profile. Run <code>codex unarchive --help</code> to confirm your version supports the <a href="https://github.com/openai/codex/blob/main/codex-rs/cli/src/main.rs" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">unarchive command</a>.',
+        },
+        {
+          type: 'paragraph',
+          text: 'To move a specific archived session back to the active list, replace <code>SESSION_ID</code> below. A unique ID avoids confusion when two chats have the same title.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'codex unarchive SESSION_ID',
+        },
+        {
+          type: 'paragraph',
+          text: 'Wait for confirmation, then open it with <code>codex resume SESSION_ID</code>. If your CLI lacks this command, use the archive controls in the original app. Moving files by hand can leave the file and the session index out of sync.',
         },
       ],
     },
     {
       id: 'native-codex-history',
-      title: 'Native Codex CLI history and resume',
-      content: [
-        {
-          type: 'table',
-          headers: [
-            'Command',
-            'Use',
-          ],
-          rows: [
-            [
-              'codex resume',
-              'Open the session picker.',
-            ],
-            [
-              'codex resume --last',
-              'Continue the most recent session.',
-            ],
-            [
-              'codex resume --all',
-              'Include sessions from other directories.',
-            ],
-            [
-              'codex resume SESSION_ID',
-              'Resume a session by ID or session name.',
-            ],
-            [
-              'codex fork',
-              'Copy a saved session into a new conversation and keep the original transcript.',
-            ],
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'Options checked with <code>codex resume --help</code> and <code>codex fork --help</code> in Codex CLI 0.159.0 on October 31, 2026. Check your installed version’s help if its behavior differs.',
-        },
-        {
-          type: 'paragraph',
-          text: 'Transcripts live in <code>$CODEX_HOME/sessions</code>, which defaults to <code>~/.codex/sessions</code>. See <a href="https://learn.chatgpt.com/docs/reference/troubleshooting" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenAI’s documented paths</a>. Keep a private backup of important conversations before changing or cleaning up those files.',
-        },
-      ],
-    },
-    {
-      id: 'the-problem',
-      title: 'When a shared history across agents helps',
+      title: 'Where Codex stores conversation history',
       content: [
         {
           type: 'paragraph',
-          text: 'The native Codex picker already lets you resume sessions from other projects with <code>--all</code>. If you also use Claude Code or other agents, CodeAgentSwarm brings available conversations into a view with content search and project and agent filters.',
+          text: 'The <a href="https://learn.chatgpt.com/docs/reference/troubleshooting" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex storage documentation</a> lists two locations under <code>CODEX_HOME</code>. With the default profile they are <code>~/.codex/sessions</code> and <code>~/.codex/archived_sessions</code>. A prompt history file alone cannot restore the complete exchange.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Check the profile path in each shell. This only prints the directory. On <a href="/en/guides/codex-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux</a>, macOS or WSL, use the following command.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'printf \'%s\\n\' "${CODEX_HOME:-$HOME/.codex}"',
+        },
+        {
+          type: 'paragraph',
+          text: 'In <a href="/en/guides/codex-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows PowerShell</a>, use this equivalent. An unset variable means the default in that environment.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: 'if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME \'.codex\' }',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'the-problem',
+          text: 'Why a saved session can still be missing',
+        },
+        {
+          type: 'list',
+          items: [
+            'A shell in WSL and a native Windows shell may use different home directories. Run the picker in the one that created the session.',
+            'A run on a remote host lives in that environment. Check where the original process ran.',
+            'A run with <code>codex exec --ephemeral</code> intentionally skips session persistence. Adding a picker flag cannot bring back a session that was never saved.',
+          ],
         },
       ],
     },
     {
       id: 'searchable-history-codeagentswarm',
-      title: 'Searchable Codex history across agents with CodeAgentSwarm',
+      title: 'What CodeAgentSwarm can find in local Codex history',
       content: [
         {
           type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> runs your Codex CLI agents in a desktop workspace and records every conversation automatically: what you wrote, what Codex did, which project you were in, and when it happened. That record becomes a searchable history that works across every project and, crucially, across every agent. The same view holds your Codex, Claude Code, and Antigravity CLI conversations together.',
+          text: 'We tested the Codex search reader from CodeAgentSwarm 2.6.0 with three synthetic JSONL transcripts on Windows. Each mentioned <code>shipping.cjs</code>. We set <code>CODEX_HOME</code> to a second profile and searched the message text.',
         },
         {
-          type: 'heading',
-          level: 3,
-          text: 'Full-text search across every Codex conversation',
-          id: 'full-text-search',
-        },
-        {
-          type: 'paragraph',
-          text: 'Type what you remember - a module name, a bug, a technology - and CodeAgentSwarm searches inside the content of all your conversations, not just titles. Results show the conversation title, the project, the date, and the matching messages, so you can confirm it is the right Codex session before you open it.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Filter by project',
-          id: 'filter-by-project',
+          type: 'table',
+          headers: ['Test transcript', 'Found by the 2.6.0 reader'],
+          rows: [
+            ['<code>~/.codex/sessions/2026/12/30/</code>', 'Yes, by filename and fee'],
+            ['<code>~/.codex/archived_sessions/</code>', 'No match'],
+            ['Second profile’s <code>sessions/</code>', 'No match'],
+          ],
         },
         {
           type: 'paragraph',
-          text: 'Conversations are organized by project, each with its own color, so a long history stays readable. When you work across several repositories at once you can filter to a single project and see only the Codex sessions that belong to it, instead of one giant flat list.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Works across agents, not just Codex',
-          id: 'across-agents',
-        },
-        {
-          type: 'paragraph',
-          text: 'Because CodeAgentSwarm lets you pick the agent per terminal, your history is not siloed by tool. Search "auth refactor" and you see the Codex session where you started it and the Claude Code session where you finished it, side by side. For the broader picture of running mixed agents, see the <a href="/en/guides/ai-cli-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">AI CLI agent swarm</a> overview, and for Codex specifically the <a href="/en/guides/codex-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex agent swarm</a> guide.',
-        },
-        {
-          type: 'heading',
-          level: 3,
-          text: 'Resume from any terminal',
-          id: 'resume-any-terminal',
-        },
-        {
-          type: 'paragraph',
-          text: 'Found the conversation you need? Open it and CodeAgentSwarm brings it back with its previous context, in any terminal, regardless of which project it started in. You do not navigate to a directory and remember a session id by hand. You search, select, and keep working.',
+          text: 'This is a test of the local reader in that version. A missing result there does not establish that Codex deleted your chat. Check the original profile with the CLI first.',
         },
       ],
     },
     {
       id: 'how-to-open-history',
-      title: 'How to open your Codex history from any terminal',
+      title: 'How to find a test when you forgot the session title',
       content: [
         {
-          type: 'paragraph',
-          text: 'No matter which Codex terminal you are in, the history is one click away:',
+          type: 'heading',
+          level: 3,
+          id: 'full-text-search',
+          text: 'Search for the value that failed',
         },
         {
-          type: 'list',
-          items: [
-            'In any terminal, click the "History" button.',
-            'A modal opens with your recent conversations across projects and agents.',
-            'From there you can search the content, filter by project, and open any conversation.',
-          ],
+          type: 'paragraph',
+          text: 'In the <a href="/en/guides/claude-code-history#session-finder" class="text-neon-cyan hover:text-neon-purple transition-colors">sample conversation search</a>, type <code>490</code>. The matching Codex message shows a shipping fee on an order that should ship for free.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'filter-by-project',
+          text: 'Read the project and working folder',
+        },
+        {
+          type: 'paragraph',
+          text: 'Open Conversation History in the top toolbar. Filter by Codex and project. Confirm that the folder contains the failing test before asking for a fix.',
         },
         {
           type: 'image',
-          alt: 'Conversation History button in the current List workspace toolbar',
+          alt: 'Conversation History control in the workspace toolbar',
           src: '/images/guides/history-button-current.webp',
-          caption: 'Open Conversation History from the top toolbar in any workspace view. Sample sessions shown.',
+          caption: 'Start with the desktop toolbar to search available local sessions.',
           size: 'full',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'across-agents',
+          text: 'Compare the conversation that fixed it',
+        },
+        {
+          type: 'paragraph',
+          text: 'Clear the agent filter and look for the file. The <a href="/en/guides/ai-cli-agent-swarm#shipping-lab" class="text-neon-cyan hover:text-neon-purple transition-colors">three-test example</a> shows how Codex can report a real failure while Claude Code has already fixed it in another worktree.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'resume-any-terminal',
+          text: 'Choose a session to resume',
+        },
+        {
+          type: 'paragraph',
+          text: 'Review the matching messages, then select an available opening mode in the <a href="/en/guides/codex-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">desktop workspace</a>. To continue from a shell instead, use the ID with <code>codex resume</code>.',
         },
       ],
     },
     {
       id: 'resume-a-codex-conversation',
-      title: 'How to resume a past Codex conversation',
+      title: 'Which folder will Codex reopen?',
       content: [
         {
           type: 'paragraph',
-          text: 'When you open a project in CodeAgentSwarm you can choose resume mode instead of starting a blank conversation. In resume mode you see all your recent conversations for that project and pick exactly which Codex session to continue.',
+          text: 'If the saved and current directories differ, Codex can ask which one to use. Check your <code>tui.resume_cwd</code> preference or an explicit <code>--cd</code> if the prompt never appears. Confirm the directory and branch before requesting changes.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `git rev-parse --show-toplevel
+git status --short --branch`,
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'why-history-matters',
+          text: 'When to fork the conversation',
         },
         {
           type: 'paragraph',
-          text: 'From that view you can:',
+          text: 'Use <code>codex fork SESSION_ID</code> to try another explanation while keeping the first thread intact. For independent file edits, prepare separate working directories as in the <a href="/en/guides/run-multiple-codex-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">parallel Codex sessions guide</a>.',
         },
         {
-          type: 'list',
-          items: [
-            'See all your previous conversations organized by date',
-            'Search the content to find a specific session, not just scroll',
-            'Choose exactly which Codex conversation to continue',
-            'Or start a fresh conversation if that is what you want',
-          ],
-        },
-        {
-          type: 'image',
-          alt: 'Conversation preview with the CLI and Chat reopening menu open',
-          src: '/images/guides/history-reopen-current.webp',
-          caption: 'After selecting a conversation, choose CLI or Chat when the agent supports it. Sample conversation shown.',
-          size: 'full',
+          type: 'heading',
+          level: 3,
+          id: 'native-vs-codeagentswarm',
+          text: 'When the CLI is enough',
         },
         {
           type: 'paragraph',
-          text: 'If you searched first, selecting a conversation shows the messages where your search terms appear, so you confirm it is the right one before opening it. Once you choose it, CodeAgentSwarm reopens it with the prior context so Codex remembers what you decided and what you built, and you continue as if no time had passed.',
+          text: 'If you know the ID, go straight to the CLI. A shared history helps when testing and implementation happened in different chats or when <a href="/en/guides/codex-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">several agents</a> worked on the same error.',
         },
       ],
     },
-    {
-      id: 'why-history-matters',
-      title: 'Why Codex conversation history changes how you work',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'Treating your Codex history as a searchable memory, rather than a pile of old sessions, has a direct effect on day-to-day work:',
-        },
-        {
-          type: 'list',
-          items: [
-            '<strong>Stop re-explaining modules.</strong> If you spent fifteen minutes giving Codex context on your auth layer, resume that session instead of explaining it again from zero.',
-            '<strong>Keep decisions consistent.</strong> Architecture choices pile up across sessions. Resuming the right one keeps you from contradicting a decision you made days ago.',
-            '<strong>Save tokens and time.</strong> Re-explaining context burns both. Continuing a session that already has the context is cheaper and faster.',
-            '<strong>Handle many projects calmly.</strong> When you can search and resume any Codex conversation from any project, switching repositories stops being a context-switching tax.',
-            '<strong>Never lose a fix.</strong> That clever solution from late last night is in your history. Search for it, resume it, reuse it.',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'History pays off even more when you run several Codex agents at once. If that is your setup, the guide on <a href="/en/guides/run-multiple-codex-sessions" class="text-neon-cyan hover:text-neon-purple transition-colors">running multiple Codex sessions</a> covers how to keep a swarm organized.',
-        },
-      ],
-    },
-    {
-      id: 'native-vs-codeagentswarm',
-      title: 'Native Codex resume vs CodeAgentSwarm history',
-      content: [
-        {
-          type: 'paragraph',
-          text: 'Codex CLI lets you pick a session, continue the last one or include other projects. CodeAgentSwarm adds a shared view of conversations from several agents. You can use the native picker for a specific session and the app to organize work across projects. For the visual desktop workflow, see the <a href="/en/guides/codex-gui" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex GUI guide</a>, or jump to <a href="/en/guides/codex-cli-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI on Windows</a> and <a href="/en/guides/codex-cli-on-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Codex CLI on Linux</a> for setup.',
-        },
-      ],
-    },
-
   ],
   faq: [
     {
-      question: 'Does Codex CLI save conversation history?',
-      answer: 'Yes. You can continue a saved conversation with codex resume. Keep a private backup if you need to protect history from deletion or configuration changes.',
+      question: 'Does codex resume --all include archived sessions?',
+      answer: 'The flag removes the working-directory filter. Use the archive controls or codex unarchive on a supported version to restore a saved archived thread.',
     },
     {
-      question: 'How do I resume a previous Codex session?',
-      answer: 'Run codex resume to pick it, codex resume --last to continue the most recent, or codex resume SESSION_ID if you know its identifier.',
+      question: 'Why is my codex exec run missing from resume?',
+      answer: 'Try codex resume --all --include-non-interactive in the original environment. An ephemeral run has no saved session to select.',
     },
     {
-      question: 'Where is Codex CLI history stored?',
-      answer: 'Transcripts are stored in $CODEX_HOME/sessions, which defaults to ~/.codex/sessions. If you changed CODEX_HOME, check that location.',
-    },
-    {
-      question: 'Can I search across all my Codex conversations?',
-      answer: 'CodeAgentSwarm lets you search the content of available conversations and filter by project and agent. To choose a session in Codex CLI, use codex resume.',
-    },
-    {
-      question: 'Does Codex history work across different projects?',
-      answer: 'Yes. Run codex resume --all to include sessions from other directories. CodeAgentSwarm also provides project filters in its shared history across agents.',
-    },
-    {
-      question: 'Can I see my Codex and Claude Code history together?',
-      answer: 'Yes, in CodeAgentSwarm. Because you pick the agent per terminal, history is not siloed by tool. The same searchable view holds your Codex, Claude Code and Antigravity CLI conversations, so you can trace and resume work no matter which agent did it.',
+      question: 'Can I resume two chats without mixing edits?',
+      answer: 'The conversations keep separate context. If they edit the same working directory, they can still change the same files. Use separate worktrees to isolate the edits.',
     },
   ],
 }

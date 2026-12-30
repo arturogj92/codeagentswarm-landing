@@ -4,185 +4,211 @@ export const guide: Guide = {
   meta: {
     slug: 'historial-conversaciones-opencode',
     locale: 'es',
-    title: 'Cómo listar, buscar y retomar sesiones de OpenCode',
-    metaTitle: 'Historial de OpenCode | Listar, buscar y retomar sesiones',
-    metaDescription: 'Recupera una conversación con opencode session list, --continue o --session. Comprueba el proyecto y el worktree o busca una sesión por nombre de archivo.',
-    intro: `Ejecuta <code>opencode --continue</code> en tu proyecto para retomar la última sesión. Para recuperar una anterior, usa <code>opencode session list</code>, copia su identificador y ejecuta <code>opencode --session ID</code>. Si ya tienes OpenCode abierto, escribe <code>/sessions</code>.
+    title: 'Cómo listar, encontrar y retomar sesiones de OpenCode',
+    metaTitle: 'Historial de OpenCode y cómo retomar sesiones por ID',
+    metaDescription: 'Busca una sesión de OpenCode por ID, cambia de proyecto en /sessions y comprueba por qué puede aparecer en la CLI y faltar en CodeAgentSwarm 2.6.0.',
+    intro: `Ejecuta <code>opencode session list</code> en el proyecto, copia el identificador de la sesión y usa <code>opencode --session ID</code>. Si ya estás en OpenCode, escribe <code>/sessions</code>. En OpenCode 2, Ctrl+A en esa lista alterna entre la carpeta actual y todos los proyectos.
 
-Si trabajas con varias copias del repositorio, confirma la carpeta antes de pedirle cambios al agente.`,
-    ctaText: 'Si recuerdas el archivo pero has olvidado en qué sesión lo cambiaste, búscalo en CodeAgentSwarm. Filtra por proyecto y lee la conversación antes de abrirla de nuevo.',
+<a href="#el-problema" class="text-neon-cyan hover:text-neon-purple transition-colors">¿Falta en la lista?</a> · <a href="#historial-buscable-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Compatibilidad con OpenCode 1 y 2</a>`,
+    ctaText: 'Si ejecutas dos sesiones de OpenCode en CodeAgentSwarm, mantén los proyectos a la vista y revisa los cambios de cada carpeta. Con la versión 2.6.0 usa el selector de OpenCode para el historial de la versión 2.',
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'sesiones'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-30',
     alternateSlug: 'opencode-conversation-history',
     relatedSlug: 'ejecutar-multiples-sesiones-opencode',
   },
   sections: [
     {
       id: 'que-es-historial-opencode',
-      title: 'Qué comando abre la conversación que buscas',
+      title: 'Qué comando de OpenCode vuelve a abrir un chat',
       content: [
         {
           type: 'table',
-          headers: ['Qué recuerdas', 'Qué usar'],
+          headers: ['Qué recuerdas', 'Por dónde empezar'],
           rows: [
-            ['La última sesión', '<code>opencode --continue</code> u <code>opencode -c</code>'],
-            ['El título de la sesión', '<code>opencode session list -n 10</code> en el proyecto'],
-            ['El identificador exacto', '<code>opencode --session ID</code> u <code>opencode -s ID</code>'],
-            [
-              'Ya tienes la interfaz de terminal abierta',
-              '<code>/sessions</code> en la <a href="https://opencode.ai/docs/cli/tui/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">interfaz de OpenCode</a>',
-            ],
-            [
-              'Un archivo que aparece en un mensaje',
-              '<a href="#historial-buscable-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Busca en el texto de la conversación</a> con CodeAgentSwarm.',
-            ],
+            ['Última sesión', '<code>opencode --continue</code>'],
+            ['Título o fecha aproximada', '<code>opencode session list -n 20</code>'],
+            ['ID exacto', '<code>opencode --session ID</code>'],
+            ['Otro proyecto', '<code>/sessions</code> y Ctrl+A en <a href="https://opencode.ai/docs/cli/tui/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 2</a>'],
+            ['Una sesión en otra aplicación', '<a href="#historial-buscable-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">Comprueba qué historial puede consultar tu versión</a>'],
           ],
+        },
+        {
+          type: 'paragraph',
+          text: 'Usa <code>--continue</code> cuando busques la última conversación. Si tenías dos terminales trabajando a la vez, el ID te permite elegir la sesión exacta.',
         },
       ],
     },
     {
       id: 'historial-nativo-opencode',
-      title: 'Lista las sesiones del proyecto actual',
+      title: 'Cómo listar sesiones recientes del proyecto',
       content: [
         {
           type: 'paragraph',
-          text: 'Ejecuta estos comandos en la carpeta del proyecto. La lista muestra primero las sesiones principales con cambios más recientes. OpenCode 2 devuelve hasta 100 por defecto. Cambia el límite con <code>-n</code> o usa <code>--format json</code> para ver los identificadores fuera de la tabla.',
+          text: 'Las dos versiones principales usan el mismo nombre de comando. Comprueba primero la versión y la lista. El formato JSON ayuda si el ancho de la terminal recorta el ID.',
         },
         {
           type: 'code',
           language: 'bash',
-          code: `opencode session list -n 10
-opencode session list -n 10 --format json`,
+          code: `opencode --version
+opencode session list --max-count 20 --format json`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Estas opciones aparecen en la ayuda de OpenCode 1.18.23 para Windows y en la <a href="https://opencode.ai/docs/cli/commands/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">referencia de OpenCode 2</a>. La versión 2 lista por defecto las 100 sesiones principales más recientes del proyecto actual. Aumenta el límite si es necesario.',
         },
         {
           type: 'heading',
           level: 3,
           id: 'opencode-resume-session',
-          text: 'Retoma una sesión de OpenCode por su identificador',
+          text: 'Cómo retomar una sesión concreta por ID',
         },
         {
           type: 'paragraph',
-          text: 'Sustituye <code>ID</code> por el valor que acabas de copiar. Abre la misma carpeta que usaste en la sesión original. Si el identificador es nuevo, la CLI puede iniciar otra conversación con él. Si aparece vacía, revisa el identificador.',
+          text: 'Sustituye <code>ID</code> por el identificador completo de la lista, incluido el prefijo. Ejecuta el comando desde la carpeta original.',
         },
-        { type: 'code', language: 'bash', code: 'opencode --session ID' },
         {
-          type: 'callout',
-          variant: 'tip',
-          content: 'Consulta las opciones de tu versión con <code>opencode --help</code> y <code>opencode session list --help</code>. Para empezar otra tarea, escribe <code>/new</code> dentro de OpenCode.',
+          type: 'code',
+          language: 'bash',
+          code: 'opencode --session ID',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si aparece un chat vacío, comprueba los datos antes de enviar un mensaje. La <a href="https://github.com/anomalyco/opencode/blob/dev/packages/cli/src/commands/commands.ts" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">definición del comando en OpenCode 2</a> permite crear una sesión con un ID nuevo. Revisa el identificador y el servidor.',
         },
       ],
     },
     {
       id: 'el-problema',
-      title: 'Por qué puede faltar una sesión en la lista',
+      title: 'Por qué puede faltar una sesión de OpenCode',
       content: [
         {
           type: 'list',
           items: [
-            '<strong>Otro proyecto.</strong> Vuelve al repositorio donde empezaste. En Git, <code>git rev-parse --show-toplevel</code> muestra la raíz de tu copia de trabajo.',
-            '<strong>Otro entorno.</strong> Windows y WSL pueden usar carpetas personales distintas. Vuelve al entorno en el que trabajabas.',
-            '<strong>Una sesión antigua.</strong> Amplía la lista con <code>opencode session list -n 200</code>.',
-            '<strong>Una sesión hija.</strong> La lista muestra las sesiones principales. Busca la conversación que encargó el trabajo al <a href="/es/guias/enjambre-de-agentes-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">subagente</a>.',
+            '<strong>Otra carpeta.</strong> En OpenCode 2, amplía la lista con Ctrl+A dentro de <code>/sessions</code>. Usa <code>git worktree list</code> para localizar las demás copias del mismo repositorio.',
+            '<strong>Otro entorno.</strong> <a href="/es/guias/opencode-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">Windows</a> y <a href="/es/guias/opencode-en-linux" class="text-neon-cyan hover:text-neon-purple transition-colors">Linux o WSL</a> pueden tener directorios de datos independientes. Vuelve a la consola que inició la sesión.',
+            '<strong>Otro servidor.</strong> OpenCode 2 suele conectarse a un servicio en segundo plano. Si elegiste un servidor, comprueba la conexión original. Consulta las opciones de servidor con <code>opencode session --help</code>.',
+            '<strong>Ejecución desde un script.</strong> OpenCode 2 permite iniciar sesiones con <code>opencode run --archived</code>. Revisa <code>opencode session list</code> aunque la sesión no aparezca en la bandeja.',
+            '<strong>Sesión secundaria.</strong> Busca el hilo principal que encargó el trabajo al <a href="/es/guias/enjambre-de-agentes-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">subagente</a>.',
           ],
         },
       ],
     },
     {
       id: 'historial-buscable-codeagentswarm',
-      title: 'Busca en el historial de OpenCode con CodeAgentSwarm',
+      title: 'Por qué una sesión aparece en la CLI y falta en CodeAgentSwarm 2.6.0',
       content: [
         {
           type: 'paragraph',
-          text: 'Imagina que el total de una compra se redondeaba dos veces. Hay tres conversaciones con títulos parecidos y solo recuerdas que hablaste de <code>roundTotal</code>. Empieza por ese término.',
+          text: '<strong>Para consultar el historial de OpenCode 2 con esta versión de CodeAgentSwarm, usa la lista del propio OpenCode.</strong> El lector local de CodeAgentSwarm 2.6.0 consulta las tablas antiguas. La CLI puede encontrar una conversación nueva que ese lector no ve.',
         },
-        {
-          type: 'image',
-          alt: 'Historial actual con filtros de agente y conversaciones de ejemplo agrupadas por fecha',
-          src: '/images/guides/history-browse-current.webp',
-          caption: 'Conversaciones de ejemplo de varios proyectos, agrupadas por fecha con indicadores de agente y proyecto.',
-          size: 'full',
-        },
-        { type: 'heading', level: 3, id: 'busqueda-por-contenido', text: 'Busca una frase concreta' },
         {
           type: 'paragraph',
-          text: 'Escribe el nombre de la función, un archivo o parte de un error en el historial. Una frase del mensaje puede localizar la conversación aunque el título solo diga «Fallo en el pago».',
+          text: 'Probamos el lector de la versión 2.6.0 con tres bases SQLite temporales. Guardamos una consulta ficticia sobre impuestos en las tablas de la versión 1 y otra sobre envíos en las de la versión 2. Comprobamos el ID, la carpeta y el primer mensaje de cada resultado.',
         },
-        { type: 'heading', level: 3, id: 'filtra-por-proyecto', text: 'Filtra por proyecto' },
+        {
+          type: 'table',
+          headers: ['Datos de prueba', 'Qué devolvió el lector de 2.6.0'],
+          rows: [
+            ['Solo OpenCode 1', 'Conversación sobre impuestos'],
+            ['Solo OpenCode 2', 'Ninguna conversación'],
+            ['Ambos grupos de tablas', 'Solo la de impuestos'],
+          ],
+        },
         {
           type: 'paragraph',
-          text: 'Selecciona el proyecto que contiene el código de pago. Compara la ruta y la fecha con la rama en la que querías trabajar.',
-        },
-        { type: 'heading', level: 3, id: 'entre-agentes', text: 'Comprueba con qué agente hablaste' },
-        {
-          type: 'paragraph',
-          text: 'Filtra primero por OpenCode. Si también usaste <a href="/es/guias/historial-claude-code" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code</a> o Codex para este fallo, quita el filtro de agente y busca la misma frase entre sus conversaciones indexadas.',
-        },
-        { type: 'heading', level: 3, id: 'retoma-cualquier-terminal', text: 'Lee los últimos mensajes' },
-        {
-          type: 'paragraph',
-          text: 'Comprueba si el agente propuso una solución o si llegó a aplicarla. El siguiente paso depende del estado actual de los archivos.',
+          text: 'Esta prueba mide el lector con datos sintéticos. No reproduce una migración completa. Antes de cambiar de versión, conserva una copia y revisa la <a href="https://opencode.ai/docs/migrate-v1/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de migración de OpenCode</a>. Mantén intacta la base de datos mientras compruebas la lista de sesiones.',
         },
       ],
     },
     {
       id: 'como-abrir-historial',
-      title: 'Abre el historial desde el espacio de trabajo',
+      title: 'Cómo buscar en un historial local compatible',
       content: [
         {
+          type: 'heading',
+          level: 3,
+          id: 'busqueda-por-contenido',
+          text: 'Busca el título y abre la transcripción',
+        },
+        {
           type: 'paragraph',
-          text: 'Pulsa el botón de historial de la barra superior. Elige el proyecto, localiza la conversación y abre la vista previa. CodeAgentSwarm lee las conversaciones locales compatibles de OpenCode. Empieza en el equipo donde trabajaste.',
+          text: 'Abre Conversation History en la barra superior. En la versión 2.6.0 se buscan títulos de OpenCode 1. Si el nombre del archivo solo aparece en los mensajes, localiza primero el título y abre la vista previa. El <a href="/es/guias/historial-claude-code#session-finder" class="text-neon-cyan hover:text-neon-purple transition-colors">ejemplo interactivo de búsqueda</a> incluye un chat de OpenCode 1 con <code>shipping.cjs</code> en el título de un tutorial.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'filtra-por-proyecto',
+          text: 'Comprueba el proyecto',
+        },
+        {
+          type: 'paragraph',
+          text: 'Limita los resultados al proyecto donde está el código. Comprueba si la sesión corresponde al repositorio, a otro árbol de trabajo o a la documentación.',
         },
         {
           type: 'image',
-          alt: 'Botón Conversation History en la barra del espacio de trabajo actual en modo lista',
-          src: '/images/guides/history-button-current.webp',
-          caption: 'Abre Conversation History desde la barra superior en cualquier vista. Las sesiones son de ejemplo.',
+          alt: 'Lista de conversaciones de ejemplo con sus proyectos y agentes',
+          src: '/images/guides/history-browse-current.webp',
+          caption: 'Comprueba el proyecto y el mensaje que coincide.',
           size: 'full',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'entre-agentes',
+          text: 'Quita el filtro de agente para encontrar la prueba',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si Codex escribió la prueba y OpenCode documentó el comportamiento, el nombre del archivo puede aparecer en un mensaje de Codex y en un título de OpenCode 1.',
+        },
+        {
+          type: 'heading',
+          level: 3,
+          id: 'retoma-cualquier-terminal',
+          text: 'Revisa el resultado anterior',
+        },
+        {
+          type: 'paragraph',
+          text: 'Lee el último comando y su salida. Puede que una propuesta de la conversación aún no se haya aplicado a los archivos.',
         },
       ],
     },
     {
       id: 'retomar-conversacion-opencode',
-      title: 'Reabre la sesión en la carpeta correcta',
+      title: 'Cómo retomar una sesión sin mezclar carpetas',
       content: [
         {
           type: 'paragraph',
-          text: 'Elige la opción de CLI o Chat que aparezca para esa conversación. Antes de pedir cambios, revisa la ruta. En un repositorio con <a href="/es/guias/ejecutar-multiples-sesiones-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">varios worktrees</a>, dos carpetas pueden contener el mismo archivo en ramas distintas.',
+          text: 'Si el historial de escritorio muestra la conversación correcta, elige el modo de apertura disponible. Para una sesión de OpenCode 2 en CodeAgentSwarm 2.6.0, usa <code>opencode --session ID</code> en el terminal correspondiente.',
         },
         {
-          type: 'image',
-          alt: 'Vista previa con el menú para reabrir en CLI o Chat desplegado',
-          src: '/images/guides/history-reopen-current.webp',
-          caption: 'Después de seleccionar una conversación, elige CLI o Chat si el agente lo permite. La conversación es de ejemplo.',
-          size: 'full',
+          type: 'heading',
+          level: 3,
+          id: 'por-que-importa',
+          text: 'Comprueba la rama antes de editar',
         },
-      ],
-    },
-    {
-      id: 'por-que-importa',
-      title: 'Revisa los archivos después de retomar el trabajo',
-      content: [
         {
           type: 'code',
           language: 'bash',
-          code: `git status --short --branch
-git diff --stat HEAD`,
+          code: `git rev-parse --show-toplevel
+git status --short --branch
+git worktree list`,
         },
         {
           type: 'paragraph',
-          text: 'La conversación cuenta lo que ocurrió entonces. Git muestra la rama y los cambios que hay ahora. Si la rama ha avanzado, pide al agente que lea el archivo actual antes de seguir.',
+          text: 'Si el repositorio tiene <a href="/es/guias/ejecutar-multiples-sesiones-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">dos carpetas de trabajo activas</a>, compara las rutas con la sesión guardada. Retomar el hilo no restaura el estado anterior de Git.',
         },
-      ],
-    },
-    {
-      id: 'nativo-vs-codeagentswarm',
-      title: 'Cuándo basta con la CLI',
-      content: [
+        {
+          type: 'heading',
+          level: 3,
+          id: 'nativo-vs-codeagentswarm',
+          text: 'Exporta una conversación para revisarla',
+        },
         {
           type: 'paragraph',
-          text: 'Si conoces el proyecto y el identificador, la <a href="https://opencode.ai/docs/cli/" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">CLI de OpenCode</a> te lleva a la sesión. Si recuerdas el fallo y has olvidado el proyecto o el agente, <a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> te permite buscar entre las conversaciones locales antes de abrir una.',
+          text: 'OpenCode 2 admite <code>opencode session export ID --sanitize</code>. Sustituye el ID. Consulta <code>opencode session export --help</code> para tu versión y revisa en privado el resultado antes de compartirlo.',
         },
       ],
     },
@@ -190,15 +216,15 @@ git diff --stat HEAD`,
   faq: [
     {
       question: '¿Cómo retomo la última sesión de OpenCode?',
-      answer: 'Ejecuta opencode --continue u opencode -c desde la carpeta del proyecto. Para volver a una conversación anterior, lista las sesiones y copia su identificador.',
+      answer: 'Usa opencode --continue u opencode -c. Si has trabajado en varios proyectos, elige antes el ID correcto con opencode session list.',
     },
     {
-      question: '¿Dónde guarda OpenCode el historial?',
-      answer: 'En una instalación local habitual, OpenCode usa la base de datos SQLite opencode.db en su directorio de datos. En Linux suele estar en ~/.local/share/opencode/opencode.db, salvo que cambies XDG_DATA_HOME. Usa la CLI para consultar o exportar sesiones.',
+      question: '¿Dónde busca CodeAgentSwarm la base de datos de OpenCode?',
+      answer: 'El lector local de la versión 2.6.0 busca bajo XDG_DATA_HOME o, por defecto, en ~/.local/share/opencode/opencode.db. Un servidor remoto puede guardar sus datos en otro lugar. Consulta las sesiones desde la CLI.',
     },
     {
-      question: '¿Cómo exporto una sesión?',
-      answer: 'Copia el identificador y sustituye ID en opencode session export ID. La salida en JSON puede incluir mensajes o código privados. Revísala antes de compartirla y consulta las opciones de tu versión con opencode session export --help.',
+      question: '¿Usan OpenCode 1 y 2 el mismo comando?',
+      answer: 'Sí. Ejecuta opencode --version en el terminal que inició la tarea. El resultado indica qué versión encuentra esa consola.',
     },
   ],
 }

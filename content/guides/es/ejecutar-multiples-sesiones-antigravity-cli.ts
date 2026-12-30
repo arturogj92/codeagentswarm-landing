@@ -172,7 +172,7 @@ agy`,
           items: [
             '<span id="dynamic-titles" class="scroll-mt-24">Pon nombre a las dos tareas.</span> Usa el campo de la API y la prueba del cliente para reconocer las dos sesiones en la lista.',
             '<span id="desktop-notifications" class="scroll-mt-24">Elige los avisos.</span> En la CLI, <code>notifications</code> viene desactivado. Puede avisarte de preguntas, aprobaciones y turnos terminados. Si hay duplicados, compara los <a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">ajustes de Antigravity CLI</a> con los <a href="/es/guias/notificaciones-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">avisos de CodeAgentSwarm</a>.',
-            '<span id="conversation-history" class="scroll-mt-24">Localiza la respuesta de ejemplo.</span> Busca el nombre del campo en la conversación guardada.',
+            '<span id="conversation-history" class="scroll-mt-24">Localiza la respuesta de ejemplo.</span> Busca los títulos de Antigravity en CodeAgentSwarm 2.6.0. Si el campo solo aparece en un mensaje, prueba <a href="/es/guias/historial-conversaciones-antigravity" class="text-neon-cyan hover:text-neon-purple transition-colors">Agent View</a> con <code>agy agentview</code> a partir de la versión 1.6.0.',
           ],
         },
         {

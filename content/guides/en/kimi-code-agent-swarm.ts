@@ -240,12 +240,12 @@ In this guide I walk through the three practical ways to run a Kimi Code swarm, 
         {
           type: 'heading',
           level: 3,
-          text: 'Full conversation history, searchable',
+          text: 'Find Kimi Code by session title',
           id: 'conversation-history',
         },
         {
           type: 'paragraph',
-          text: 'Kimi Code stores its sessions locally as plain files, and CodeAgentSwarm reads them, so every Kimi conversation is saved and searchable, including across different agents and different CLIs. You can go back and find what an agent decided yesterday, resume it, or trace exactly which agent made a given change. With a swarm running, that audit trail is what keeps the whole thing legible.',
+          text: 'Use <code>/title</code> in Kimi Code to include the feature or file in the session name. In CodeAgentSwarm 2.6.0, search the local Kimi title, then open the result to read its available messages. Check <a href="/en/guides/claude-code-history#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">message search by agent</a> if you also use Codex.',
         },
         {
           type: 'heading',
@@ -347,9 +347,9 @@ In this guide I walk through the three practical ways to run a Kimi Code swarm, 
         {
           type: 'list',
           items: [
-            '<strong>Terminal tabs:</strong> On disk, but nothing to search it with',
-            '<strong>tmux/screen:</strong> Same, plus scrollback while the pane lives',
-            '<strong>CodeAgentSwarm:</strong> Reads Kimi Code\'s locally stored sessions and makes them searchable across every agent',
+            '<strong>Terminal tabs.</strong> Use <code>kimi --session</code> to choose a saved conversation.',
+            '<strong>tmux or screen.</strong> Also check the scrollback of a running pane.',
+            '<strong>CodeAgentSwarm.</strong> Filter by project and search the available Kimi Code titles.',
           ],
         },
         {

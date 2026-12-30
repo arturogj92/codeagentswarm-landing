@@ -36,7 +36,24 @@ test('Google guide report uses views, counts only direct clicks and keeps each O
     ]
   })
   assert.deepEqual(result, { from: '2026-02-04', through: '2026-03-03', views: 200, windows: 3,
-    mac: 3, linux: 3, total: 9, clicksPer100Views: 4.5 })
+    mac: 3, linux: 3, total: 9, clicksPer100Views: 4.5, exampleUses: null, relatedGuideClicks: null })
+})
+
+test('article interactions are reported separately from downloads, without reading event properties', async () => {
+  const result = await guideDownloads(current, [linux, win, win], async path => {
+    const url = new URL(path, 'https://example.invalid')
+    if (url.pathname.endsWith('/expanded')) return [{ name: linux, pageviews: 100 }, { name: win, pageviews: 25 }]
+    assert.ok(url.pathname.endsWith('/metrics'))
+    assert.equal(url.searchParams.get('type'), 'event')
+    return url.searchParams.get('path') === linux
+      ? [{ x: 'guide_example_used', y: 8 }, { x: 'guide_related_click', y: 2 }]
+      : [{ x: 'guide_example_used', y: 5 }, { x: 'download_app_guide_silicon', y: 1 }]
+  })
+  assert.equal(result.views, 125)
+  assert.equal(result.exampleUses, 13)
+  assert.equal(result.relatedGuideClicks, 2)
+  assert.equal(result.total, 1)
+  assert.equal(result.clicksPer100Views, 0.8)
 })
 
 test('duplicate path filters count once and zero views leave the rate unknown', async () => {

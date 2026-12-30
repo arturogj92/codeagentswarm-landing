@@ -1,17 +1,14 @@
 'use client'
 
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
 import { PanelsTopLeft, FileDiff, GitBranch, ArrowRight } from 'lucide-react'
 import { useTranslations, useLocale } from 'next-intl'
 import Link from 'next/link'
 import LogoText from './LogoText'
+import GuideExamples from './guides/GuideExamples'
 
 export default function GuidesSection() {
   const t = useTranslations('guides')
   const locale = useLocale()
-  const sectionRef = useRef(null)
-  const isInView = useInView(sectionRef, { once: true, margin: '-100px' })
 
   const guides = [
     {
@@ -31,10 +28,7 @@ export default function GuidesSection() {
   const guideBasePath = locale === 'es' ? 'guias' : 'guides'
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative py-16 md:py-24 px-6 overflow-hidden"
-    >
+    <section id="guided-examples" className="relative scroll-mt-24 py-16 md:py-24 px-6 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-dark-900 to-black" />
       {/* Gradient glow - hidden on mobile for performance */}
@@ -42,31 +36,25 @@ export default function GuidesSection() {
 
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-14"
-        >
+        <div className="text-center mb-9">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
             <span className="text-white">{t('sectionTitle')} </span>
-            <LogoText className="text-3xl md:text-4xl lg:text-5xl" />
+            <LogoText className="text-[min(7.5vw,1.875rem)] md:text-4xl lg:text-5xl" />
           </h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">
             {t('sectionSubtitle')}
           </p>
-        </motion.div>
+          <div className="mt-4">
+            <GuideExamples isSpanish={locale === 'es'} />
+          </div>
+        </div>
 
         {/* Guides Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {guides.map((guide, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.6, delay: index * 0.15 + 0.2 }}
-            >
+            <div key={guide.slug}>
               <Link
+                prefetch={false}
                 href={`/${locale}/${guideBasePath}/${guide.slug}`}
                 onClick={() => window.umami?.track('home_featured_guide_click', { guide: guide.slug, locale })}
                 className="relative group block h-full"
@@ -95,7 +83,7 @@ export default function GuidesSection() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

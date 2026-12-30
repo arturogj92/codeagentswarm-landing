@@ -4,47 +4,86 @@ export const guide: Guide = {
   meta: {
     slug: 'historial-conversaciones-grok-build',
     locale: 'es',
-    title: 'Historial de conversaciones de Grok Build: encontrar y reanudar',
-    metaTitle: 'Historial de Grok Build (xAI): encontrar y reanudar (2026)',
-    metaDescription: 'Encuentra y reanuda sesiones de Grok Build con grok --continue, --resume, grok sessions list/search, export y el historial buscable de CodeAgentSwarm.',
-    intro: `Grok Build persiste sesiones bajo su data root para continuar después. La CLI expone <code>--continue</code>, <code>--resume</code>, <code>grok sessions</code> y <code>grok export</code>. CodeAgentSwarm añade un historial buscable entre agentes encima.
-
-Grok Build es la CLI de código de xAI (<code>grok</code>), no el chatbot Grok. Resume verificado con <code>grok --help</code> (<code>-c/--continue</code>, <code>-r/--resume</code>).`,
-    ctaText: 'Reanuda Grok Build en la CLI, o navega los chats de todos los agentes desde el historial de CodeAgentSwarm.',
+    title: 'Cómo buscar y retomar sesiones de Grok Build',
+    metaTitle: 'Historial de Grok Build y cómo buscar y retomar sesiones',
+    metaDescription: 'Lista sesiones de Grok Build, busca por el primer mensaje o por el resumen y retoma por ID. Comprueba por qué puede faltar una respuesta posterior.',
+    intro: 'Ejecuta <code>grok --continue</code> en el proyecto para retomar la última conversación. Para una anterior, usa <code>grok sessions list</code> y después <code>grok --resume ID</code>. Estos comandos corresponden a Grok Build, la CLI de programación.',
+    ctaText: 'Mantén a la vista Grok Build y las pruebas. Encuentra el título en CodeAgentSwarm y revisa los cambios antes de retomar el hilo.',
     ctaAgent: 'grok-build',
     highlightedWords: ['historial', 'Grok Build'],
     publishedAt: '2026-07-28',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-30',
     alternateSlug: 'grok-build-conversation-history',
+    relatedSlug: 'como-usar-grok-build',
   },
   sections: [
     {
       id: 'cli-resume',
-      title: 'Reanudar desde la CLI',
+      title: 'Cómo encontrar una sesión anterior de Grok Build',
       content: [
-        { type: 'code', language: 'bash', code: 'grok --continue\ngrok --resume\ngrok --resume "refactor auth"\ngrok --resume SESSION --fork-session' },
-        { type: 'paragraph', text: 'Dentro del TUI, <code>/resume</code> abre un selector con las sesiones recientes de la carpeta actual y <code>/rename</code> pone a la sesión un título con el que reanudarla después. Un título pasado a <code>--resume</code> se busca entre las sesiones del directorio actual; en scripts, mejor el id. <code>grok sessions list</code> y <code>search</code> ayudan a encontrar trabajo antiguo. <code>grok export</code> saca un Markdown compartible.' },
+        {
+          type: 'paragraph',
+          text: 'Si ya estás en Grok Build, usa <code>/resume</code> para elegir un hilo reciente del espacio de trabajo. Con <code>/rename</code> puedes dar un nombre reconocible a la sesión actual. Consulta la <a href="https://docs.grok.com/build/features/sessions" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">referencia de sesiones de Grok Build</a>.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Empieza por las palabras de tu primera consulta. Si empezaste preguntando por el envío, prueba esta búsqueda.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `grok sessions list
+grok sessions search "envío" --limit 10`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Comprobamos <code>grok sessions search --help</code> en Grok Build 1.0.112 para Windows. El comando busca en resúmenes y consultas iniciales. Por defecto devuelve hasta 20 resultados. Si el importe solo figura en una respuesta posterior, puede que no aparezca.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Copia el identificador del resultado correcto y sustituye <code>ID</code> en el comando. <code>--resume</code> también admite títulos. Usa el ID si dos sesiones tienen nombres parecidos.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: 'grok --resume ID',
+        },
       ],
     },
     {
       id: 'storage',
-      title: 'Dónde vive el historial',
+      title: 'Revisa la carpeta original antes de retomar',
       content: [
-        { type: 'paragraph', text: 'Grok Build guarda cada conversación automáticamente en <code>~/.grok/sessions/</code> (o <code>$GROK_HOME/sessions/</code>), agrupada por directorio de trabajo, con prompts, respuestas, llamadas a herramientas y snapshots de archivos. No borres ese árbol a la ligera si te importa reanudar. Haz copia como de cualquier otro estado local de agentes. Los detalles están en la <a href="https://docs.x.ai/build/features/sessions" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">documentación oficial de sesiones</a>.' },
+        {
+          type: 'paragraph',
+          text: 'Comprueba el directorio y la rama con <code>git rev-parse --show-toplevel</code> y <code>git status --short --branch</code>. Si tienes dos árboles de trabajo del mismo repositorio, <code>--continue</code> puede elegir un hilo distinto en cada carpeta.',
+        },
+        {
+          type: 'paragraph',
+          text: 'El formato local que reconoce el lector de CodeAgentSwarm 2.6.0 usa carpetas bajo <code>~/.grok/sessions/</code> con un archivo <code>summary.json</code>. Si necesitas una copia para leer, consulta <code>grok export --help</code>. Revisa el Markdown en privado antes de compartirlo.',
+        },
       ],
     },
     {
       id: 'cas-history',
-      title: 'Historial en CodeAgentSwarm',
+      title: 'Cómo comparar un hilo de Grok Build con una prueba de Codex',
       content: [
-        { type: 'paragraph', text: 'CAS indexa conversaciones de Claude Code, Codex, OpenCode, Kimi Code, Grok Build y más para buscar desde un modal y reabrir en un terminal.' },
+        {
+          type: 'paragraph',
+          text: 'En CodeAgentSwarm 2.6.0, filtra Conversation History por proyecto y busca el título de Grok Build. Abre la fila para ver los mensajes disponibles. Después busca en ese proyecto un texto de la prueba de Codex. La <a href="/es/guias/historial-claude-code#search-coverage" class="text-neon-cyan hover:text-neon-purple transition-colors">tabla de búsqueda por agente</a> explica por qué cambian los resultados entre títulos y mensajes.',
+        },
       ],
     },
   ],
   faq: [
-    { question: '¿Cómo continúo la última sesión?', answer: 'grok --continue en el mismo directorio de proyecto.' },
-    { question: '¿Cómo encuentro una sesión vieja?', answer: 'grok sessions list o search, o /resume dentro del TUI, y luego grok --resume con id o título.' },
-    { question: '¿CAS guarda historial de Grok?', answer: 'CAS ofrece historial buscable entre agentes, incluidas sesiones Grok Build indexadas en tu máquina.' },
+    {
+      question: '¿Se retoma una sesión con grok --session-id?',
+      answer: 'Usa grok --resume ID para continuar una conversación guardada. En Grok Build 1.0.112, --session-id indica un UUID para una conversación nueva.',
+    },
+    {
+      question: '¿Puedo probar otra solución en un hilo separado?',
+      answer: 'Usa grok --resume ID --fork-session para crear otra sesión con un ID distinto. Revisa la carpeta de trabajo antes de editar archivos.',
+    },
   ],
 }
 
