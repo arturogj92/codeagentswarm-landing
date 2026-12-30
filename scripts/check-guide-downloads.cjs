@@ -69,9 +69,12 @@ async function screenshot(page, name, selector = '[data-guide-product-block]') {
 async function waitForGuideForm(page) {
   // A hash change alone can leave a touch browser at the top of the guide.
   await page.waitForFunction(() => {
-    const field = document.querySelector('#get-codeagentswarm input[type=email]')?.getBoundingClientRect()
-    const header = document.querySelector('header nav')
-    return !header && field && field.top > 64 && field.bottom < innerHeight
+    const input = document.querySelector('#get-codeagentswarm input[type=email]')
+    const field = input?.getBoundingClientRect()
+    // Closed details can retain a layout box. Check that the tap actually reaches the field.
+    return !document.querySelector('header details[open]') && field &&
+      field.top > document.querySelector('header').getBoundingClientRect().bottom && field.bottom < innerHeight &&
+      document.elementFromPoint(field.left + field.width / 2, field.top + field.height / 2) === input
   })
 }
 async function checkContact(page, scope) {
@@ -226,6 +229,13 @@ async function submit(page) {
       assert.equal((await page.locator('header nav a[href="/discord"]').innerText()).trim(), discord)
       assert.equal(await page.locator('header a[href^="mailto:"][title]').getAttribute('title'), contactLabel)
       await page.goto(`${base}/${locale}/${guide}`)
+      const alternate = locale === 'en' ? '/es/guias/opencode-en-windows' : '/en/guides/opencode-on-windows'
+      const language = page.locator('header a[hreflang]')
+      assert.equal(await language.getAttribute('href'), alternate)
+      await language.tap()
+      await page.waitForURL(base + alternate)
+      await page.locator(`header a[href="/${locale}/${guide}"]`).tap()
+      await page.waitForURL(`${base}/${locale}/${guide}`)
       await page.locator('header').getByRole('button', { name: menu, exact: true }).tap()
       await checkContact(page, 'header nav')
       assert.equal(await page.locator('header a[href^="mailto:"][title]').getAttribute('title'), contactLabel)

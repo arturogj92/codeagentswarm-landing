@@ -66,10 +66,4 @@ export async function generateMetadata({
   }
 }
 
-export default function BetaLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return children
-}
+export { SiteMessages as default } from '@/i18n/PageMessages'

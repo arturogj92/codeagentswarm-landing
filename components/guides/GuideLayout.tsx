@@ -68,13 +68,13 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
   return (
     <div className="min-h-screen bg-black">
       {/* Header */}
-      <GuidesHeader slug={meta.slug} />
+      <GuidesHeader slug={meta.slug} alternateSlug={meta.alternateSlug} />
 
       {/* Background effects */}
       <div className="fixed inset-0 bg-gradient-to-b from-dark-900 via-black to-dark-900 pointer-events-none" />
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neon-cyan/5 via-transparent to-transparent pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 lg:pt-28 lg:pb-20">
+      <main className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 lg:pt-28 lg:pb-20">
         {/* Breadcrumbs */}
         <Breadcrumbs
           locale={locale}
@@ -92,9 +92,9 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
                 {meta.title}
               </h1>
-              <p className="text-sm text-white/40 mb-4">
+              <p className="text-sm text-white/60 mb-4">
                 {locale === 'es' ? 'Por ' : 'By '}
-                <Link href={`/${locale}/about`} className="hover:text-white transition-colors">
+                <Link href={`/${locale}/about`} prefetch={false} className="hover:text-white transition-colors">
                   {authorName}
                 </Link>
                 {(meta.updatedAt || meta.publishedAt) && (
@@ -117,7 +117,8 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
                     <video
                       src={meta.introVideo}
                       controls
-                      autoPlay
+                      preload="metadata"
+                      aria-label={meta.title}
                       muted
                       loop
                       playsInline
@@ -203,6 +204,7 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
                     onClick={() => {
                       window.umami?.track('guide_related_click', { from: meta.slug, to: relatedGuide.slug })
                     }}
+                    prefetch={false}
                     className="block"
                   >
                     <h4 className="text-lg font-semibold text-white mb-3 group-hover:text-neon-cyan transition-colors">
@@ -220,6 +222,7 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
                 <div className="mt-6 text-center">
                   <Link
                     href={guidesHref}
+                    prefetch={false}
                     className="inline-flex items-center gap-2 text-white/60 hover:text-neon-cyan transition-colors text-sm"
                   >
                     <BookOpen className="w-4 h-4" />
@@ -237,7 +240,7 @@ export default function GuideLayout({ guide, relatedGuide }: GuideLayoutProps) {
             </div>
           </aside>
         </div>
-      </div>
+      </main>
     </div>
   )
 }

@@ -126,9 +126,9 @@ export default function SurveyForm() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="heading-lg mb-4">
+          <h1 className="heading-lg mb-4">
             <span className="gradient-text">{t('title')}</span>
-          </h2>
+          </h1>
           {!isSuccess && (
             <p className="text-lg text-white/70 max-w-2xl mx-auto">
               {t('subtitle')}

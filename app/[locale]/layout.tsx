@@ -127,8 +127,8 @@ export default async function LocaleLayout({
   // dynamic (SSR per visit), burning Vercel Fluid CPU on each pageview.
   setRequestLocale(locale)
 
-  // Providing all messages to the client
-  const messages = await getMessages()
+  // Only the site navigation is shared by the marketing, legal and guide pages.
+  const { common, header, footer, localeSwitcher } = await getMessages()
 
   return (
     <html lang={locale} className="dark">
@@ -152,17 +152,17 @@ export default async function LocaleLayout({
       </head>
       <body className={`${inter.className} ${inter.variable} ${manrope.variable} ${handelGothic.variable} bg-black text-white antialiased`}>
         <WebVitals />
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={{ common, header, footer, localeSwitcher }}>
           {/* Noise Overlay */}
           <div className="noise-overlay" aria-hidden="true" />
 
           {/* Scan Line Effect */}
           <div className="scan-line" aria-hidden="true" />
 
-          {/* Main Content */}
-          <main className="relative">
+          {/* Each page owns its main landmark, separate from its header and footer. */}
+          <div className="relative">
             {children}
-          </main>
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>

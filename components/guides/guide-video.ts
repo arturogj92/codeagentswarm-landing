@@ -21,8 +21,8 @@ const FEATURE_VIDEO: Array<[RegExp, string]> = [
   [/conversation-history|history(?:-|$)|historial/, 'guide-conversation-history.mp4'],
   [/run-multiple|multiple-.*sessions|agent-swarm|ejecutar-multiples|varios-terminales|enjambre-de-agentes/, 'guide-terminals.mp4'],
   [/git-worktree|worktrees/, 'guide-gitmanager.mp4'],
-  [/task-management|kanban/, 'guide-kanban.mp4'],
-  [/notification/, 'guide-terminal-notifications.mp4'],
+  [/task-management|gestion-de-tareas|kanban/, 'guide-kanban.mp4'],
+  [/notification|notificaciones/, 'guide-terminal-notifications.mp4'],
 ]
 
 export function pickGuideVideo(slug: string): string {

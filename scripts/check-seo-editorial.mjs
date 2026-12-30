@@ -18,13 +18,42 @@ for (const locale of ['en', 'es']) {
 }
 const pathOf = meta => `/${meta.locale}/${meta.locale === 'es' ? 'guias' : 'guides'}/${meta.slug}`
 const paths = new Map(catalog.map(g => [pathOf(g.meta), g]))
+function checkGuideShell(html, path, alternate) {
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+  assert.equal((markup.match(/<main\b/g) ?? []).length, 1, path)
+  const header = markup.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? ''
+  const links = [...header.matchAll(/<a\b[^>]*>/g)].map(m => m[0])
+  const switcher = links.find(tag => tag.includes('href="' + alternate + '"'))
+  assert.ok(switcher, path + ' needs a direct translated link to ' + alternate)
+  assert.ok(switcher.toLowerCase().includes('hreflang="' + alternate.slice(1, 3) + '"'), path)
+  assert.doesNotMatch(html, /\\"(?:interactiveDemo|beta|scheduled250|modeCompare|roadmap)\\":\{/, path + ' includes homepage translations')
+  assert.doesNotMatch(markup, /\b(?:guides\.downloadCta|guides\.productBlock|localeSwitcher|cta\.mobileEmail)\.[\w.]+/, path + ' untranslated controls')
+  const product = markup.match(/<aside\b[^>]*data-guide-product-block[^>]*>([\s\S]*?)<\/aside>/)?.[1]
+  if (product) {
+    const video = product.match(/<video\b[^>]*>/)?.[0]
+    if (video) {
+      assert.match(video, /poster="[^"]+"/, path)
+      assert.match(video, /preload="none"/, path)
+      assert.match(video, /\bcontrols\b/, path)
+      assert.doesNotMatch(video, /autoplay/i, path)
+    }
+    assert.doesNotMatch(product, /<dialog\b[^>]*>[\s\S]*?<(?:video|img)\b/, path + ' media in a closed dialog')
+  }
+}
 for (const locale of ['en', 'es']) {
+  for (const route of ['/about', '/beta', '/cookies', '/privacy', '/terms', '/survey', '/ios']) {
+    const page = await read(`.next/server/app/${locale}${route}.html`)
+    const markup = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+    assert.equal((markup.match(/<main\b/g) ?? []).length, 1, locale + route)
+    assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, locale + route)
+    assert.doesNotMatch(markup, /\b(?:beta|survey|header|common|footer|localeSwitcher)\.[\w.]+/, locale + route)
+  }
   const base = locale === 'en' ? '/en/guides' : '/es/guias'
   const guides = catalog.filter(guide => guide.meta.locale === locale)
   const cards = guideDirectory(guides)
   const html = await read(`.next/server/app${base}.html`)
+  checkGuideShell(html, base, locale === 'en' ? '/es/guias' : '/en/guides')
   const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
-  assert.equal((markup.match(/<main\b/g) ?? []).length, 1, base)
   assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, base)
   assert.ok(markup.includes('<details') && markup.includes('id="topics"'), 'Topic navigation without JS')
   const links = [...markup.matchAll(/<a\b[^>]* href="(\/[^"]+)"/g)].map(m => m[1])
@@ -83,6 +112,7 @@ for (const guide of catalog) {
   // from the directory and language alternates alone do not help a reader here.
   const path = pathOf(meta)
   const html = await read(`.next/server/app${path}.html`)
+  checkGuideShell(html, path, pathOf(alternate.meta))
   for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
     const src = image.match(/\ssrc="([^"]+)"/)?.[1]
     assert.ok(src && /\salt="/.test(image), path + ' image without a source or alt attribute')

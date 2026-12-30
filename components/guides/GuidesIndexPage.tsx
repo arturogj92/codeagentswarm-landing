@@ -150,7 +150,7 @@ export default function GuidesIndexPage({ guides, locale }: GuidesIndexPageProps
       <div className="fixed inset-0 bg-gradient-to-b from-dark-900 via-black to-dark-900 pointer-events-none" />
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neon-cyan/5 via-transparent to-transparent pointer-events-none" />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 lg:pt-28 lg:pb-20">
+      <main className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 lg:pt-28 lg:pb-20">
         {/* Page Header */}
         <div className="text-center mb-9">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 mb-6">
@@ -270,7 +270,7 @@ export default function GuidesIndexPage({ guides, locale }: GuidesIndexPageProps
             </p>
           </div>
         )}
-      </div>
+      </main>
     </div>
   )
 }

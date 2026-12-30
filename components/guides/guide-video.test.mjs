@@ -16,7 +16,9 @@ test('uses the product feature that matches the guide intent', () => {
   assert.equal(pickGuideVideo('ejecutar-multiples-sesiones-codex'), 'guide-terminals.mp4')
   assert.equal(pickGuideVideo('git-worktrees-for-ai-coding-agents'), 'guide-gitmanager.mp4')
   assert.equal(pickGuideVideo('claude-code-task-management'), 'guide-kanban.mp4')
+  assert.equal(pickGuideVideo('gestion-de-tareas-claude-code'), 'guide-kanban.mp4')
   assert.equal(pickGuideVideo('codeagentswarm-notifications'), 'guide-terminal-notifications.mp4')
+  assert.equal(pickGuideVideo('notificaciones-codeagentswarm'), 'guide-terminal-notifications.mp4')
 })
 
 test('uses the matching real agent surface for agent-specific guides', () => {

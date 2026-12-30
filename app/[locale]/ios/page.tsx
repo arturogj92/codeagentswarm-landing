@@ -57,7 +57,7 @@ export default async function IosDownloadPage({
   const isSpanish = locale === 'es'
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-black px-6 text-center">
+    <main className="flex min-h-screen items-center justify-center bg-black px-6 text-center">
       <script
         dangerouslySetInnerHTML={{
           __html: `window.location.replace(${JSON.stringify(appStoreUrl)})`,
@@ -86,6 +86,6 @@ export default async function IosDownloadPage({
           {isSpanish ? 'Abrir App Store' : 'Open App Store'}
         </a>
       </div>
-    </section>
+    </main>
   )
 }

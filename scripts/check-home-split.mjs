@@ -16,6 +16,7 @@ for (const locale of ['es', 'en']) {
     const variants = [...html.matchAll(/data-home-hero="(classic|swarm)"/g)]
     assert.equal(variants.length, 1, 'Only the assigned variant should be in the DOM')
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1)
+    assert.equal((html.match(/<main(?:\s|>)/g) || []).length, 1)
     assert.ok(html.includes('rel="canonical" href="https://www.codeagentswarm.com/' + locale + '"'))
     assert.equal(html.includes('id="swarm-title"'), variants[0][1] === 'swarm')
     assert.doesNotMatch(html, /<video[^>]+src="[^"]*core-horizon-/)
