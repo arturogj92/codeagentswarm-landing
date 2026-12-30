@@ -5,7 +5,7 @@ export const guide: Guide = {
     slug: 'planes-y-precios-de-codex',
     locale: 'es',
     title: 'Precios de Codex CLI: cada plan y cuál necesitas para agentes en paralelo',
-    metaTitle: 'Precios de Codex CLI 2026: planes, límites y coste real',
+    metaTitle: 'Precios de Codex CLI, créditos y límites compartidos',
     metaDescription: 'Compara Codex en Free, Go, Plus y Pro, créditos y facturación de API. Calcula una cuota diaria orientativa antes de abrir varias sesiones.',
     intro: `Puedes usar Codex con un plan de ChatGPT o con facturación de API independiente. En EE. UU., <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">los precios de OpenAI</a> incluyen Free, Go (8 USD al mes), Plus (20 USD) y Pro (100, 200 o 500 USD). En Usage puedes ver los límites de tu cuenta.
 
@@ -14,7 +14,7 @@ Varias sesiones de Codex pueden compartir cuota. <a href="#quota-calculator" cla
     ctaAgent: 'codex',
     highlightedWords: ['Codex', 'Planes', 'precios'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'codex-plans-and-pricing',
     relatedSlug: 'interfaz-grafica-codex',
   },
@@ -129,6 +129,10 @@ Varias sesiones de Codex pueden compartir cuota. <a href="#quota-calculator" cla
           type: 'demo',
           demo: 'quota-calculator',
           caption: 'Puedes cambiar los valores del ejemplo. El cálculo se hace en tu navegador sin leer ni modificar tu cuenta.',
+        },
+        {
+          type: 'paragraph',
+          text: '¿Puedes repetir la revisión? Si una sesión de Codex y una revisión en paralelo reducen la cuota semanal del 60 % al 53 %, ya has gastado siete puntos. Con cuatro días hasta el reinicio y diez puntos de reserva, hoy te quedan 5,5. Otros siete superarían tu objetivo diario en 1,5 puntos. Compara la misma cuenta y el mismo periodo. Los créditos y el uso de la API se facturan aparte.',
         },
         {
           type: 'paragraph',

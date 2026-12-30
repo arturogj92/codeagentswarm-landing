@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'claude-code-plans-and-pricing',
     locale: 'en',
     title: 'Claude Code Pricing: Every Plan, and Which One You Need for Parallel Agents',
-    metaTitle: 'Claude Code Pricing 2026: Plans, Limits, Parallel Agent Cost',
-    metaDescription: 'Compare Claude Code Pro, Max and Ultra pricing, usage windows and API costs. Estimate how much weekly quota to set aside today with a free calculator.',
+    metaTitle: 'Claude Code pricing and limits for parallel agents',
+    metaDescription: 'Compare Pro, Max and Ultra, the five-hour limit and weekly quota. Use two readings to see whether another parallel run fits your daily budget.',
     intro: `Claude Code is included with Claude Pro ($20 a month when billed monthly), Max ($100) and Ultra ($200). See <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic’s US pricing</a> for billing options and team plans. API usage is billed separately.
 
 Max includes 5× the Pro allowance. Ultra includes 10× the weekly Pro allowance and removes the five-hour limit for verified accounts. The number of sessions you can sustain depends on the work. <a href="#quota-calculator" class="text-neon-cyan hover:text-neon-purple transition-colors">Estimate today’s share</a> from your remaining weekly quota before comparing upgrades.`,
@@ -14,7 +14,7 @@ Max includes 5× the Pro allowance. Ultra includes 10× the weekly Pro allowance
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Plans', 'Pricing'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'planes-y-precios-de-claude-code',
     relatedSlug: 'claude-code-weekly-limit-daily-budget',
   },
@@ -75,11 +75,6 @@ Max includes 5× the Pro allowance. Ultra includes 10× the weekly Pro allowance
         {
           type: 'paragraph',
           text: 'To go back to the previous version, run <code>/model claude-opus-5-5</code>.',
-        },
-        {
-          type: 'callout',
-          variant: 'warning',
-          content: 'Until January 3, 2027 at 4 p.m. PT, eligible Pro, Max, Ultra, Team and seat-based Enterprise accounts created before December 21 get up to twice their usual usage. If you are choosing a plan during those days, remember that your normal limit will be lower.',
         },
       ],
     },
@@ -145,6 +140,10 @@ Max includes 5× the Pro allowance. Ultra includes 10× the weekly Pro allowance
           type: 'demo',
           demo: 'quota-calculator',
           caption: 'Change the example values here. The calculation stays in your browser and does not read or change your account.',
+        },
+        {
+          type: 'paragraph',
+          text: 'If you measured usage during <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Anthropic’s holiday offer</a>, take a fresh reading before upgrading. From December 21, 2026 at 11 a.m. to January 3, 2027 at 4 p.m. Pacific time, eligible plan usage counts half as much toward the weekly limit and any five-hour limit. A run that costs three points at that rate would use six at the usual rate for the same work. API calls and usage credits are outside the offer.',
         },
         {
           type: 'paragraph',

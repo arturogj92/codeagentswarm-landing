@@ -7,8 +7,8 @@ export const guide: Guide = {
     slug: 'claude-code-en-linux',
     locale: 'es',
     title: 'Cómo instalar Claude Code en Linux (Ubuntu, Debian, Fedora)',
-    metaTitle: 'Cómo instalar Claude Code en Linux: Ubuntu, Debian, Fedora (2026)',
-    metaDescription: 'Instala Claude Code en Linux con una línea o desde los repositorios oficiales apt, dnf y apk. Requisitos, login por SSH, errores comunes y cómo usar varias sesiones de Claude Code a la vez.',
+    metaTitle: 'Instalar Claude Code en Linux y resolver «command not found»',
+    metaDescription: 'Instala Claude Code en Linux con el instalador nativo, apt, dnf o apk. Identifica qué copia usa la terminal, corrige el PATH e inicia sesión por SSH.',
     intro: `Claude Code funciona de forma nativa en Linux. Abre un terminal, ejecuta "curl -fsSL https://claude.ai/install.sh | bash", entra en la carpeta de tu proyecto, escribe "claude" e inicia sesión. Funciona en x64 y ARM64, y Anthropic da soporte oficial a Ubuntu 20.04+, Debian 10+ y Alpine 3.19+, con repositorios firmados para Debian, Ubuntu, Fedora, RHEL y Alpine.
 
 En esta guía vemos la instalación en una línea, los repositorios apt y dnf (y cuándo conviene usarlos), cómo iniciar sesión en un servidor sin navegador, los errores más habituales y dónde encaja la app oficial de Claude para Linux.
@@ -18,7 +18,7 @@ Cuando lo tengas funcionando, también te enseñamos a pasar de un terminal a va
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-12-30',
     alternateSlug: 'claude-code-on-linux',
   },
   sections: [
@@ -163,9 +163,23 @@ sudo dnf install claude-code
       title: 'Errores comunes en Linux y cómo arreglarlos',
       content: [
         {
+          type: 'paragraph',
+          text: 'En Bash o zsh, empieza por la terminal donde falla el comando. Una sesión SSH y una terminal local pueden usar distintos directorios personales y valores del PATH. La última línea solo comprueba la ubicación habitual del instalador nativo.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `type -a claude || echo "No match"
+test -x "$HOME/.local/bin/claude" && echo "Found" || echo "Missing"`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si ves una ruta de paquete como <code>/usr/bin/claude</code> y después <code>Missing</code>, la primera coincidencia sigue siendo válida. Comprueba la versión de esa copia. Si salen varias rutas, compara la primera con la que aparece en Ajustes → Proveedores de CodeAgentSwarm antes de reinstalar.',
+        },
+        {
           type: 'list',
           items: [
-            '<strong>"claude: command not found" tras instalar:</strong> <code>~/.local/bin</code> todavía no está en tu PATH. Abre un terminal nuevo o añade <code>export PATH="$HOME/.local/bin:$PATH"</code> a tu <code>~/.bashrc</code> o <code>~/.zshrc</code>.',
+            '<strong>«claude: command not found» con Found.</strong> Prueba <code>export PATH="$HOME/.local/bin:$PATH"</code> en esta terminal y repite <code>type -a claude</code>. Si funciona, añade la línea una vez al perfil de tu intérprete. Si ambas pruebas fallan, comprueba antes el método de instalación y el usuario.',
             '<strong>"NO_PUBKEY BAA929FF1A7ECACE" al hacer apt update:</strong> la clave de firma no se descargó. Comprueba que tu red llega a <code>downloads.claude.ai</code> y repite la descarga de la clave.',
             '<strong>"not found" al lanzar el instalador en Alpine:</strong> Alpine no trae <code>bash</code> ni <code>curl</code> de serie. Instálalos con <code>apk add bash curl libgcc libstdc++ ripgrep</code>.',
             '<strong>La búsqueda dentro de Claude Code falla:</strong> Claude Code usa ripgrep. En distros con musl instálalo con tu gestor de paquetes y pon <code>USE_BUILTIN_RIPGREP=0</code>.',

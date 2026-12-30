@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-30
 
+## December 30 publication and January review
+
+The seven commits through [de0edd0](https://github.com/arturogj92/codeagentswarm-landing/commit/de0edd0d84fb4fa61bf870afe4370122d85b6253) reached production on December 30 at 08:49 UTC. The two local reports below describe the work included in that release. The public sitemap has 308 unique URLs. IndexNow accepted the submission. Google indexing still needs verification.
+
+The [January review](../diagnostics/january-search-2027.md) records the dated provider checks, actual command results, query gaps, 14 article pairs and 92-day baseline for the next release. These follow-up edits were prepared after de0edd0. Give them a separate measurement window when they deploy.
+
+- Use January 7 and 28 for complete 7- and 28-day comparisons of de0edd0. Run the new `--release` report with December 30 as its anchor. Leave the launch day out of both samples.
+- Recheck Devin and Kimi on January 1, Claude on January 4 UTC, Cline on January 15 and Devin again on January 31. The January core update has only been announced. Wait a week after it ends for the separate Search Console comparison.
+- Prioritize Claude Code on Linux (35 download clicks from 525 Google views in the last 28 complete days), Antigravity installation (33 from 1,145) and Claude pricing (33 from 3,121). Keep the existing URLs. All three groups cover English and Spanish.
+
 ## December 30 history, pricing and bilingual navigation
 
 Local follow-up on `seo/search-dec29`. The [measurement notes](../diagnostics/guide-history-search.md) record the exact paths, dates, version checks and decisions. No new URLs or new live Search Console export. The December 26 query cutoff still applies.

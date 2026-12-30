@@ -6,10 +6,10 @@ export const guide: Guide = {
     locale: 'es',
     title: 'Cómo usar Antigravity CLI (agy): instalación, comandos y varias sesiones',
     metaTitle: 'Cómo usar Antigravity CLI (agy) desde la instalación',
-    metaDescription: 'Instala agy en Windows, macOS o Linux. Revisa el acceso y la cuota, recupera un chat, comprueba tus servidores MCP y reparte un cambio entre dos sesiones.',
+    metaDescription: 'Instala agy en Windows, macOS o Linux. Averigua por qué la terminal no encuentra el comando, comprueba la cuota, recupera una sesión y reparte una tarea.',
     intro: `Instala Antigravity CLI con el script de tu sistema. Abre una terminal nueva en tu proyecto y ejecuta agy --version y después agy. Cuando inicies sesión, comprueba el acceso con agy models y consulta tu cuota personal con agy usage.
 
-Si vienes de Gemini CLI, revisa qué ajustes y servidores MCP se han importado antes de empezar. El comando agy install solo funciona cuando tu terminal ya encuentra agy.`,
+Si vienes de Gemini CLI, revisa qué ajustes y servidores MCP se han importado antes de empezar. El comando agy install solo funciona cuando tu terminal ya encuentra agy. <a href="#agy-path" class="text-neon-cyan hover:text-neon-purple transition-colors">Comprueba qué agy encuentra tu terminal.</a>`,
     ctaText: 'Abre Antigravity y Codex en paralelo en CodeAgentSwarm. Comprueba qué tarea necesita una respuesta y revisa los archivos que cambió cada sesión.',
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'agy'],
@@ -147,6 +147,25 @@ Si vienes de Gemini CLI, revisa qué ajustes y servidores MCP se han importado a
         {
           type: 'paragraph',
           text: 'Si lo instalaste con Homebrew, usa <code>brew upgrade --cask antigravity-cli</code>, porque esa versión no se actualiza sola.',
+        },
+      ],
+    },
+    {
+      id: 'agy-path',
+      title: '¿Por qué sigue apareciendo «agy: command not found»?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Abre primero otra terminal. El instalador puede haber añadido una carpeta al PATH mientras la sesión abierta conserva el valor anterior. Comprueba por separado el comando y el archivo. Si la terminal ya reconoce el ejecutable correcto, cambiar el PATH no solucionará un problema de inicio de sesión o de cuota.',
+        },
+        {
+          type: 'demo',
+          demo: 'agy-path',
+          caption: 'Elige el resultado que ves. La página no ejecuta comandos ni necesita que pegues la salida de la terminal.',
+        },
+        {
+          type: 'paragraph',
+          text: 'En un equipo con Windows y Antigravity CLI 1.5.29, PowerShell devolvió una aplicación y <code>True</code>. Verificamos la versión con <code>agy --version</code>. Si solo CodeAgentSwarm abre una copia distinta, compara la ruta detectada en <strong>Ajustes → Proveedores → Antigravity</strong> con la primera coincidencia. Revisa si hay una ruta personalizada antes de cambiar la configuración del sistema.',
         },
       ],
     },

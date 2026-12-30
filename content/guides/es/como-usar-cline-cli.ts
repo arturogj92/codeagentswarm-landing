@@ -7,14 +7,14 @@ const guide: Guide = {
     slug: 'como-usar-cline-cli',
     locale: 'es',
     title: 'Cómo instalar y usar Cline CLI',
-    metaTitle: 'Cline CLI: cómo instalarlo, iniciar sesión y usarlo',
-    metaDescription: 'Instala Cline CLI con npm, conecta un proveedor con cline auth, retoma sesiones y usa Cline en Chat o en la terminal junto a tus otros agentes.',
-    intro: 'Cline es un agente de código open source que nació como extensión de VS Code y ahora también es el comando <code>cline</code>. En esta guía verás cómo se instala, cómo se inicia sesión, qué opciones vas a usar a diario, dónde guarda sus archivos y cómo lo ejecuta CodeAgentSwarm 2.5.0, en beta. Los datos de Cline se comprobaron en su documentación oficial y en el paquete de npm (versión 3.0.77) el 16 de diciembre de 2026.',
+    metaTitle: 'Instalar Cline CLI y cambiar de proveedor con cline auth',
+    metaDescription: 'Instala Cline CLI, conecta otro proveedor y retoma las tareas guardadas. Consulta qué cambia con el fin de ClinePass y usa tu modelo en CodeAgentSwarm.',
+    intro: 'Instala Cline CLI con <code>npm install -g cline</code> y ejecuta <code>cline auth</code> para elegir el proveedor del modelo. Si ya tienes tareas, puedes <a href="#sign-in" class="text-neon-cyan hover:text-neon-purple transition-colors">cambiar de proveedor sin perder el historial local</a>. Los ejemplos usan Cline CLI 3.0.77.',
     ctaText: 'Elige Cline en el selector de agentes, deja que CodeAgentSwarm lo instale y ten sus sesiones junto a Claude Code, Codex y el resto.',
     ctaAgent: 'cline',
     highlightedWords: ['Cline CLI'],
     publishedAt: '2026-10-31',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'how-to-use-cline-cli',
     relatedSlug: 'cline-vs-claude-code',
     socialImage: '/images/guides/cline-cli-og-es.png',
@@ -31,7 +31,7 @@ const guide: Guide = {
         },
         {
           type: 'paragraph',
-          text: 'Cline no te ata a un solo proveedor de modelos. Puedes usar el proveedor de Cline, que cobra la inferencia por uso, o traer tu propia clave de Anthropic, OpenAI, Google Gemini, OpenRouter, AWS Bedrock, GCP Vertex, Groq, Cerebras o cualquier endpoint compatible con OpenAI. Es el motivo principal por el que mucha gente lo prefiere a una CLI de un solo proveedor.',
+          text: 'Cline se ejecuta en tu ordenador. Puedes conectarlo a tu proveedor habitual, por ejemplo Anthropic, OpenAI, Google Gemini u OpenRouter. También puedes usar un modelo local compatible si el equipo tiene recursos suficientes.',
         },
       ],
     },
@@ -61,14 +61,22 @@ const guide: Guide = {
       id: 'sign-in',
       title: 'Conecta un proveedor de modelos con cline auth',
       content: [
+        {
+          type: 'paragraph',
+          text: 'Según <a href="https://docs.cline.bot/joining-replit" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">el aviso de Cline</a>, los créditos de Cline, ClinePass y el acceso a la cuenta terminan el 15 de enero de 2027. Las tareas locales, el historial y los ajustes de proveedor se conservan en tu equipo. Si una tarea se detiene y te pide otro proveedor, actualiza la CLI con <code>cline update</code> y cambia de proveedor antes de retomarla.',
+        },
         { type: 'code', language: 'bash', code: 'cline auth' },
         {
           type: 'paragraph',
-          text: 'Si ejecutas <code>cline auth</code> sin opciones, te guía para elegir proveedor, clave o cuenta y modelo por defecto. Las credenciales se guardan en <code>~/.cline/data/settings/</code> y las reutilizan todas las sesiones siguientes, también el Chat de CodeAgentSwarm. Con proveedores OAuth, ejecuta antes <code>cline auth</code>: un arranque normal no abre el navegador.',
+          text: 'Elige <strong>Bring your own provider</strong>, selecciona el proveedor y el modelo e introduce la clave cuando te la pida. Evita ponerla en comandos que vayas a guardar o compartir. Cline guarda la configuración en <code>~/.cline/data/settings/</code> para las sesiones siguientes.',
         },
         {
           type: 'paragraph',
           text: 'Si abres Cline en el Chat sin haber iniciado sesión, CodeAgentSwarm abre la terminal y te da el comando <code>cline auth</code> para que lo ejecutes. El uso lo factura tu proveedor; CodeAgentSwarm no revende acceso a modelos.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Abre el proyecto original y ejecuta <code>cline history</code>. Comprueba la tarea y el proyecto y usa <code>cline --id ID_SESION</code> con el identificador de la lista. También puedes abrir tus <a href="/es/guias/historial-conversaciones-cline#commands" class="text-neon-cyan hover:text-neon-purple transition-colors">tareas guardadas</a> en CodeAgentSwarm y elegir Chat o Terminal. Si usabas <code>CLINE_DIR</code>, comprueba que sea la misma carpeta.',
         },
       ],
     },
@@ -176,7 +184,7 @@ const guide: Guide = {
   faq: [
     {
       question: '¿Cline CLI es gratis?',
-      answer: 'La CLI es open source y se instala gratis. Pagas el modelo que uses: con tu propia clave de proveedor. A 21 de diciembre de 2026, las altas de Cline están cerradas; los créditos y ClinePass existentes funcionan hasta el 15 de enero de 2027 sin renovación. CodeAgentSwarm no incluye uso de modelos.',
+      answer: 'La CLI es gratuita y de código abierto. El coste del modelo depende del proveedor que conectes. Los créditos de Cline y ClinePass terminan el 15 de enero de 2027. La CLI sigue funcionando con otro proveedor.',
     },
     {
       question: '¿Cómo se instala Cline CLI?',

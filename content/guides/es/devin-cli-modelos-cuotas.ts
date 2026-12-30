@@ -14,7 +14,7 @@ const guide: Guide = {
       "Devin"
     ],
     "publishedAt": "2026-09-11",
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "alternateSlug": "devin-cli-models-usage-limits",
     "socialImage": "/images/guides/devin-cli-og-es.png"
   },
@@ -194,7 +194,7 @@ const guide: Guide = {
       "content": [
         {
           "type": "paragraph",
-          "text": "Durante la prueba, estos modelos no son gratis. Devin cobra los tokens que uses, a los precios de esta tabla."
+          "text": "Usa esta tabla para los planes de prueba. En <a href=\"https://docs.devin.ai/desktop/models\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">la documentación de modelos de Devin</a> las fechas de SWE-2 y SWE-2.1 son distintas. Comprueba el identificador de modelo antes de calcular el coste."
         },
         {
           "type": "table",
@@ -208,11 +208,15 @@ const guide: Guide = {
           "rows": [
             ["SWE-2", "Hasta el 31 de diciembre de 2026", "0,50 USD", "0,05 USD", "2,50 USD"],
             ["SWE-2", "Desde el 1 de enero de 2027", "3 USD", "0,30 USD", "15 USD"],
-            ["SWE-2.1", "Hasta el 30 de enero de 2027", "0,50 USD", "0,05 USD", "2,50 USD"],
+            ["SWE-2.1", "Del 9 dic 2026 al 30 ene 2027", "0,50 USD", "0,05 USD", "2,50 USD"],
             ["SWE-2.1", "Desde el 31 de enero de 2027", "2 USD", "0,20 USD", "10 USD"],
             ["SWE-2 Flash", "Sin cambios anunciados", "0,10 USD", "0,01 USD", "0,50 USD"]
           ],
-          "caption": "Precios de prueba por millón de tokens, según docs.devin.ai/desktop/models el 29 de diciembre de 2026. Las fechas son en hora del Pacífico."
+          "caption": "Tarifas de prueba por millón de tokens, en hora del Pacífico. Verificadas en la documentación de modelos de Devin el 30 de diciembre de 2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Una tarea de prueba con 200.000 tokens de entrada sin caché y 20.000 de salida, sin escrituras de caché, cuesta 0,15 USD con la promoción. Con el mismo consumo, SWE-2 cuesta 0,90 USD desde el 1 de enero y SWE-2.1 cuesta 0,60 USD desde el 31 de enero. El cambio afecta a las pruebas. Pro, Max y Teams tienen otras condiciones en la CLI y en Desktop. Las sesiones en la nube se cobran aparte."
         },
         {
           "type": "paragraph",

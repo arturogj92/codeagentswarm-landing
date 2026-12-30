@@ -14,7 +14,7 @@ const guide: Guide = {
       "Devin"
     ],
     "publishedAt": "2026-09-11",
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "alternateSlug": "devin-cli-modelos-cuotas",
     "socialImage": "/images/guides/devin-cli-og-en.png"
   },
@@ -194,7 +194,7 @@ const guide: Guide = {
       "content": [
         {
           "type": "paragraph",
-          "text": "These models are not free during a trial. Devin charges for the tokens you use, at the prices in this table."
+          "text": "Use this table for trial plans. In <a href=\"https://docs.devin.ai/desktop/models\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">Devin’s model documentation</a>, the dates for SWE-2 and SWE-2.1 differ. Check the model ID before estimating a run."
         },
         {
           "type": "table",
@@ -208,11 +208,15 @@ const guide: Guide = {
           "rows": [
             ["SWE-2", "Until December 31, 2026", "$0.50", "$0.05", "$2.50"],
             ["SWE-2", "From January 1, 2027", "$3.00", "$0.30", "$15.00"],
-            ["SWE-2.1", "Until January 30, 2027", "$0.50", "$0.05", "$2.50"],
+            ["SWE-2.1", "Dec 9, 2026 to Jan 30, 2027", "$0.50", "$0.05", "$2.50"],
             ["SWE-2.1", "From January 31, 2027", "$2.00", "$0.20", "$10.00"],
             ["SWE-2 Flash", "No change announced", "$0.10", "$0.01", "$0.50"]
           ],
-          "caption": "Trial prices per million tokens, from docs.devin.ai/desktop/models on December 29, 2026. The dates are in Pacific time."
+          "caption": "Trial prices per million tokens in Pacific time. Checked against Devin’s model documentation on December 30, 2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Take a trial task with 200,000 uncached input tokens and 20,000 output tokens, without cache writes. At the promotional rates it costs $0.15. The same token counts cost $0.90 on SWE-2 from January 1 and $0.60 on SWE-2.1 from January 31. These changes apply to trials. Pro, Max and Teams have separate terms for CLI and Desktop, and cloud sessions follow different rules."
         },
         {
           "type": "paragraph",

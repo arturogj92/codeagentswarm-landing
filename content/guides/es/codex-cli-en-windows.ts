@@ -7,8 +7,8 @@ export const guide: Guide = {
     slug: 'codex-cli-en-windows',
     locale: 'es',
     title: 'Cómo instalar Codex CLI en Windows: PowerShell, npm o WSL',
-    metaTitle: 'Instalar Codex CLI en Windows y WSL: guía paso a paso (2026)',
-    metaDescription: 'Instala OpenAI Codex CLI en Windows con un comando de PowerShell, con npm o en WSL 2. Requisitos, errores del PATH, opciones de sandbox y varias sesiones de Codex.',
+    metaTitle: 'Instalar Codex CLI en Windows y comprobar PowerShell o WSL',
+    metaDescription: 'Instala Codex CLI con PowerShell, npm o WSL 2. Averigua por qué una instalación puede aparecer tres veces y comprueba qué copia ejecuta Windows.',
     intro: `Puedes usar OpenAI Codex CLI de forma nativa en Windows. Abre una ventana nueva de PowerShell, ejecuta el instalador de OpenAI, escribe "codex" en la carpeta de un proyecto e inicia sesión con tu cuenta de ChatGPT. Para eso no necesitas Node.js ni WSL.
 
 En esta guía vemos el instalador de PowerShell, la alternativa con npm y la instalación dentro de WSL 2. Te ayudamos a elegir, te explicamos cómo limita Codex lo que pueden hacer los comandos en Windows y repasamos los errores más habituales.
@@ -18,7 +18,7 @@ Cuando Codex esté funcionando, también te enseñamos a pasar de un terminal a 
     ctaAgent: 'codex',
     highlightedWords: ['Codex CLI', 'Windows'],
     publishedAt: '2026-06-24',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'codex-cli-on-windows',
     relatedSlug: 'ejecutar-multiples-sesiones-codex',
   },
@@ -244,11 +244,25 @@ prefer_mxc = true`,
       title: 'Errores comunes en Windows y cómo arreglarlos',
       content: [
         {
+          type: 'paragraph',
+          text: 'Antes de quitar una copia antigua, mira qué abre PowerShell. Ejecuta las comprobaciones en el mismo proyecto y la misma terminal donde ocurre el problema.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command -Name codex -All | Select-Object Name, CommandType, Source
+where.exe codex`,
+        },
+        {
+          type: 'paragraph',
+          text: 'En nuestro equipo con Windows, PowerShell encontró <code>codex.ps1</code>, <code>codex.cmd</code> y <code>codex</code>. Los tres estaban en la misma carpeta. El segundo comando solo mostró los dos últimos. Una instalación puede tener tres lanzadores. Compara las carpetas y la primera coincidencia de PowerShell con la ruta que muestran los ajustes de proveedores de CodeAgentSwarm.',
+        },
+        {
           type: 'list',
           items: [
             '<strong>«codex» no se reconoce:</strong> esa ventana todavía no conoce la carpeta de instalación. Abre una ventana nueva de PowerShell. Si el error sigue, comprueba que <code>%LOCALAPPDATA%\\Programs\\OpenAI\\Codex\\bin</code> está en el PATH de tu usuario. Con npm, la carpeta que hay que mirar es la que devuelve <code>npm config get prefix</code>.',
             '<strong>«npm» no se reconoce:</strong> Node.js no está instalado o no está en tu PATH. Instala Node.js LTS y abre un terminal nuevo, o usa el instalador de PowerShell, que no necesita npm.',
-            '<strong>Codex sigue abriendo una versión antigua:</strong> tienes dos instalaciones. <code>where.exe codex</code> las muestra en el orden en que las usa Windows. Desinstala la que no quieras.',
+            '<strong>Codex abre una versión antigua.</strong> Revisa la primera coincidencia y ejecuta <code>codex --version</code> en esa terminal. Si usas WSL, comprueba también <code>type -a codex</code> y la versión dentro de WSL. Actualiza con el método que instaló la copia activa.',
             '<strong>Errores de permisos en <code>npm install -g</code>:</strong> tu usuario no puede escribir en la carpeta global de npm. Reinstala Node.js con su instalador oficial de Windows, o usa el instalador de PowerShell.',
             '<strong>La configuración del sandbox falla:</strong> la versión <code>elevated</code> necesita un administrador, y algunos equipos de empresa la bloquean. Pide a tu equipo de informática que la apruebe. Mientras tanto, pon <code>sandbox = "unelevated"</code> dentro de <code>[windows]</code> en <code>config.toml</code>, si tu empresa lo permite.',
             '<strong>Codex tiene problemas con rutas o comandos:</strong> lo más probable es que el proyecto espere un shell de Unix. Ejecuta Codex dentro de WSL para ese proyecto.',

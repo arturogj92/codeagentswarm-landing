@@ -181,7 +181,17 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
         },
         {
           type: 'paragraph',
-          text: 'El terminal no encuentra el programa. Primero abre una ventana nueva de Terminal, porque la que ya estaba abierta conserva el PATH antiguo. Si el error sigue, añade tú la carpeta:',
+          text: 'Abre otra terminal y comprueba la ruta del comando y la ubicación habitual del script. Si has usado Homebrew, el programa puede aparecer en la primera línea aunque la segunda diga <code>Missing</code>.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `type -a agy || echo "No match"
+test -x "$HOME/.local/bin/agy" && echo "Found" || echo "Missing"`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Aplica el cambio de zsh que sigue solo si el script instaló el archivo (<code>Found</code>), zsh no encuentra el comando y aún no tienes esa línea en el perfil. Si aparece otra copia, puedes <a href="/es/guias/como-usar-antigravity-cli#agy-path" class="text-neon-cyan hover:text-neon-purple transition-colors">interpretar los dos resultados</a> primero.',
         },
         {
           type: 'code',
@@ -221,7 +231,7 @@ source ~/.zshrc`,
         {
           type: 'list',
           items: [
-            '<strong>"another background updater process is already active (update.lock)":</strong> una actualización se quedó a medias y dejó su fichero de bloqueo. Bórralo con <code>rm -f ~/.gemini/antigravity-cli/updater/update.lock</code>.',
+            '<strong>«Another background updater process is already active» (update.lock).</strong> Comprueba si hay una actualización en curso. Deja que termine y vuelve a intentarlo una vez. Si el aviso continúa, revisa los permisos de escritura y los pasos de Google para un bloqueo antiguo.',
             '<strong>"Security Halt: The downloaded payload checksum does not match the manifest":</strong> el fichero que ha llegado es distinto del que publicó Google, así que no se ha instalado nada. Ejecuta el script otra vez. Si vuelve a pasar, prueba con otra red.',
             '<strong>"Write Error: Permission denied":</strong> tu usuario no puede escribir en <code>~/.local/bin</code>. Elige otra carpeta con <code>curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --dir ~/bin</code>.',
             '<strong>Sigue arrancando una versión antigua:</strong> puede que tengas una copia del script y otra de Homebrew. <code>which -a agy</code> las enseña. Desinstala una.',
@@ -335,7 +345,7 @@ brew uninstall --cask antigravity-cli`,
     },
     {
       question: '¿Por qué mi Mac dice "zsh: command not found: agy"?',
-      answer: 'La carpeta de instalación todavía no está en tu PATH. Abre una ventana nueva de Terminal. Si el error sigue, añade la línea export PATH="$HOME/.local/bin:$PATH" a tu fichero ~/.zshrc y abre otra ventana.',
+      answer: 'Prueba type -a agy en otra terminal. Si el script de Google instaló el ejecutable en ~/.local/bin, añade esa carpeta una sola vez al PATH. Para Homebrew, comprueba el prefijo activo de brew.',
     },
     {
       question: '¿Antigravity CLI funciona en un Mac con Intel?',

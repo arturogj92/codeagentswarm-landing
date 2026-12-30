@@ -4,7 +4,22 @@ import { readFile } from 'node:fs/promises'
 import { stripTypeScriptTypes } from 'node:module'
 
 const src = await readFile(new URL('./quota-share.ts', import.meta.url), 'utf8')
-const { dailyShare } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(src)))
+const { dailyShare, compareWeeklyReadings } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(src)))
+
+test('one repeat uses the observed account total, even if several agents ran together', () => {
+  const share = dailyShare(60, 4, 10)
+  assert.deepEqual(compareWeeklyReadings(60, 54, share), { used: 6, left: 6.5, afterRepeat: 0.5 })
+  assert.deepEqual(compareWeeklyReadings(60, 53, share), { used: 7, left: 5.5, afterRepeat: -1.5 })
+  assert.deepEqual(compareWeeklyReadings(20, 15, 10), { used: 5, left: 5, afterRepeat: 0 })
+  assert.deepEqual(compareWeeklyReadings(20, 19.9, 0.3), { used: 0.1, left: 0.2, afterRepeat: 0.1 })
+})
+
+test('no change, a reset or an exhausted share cannot promise more work', () => {
+  assert.equal(compareWeeklyReadings(20, 90, 8), null)
+  assert.deepEqual(compareWeeklyReadings(20, 20, 8), { used: 0, left: 8, afterRepeat: null })
+  assert.deepEqual(compareWeeklyReadings(20, 10, 4), { used: 10, left: 0, afterRepeat: -10 })
+  assert.deepEqual(compareWeeklyReadings(10, 10, 0), { used: 0, left: 0, afterRepeat: null })
+})
 
 test('the first reading is in percentage points of the whole week', () => {
   assert.equal(dailyShare(60, 4, 10), 12.5)

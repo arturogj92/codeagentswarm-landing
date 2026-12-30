@@ -261,6 +261,13 @@ for (const guide of catalog.filter(g => corrected.has(g.meta.locale === 'en' ? g
     assert.ok(examples.every(b => !b.code.includes('--dangerously-skip-permissions')), path)
     if (englishSlug === 'how-to-use-antigravity-cli') {
       assert.ok(markup.includes('agy install --help') && markup.includes('agy mcp list'), path)
+      const check = markup.match(/<fieldset[^>]*data-agy-check[^>]*>([\s\S]*?)<\/fieldset>/)?.[1]
+      assert.ok(check?.includes('type -a agy') && check.includes('.local/bin/agy'), path + ' needs a static path check')
+      assert.equal((check.match(/aria-pressed=/g) ?? []).length, 3, path + ' needs all three systems')
+    } else if (['antigravity-cli-on-linux', 'antigravity-cli-on-mac', 'antigravity-cli-on-windows'].includes(englishSlug)) {
+      const command = englishSlug.endsWith('windows') ? 'Get-Command -Name agy' : 'type -a agy'
+      assert.ok(examples.some(b => b.code.startsWith(command)), path + ' needs a check before changing PATH')
+      assert.ok(markup.includes('#agy-path"'), path + ' needs a link to the diagnosis')
     }
   }
   if (englishSlug === 'antigravity-agent-swarm') {
@@ -336,9 +343,11 @@ for (const guide of catalog.filter(g => corrected.has(g.meta.locale === 'en' ? g
   if (budgetGuides.has(englishSlug)) {
     const section = html.match(/<section id="quota-calculator"[^>]*>([\s\S]*?)<\/section>/)?.[1]
     assert.ok(section, path + ' needs a quota calculator')
-    assert.equal((section.match(/type="range"/g) ?? []).length, 2, path)
-    const result = section.match(/<output[^>]*>([\s\S]*?)<\/output>/)?.[1]
-    assert.ok(result?.includes(guide.meta.locale === 'es' ? '12,5' : '12.5'), 'Initial allowance in ' + path)
+    assert.equal((section.match(/type="range"/g) ?? []).length, 3, path)
+    const results = [...section.matchAll(/<output[^>]*>([\s\S]*?)<\/output>/g)]
+    const es = guide.meta.locale === 'es'
+    assert.ok(results[0]?.[1].includes(es ? '12,5' : '12.5'), 'Initial allowance in ' + path)
+    assert.ok(results[1]?.[1].includes(es ? '0,5' : '0.5'), 'Budget after another run in ' + path)
   }
   if (englishSlug === 'ai-cli-agent-swarm') {
     for (const [ref, result] of [['lab/tests', '2/3'], ['lab/fix', guide.meta.locale === 'es' ? 'Sin tests' : 'No tests'], ['main', '3/3']]) {

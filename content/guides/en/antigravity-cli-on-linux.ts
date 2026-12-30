@@ -8,7 +8,7 @@ export const guide: Guide = {
     locale: 'en',
     title: 'How to Install Antigravity CLI on Linux (Ubuntu, Debian, Fedora)',
     metaTitle: 'Install Antigravity CLI (agy) on Linux: Ubuntu, Debian, Fedora',
-    metaDescription: 'Install Antigravity CLI (agy) on Ubuntu, Debian and Fedora. Check glibc 2.28+, fix GNOME Keyring and SSH login errors, and run parallel Linux sessions.',
+    metaDescription: 'Install Antigravity CLI on Ubuntu, Debian or Fedora. Check whether Bash or zsh can find agy and fix common PATH, GNOME Keyring and SSH login problems.',
     intro: `Antigravity CLI runs natively on Linux. Open a terminal, run "curl -fsSL https://antigravity.google/cli/install.sh | bash", then type "agy" inside a project folder and sign in with your Google account. It is a single binary, so there is no Node.js or Python to install first.
 
 In this guide we cover the requirements (the one that matters is your glibc version), what the installer does, signing in on a desktop, over SSH or with an API key, and the Linux errors people hit most often.
@@ -110,12 +110,26 @@ agy`,
       title: 'Common Linux errors and how to fix them',
       content: [
         {
+          type: 'paragraph',
+          text: 'In Bash or zsh, check as the user who will run the agent. On a remote host, run the checks inside the SSH session.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `type -a agy || echo "No match"
+test -x "$HOME/.local/bin/agy" && echo "Found" || echo "Missing"`,
+        },
+        {
+          type: 'paragraph',
+          text: 'You can <a href="/en/guides/how-to-use-antigravity-cli#agy-path" class="text-neon-cyan hover:text-neon-purple transition-colors">interpret the two results</a> without pasting your paths. If you see <code>Missing</code> and no shell match, check the install location and permissions before changing your shell profile.',
+        },
+        {
           type: 'list',
           items: [
-            '<strong>"bash: agy: command not found" after installing:</strong> <code>~/.local/bin</code> is not on your PATH yet. Open a new terminal, or add <code>export PATH="$HOME/.local/bin:$PATH"</code> to your <code>~/.bashrc</code> or <code>~/.zshrc</code> and reload it with <code>source</code>.',
+            '<strong>“agy: command not found” with Found.</strong> In this shell, try <code>export PATH="$HOME/.local/bin:$PATH"</code> and run <code>type -a agy</code> again. If that fixes it, add the export once to the profile your shell reads.',
             '<strong>"secret keyring is locked":</strong> GNOME Keyring or KWallet is locked or unreachable. Open it and enter its password, and on a headless or SSH session start a D-Bus session first with <code>export $(dbus-launch)</code>. On servers, the API key route above avoids the keyring entirely.',
             '<strong>"local pasteboard is empty or unreachable over SSH connection":</strong> plain SSH does not forward the clipboard. Use a terminal that supports it, such as Ghostty or iTerm2, and if you work inside tmux add <code>set -s set-clipboard on</code> to your tmux config.',
-            '<strong>"another background updater process is already active (update.lock)":</strong> an earlier update crashed and left its lock behind. Delete it with <code>rm -f ~/.gemini/antigravity-cli/updater/update.lock</code> and check that you can write to <code>~/.local/bin</code>.',
+            '<strong>“Another background updater process is already active” (update.lock).</strong> Check whether an update is still running. Give it time to finish and retry once. If the warning persists, check write permissions and follow Google’s troubleshooting steps for a stale lock.',
           ],
         },
         {

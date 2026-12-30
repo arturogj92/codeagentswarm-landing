@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'kimi-k3-with-claude-code',
     locale: 'en',
     title: 'How to Use Kimi K3 with Claude Code: Full Setup Guide',
-    metaTitle: 'Kimi K3 with Claude Code: Setup, Env Vars and Real Limits (2026)',
-    metaDescription: 'Run Moonshot Kimi K3 inside Claude Code through the Anthropic-compatible endpoint. Both setups, the env vars that matter, and the limits nobody tells you about.',
+    metaTitle: 'Use Kimi K3 with Claude Code, from API key to subagents',
+    metaDescription: 'Connect Claude Code to Kimi K3 with a subscription or API key. Check context limits and fix subagents that still request an older model.',
     intro: `Moonshot shipped Kimi K3 on July 16, 2026, and the first question everyone asked was whether they could point Claude Code at it. The answer is yes, and on October 23, 2026 the same question came back with K3.1 Pro. Moonshot ships an Anthropic-compatible endpoint, so Claude Code talks to Kimi K3 with a few environment variables and no new tool to learn. You keep the CLI you already know, your hooks, your MCP servers and your muscle memory, and you swap the model underneath.
 
 This guide covers both ways to do it, because there are two different endpoints with two different auth variables and two different model ids, and mixing them up is the most common reason people end up staring at a 401. It also covers the part most posts skip: what changes once you switch. Tool Search is better off, WebFetch may not work, and image support depends on the model and endpoint you pick. Those are real trade-offs and you should know them before you move a real project onto this.
@@ -16,7 +16,7 @@ Everything below was rechecked against Moonshot's official docs in October 2026.
     ctaAgent: 'claude-code',
     highlightedWords: ['Kimi K3', 'Claude Code'],
     publishedAt: '2026-07-17',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-30',
     alternateSlug: 'kimi-k3-con-claude-code',
   },
   sections: [
@@ -129,7 +129,7 @@ Everything below was rechecked against Moonshot's official docs in October 2026.
         },
         {
           type: 'paragraph',
-          text: 'The <code>ANTHROPIC_DEFAULT_*</code> lines matter more than they look. Claude Code picks different models for different jobs, and if you only set <code>ANTHROPIC_MODEL</code> it can still reach for a Haiku or Sonnet id that does not exist on Moonshot\'s endpoint. Pointing all of them at the same Kimi model, plus <code>CLAUDE_CODE_SUBAGENT_MODEL</code> for subagents, keeps every internal call working. Moonshot\'s own example now points the Haiku tier at <code>kimi-k3[1m]</code> too, since K2 models are closed to new platform accounts from October 31, 2026 and are planned for retirement by the end of December, so this setup keeps every tier on K3.',
+          text: 'If the main session works but a helper fails with an unknown model, check <code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code> and <code>CLAUDE_CODE_SUBAGENT_MODEL</code> in the same shell. An old K2 alias can survive a change to <code>ANTHROPIC_MODEL</code>. New API accounts have had no K2 access since October 31, 2026. The example uses K3 for every role. Check the <a href="/en/guides/kimi-code-plans-and-pricing#pay-per-token" class="text-neon-cyan hover:text-neon-purple transition-colors">Kimi API price example</a> before running several agents.',
         },
         {
           type: 'paragraph',

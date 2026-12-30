@@ -6,10 +6,10 @@ export const guide: Guide = {
     locale: 'en',
     title: 'How to Use Antigravity CLI (agy): Install, Commands, and Multiple Sessions',
     metaTitle: 'How to use Antigravity CLI (agy) from install to first task',
-    metaDescription: 'Install agy on Windows, macOS or Linux. Check login and quota, resume a missing chat, verify MCP servers and split a code change between two sessions.',
+    metaDescription: 'Install agy on Windows, macOS or Linux. Diagnose a missing command, check login and quota, resume a session and divide a task between two agents.',
     intro: `Install Antigravity CLI with the script for your operating system. Open a new terminal in your project and run agy --version, then agy. After signing in, use agy models to check access and agy usage to see your personal quota.
 
-If you already use Gemini CLI, check which settings and MCP servers migrated before starting your first task. The command agy install only works once your terminal can already find agy.`,
+If you already use Gemini CLI, check which settings and MCP servers migrated before starting your first task. The command agy install only works once your terminal can already find agy. <a href="#agy-path" class="text-neon-cyan hover:text-neon-purple transition-colors">Check which agy your shell finds.</a>`,
     ctaText: 'Run Antigravity and Codex side by side in CodeAgentSwarm. Check which task needs an answer and review the files each session changed.',
     ctaAgent: 'antigravity',
     highlightedWords: ['Antigravity CLI', 'agy'],
@@ -147,6 +147,25 @@ If you already use Gemini CLI, check which settings and MCP servers migrated bef
         {
           type: 'paragraph',
           text: 'If you installed it with Homebrew, use <code>brew upgrade --cask antigravity-cli</code>, because that version does not update itself.',
+        },
+      ],
+    },
+    {
+      id: 'agy-path',
+      title: 'Why does my terminal still say “agy: command not found”?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Open a new terminal first. The installer can add a folder to PATH while your existing shell still has its old value. Check the command and the file separately. If your shell already finds the right executable, changing PATH will not fix a login or quota error.',
+        },
+        {
+          type: 'demo',
+          demo: 'agy-path',
+          caption: 'Pick the result you see. No commands run here and you do not need to paste terminal output.',
+        },
+        {
+          type: 'paragraph',
+          text: 'On a Windows system with Antigravity CLI 1.5.29, PowerShell returned one application and <code>True</code>. We confirmed the version with <code>agy --version</code>. If only CodeAgentSwarm opens a different copy, compare the detected path in <strong>Settings → Providers → Antigravity</strong> with the first match. Check any custom path before changing the system-wide configuration.',
         },
       ],
     },

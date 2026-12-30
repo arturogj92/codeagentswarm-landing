@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { comparisonWindows, guideDownloads, installerRequests } from './seo-downloads.mjs'
+import { comparisonWindows, guideDownloads, installerRequests, releaseWindows } from './seo-downloads.mjs'
 
 const now = Date.parse('2026-03-04T10:20:00Z')
 const [previous, current] = comparisonWindows('2026-03-03', now)
@@ -15,6 +15,25 @@ test('compare adjacent complete UTC weeks, rejecting future, incomplete and norm
   for (const date of ['2026-03-04', '2026-03-05', '2026-02-30', '2026/02/23']) {
     assert.throws(() => comparisonWindows(date, now))
   }
+})
+
+test('release comparisons omit launch day, even across New Year, and wait for complete days', () => {
+  for (const [days, start, end, ready] of [
+    [7, '2026-12-23', '2027-01-06', '2027-01-07'],
+    [28, '2026-12-02', '2027-01-27', '2027-01-28'],
+  ]) {
+    const when = Date.parse(ready + 'T00:00:00Z')
+    assert.throws(() => releaseWindows('2026-12-30', days, when - 1), new RegExp(ready))
+    const [before, after] = releaseWindows('2026-12-30', days, when)
+    assert.deepEqual(before, {
+      startAt: Date.parse(start + 'T00:00:00Z'), endAt: Date.parse('2026-12-29T23:59:59.999Z'),
+    })
+    assert.deepEqual(after, {
+      startAt: Date.parse('2026-12-31T00:00:00Z'), endAt: Date.parse(end + 'T23:59:59.999Z'),
+    })
+  }
+  assert.throws(() => releaseWindows('2026-02-29', 7, now), /UTC date/)
+  for (const days of [0, -7, 7.5, 14, NaN]) assert.throws(() => releaseWindows('2026-01-01', days, now), /release/)
 })
 
 test('Google guide report uses views, counts only direct clicks and keeps each OS separate', async () => {

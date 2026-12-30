@@ -101,6 +101,44 @@ async function checkGuideExamples(browser, locale) {
     await quota.locator('input[type=text]').first().fill('91,34')
     assert.match(await quota.locator('output').innerText(), es ? /20,66%/ : /20\.66%/)
     assert.deepEqual(await uses(), [{ example: 'regional-prices' }, { example: 'quota-windows' }])
+
+    await page.goto(guides + (es ? 'planes-y-precios-de-claude-code' : 'claude-code-plans-and-pricing') + '#quota-calculator')
+    const budget = page.locator('#quota-calculator fieldset:enabled')
+    await budget.locator('summary').tap()
+    const current = budget.locator('details input')
+    const repeat = budget.locator('details output')
+    assert.match(await repeat.innerText(), es ? /0,5 puntos/ : /0\.5 points/)
+    await current.fill('53')
+    assert.match(await repeat.innerText(), es ? /1,5 puntos/ : /1\.5 points/)
+    await current.fill('65')
+    assert.match(await repeat.innerText(), es ? /reinicio/ : /reset/)
+    await budget.locator('input').first().fill('70')
+    assert.equal(await current.inputValue(), '70')
+    assert.deepEqual(await uses(), [{ example: 'quota-calculator' }])
+
+    await page.goto(guides + (es ? 'como-usar-antigravity-cli' : 'how-to-use-antigravity-cli') + '#agy-path')
+    const check = page.locator('[data-agy-check]:enabled')
+    const choices = check.locator('select')
+    for (const [platform, expected, route] of [
+      ['Linux / WSL', /type -a agy/, 'linux'],
+      ['Windows', /Get-Command -Name agy/, 'windows'],
+      ['macOS', /type -a agy/, 'mac'],
+    ]) {
+      await check.getByRole('button', { name: platform, exact: true }).tap()
+      assert.equal(await choices.inputValue(), '')
+      assert.match(await check.locator('code').innerText(), expected)
+      const link = await check.locator('a').getAttribute('href')
+      assert.ok(link.startsWith((es ? '/es/guias/antigravity-cli-en-' : '/en/guides/antigravity-cli-on-') + route + '#'))
+      const results = new Set()
+      for (const value of ['one', 'outside', 'multiple', 'missing']) {
+        await choices.selectOption(value)
+        const note = await check.locator('output').innerText()
+        assert.ok(note.length > 50)
+        results.add(note)
+      }
+      assert.equal(results.size, 4)
+    }
+    assert.deepEqual(await uses(), [{ example: 'agy-path' }])
     assert.deepEqual(leaks, [])
   } finally { await context.close() }
 }

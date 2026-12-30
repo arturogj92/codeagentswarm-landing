@@ -159,7 +159,17 @@ agy changelog`,
         },
         {
           type: 'paragraph',
-          text: 'PowerShell dice «El término \'agy\' no se reconoce» y CMD dice «"agy" no se reconoce como un comando interno o externo». Los dos mensajes significan que el terminal no encuentra el programa. Primero abre una ventana nueva. Si el error sigue, añade la carpeta de instalación al PATH y abre otra ventana:',
+          text: 'Si PowerShell indica que «agy no se reconoce» o CMD no encuentra el comando, abre una ventana nueva de PowerShell y ejecuta estas dos comprobaciones. El PATH se queda como estaba.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command -Name agy -All -ErrorAction SilentlyContinue | Select-Object CommandType, Source
+Test-Path -LiteralPath "$env:LOCALAPPDATA\\agy\\bin\\agy.exe" -PathType Leaf`,
+        },
+        {
+          type: 'paragraph',
+          text: 'Si no hay coincidencias y la comprobación devuelve <code>True</code>, el ejecutable existe. Usa la corrección del PATH de usuario que sigue y abre otra terminal. Si devuelve <code>False</code>, comprueba primero dónde se instaló. Si aparecen varias rutas, puedes <a href="/es/guias/como-usar-antigravity-cli#agy-path" class="text-neon-cyan hover:text-neon-purple transition-colors">interpretar los dos resultados</a> antes de cambiar nada.',
         },
         {
           type: 'code',
@@ -194,7 +204,7 @@ if (($userPath -split ";") -notcontains $binDir) {
         {
           type: 'list',
           items: [
-            '<strong>"another background updater process is already active (update.lock)":</strong> una actualización se quedó a medias y dejó su archivo de bloqueo. Bórralo con <code>Remove-Item -Force "$env:USERPROFILE\\.gemini\\antigravity-cli\\updater\\update.lock"</code>.',
+            '<strong>«Another background updater process is already active» (update.lock).</strong> Comprueba si hay una actualización en curso. Deja que termine y vuelve a intentarlo una vez. Si el aviso continúa, revisa los permisos de escritura y los pasos de Google para un bloqueo antiguo.',
             '<strong>agy no hace caso a tu API key:</strong> falta <code>modelProvider</code> en <code>settings.json</code>, o la clave está en un archivo <code>.env</code>, que agy no lee.',
             '<strong>agy se cierra al arrancar porque falta <code>GEMINI_API_KEY</code>:</strong> define la variable, o quita <code>modelProvider</code> para volver a entrar con tu cuenta de Google.',
           ],
@@ -339,7 +349,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
     },
     {
       question: '¿Por qué Windows dice que agy no se reconoce?',
-      answer: 'El terminal no encuentra la carpeta de instalación. Ciérralo y abre uno nuevo. Si el error sigue, añade %LOCALAPPDATA%\\agy\\bin al PATH de tu usuario y abre otra ventana.',
+      answer: 'Abre otra ventana de PowerShell y usa Get-Command agy -All. Si no encuentra nada, busca agy.exe en la carpeta de instalación. Añade esa carpeta al PATH del usuario solo si el archivo está ahí.',
     },
     {
       question: '¿Cómo actualizo Antigravity CLI en Windows?',

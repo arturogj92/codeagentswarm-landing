@@ -12,7 +12,7 @@ export type ContentBlock =
   | { type: 'table'; headers: string[]; rows: string[][]; caption?: string }
   | { type: 'divider' }
   // Interactive guide examples and the product demos shared with the home page.
-  | { type: 'demo'; demo: 'coordinators' | 'auto-kanban' | 'shipping' | 'quota-calculator' | 'history-search' | 'quota-windows' | 'regional-prices'; caption?: string }
+  | { type: 'demo'; demo: 'coordinators' | 'auto-kanban' | 'shipping' | 'quota-calculator' | 'history-search' | 'quota-windows' | 'regional-prices' | 'agy-path'; caption?: string }
 
 // Which agent (or reader intent) the guide's CTAs should speak to.
 // 'multi' covers cross-agent guides (worktrees, MCP, skills) and guides about

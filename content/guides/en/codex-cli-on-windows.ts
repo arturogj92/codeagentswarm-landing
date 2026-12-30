@@ -7,8 +7,8 @@ export const guide: Guide = {
     slug: 'codex-cli-on-windows',
     locale: 'en',
     title: 'How to Install Codex CLI on Windows: PowerShell, npm or WSL',
-    metaTitle: 'Install Codex CLI on Windows & WSL (2026 Setup Guide)',
-    metaDescription: 'Install OpenAI Codex CLI on Windows with one PowerShell command, npm or WSL 2. Requirements, PATH fixes, sandbox options and parallel Codex sessions.',
+    metaTitle: 'Install Codex CLI on Windows and check PowerShell or WSL',
+    metaDescription: 'Install Codex CLI in PowerShell, with npm or in WSL 2. See why one installation may show up three times and check which copy Windows runs.',
     intro: `You can run OpenAI Codex CLI natively on Windows. Open a new PowerShell window, run OpenAI's installer, type "codex" inside a project folder and sign in with your ChatGPT account. You do not need Node.js or WSL for that.
 
 This guide covers the PowerShell installer, the npm alternative and the setup inside WSL 2. It helps you choose between them, explains how Codex limits what commands can do on Windows, and lists the errors that come up most.
@@ -18,7 +18,7 @@ Once Codex is running, we also show how to go from one terminal to several Codex
     ctaAgent: 'codex',
     highlightedWords: ['Codex CLI', 'Windows'],
     publishedAt: '2026-06-24',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'codex-cli-en-windows',
     relatedSlug: 'run-multiple-codex-sessions',
   },
@@ -244,11 +244,25 @@ prefer_mxc = true`,
       title: 'Common Windows errors and how to fix them',
       content: [
         {
+          type: 'paragraph',
+          text: 'Before removing an older copy, check what PowerShell actually launches. Run these commands in the same project and terminal where the problem occurs.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command -Name codex -All | Select-Object Name, CommandType, Source
+where.exe codex`,
+        },
+        {
+          type: 'paragraph',
+          text: 'On our Windows machine, PowerShell found <code>codex.ps1</code>, <code>codex.cmd</code> and <code>codex</code>. All three were in one directory. The second command listed only the last two. Three launchers can belong to a single installation. Compare the folders and the first match in PowerShell with the path in CodeAgentSwarm’s provider settings.',
+        },
+        {
           type: 'list',
           items: [
             '<strong>"codex is not recognized":</strong> that window does not know the install folder yet. Open a new PowerShell window. If the error stays, check that <code>%LOCALAPPDATA%\\Programs\\OpenAI\\Codex\\bin</code> is in your user PATH. With npm, the folder to check is the one that <code>npm config get prefix</code> prints.',
             '<strong>"npm is not recognized":</strong> Node.js is not installed or not on your PATH. Install Node.js LTS and open a new terminal, or use the PowerShell installer, which does not need npm.',
-            '<strong>Codex keeps opening an old version:</strong> you have two installs. <code>where.exe codex</code> lists them in the order Windows uses them. Uninstall the one you do not want.',
+            '<strong>Codex opens an older version.</strong> Check the first match above. Run <code>codex --version</code> in that shell. If you also use WSL, check <code>type -a codex</code> and the version inside WSL separately. Update through the method that installed the active copy.',
             '<strong>Permission errors on <code>npm install -g</code>:</strong> your global npm folder is not writable for your user. Reinstall Node.js with its official Windows installer, or use the PowerShell installer.',
             '<strong>The sandbox setup fails:</strong> the <code>elevated</code> version needs an administrator, and some company PCs block it. Ask your IT team to approve it. Until then, set <code>sandbox = "unelevated"</code> under <code>[windows]</code> in <code>config.toml</code>, if your company allows it.',
             '<strong>Codex has trouble with paths or shell commands:</strong> the project probably expects a Unix shell. Run Codex inside WSL for that project.',

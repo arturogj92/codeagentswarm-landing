@@ -1,17 +1,48 @@
 import { useEffect, useState } from 'react'
 import { useLocale } from 'next-intl'
 import { ChevronDown } from 'lucide-react'
-import { dailyShare } from './quota-share'
+import { compareWeeklyReadings, dailyShare } from './quota-share'
+
+function repeatAdvice(
+  reading: ReturnType<typeof compareWeeklyReadings>,
+  es: boolean,
+) {
+  if (!reading) return es
+    ? 'El porcentaje ha subido. Comprueba la cuenta y vuelve a medir desde el último reinicio.'
+    : 'The percentage went up. Check the account and start again from the last reset.'
+  const { left, afterRepeat } = reading
+  if (left === 0) return es
+    ? 'Ya no queda margen en el presupuesto de hoy.'
+    : 'You have no room left in today’s budget.'
+  if (afterRepeat === null) return es
+    ? 'Aún no se aprecia consumo. Vuelve a medir cuando se actualice la cuota.'
+    : 'No change is visible yet. Measure again when the usage meter updates.'
+  if (afterRepeat === 0) return es
+    ? 'Otra tanda con el mismo consumo agotaría justo el presupuesto de hoy.'
+    : 'One more run at the same cost would use exactly today’s budget.'
+  const n = Math.abs(afterRepeat)
+  const amount = es
+    ? String(n).replace('.', ',') + (n === 1 ? ' punto' : ' puntos')
+    : n + (n === 1 ? ' point' : ' points')
+  if (afterRepeat < 0) return es
+    ? `Otra tanda igual superaría el presupuesto de hoy en ${amount}.`
+    : `Another run at the same cost would exceed today’s budget by ${amount}.`
+  return es
+    ? `Otra tanda igual cabe en el presupuesto de hoy. Te quedarían ${amount}.`
+    : `Another run at the same cost fits today’s budget. You’d have ${amount} left.`
+}
 
 export default function QuotaCalculator() {
   const es = useLocale() === 'es'
   const [ready, setReady] = useState(false)
   const [remaining, setRemaining] = useState(60)
+  const [current, setCurrent] = useState(54)
   const [days, setDays] = useState(4)
   const [reserve, setReserve] = useState(10)
   useEffect(() => setReady(true), [])
 
   const share = dailyShare(remaining, days, reserve)
+  const reading = compareWeeklyReadings(remaining, current, share)
   const available = Math.max(0, remaining - reserve)
   const format = (n: number) => String(n).replace('.', es ? ',' : '.')
   const dayLabel = days === 1 ? (es ? 'día' : 'day') : (es ? 'días' : 'days')
@@ -35,7 +66,11 @@ export default function QuotaCalculator() {
               <strong className="shrink-0 tabular-nums text-white">{remaining}%</strong>
             </span>
             <input type="range" min="0" max="100" step="1" value={remaining}
-              aria-valuetext={remaining + '%'} onChange={event => setRemaining(event.currentTarget.valueAsNumber)}
+              aria-valuetext={remaining + '%'} onChange={event => {
+                const start = event.currentTarget.valueAsNumber
+                setRemaining(start)
+                setCurrent(start)
+              }}
               className="block h-11 w-full cursor-pointer accent-neon-cyan" />
           </label>
           <label className="block">
@@ -90,6 +125,36 @@ export default function QuotaCalculator() {
               ? `Quedan ${available} puntos para repartir entre ${format(days)} ${dayLabel}. La cuota de hoy se comparte entre las sesiones de la misma cuenta.`
               : `Spread ${available} points over ${format(days)} ${dayLabel}. All sessions on this account share today’s allowance.`}
       </p>
+      <details className="group mt-3 rounded-lg border border-white/15 bg-white/[0.03] px-3 text-sm text-white/85">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 py-2 font-semibold text-white [&::-webkit-details-marker]:hidden">
+          {es ? '¿Me queda cuota para repetir el trabajo?' : 'Can I run the same workload again today?'}
+          <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-neon-cyan group-open:rotate-180" />
+        </summary>
+        <p className="pb-3 leading-relaxed text-white/75">
+          {es
+            ? 'Mide lo que queda después de trabajar. Usa la misma cuenta y semana, sin reinicios ni cambios de plan. Incluye el consumo de todas las sesiones.'
+            : 'Check what remains after a run. Use the same account and week, without a reset or plan change. This counts all sessions together.'}
+        </p>
+        <label className="block">
+          <span className="flex items-center justify-between gap-2">
+            {es ? 'Cuota semanal restante ahora' : 'Weekly quota remaining now'}
+            <strong className="shrink-0 tabular-nums text-white">{current}%</strong>
+          </span>
+          <input type="range" min="0" max="100" step="1" value={current}
+            aria-valuetext={current + '%'} onChange={event => setCurrent(event.currentTarget.valueAsNumber)}
+            className="block h-11 w-full cursor-pointer accent-neon-cyan" />
+        </label>
+        <output className="block pb-4 leading-relaxed" aria-live="polite" aria-atomic="true">
+          {reading && (
+            <span className="mb-1 block font-medium tabular-nums text-neon-cyan">
+              {es
+                ? `Consumo de hoy: ${format(reading.used)} de ${format(share)} puntos`
+                : `Used today: ${format(reading.used)} of ${format(share)} points`}
+            </span>
+          )}
+          {repeatAdvice(reading, es)}
+        </output>
+      </details>
       <noscript>
         <p className="mt-2 text-sm text-white/75">
           {es ? 'Activa JavaScript para cambiar los valores del ejemplo.' : 'Enable JavaScript to change the example values.'}

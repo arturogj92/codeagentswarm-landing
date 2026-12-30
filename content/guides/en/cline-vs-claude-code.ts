@@ -9,12 +9,12 @@ const guide: Guide = {
     title: 'Cline vs Claude Code: which CLI agent to use',
     metaTitle: 'Cline vs Claude Code: Pricing, Models and CLI Compared',
     metaDescription: 'Cline CLI vs Claude Code compared on pricing, models, rules files, permissions, MCP and resume, and how to run both side by side in one workspace.',
-    intro: 'Cline and Claude Code are both coding agents you run from a terminal. Claude Code is Anthropic\'s agent for Claude models. Cline is an open source agent that works with many model providers, and its CLI is the <code>cline</code> command. This page compares the two CLIs point by point. Cline facts were checked against its official docs on October 31, 2026; Claude Code facts come from Anthropic\'s docs, checked October 8, 2026.',
+    intro: 'Choose Cline to bring your own provider or run a compatible local model. Choose Claude Code to use an eligible Claude subscription directly. Both can work in the same project. Check how you will pay before moving an existing task.',
     ctaText: 'You do not have to choose: run Cline and Claude Code side by side in CodeAgentSwarm and give each the task that suits it.',
     ctaAgent: 'cline',
     highlightedWords: ['Cline', 'Claude Code'],
     publishedAt: '2026-10-31',
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-30',
     alternateSlug: 'cline-vs-claude-code',
     relatedSlug: 'how-to-use-cline-cli',
     socialImage: '/images/guides/cline-cli-og-en.png',
@@ -30,7 +30,7 @@ const guide: Guide = {
           headers: ['Question', 'Cline CLI', 'Claude Code'],
           rows: [
             ['Command', '<code>cline</code>', '<code>claude</code>'],
-            ['How you pay', 'Your own provider key; existing Cline credits and ClinePass work until January 15, 2027', 'Claude subscription, Claude Console (API billing) or a cloud provider'],
+            ['How you pay', 'Provider billing or a compatible local model', 'Claude subscription, Claude Console (API billing) or a cloud provider'],
             ['Models', 'Anthropic, OpenAI, Gemini, OpenRouter, Bedrock, Vertex, Groq, Cerebras and OpenAI-compatible endpoints', 'Claude models'],
             ['Project instructions', '<code>.clinerules/</code>, <code>.cline/rules/</code> or <code>AGENTS.md</code>', '<code>CLAUDE.md</code>, or <code>AGENTS.md</code> when there is no <code>CLAUDE.md</code>'],
             ['Resume', '<code>cline --id &lt;id&gt;</code> or <code>cline history</code>', '<code>claude --resume</code> or <code>--continue</code>'],
@@ -50,11 +50,11 @@ const guide: Guide = {
       content: [
         {
           type: 'paragraph',
-          text: `Cline itself is free. You can use your own provider key. New Cline accounts closed on December 16, 2026; existing Cline credits and ClinePass work until January 15, 2027, and subscriptions will not renew. Source: ${link('https://docs.cline.bot/cline-cli/installation', 'Cline installation docs')} and ${link('https://cline.bot/pricing', 'Cline pricing')}, checked December 21, 2026.`,
+          text: 'Cline is free to install. New account sign-ups closed on December 16, 2026. Per <a href="https://docs.cline.bot/joining-replit" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Cline’s transition notice</a>, Cline credits, ClinePass and account sign-in end on January 15, 2027. To keep working on an existing local task, <a href="/en/guides/how-to-use-cline-cli#sign-in" class="text-neon-cyan hover:text-neon-purple transition-colors">switch the provider with cline auth</a> and reopen its ID. Your local history stays in place.',
         },
         {
           type: 'paragraph',
-          text: `Claude Code signs in with a Claude Pro or Max subscription, a Claude for Teams or Enterprise seat, a Claude Console account billed through the API, or a cloud provider such as Amazon Bedrock. Source: ${link('https://code.claude.com/docs/en/authentication', 'Claude Code authentication docs')}, checked October 8, 2026. Plan details are in ${link('/en/guides/claude-code-plans-and-pricing', 'Claude Code plans and pricing')}.`,
+          text: 'Claude Code accepts an eligible Claude subscription, a Claude Console account billed by API usage or a supported cloud provider. Compare <a href="/en/guides/claude-code-plans-and-pricing" class="text-neon-cyan hover:text-neon-purple transition-colors">Claude Code plans and pricing</a> and check which account is active before you launch a long run.',
         },
         {
           type: 'callout',
@@ -148,11 +148,11 @@ const guide: Guide = {
     },
     {
       question: 'Can Cline use Claude models?',
-      answer: 'Yes, through the Cline provider or your own Anthropic, Bedrock or Vertex credentials. That usage is billed by the API or provider, not by a Claude Pro or Max subscription.',
+      answer: 'Yes. Connect your own Anthropic, Bedrock or Vertex credentials. In that setup your provider bills the requests separately from a Claude subscription.',
     },
     {
       question: 'Is Cline free?',
-      answer: 'The agent is free and open source. You can use your own provider key. New Cline accounts are closed; existing credits and ClinePass work until January 15, 2027 without renewal.',
+      answer: 'The agent is free and open source. Bring your own provider or run a compatible local model. January 15, 2027 is the end date for Cline credits and ClinePass.',
     },
     {
       question: 'Can I run Cline and Claude Code at the same time?',

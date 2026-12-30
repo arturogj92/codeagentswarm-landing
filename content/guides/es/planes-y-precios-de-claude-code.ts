@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'planes-y-precios-de-claude-code',
     locale: 'es',
     title: 'Precios de Claude Code: cada plan y cuál necesitas para agentes en paralelo',
-    metaTitle: 'Precios de Claude Code 2026: planes, límites y coste real',
-    metaDescription: 'Compara precios de Claude Code Pro, Max y Ultra, límites y costes de API. Calcula qué parte de la cuota semanal dedicar a hoy y cuánto reservar.',
+    metaTitle: 'Precios de Claude Code y límites con varios agentes',
+    metaDescription: 'Compara Pro, Max y Ultra, el límite de cinco horas y la cuota semanal. Usa dos lecturas para calcular si puedes repetir hoy el trabajo de varios agentes.',
     intro: `Claude Code está incluido en Claude Pro (20 USD al mes con pago mensual), Max (100 USD) y Ultra (200 USD). Consulta <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">los precios de Anthropic en EE. UU.</a> para ver las modalidades de pago y los planes de equipo. La API se factura aparte.
 
 Max incluye cinco veces la cuota de Pro. Ultra incluye diez veces la cuota semanal de Pro y elimina el límite de cinco horas para cuentas verificadas. La cantidad de sesiones que puedes mantener depende del trabajo. <a href="#quota-calculator" class="text-neon-cyan hover:text-neon-purple transition-colors">Calcula la parte de hoy</a> con la cuota semanal que te queda antes de comparar planes.`,
@@ -14,7 +14,7 @@ Max incluye cinco veces la cuota de Pro. Ultra incluye diez veces la cuota seman
     ctaAgent: 'claude-code',
     highlightedWords: ['Claude Code', 'Planes', 'precios'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'claude-code-plans-and-pricing',
     relatedSlug: 'limite-semanal-claude-code-presupuesto-diario',
   },
@@ -75,11 +75,6 @@ Max incluye cinco veces la cuota de Pro. Ultra incluye diez veces la cuota seman
         {
           type: 'paragraph',
           text: 'Para volver a la versión anterior, ejecuta <code>/model claude-opus-5-5</code>.',
-        },
-        {
-          type: 'callout',
-          variant: 'warning',
-          content: 'Hasta el 3 de enero de 2027 a las 16:00, hora del Pacífico, las cuentas Pro, Max, Ultra, Team y Enterprise por asiento creadas antes del 21 de diciembre que cumplan los requisitos tienen hasta el doble de su uso habitual. Si eliges plan en esos días, recuerda que tu límite normal será más bajo.',
         },
       ],
     },
@@ -145,6 +140,10 @@ Max incluye cinco veces la cuota de Pro. Ultra incluye diez veces la cuota seman
           type: 'demo',
           demo: 'quota-calculator',
           caption: 'Puedes cambiar los valores del ejemplo. El cálculo se hace en tu navegador sin leer ni modificar tu cuenta.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si mediste el consumo durante <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">la oferta de Anthropic</a>, vuelve a medirlo antes de cambiar de plan. Del 21 de diciembre de 2026 a las 11:00 al 3 de enero de 2027 a las 16:00, hora del Pacífico, el uso incluido en la promoción cuenta la mitad para el límite semanal y el de cinco horas si lo hay. A consumo idéntico, tres puntos durante la oferta equivaldrían a seis con la tarifa habitual. La API y los créditos de uso quedan fuera.',
         },
         {
           type: 'paragraph',

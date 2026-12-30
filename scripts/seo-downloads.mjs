@@ -9,15 +9,34 @@ const DAYS = 28
 const guidePath = /^\/(en\/guides|es\/guias)\/[a-z0-9-]+$/
 const date = ms => new Date(ms).toISOString().slice(0, 10)
 
+function midnight(day) {
+  const ms = Date.parse(`${day}T00:00:00Z`)
+  if (!Number.isFinite(ms) || date(ms) !== day) throw new Error('Expected a UTC date in YYYY-MM-DD format')
+  return ms
+}
+
 export function comparisonWindows(through, now = Date.now()) {
-  const end = Date.parse(`${through}T00:00:00Z`) + DAY
-  if (!Number.isFinite(end) || date(end - DAY) !== through || end > now) {
+  const end = midnight(through) + DAY
+  if (end > now) {
     throw new Error('Use a completed UTC date in YYYY-MM-DD format')
   }
   return [1, 0].map(offset => ({
     startAt: end - (offset + 1) * DAYS * DAY,
     endAt: end - offset * DAYS * DAY - 1,
   }))
+}
+
+// Skip the entire release day. Both samples have the same weekday mix and
+// neither contains a mix of visitors to the old and new builds.
+export function releaseWindows(released, days, now = Date.now()) {
+  if (days !== 7 && days !== 28) throw new Error('Use --release YYYY-MM-DD 7 or --release YYYY-MM-DD 28')
+  const start = midnight(released)
+  const end = start + (days + 1) * DAY
+  if (end > now) throw new Error(`The first complete comparison is available on ${date(end)} UTC`)
+  return [
+    { startAt: start - days * DAY, endAt: start - 1 },
+    { startAt: start + DAY, endAt: end - 1 },
+  ]
 }
 
 export async function guideDownloads(range, paths, read) {
@@ -81,8 +100,10 @@ export function installerRequests({ startAt, endAt }, daily, now = Date.now()) {
   return counts
 }
 
-async function main([through = date(Date.now() - DAY), ...paths]) {
-  const windows = comparisonWindows(through)
+async function main([through = date(Date.now() - DAY), ...args]) {
+  const release = through === '--release'
+  const windows = release ? releaseWindows(args[0], Number(args[1])) : comparisonWindows(through)
+  const paths = release ? args.slice(2) : args
   let token, refreshed = 0
   const read = async path => {
     if (!token || Date.now() - refreshed > 60_000) {
@@ -93,7 +114,11 @@ async function main([through = date(Date.now() - DAY), ...paths]) {
   }
   const previous = await guideDownloads(windows[0], paths, read)
   const current = await guideDownloads(windows[1], paths, read)
-  const report = { referrer: 'google.com', paths: [...new Set(paths)], previous, current }
+  const report = {
+    referrer: 'google.com', paths: [...new Set(paths)],
+    ...(release && { excludedReleaseDayUtc: args[0] }),
+    previous, current,
+  }
   if (!paths.length) {
     const daily = await installerStats(90)
     report.siteInstallerRequestsAllChannels = {

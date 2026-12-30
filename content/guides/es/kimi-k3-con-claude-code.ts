@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'kimi-k3-con-claude-code',
     locale: 'es',
     title: 'Cómo usar Kimi K3 con Claude Code: guía de configuración completa',
-    metaTitle: 'Kimi K3 con Claude Code: configuración, variables y límites reales (2026)',
-    metaDescription: 'Ejecuta Kimi K3 de Moonshot dentro de Claude Code con el endpoint compatible con Anthropic. Las dos configuraciones, las variables que importan y los límites que nadie cuenta.',
+    metaTitle: 'Kimi K3 con Claude Code, desde la clave hasta los subagentes',
+    metaDescription: 'Conecta Claude Code a Kimi K3 con una suscripción o una clave de API. Revisa los límites de contexto y corrige subagentes que aún piden un modelo anterior.',
     intro: `Moonshot sacó Kimi K3 el 16 de julio de 2026 y la primera pregunta de todo el mundo fue si se podía apuntar Claude Code hacia él. La respuesta es sí, y el 23 de octubre de 2026 la misma pregunta volvió con K3.1 Pro. Moonshot publica un endpoint compatible con Anthropic, así que Claude Code habla con Kimi K3 con un par de variables de entorno y sin aprender una herramienta nueva. Mantienes la CLI que ya conoces, tus hooks, tus servidores MCP y tu memoria muscular, y cambias el modelo de debajo.
 
 Esta guía cubre las dos formas de hacerlo, porque hay dos endpoints distintos con dos variables de autenticación distintas y dos ids de modelo distintos, y confundirlos es el motivo más común por el que la gente acaba mirando un 401. También cubre la parte que casi todos los posts se saltan: qué cambia cuando te pasas. Tool Search conviene apagarlo, WebFetch puede no funcionar y el soporte de imágenes depende del modelo y del endpoint que elijas. Son renuncias reales y conviene saberlas antes de mover un proyecto de verdad a esto.
@@ -16,7 +16,7 @@ Todo lo de abajo se ha vuelto a contrastar con la documentación oficial de Moon
     ctaAgent: 'claude-code',
     highlightedWords: ['Kimi K3', 'Claude Code'],
     publishedAt: '2026-07-17',
-    updatedAt: '2026-11-23',
+    updatedAt: '2026-12-30',
     alternateSlug: 'kimi-k3-with-claude-code',
   },
   sections: [
@@ -129,7 +129,7 @@ Todo lo de abajo se ha vuelto a contrastar con la documentación oficial de Moon
         },
         {
           type: 'paragraph',
-          text: 'Las líneas <code>ANTHROPIC_DEFAULT_*</code> importan más de lo que parece. Claude Code elige modelos distintos para trabajos distintos, y si solo pones <code>ANTHROPIC_MODEL</code> puede intentar tirar de un id de Haiku o Sonnet que no existe en el endpoint de Moonshot. Apuntarlas todas al mismo modelo de Kimi, más <code>CLAUDE_CODE_SUBAGENT_MODEL</code> para los subagentes, mantiene funcionando cada llamada interna. El propio ejemplo de Moonshot ya manda también el nivel Haiku a <code>kimi-k3[1m]</code>, porque los modelos K2 dejan de estar disponibles para cuentas nuevas de la plataforma desde el 31 de octubre de 2026 y Moonshot prevé retirarlos a finales de diciembre, así que esta configuración deja todos los niveles en K3.',
+          text: 'Si la sesión principal funciona y un agente auxiliar devuelve un error de modelo desconocido, revisa <code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code> y <code>CLAUDE_CODE_SUBAGENT_MODEL</code> en esa misma terminal. Puede quedar un alias de K2 aunque hayas cambiado <code>ANTHROPIC_MODEL</code>. Las cuentas nuevas de la API no tienen acceso a K2 desde el 31 de octubre de 2026. El ejemplo usa K3 para todos los roles. Consulta el <a href="/es/guias/planes-y-precios-de-kimi-code#pago-por-token" class="text-neon-cyan hover:text-neon-purple transition-colors">ejemplo de coste de la API de Kimi</a> antes de lanzar varios agentes.',
         },
         {
           type: 'paragraph',

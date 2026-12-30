@@ -5,8 +5,8 @@ export const guide: Guide = {
     slug: 'kimi-code-plans-and-pricing',
     locale: 'en',
     title: 'Kimi Code Pricing: Every Plan, the Limits, and What Parallel Agents Cost',
-    metaTitle: 'Kimi Code Pricing 2026: Coding Plan, Limits and API Cost',
-    metaDescription: 'Kimi Code comes with Plus ¥99, Pro ¥199, Max ¥699 and Ultra ¥1,399, plus API per token. And what the table skips: what several agents at once do.',
+    metaTitle: 'Kimi Code plans and API pricing for K3.1 Pro and K3',
+    metaDescription: 'Compare Kimi Code plans and pay-per-token prices. Check the cost of the same request on K3.1 Pro and K3 and what to change in an older K2 setup.',
     intro: `As of December 21, 2026, Kimi's official membership page lists five plans: Go at ¥49/month, Plus at ¥99, Pro at ¥199, Max at ¥699 and Ultra at ¥1,399. <strong>Go does not include Kimi Code</strong>, so the real entry point for coding is Plus at ¥99. Pro and higher unlock up to a one-million-token context in Kimi Code. The old Andante, Moderato, Allegretto and Allegro tiers continue only for existing subscribers.
 
 There is also a pay-per-token route through the Kimi API platform. Its current rates for K3.1 Pro are ¥1.30 for cache hits, ¥13 input and ¥68 output per million tokens. K3 costs ¥2, ¥20 and ¥100.
@@ -16,7 +16,7 @@ This guide separates those two billing systems and links every changing number t
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code', 'Pricing'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-30',
     alternateSlug: 'planes-y-precios-de-kimi-code',
   },
   sections: [
@@ -122,15 +122,19 @@ This guide separates those two billing systems and links every changing number t
       content: [
         {
           type: 'paragraph',
-          text: 'If you prefer usage billing, the <a href="https://platform.kimi.com/docs/pricing/chat" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Kimi API pricing page</a> lists these rates as of October 31, 2026:',
+          text: 'These <a href="https://platform.kimi.com/docs/pricing/chat" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">Kimi API rates</a> are in yuan per million tokens, checked December 30, 2026. A Kimi Code membership has its own model list and allowance.',
         },
         {
           type: 'list',
           items: [
             '<strong>K3.1 Pro:</strong> ¥1.30 cache hit, ¥13 input and ¥68 output per million tokens; up to 1M context',
             '<strong>K3:</strong> ¥2 cache hit, ¥20 input and ¥100 output per million tokens; up to 1M context',
-            '<strong>K2.7 Code:</strong> ¥1.30 cache hit, ¥6.50 input and ¥27 output per million tokens; 256K context. Kimi says K2 series models close to new registrations on October 31, 2026 and are planned to go offline at the end of December',
+            '<strong>K2.7 Code (legacy API accounts):</strong> ¥1.30 per million cache hits, ¥6.50 for input and ¥27 for output. Kimi closed K2 access for new API accounts on October 31, 2026 and announced a planned shutdown at the end of December. Check the model list in your account before relying on an old configuration.',
           ],
+        },
+        {
+          type: 'paragraph',
+          text: 'One request with 100,000 uncached input tokens and 10,000 output tokens costs ¥1.98 on K3.1 Pro (¥1.30 + ¥0.68) or ¥3 on K3 (¥2 + ¥1). This example excludes cache writes and batch discounts. Compare the tokens actually billed for a complete task, including retries, before choosing a model.',
         },
         {
           type: 'paragraph',
@@ -222,7 +226,7 @@ This guide separates those two billing systems and links every changing number t
     },
     {
       question: 'How much do Kimi K3 and K2.7 Code cost through the API?',
-      answer: 'The Kimi API lists K3 at ¥2 cache hit, ¥20 input and ¥100 output per million tokens, and the newer K3.1 Pro at ¥1.30, ¥13 and ¥68. K2.7 Code is ¥1.30, ¥6.50 and ¥27, but K2 series models close to new registrations on October 31, 2026.',
+      answer: 'For a million uncached input tokens and a million output tokens the Kimi API lists ¥20 and ¥100 on K3, or ¥13 and ¥68 on K3.1 Pro. The corresponding legacy K2.7 Code rates are ¥6.50 and ¥27. New API accounts have had no K2 access since October 31, 2026. Check availability before comparing an old invoice with a K3 quote.',
     },
     {
       question: 'What is the Kimi coding plan?',

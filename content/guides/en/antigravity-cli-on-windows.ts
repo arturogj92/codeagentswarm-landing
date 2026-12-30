@@ -159,7 +159,17 @@ agy changelog`,
         },
         {
           type: 'paragraph',
-          text: 'PowerShell says "The term \'agy\' is not recognized", and CMD says "\'agy\' is not recognized as an internal or external command". Both mean that the terminal cannot find the program. Open a new window first. If the error stays, add the install folder to your PATH and open another window:',
+          text: 'If PowerShell says “The term agy is not recognized” or CMD cannot find it, open a fresh PowerShell window and run these two checks. They leave PATH unchanged.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command -Name agy -All -ErrorAction SilentlyContinue | Select-Object CommandType, Source
+Test-Path -LiteralPath "$env:LOCALAPPDATA\\agy\\bin\\agy.exe" -PathType Leaf`,
+        },
+        {
+          type: 'paragraph',
+          text: 'If there is no match and the file check says <code>True</code>, the executable is present. Use the user PATH repair below, then open a fresh terminal. If it says <code>False</code>, check the install location first. For multiple matches, <a href="/en/guides/how-to-use-antigravity-cli#agy-path" class="text-neon-cyan hover:text-neon-purple transition-colors">interpret the two results</a> before making changes.',
         },
         {
           type: 'code',
@@ -194,7 +204,7 @@ if (($userPath -split ";") -notcontains $binDir) {
         {
           type: 'list',
           items: [
-            '<strong>"another background updater process is already active (update.lock)":</strong> an update stopped halfway and left its lock file. Delete it with <code>Remove-Item -Force "$env:USERPROFILE\\.gemini\\antigravity-cli\\updater\\update.lock"</code>.',
+            '<strong>“Another background updater process is already active” (update.lock).</strong> Check whether an update is still running. Give it time to finish and retry once. If the warning persists, check write permissions and follow Google’s troubleshooting steps for a stale lock.',
             '<strong>agy ignores your API key:</strong> <code>modelProvider</code> is missing from <code>settings.json</code>, or the key is in a <code>.env</code> file, which agy does not read.',
             '<strong>agy closes at startup because <code>GEMINI_API_KEY</code> is not set:</strong> set the variable, or remove <code>modelProvider</code> to sign in with your Google account again.',
           ],
@@ -339,7 +349,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash`,
     },
     {
       question: 'Why does Windows say that agy is not recognized?',
-      answer: 'The terminal cannot find the install folder. Close it and open a new one. If the error stays, add %LOCALAPPDATA%\\agy\\bin to your user PATH and open another window.',
+      answer: 'Open a new PowerShell window and use Get-Command agy -All. If it finds nothing, check for agy.exe in the install folder. Add that folder to your user PATH only once you know the file is there.',
     },
     {
       question: 'How do I update Antigravity CLI on Windows?',

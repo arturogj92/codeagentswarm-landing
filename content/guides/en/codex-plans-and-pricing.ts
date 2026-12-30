@@ -5,7 +5,7 @@ export const guide: Guide = {
     slug: 'codex-plans-and-pricing',
     locale: 'en',
     title: 'Codex CLI Pricing: Every Plan, and Which One You Need for Parallel Agents',
-    metaTitle: 'Codex CLI Pricing 2026: Plans, Limits, Parallel Agent Cost',
+    metaTitle: 'Codex CLI pricing, credits and shared usage limits',
     metaDescription: 'Compare Codex on Free, Go, Plus and Pro, credits and API billing. Estimate a daily share of your weekly quota before starting multiple sessions.',
     intro: `Codex is available through ChatGPT plans or with separate API billing. <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenAI’s pricing page</a> lists Free, Go ($8 a month), Plus ($20) and Pro ($100, $200 or $500) in the US. The account’s Usage page shows the limits that apply to you.
 
@@ -14,7 +14,7 @@ Several Codex sessions can share one allowance. <a href="#quota-calculator" clas
     ctaAgent: 'codex',
     highlightedWords: ['Codex', 'Plans', 'Pricing'],
     publishedAt: '2026-08-05',
-    updatedAt: '2026-12-29',
+    updatedAt: '2026-12-30',
     alternateSlug: 'planes-y-precios-de-codex',
     relatedSlug: 'codex-gui',
   },
@@ -129,6 +129,10 @@ Several Codex sessions can share one allowance. <a href="#quota-calculator" clas
           type: 'demo',
           demo: 'quota-calculator',
           caption: 'Change the example values here. The calculation stays in your browser and does not read or change your account.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Can the reviewer run again? Suppose a Codex session and a parallel review together take your weekly meter from 60% remaining to 53%. With four days to reset and ten points in reserve, that leaves 5.5 points today. Another seven would exceed the daily target by 1.5 points. Compare readings from the same account and window. Credits and API billing are separate.',
         },
         {
           type: 'paragraph',

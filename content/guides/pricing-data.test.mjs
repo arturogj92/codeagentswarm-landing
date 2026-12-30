@@ -32,8 +32,8 @@ test('all seven pricing guides share the same dated comparison table in each lan
 
 test('refreshing a Kimi review date preserves the historical K2 registration cutoff', async () => {
   for (const [file, historicalDate, event] of [
-    ['en/kimi-code-plans-and-pricing.ts', 'October 31, 2026', /K2 series models close to new registrations on ([^<]+?) and are planned/],
-    ['es/planes-y-precios-de-kimi-code.ts', '31 de octubre de 2026', /los modelos de la serie K2 dejan de admitir registros nuevos el ([^<]+?) y está previsto/],
+    ['en/kimi-code-plans-and-pricing.ts', 'October 31, 2026', /closed K2 access for new API accounts on ([^<]+?) and announced/],
+    ['es/planes-y-precios-de-kimi-code.ts', '31 de octubre de 2026', /cerró el acceso a K2 para cuentas nuevas de la API el ([^<]+?) y anunció/],
   ]) {
     const source = await readFile(new URL(file, import.meta.url), 'utf8')
     assert.equal(source.match(event)?.[1], historicalDate, file)
