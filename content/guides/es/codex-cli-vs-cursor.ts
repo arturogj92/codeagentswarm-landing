@@ -361,7 +361,7 @@ En esta guía los comparo por capacidad y flujo de trabajo en lugar de perseguir
         },
         {
           type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> es una app de escritorio para ejecutar y supervisar un enjambre de agentes CLI de IA en un solo workspace. Tienes varios terminales a la vez y eliges el agente por terminal. Ponlos todos en Codex CLI para un enjambre puro de Codex, o mezcla Claude Code y Antigravity CLI donde encajen mejor.',
+          text: '<a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> es una app de escritorio para ejecutar y supervisar un enjambre de agentes CLI de IA en un solo workspace. Tienes varios terminales a la vez y eliges el agente por terminal. Ponlos todos en Codex CLI para un enjambre puro de Codex, o mezcla Claude Code y Antigravity CLI donde encajen mejor.',
         },
         {
           type: 'list',

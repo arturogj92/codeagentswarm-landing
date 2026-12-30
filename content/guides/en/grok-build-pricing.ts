@@ -132,7 +132,7 @@ The current source of truth is xAI's <a href="https://x.ai/build" target="_blank
       content: [
         {
           type: 'paragraph',
-          text: 'Nothing on the model side. <a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> does not resell Grok tokens and does not sit between you and xAI. You pay xAI or X for model access, exactly as you would running <code>grok</code> in a bare terminal.',
+          text: 'Nothing on the model side. <a href="/en" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> does not resell Grok tokens and does not sit between you and xAI. You pay xAI or X for model access, exactly as you would running <code>grok</code> in a bare terminal.',
         },
         {
           type: 'paragraph',

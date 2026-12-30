@@ -432,7 +432,7 @@ Esta guía compara qué hace cada una, dónde encaja y cuánto cuesta para que e
         },
         {
           type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> resuelve esto dándote un workspace unificado donde puedes ejecutar varios terminales de agentes de IA simultáneamente, organizados en un diseño visual limpio.',
+          text: '<a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> resuelve esto dándote un workspace unificado donde puedes ejecutar varios terminales de agentes de IA simultáneamente, organizados en un diseño visual limpio.',
         },
         {
           type: 'list',

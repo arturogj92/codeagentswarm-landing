@@ -361,7 +361,7 @@ This guide compares them on capability and workflow rather than chasing benchmar
         },
         {
           type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> is a desktop app for running and supervising a swarm of AI CLI agents in one workspace. You get multiple terminals at once, and you choose the agent per terminal. Set them all to Codex CLI for a pure Codex swarm, or mix in Claude Code and Antigravity CLI where they fit better.',
+          text: '<a href="/en" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> is a desktop app for running and supervising a swarm of AI CLI agents in one workspace. You get multiple terminals at once, and you choose the agent per terminal. Set them all to Codex CLI for a pure Codex swarm, or mix in Claude Code and Antigravity CLI where they fit better.',
         },
         {
           type: 'list',

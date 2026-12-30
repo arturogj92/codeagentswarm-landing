@@ -21,6 +21,11 @@ const paths = new Map(catalog.map(g => [pathOf(g.meta), g]))
 function checkGuideShell(html, path, alternate) {
   const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
   assert.equal((markup.match(/<main\b/g) ?? []).length, 1, path)
+  // The unprefixed root uses browser preferences. A reader following a
+  // guide's body link should keep the language of that article.
+  assert.doesNotMatch(markup, /<a\b[^>]*\shref="(?:https:\/\/www\.codeagentswarm\.com)?\/(?:[?#][^"]*)?"/, path)
+  const otherHome = path.startsWith('/en/') ? '/es' : '/en'
+  assert.ok(!markup.includes('href="' + otherHome + '"'), 'Wrong homepage locale in ' + path)
   const header = markup.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? ''
   const links = [...header.matchAll(/<a\b[^>]*>/g)].map(m => m[0])
   const switcher = links.find(tag => tag.includes('href="' + alternate + '"'))

@@ -340,7 +340,7 @@ Esta guía cubre los 10 servidores MCP más importantes para el desarrollo del d
       content: [
         {
           type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> incluye un MCP Marketplace que reemplaza el flujo manual de configuración JSON por una interfaz visual para gestionar todos tus servidores MCP.',
+          text: '<a href="/es" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> incluye un MCP Marketplace que reemplaza el flujo manual de configuración JSON por una interfaz visual para gestionar todos tus servidores MCP.',
         },
         {
           type: 'paragraph',

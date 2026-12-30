@@ -340,7 +340,7 @@ This guide covers the 10 MCP servers that matter most for everyday development, 
       content: [
         {
           type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> includes an MCP Marketplace that replaces the manual JSON configuration workflow with a visual interface for managing all your MCP servers.',
+          text: '<a href="/en" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> includes an MCP Marketplace that replaces the manual JSON configuration workflow with a visual interface for managing all your MCP servers.',
         },
         {
           type: 'paragraph',

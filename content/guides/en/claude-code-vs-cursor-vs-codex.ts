@@ -432,7 +432,7 @@ This guide compares what each one does, where it fits and what it costs so you c
         },
         {
           type: 'paragraph',
-          text: '<a href="/" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> solves this by giving you a unified workspace where you can run multiple AI agent terminals simultaneously, organized in a clean visual layout.',
+          text: '<a href="/en" class="text-neon-cyan hover:text-neon-purple transition-colors">CodeAgentSwarm</a> solves this by giving you a unified workspace where you can run multiple AI agent terminals simultaneously, organized in a clean visual layout.',
         },
         {
           type: 'list',
