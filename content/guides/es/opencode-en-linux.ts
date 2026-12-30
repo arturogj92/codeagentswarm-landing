@@ -14,7 +14,7 @@ Si buscas un .deb, .rpm o AppImage, los encontrarás entre las <a href="https://
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-30',
     alternateSlug: 'opencode-on-linux',
     relatedSlug: 'ejecutar-multiples-sesiones-opencode',
   },
@@ -71,7 +71,7 @@ ldd --version`,
       content: [
         {
           type: 'paragraph',
-          text: 'Elige un solo método. Si gestionas las herramientas de terminal con npm, su paquete instala el ejecutable nativo. Revisa la configuración de npm si tienes desactivados los scripts de instalación.',
+          text: 'Si ya gestionas herramientas con npm, instala <code>@opencode/cli</code>. En la posinstalación elige el binario. En el paquete 2.7.0 que revisamos, las opciones de Linux distinguen entre x64 y ARM64, glibc y musl, e incluyen una variante básica para procesadores x64 antiguos. Si aún ves 1.x, <a href="#que-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">comprueba qué ejecutable se inicia</a>.',
         },
         {
           type: 'code',
@@ -92,6 +92,37 @@ opencode --version`,
         {
           type: 'paragraph',
           text: 'Si usas Ubuntu o Debian dentro de Windows, la <a href="/es/guias/opencode-en-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">guía de WSL</a> te ayuda a identificar qué ejecutable ha encontrado tu terminal.',
+        },
+      ],
+    },
+    {
+      id: 'que-opencode',
+      title: '¿Por qué la terminal sigue mostrando 1.x después de instalar con npm?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Haz estas comprobaciones en la sesión de Bash que usas para el proyecto. Verás el orden de búsqueda, los paquetes globales de npm y la política de instalación. Omite las líneas de npm si usas un binario independiente.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `type -a opencode
+opencode --version
+npm prefix -g
+npm ls -g --depth=0 @opencode/cli opencode-ai
+npm config get ignore-scripts`,
+        },
+        {
+          type: 'list',
+          items: [
+            '<strong>Dos rutas.</strong> Imagina que <code>~/.opencode/bin/opencode</code> aparece antes que <code>/usr/local/bin/opencode</code> y npm indica <code>/usr/local</code>. La primera copia puede seguir mostrando 1.x aunque npm haya instalado 2.x en la segunda carpeta. Comprueba cada ejecutable de confianza por su ruta completa.',
+            '<strong>Solo el paquete anterior.</strong> <code>opencode-ai</code> pertenece a la rama 1.x. Revisa la migración antes de sustituir la versión que usas. Repite la comprobación en una terminal nueva.',
+            '<strong>Scripts desactivados.</strong> Si npm indica <code>true</code>, puede haberse omitido la selección del binario. Elige un método permitido entre las <a href="https://opencode.ai/docs/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opciones de instalación de OpenCode</a>. Revisa la distribución y la CPU antes de elegir un binario independiente.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'En WSL, una ruta bajo <code>/mnt/c/</code> puede señalar la instalación de Windows. Si buscas un chat, comprueba el usuario de Linux y la carpeta original del proyecto y consulta <a href="/es/guias/historial-conversaciones-opencode#historial-buscable-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">el historial de OpenCode 1 y 2 en CodeAgentSwarm</a>.',
         },
       ],
     },

@@ -14,7 +14,7 @@ Si ya tienes OpenCode, comprueba primero <code>opencode --version</code>. Las ve
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'Windows'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-30',
     alternateSlug: 'opencode-on-windows',
     relatedSlug: 'ejecutar-multiples-sesiones-opencode',
   },
@@ -70,7 +70,7 @@ Get-Command opencode -All -ErrorAction SilentlyContinue`,
       content: [
         {
           type: 'paragraph',
-          text: 'Con <a href="https://nodejs.org/es/download" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Node.js y npm</a> instalados, ejecuta estos comandos. npm elige el binario para tu procesador. La última línea debe mostrar una versión 2.x.',
+          text: 'Si ya tienes Node.js y npm, usa el paquete que figura en las <a href="https://opencode.ai/docs/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">opciones de instalación de OpenCode</a>. Al terminar la instalación, el paquete selecciona el ejecutable nativo. Busca una versión 2.x en la última línea. Si ya lo instalaste y sigue saliendo 1.x, <a href="#que-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">comprueba qué copia se ejecuta</a> antes de reinstalar.',
         },
         {
           type: 'code',
@@ -82,6 +82,36 @@ opencode --version`,
         {
           type: 'paragraph',
           text: 'Si elegiste el binario, deja el ejecutable en una carpeta del PATH de tu usuario. Abre otra ventana de PowerShell y ejecuta las dos últimas comprobaciones. Puedes prescindir de npm.',
+        },
+      ],
+    },
+    {
+      id: 'que-opencode',
+      title: '¿Por qué PowerShell sigue ejecutando OpenCode 1?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'En nuestra prueba en Windows, el mismo comando dio dos respuestas. La instalación global de <code>opencode-ai</code> indicó <code>1.18.23</code>. Una copia aislada de <code>@opencode/cli</code> indicó <code>opencode v2.7.0</code>. Ambas usan el nombre <code>opencode</code>.',
+        },
+        {
+          type: 'code',
+          language: 'powershell',
+          code: `Get-Command opencode -All | Select-Object Name, Source
+npm ls -g --depth=0 @opencode/cli opencode-ai
+npm config get ignore-scripts`,
+        },
+        {
+          type: 'table',
+          headers: ['Qué ves', 'Qué comprobar'],
+          rows: [
+            ['Tres entradas en la misma carpeta', 'Vimos <code>opencode.ps1</code>, <code>opencode.cmd</code> y <code>opencode</code> en una sola instalación de npm. Déjalos juntos.'],
+            ['Dos carpetas distintas', 'Compara la primera entrada con <code>npm prefix -g</code>. Si difieren, comprueba qué instalador creó la primera copia. Repite la comprobación en otra ventana de PowerShell.'],
+            ['El paquete aparece pero la CLI no arranca', 'Con los scripts de instalación desactivados, el paquete 2.7.0 incluía un archivo provisional de 229 bytes en <code>bin/opencode.exe</code>. Tras el paso de posinstalación, el ejecutable indicó 2.7.0. Si hay restricciones, usa un binario independiente autorizado y conserva la política del equipo.'],
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'La lista de npm solo incluye paquetes globales. Puede omitir un ejecutable independiente o una instalación de WSL. Comprueba la versión en la terminal que va a ejecutar el agente. Para recuperar conversaciones anteriores, consulta <a href="/es/guias/historial-conversaciones-opencode#historial-buscable-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">el historial de OpenCode 1 y 2 en CodeAgentSwarm</a>.',
         },
       ],
     },
@@ -157,7 +187,7 @@ npm prefix -g`,
           items: [
             '<strong>No encuentra el comando.</strong> Si usaste npm, comprueba que su prefijo global esté en el PATH de usuario de Windows. Vuelve a abrir la terminal tras cambiarlo.',
             '<strong>PowerShell bloquea npm.ps1.</strong> Si tu organización permite npm, prueba <code>npm.cmd --version</code> para comprobar el lanzador de Windows. Conserva la política de ejecución.',
-            '<strong>Aparecen dos versiones.</strong> Mira el primer resultado de <code>Get-Command</code>. Es normal que haya varios lanzadores en una carpeta de npm. Revisa las rutas si aparecen carpetas de instalación distintas.',
+            '<strong>Varios resultados.</strong> Compara las carpetas antes de dar por hecho que instalaste dos versiones. Revisa el primer resultado de <code>Get-Command</code>.',
             '<strong>Solo funciona en WSL.</strong> Cada entorno busca sus propios comandos. Comprueba <code>type -a opencode</code> en Ubuntu y <code>where.exe opencode</code> en Windows.',
           ],
         },
@@ -201,7 +231,7 @@ npm prefix -g`,
     },
     {
       question: '¿Por qué mi antiguo comando de npm instala otra versión?',
-      answer: 'OpenCode 2 usa @opencode/cli. Las guías antiguas pueden mencionar opencode-ai. Comprueba el ejecutable y la versión antes de cambiar de paquete, porque ambas generaciones usan el comando opencode.',
+      answer: 'El paquete opencode-ai de npm pertenece a la rama 1.x. OpenCode 2 usa @opencode/cli. Ambos pueden ofrecer el comando opencode. Compara Get-Command opencode -All con npm ls -g --depth=0 @opencode/cli opencode-ai y ejecuta opencode --version en la terminal que usas.',
     },
   ],
 }

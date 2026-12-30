@@ -14,7 +14,7 @@ En este ejemplo dividiremos un fallo en el pago de una tienda en dos tareas, cor
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'paralelo'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-30',
     alternateSlug: 'run-multiple-opencode-sessions',
     relatedSlug: 'historial-conversaciones-opencode',
   },
@@ -135,7 +135,18 @@ tmux attach -t checkout`,
         { type: 'heading', level: 3, id: 'historial-conversaciones', text: 'Vuelve después de cerrar una ventana' },
         {
           type: 'paragraph',
-          text: 'Desde la carpeta adecuada, ejecuta <code>opencode session list</code> y copia el identificador. Si tienes varias tareas abiertas, <a href="/es/guias/historial-conversaciones-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">retoma la sesión por su identificador</a>. La conversación más reciente puede corresponder a otro worktree.',
+          text: 'Vuelve al worktree donde empezaste. Ejecuta <code>opencode session list</code>, <a href="/es/guias/historial-conversaciones-opencode#historial-nativo-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">localiza el identificador de la sesión</a> y comprueba la carpeta antes de enviar un mensaje. En 2.7.0, <code>opencode --session ID</code> puede crear una sesión si ese identificador no existe. No lo escribas de memoria.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Si ves títulos parecidos en las dos terminales, ejecuta estas comprobaciones en cada carpeta. Contrasta la rama y la ruta completa con la tarea. Si un chat aparece en la CLI y falta en la aplicación, revisa <a href="/es/guias/historial-conversaciones-opencode#historial-buscable-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">el historial de OpenCode 1 y 2 en CodeAgentSwarm</a>.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `git rev-parse --show-toplevel
+git branch --show-current
+opencode --version`,
         },
       ],
     },

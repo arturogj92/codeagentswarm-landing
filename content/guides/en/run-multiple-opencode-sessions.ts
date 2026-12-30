@@ -14,7 +14,7 @@ This example splits one checkout bug into a code fix and a regression test. You 
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'parallel'],
     publishedAt: '2026-07-05',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-30',
     alternateSlug: 'ejecutar-multiples-sesiones-opencode',
     relatedSlug: 'opencode-conversation-history',
   },
@@ -135,7 +135,18 @@ tmux attach -t checkout`,
         { type: 'heading', level: 3, id: 'conversation-history', text: 'Return after closing a window' },
         {
           type: 'paragraph',
-          text: 'From the relevant folder, run <code>opencode session list</code> and copy the ID. <a href="/en/guides/opencode-conversation-history" class="text-neon-cyan hover:text-neon-purple transition-colors">Resume that session by ID</a> when several tasks are active. A recent conversation may belong to another worktree.',
+          text: 'Return to the worktree that started the task. Run <code>opencode session list</code>, <a href="/en/guides/opencode-conversation-history#native-opencode-history" class="text-neon-cyan hover:text-neon-purple transition-colors">find the right session ID</a> and check the folder before sending a prompt. In 2.7.0, <code>opencode --session ID</code> can create a session if the ID is unused. Do not guess it.',
+        },
+        {
+          type: 'paragraph',
+          text: 'If both terminals show similar titles, run these checks in each folder. Check the branch and full path against the task. If the CLI shows a chat that the desktop history omits, compare <a href="/en/guides/opencode-conversation-history#searchable-history-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 1 and 2 history in CodeAgentSwarm</a>.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `git rev-parse --show-toplevel
+git branch --show-current
+opencode --version`,
         },
       ],
     },

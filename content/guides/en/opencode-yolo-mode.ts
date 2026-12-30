@@ -30,7 +30,11 @@ opencode run --help`,
         },
         {
           type: 'paragraph',
-          text: 'The OpenCode 1.18.23 help we checked on Windows and the <a href="https://github.com/anomalyco/opencode/blob/dev/packages/cli/src/commands/commands.ts" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 2 CLI source</a> describe <code>--auto</code>. Search results for “OpenCode YOLO mode” can mix versions and hidden aliases. Use the help for your installed command.',
+          text: 'We verified <code>--auto</code> in Windows help for OpenCode 1.18.23 and 2.7.0. In 2.7.0 both the main command and <code>opencode run --help</code> describe the exception for explicit denials. Check the <a href="https://opencode.ai/docs/permissions/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">permission rules</a> for your version.',
+        },
+        {
+          type: 'paragraph',
+          text: 'After saving the example below in a test folder, inspect <code>opencode --standalone debug agents</code> locally. On Windows 2.7.0 the Build agent listed the three shell rules in file order. With the <a href="/en/guides/opencode-agent-swarm" class="text-neon-cyan hover:text-neon-purple transition-colors">reviewer example</a>, the reviewer also had a final catch-all shell denial. We inspected the effective configuration without running a push.',
         },
         {
           type: 'heading',

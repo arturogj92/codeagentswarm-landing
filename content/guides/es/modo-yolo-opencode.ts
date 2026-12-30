@@ -30,7 +30,11 @@ opencode run --help`,
         },
         {
           type: 'paragraph',
-          text: 'La ayuda de OpenCode 1.18.23 que comprobamos en Windows y el <a href="https://github.com/anomalyco/opencode/blob/dev/packages/cli/src/commands/commands.ts" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">código de la CLI de OpenCode 2</a> describen <code>--auto</code>. Al buscar «modo YOLO en OpenCode» puedes encontrar versiones y alias ocultos distintos. Usa la ayuda del comando instalado.',
+          text: 'Comprobamos <code>--auto</code> en la ayuda de OpenCode 1.18.23 y 2.7.0 en Windows. En 2.7.0 tanto la ayuda general como <code>opencode run --help</code> indican que se respetan las denegaciones explícitas. Revisa las <a href="https://opencode.ai/docs/permissions/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">reglas de permisos</a> de tu versión.',
+        },
+        {
+          type: 'paragraph',
+          text: 'Después de guardar el ejemplo en una carpeta de prueba, revisa <code>opencode --standalone debug agents</code> en local. En Windows con la versión 2.7.0, el agente Build mostró las tres reglas de terminal en el orden del archivo. Al añadir el <a href="/es/guias/enjambre-de-agentes-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">ejemplo de revisor</a>, este recibió además una denegación general de comandos al final. Verificamos la configuración efectiva sin ejecutar ningún envío al repositorio remoto.',
         },
         {
           type: 'heading',

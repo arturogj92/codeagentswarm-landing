@@ -14,7 +14,7 @@ Looking for a .deb, .rpm or AppImage? Those are <a href="https://opencode.ai/doc
     ctaAgent: 'opencode',
     highlightedWords: ['OpenCode', 'Linux'],
     publishedAt: '2026-09-29',
-    updatedAt: '2026-12-14',
+    updatedAt: '2026-12-30',
     alternateSlug: 'opencode-en-linux',
     relatedSlug: 'run-multiple-opencode-sessions',
   },
@@ -71,7 +71,7 @@ ldd --version`,
       content: [
         {
           type: 'paragraph',
-          text: 'Use one installation method. If npm manages your command-line tools, its package installs the native executable. Check your npm settings if install scripts are disabled.',
+          text: 'If you already manage tools with npm, install <code>@opencode/cli</code>. Its postinstall step selects the binary. In the 2.7.0 package we checked, the Linux candidates distinguish x64 and ARM64, glibc and musl, and a baseline x64 variant for older CPUs. <a href="#which-opencode" class="text-neon-cyan hover:text-neon-purple transition-colors">Check which executable starts</a> if you still see 1.x.',
         },
         {
           type: 'code',
@@ -92,6 +92,37 @@ opencode --version`,
         {
           type: 'paragraph',
           text: 'For Ubuntu or Debian inside Windows, use the <a href="/en/guides/opencode-on-windows" class="text-neon-cyan hover:text-neon-purple transition-colors">WSL instructions</a> to check which executable your shell picks up.',
+        },
+      ],
+    },
+    {
+      id: 'which-opencode',
+      title: 'Why does the terminal still show 1.x after an npm install?',
+      content: [
+        {
+          type: 'paragraph',
+          text: 'Run these checks in the Bash shell you use for the project. They report the command search order, global npm packages and install policy. Skip the npm lines for a standalone install.',
+        },
+        {
+          type: 'code',
+          language: 'bash',
+          code: `type -a opencode
+opencode --version
+npm prefix -g
+npm ls -g --depth=0 @opencode/cli opencode-ai
+npm config get ignore-scripts`,
+        },
+        {
+          type: 'list',
+          items: [
+            '<strong>Two paths.</strong> Suppose <code>~/.opencode/bin/opencode</code> comes before <code>/usr/local/bin/opencode</code> and npm reports <code>/usr/local</code>. The first copy can still report 1.x after npm installed 2.x in the second directory. Check each trusted executable by its full path.',
+            '<strong>One older package.</strong> <code>opencode-ai</code> is the 1.x line. Read the migration notes before replacing a version you use. Check your shell again after opening a fresh terminal.',
+            '<strong>Scripts disabled.</strong> If npm reports <code>true</code>, the binary selection step can be skipped. Use a permitted method in the <a href="https://opencode.ai/docs/" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode installation options</a>. Check the distribution and CPU before picking a standalone binary.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          text: 'In WSL, an entry under <code>/mnt/c/</code> can point to the Windows installation. For history, check the Linux user and original project directory, then compare <a href="/en/guides/opencode-conversation-history#searchable-history-codeagentswarm" class="text-neon-cyan hover:text-neon-purple transition-colors">OpenCode 1 and 2 history in CodeAgentSwarm</a>.',
         },
       ],
     },

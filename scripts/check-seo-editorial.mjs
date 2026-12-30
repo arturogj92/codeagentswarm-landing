@@ -356,10 +356,19 @@ for (const guide of catalog.filter(g => corrected.has(g.meta.locale === 'en' ? g
   if (guide.meta.ctaAgent === 'opencode') {
     const body = JSON.stringify(guide)
     assert.doesNotMatch(body, /npm install -g opencode-ai|opencode\.ai\/install\b/)
-    if (/windows|linux/.test(guide.meta.slug)) assert.ok(body.includes('npm install -g @opencode/cli'))
+    if (/windows|linux/.test(guide.meta.slug)) {
+      assert.ok(body.includes('npm install -g @opencode/cli'), path)
+      const diagnostic = guide.sections.find(s => s.id === (guide.meta.locale === 'es' ? 'que-opencode' : 'which-opencode'))
+      const commands = diagnostic.content.find(block => block.type === 'code').code
+      assert.ok(commands.includes('npm ls -g --depth=0 @opencode/cli opencode-ai'), path)
+      assert.ok(commands.includes('npm config get ignore-scripts'), path)
+      assert.doesNotMatch(commands, /npm (?:config set|install|uninstall)|Set-ExecutionPolicy/i, path)
+    }
     if (/multiple|multiples/.test(guide.meta.slug)) assert.ok(body.includes('git worktree add'))
     if (/swarm|enjambre/.test(guide.meta.slug)) assert.ok(body.includes('mode: subagent'))
-    if (/history|historial/.test(guide.meta.slug)) assert.ok(body.includes('opencode session list'))
+    if (/history|historial/.test(guide.meta.slug)) {
+      assert.ok(body.includes('opencode session list') && body.includes('--max-count 125'), path)
+    }
   }
 }
 console.log(`${catalog.length} guides: directory, sitemap, llms.txt links and titles, reciprocal alternates, mobile navigation, internal links/fragments, ${editorialCount} editorial next steps, FAQ/schema parity and canonical URLs passed.`)
