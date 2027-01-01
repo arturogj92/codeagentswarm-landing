@@ -1,6 +1,37 @@
 # SEO status
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
+
+## January 1 scheduled data refresh
+
+Automated scheduled review. No Search Console credentials on this Windows PC.
+
+Umami, last 7 days (Dec 25-31): 6,356 pageviews, 5,389 visitors, 2,971 Google referrals. Previous 7 (Dec 18-24): 6,976 pv, 5,930 visitors. 28 days (Dec 4-31): 31,940 pv, 26,488 visitors (down 28% from previous 28: 44,264 pv). Christmas dip continuing but stabilizing week to week.
+
+Downloads last 28 days from guides: Windows x64 492, Linux deb 285, macOS Silicon 108. From home: Win x64 206, Silicon 71. AI referrals 28 days: gemini.google.com 432 (up), chatgpt.com 22, perplexity 7, claude.ai 2.
+
+Google status: January 2027 core update pre-announced Dec 16, NOT yet rolling out as of January 1.
+
+Data changes in 15 files (EN + ES):
+
+- Kimi Code: K2 planned retirement date (end of Dec 2026) passed with no official confirmation. K3.2 Flash added in December. Updated API pricing check date and FAQ in `kimi-code-plans-and-pricing` pair.
+- Devin: SWE-2 trial rate discount ended December 31. Updated intro, callout, caption and FAQ in `devin-cli-models-usage-limits` pair.
+- Competitor star counts: T3 Code 116K to 120K (+3.2%), Paseo 29,100 to 29,500, Claude Squad last push Dec 31, Nimbalyst Dec 31. Updated `best-tools-to-run-multiple-ai-coding-agents`, `t3-code-vs-codeagentswarm`, `paseo-vs-codeagentswarm`, `superset-vs-codeagentswarm`, `nimbalyst-vs-codeagentswarm` and their Spanish pairs, plus `competitor-facts.json`.
+- Vibe Kanban stays at 29,100 (29,132 rounds to 29,100).
+
+Reviewed 20 guide pairs for stale data, em dashes and bilingual parity, starting from the least recently updated: `best-mcp-servers-claude-code`, `claude-code-tips-and-tricks`, `view-claude-code-changes-real-time`, `cursor-agent-swarm`, `multiple-claude-code-accounts`, `ai-commit-messages-claude-code`, `claude-code-agent-swarm`, `claude-code-skills-marketplace`, `codex-cli-vs-cursor`, `devin-cli-on-linux`, `how-to-use-multiple-claude-code-terminals`, `auto-kanban-ai-coding-agents`, `best-claude-code-setup-windows`, `claude-code-agent-teams-vs-codeagentswarm`, `claude-code-mobile-app`, `claude-code-subagents`, `claude-code-vs-cursor-vs-codex`, `cline-agent-swarm`, `codex-mobile-app`, `control-claude-code-from-phone`. All clean: no em dashes, no stale model or CLI versions, bilingual parity confirmed. Continue from `github-copilot-cli-agent-swarm` on the next pass.
+
+Cross-agent pricing comparison table verified identical across all 4 EN guides and all 4 ES guides that carry it.
+
+Claude holiday promo warning (ends Jan 3 at 4 p.m. PT) left in place per schedule. Remove after January 3.
+
+Not changed on purpose: Cline CLI 3.0.77 and ClinePass ending Jan 15 are already current. Codex CLI 0.180.0 is still the latest stable. Opus 5.5 references in Antigravity guides are correct (Google AI still offers 5.5). OpenCode "Claude Sonnet 5.5" API reference left as-is pending verification. Muse Wonder benchmarks reference Opus 5.5 as historical data.
+
+Two notes from the 20-pair review to track: `claude-code-agent-teams-vs-codeagentswarm` verification date October 31 (Agent Teams still experimental); `claude-code-mobile-app` references Android beta and Discord channel.
+
+Validation: TypeScript check, production build, 69 node tests and 10 static check scripts passed. Competitor-refresh --check shows no meaningful drift.
+
+Next source checks: Claude on January 4, Cline on January 15, Devin again on January 31.
 
 ## December 30 publication and January review
 

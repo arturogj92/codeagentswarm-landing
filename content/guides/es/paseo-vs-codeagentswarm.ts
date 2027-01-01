@@ -14,7 +14,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
     ctaAgent: 'comparison',
     highlightedWords: ['Paseo', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-29',
+    updatedAt: '2027-01-01',
     alternateSlug: 'paseo-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
         {
           type: 'callout',
           variant: 'info',
-          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Paseo</a> el 29 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Paseo</a> el 1 de enero de 2027. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -47,7 +47,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
         },
         {
           type: 'paragraph',
-          text: 'El 29 de diciembre de 2026 el <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio de Paseo</a> tenía unas 29.100 estrellas y un commit de ese día en la rama principal. La versión <a href="https://github.com/getpaseo/paseo/releases/tag/v0.22.2" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.22.2</a> salió el 21 de diciembre. Paseo publica su código con licencia Apache 2.0.',
+          text: 'El 1 de enero de 2027 el <a href="https://github.com/getpaseo/paseo" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio de Paseo</a> tenía unas 29.500 estrellas y un commit de ese día en la rama principal. La versión <a href="https://github.com/getpaseo/paseo/releases/tag/v0.22.2" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">v0.22.2</a> salió el 21 de diciembre. Paseo publica su código con licencia Apache 2.0.',
         },
         {
           type: 'list',
@@ -157,11 +157,11 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
             ],
             [
               '<strong>Último commit público</strong>',
-              '29 de diciembre de 2026. Unas 29.100 estrellas. La versión v0.22.2 salió el 21 de diciembre.',
+              '1 de enero de 2027. Unas 29.500 estrellas. La versión v0.22.2 salió el 21 de diciembre.',
               'Código cerrado, sin repositorio público',
             ],
           ],
-          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 29 de diciembre de 2026.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 1 de enero de 2027.',
         },
       ],
     },
@@ -245,7 +245,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por decidir dónde se ejecutarán los
     },
     {
       question: '¿Están los dos proyectos mantenidos?',
-      answer: 'Paseo publicó la v0.22.2 el 21 de diciembre de 2026 y recibió un commit el día 29. Puedes consultar su repositorio público. El código de escritorio de CodeAgentSwarm es privado. Para compararlo, revisa las versiones publicadas.',
+      answer: 'Paseo publicó la v0.22.2 el 21 de diciembre de 2026 y recibió un commit el 1 de enero. Puedes consultar su repositorio público. El código de escritorio de CodeAgentSwarm es privado. Para compararlo, revisa las versiones publicadas.',
     },
   ],
 }

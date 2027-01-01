@@ -14,7 +14,7 @@ We build CodeAgentSwarm. Try one task in each tool and check how you find it aft
     ctaAgent: 'comparison',
     highlightedWords: ['Claude Squad', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-29',
+    updatedAt: '2027-01-01',
     alternateSlug: 'claude-squad-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ We build CodeAgentSwarm. Try one task in each tool and check how you find it aft
         {
           type: 'callout',
           variant: 'info',
-          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/smtg-ai/claude-squad" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Claude Squad repository</a> on December 29, 2026. Other product details retain their original review date unless a newer source is cited.',
+          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/smtg-ai/claude-squad" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Claude Squad repository</a> on January 1, 2027. Other product details retain their original review date unless a newer source is cited.',
         },
       ],
     },
@@ -52,8 +52,8 @@ We build CodeAgentSwarm. Try one task in each tool and check how you find it aft
         {
           type: 'list',
           items: [
-            'Open source under AGPL-3.0, about 9,000 stars on GitHub (9,030 on December 29, 2026)',
-            'Latest release (v1.0.20) on August 20, 2026, and last commit on November 13, 2026',
+            'Open source under AGPL-3.0, about 9,000 stars on GitHub (9,039 on January 1, 2027)',
+            'Latest release (v1.0.20) on August 20, 2026, and last commit on December 31, 2026',
             'One tmux session and one Git worktree per task to keep concurrent file edits separate',
             'A diff tab to review changes, plus keys to commit, push, pause and resume a session',
             'A background auto-accept mode (the experimental autoyes flag) for agents that keep asking for confirmation',
@@ -115,9 +115,9 @@ We build CodeAgentSwarm. Try one task in each tool and check how you find it aft
             ['Task management', 'Session list with per-session state. A kanban board is not documented on their site as of November 23, 2026', 'Kanban board that the agents update over MCP'],
             ['Open source', 'Yes, AGPL-3.0', 'No, closed source with no public app repository'],
             ['Price', 'Free', 'Free during beta with Pro included, and you bring your own agent subscriptions'],
-            ['Last public commit (verified Dec 21, 2026)', 'November 13, 2026 (last release v1.0.20 on August 20, 2026)', 'Closed source, no public repo'],
+            ['Last public commit (verified Jan 1, 2027)', 'December 31, 2026 (last release v1.0.20 on August 20, 2026)', 'Closed source, no public repo'],
           ],
-          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 29, 2026.',
+          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on January 1, 2027.',
         },
       ],
     },
@@ -182,11 +182,11 @@ We build CodeAgentSwarm. Try one task in each tool and check how you find it aft
   faq: [
     {
       question: 'Is Claude Squad open source?',
-      answer: 'Yes. Claude Squad is published at github.com/smtg-ai/claude-squad under the AGPL-3.0 license, with about 9,000 stars (9,030 when verified on December 29, 2026). CodeAgentSwarm is closed source and has no public application repository, which is a real point in Claude Squad favour if auditability or forking matters to you.',
+      answer: 'Yes. Claude Squad is published at github.com/smtg-ai/claude-squad under the AGPL-3.0 license, with about 9,000 stars (9,039 when verified on January 1, 2027). CodeAgentSwarm is closed source and has no public application repository, which is a real point in Claude Squad favour if auditability or forking matters to you.',
     },
     {
       question: 'Is Claude Squad still maintained?',
-      answer: 'Its latest release, v1.0.20, is from August 20, 2026. Its last commit on the default branch, a fix to how sessions push their branch, landed on November 13, 2026, 46 days before this page was verified on December 29, 2026. Earlier 2026 releases came out in March, May and June. New issues and pull requests were still being opened in November 2026, and the project has not announced an end of maintenance. Check the repository yourself before you build a workflow on it.',
+      answer: 'Its latest release, v1.0.20, is from August 20, 2026. Its last commit on the default branch landed on December 31, 2026. This page was verified on January 1, 2027. Earlier 2026 releases came out in March, May and June. New issues and pull requests were still being opened in November 2026, and the project has not announced an end of maintenance. Check the repository yourself before you build a workflow on it.',
     },
     {
       question: 'Does Claude Squad support Antigravity CLI or Kimi Code?',

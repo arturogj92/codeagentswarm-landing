@@ -14,7 +14,7 @@ We build CodeAgentSwarm. The comparison starts with what you need to do after an
     ctaAgent: 'comparison',
     highlightedWords: ['Nimbalyst', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-29',
+    updatedAt: '2027-01-01',
     alternateSlug: 'nimbalyst-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ We build CodeAgentSwarm. The comparison starts with what you need to do after an
         {
           type: 'callout',
           variant: 'info',
-          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Nimbalyst repository</a> on December 29, 2026. Other product details retain their original review date unless a newer source is cited.',
+          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Nimbalyst repository</a> on January 1, 2027. Other product details retain their original review date unless a newer source is cited.',
         },
       ],
     },
@@ -47,7 +47,7 @@ We build CodeAgentSwarm. The comparison starts with what you need to do after an
         },
         {
           type: 'paragraph',
-          text: 'Crystal became Nimbalyst. The <a href="https://github.com/stravu/crystal" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Crystal repository</a> points to the new project. Development continues in <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">nimbalyst/nimbalyst</a>, which had about 2,300 stars on December 29, 2026. The two repositories have separate star counts.',
+          text: 'Crystal became Nimbalyst. The <a href="https://github.com/stravu/crystal" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Crystal repository</a> points to the new project. Development continues in <a href="https://github.com/nimbalyst/nimbalyst" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">nimbalyst/nimbalyst</a>, which had about 2,300 stars on December 31, 2026. The two repositories have separate star counts.',
         },
         {
           type: 'list',
@@ -108,9 +108,9 @@ We build CodeAgentSwarm. The comparison starts with what you need to do after an
             ['Task management', 'Task tracking plus a kanban view of sessions, editable by you and by the agent', 'Kanban board that the agents update over MCP'],
             ['Open source', 'Yes, MIT, about 2,300 stars on the current repository', 'No, closed source with no public app repository'],
             ['Price', 'App and personal wiki free. Wiki Teams is $20 per user per month or $200 per user per year, free during beta. You bring your own subscription or API key', 'Free during beta with Pro included, and you bring your own agent subscriptions'],
-            ['Last public commit (verified Dec 29, 2026)', 'December 29, 2026 on nimbalyst/nimbalyst (latest release v0.86.4, December 14); February 26, 2026 on the old stravu/crystal repository', 'Closed source, no public repo'],
+            ['Last public commit (verified Jan 1, 2027)', 'December 31, 2026 on nimbalyst/nimbalyst (latest release v0.86.4, December 14); February 26, 2026 on the old stravu/crystal repository', 'Closed source, no public repo'],
           ],
-          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 29, 2026.',
+          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on January 1, 2027.',
         },
       ],
     },
@@ -181,7 +181,7 @@ We build CodeAgentSwarm. The comparison starts with what you need to do after an
     },
     {
       question: 'Is Nimbalyst actively maintained?',
-      answer: 'The default branch had a commit on December 29, 2026. The most recent release when we checked was v0.86.4, published December 14.',
+      answer: 'The default branch had a commit on December 31, 2026. The most recent release when we checked was v0.86.4, published December 14.',
     },
     {
       question: 'Does Nimbalyst support Antigravity CLI or Kimi Code?',

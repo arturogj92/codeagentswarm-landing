@@ -14,7 +14,7 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
     ctaAgent: 'comparison',
     highlightedWords: ['Superset', 'Paradev', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-29',
+    updatedAt: '2027-01-01',
     alternateSlug: 'superset-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
         {
           type: 'callout',
           variant: 'info',
-          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paradev repository</a> on December 29, 2026. Other product details retain their original review date unless a newer source is cited.',
+          content: 'We build CodeAgentSwarm. We checked the public <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">Paradev repository</a> on January 1, 2027. Other product details retain their original review date unless a newer source is cited.',
         },
       ],
     },
@@ -47,7 +47,7 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
         },
         {
           type: 'paragraph',
-          text: 'Paradev switched from Elastic License 2.0 to MIT on November 4, 2026. On December 29 the <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">public repository</a> had about 17,800 stars and a commit that day. The team released <a href="https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.21" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">desktop v2.0.21</a> on December 18.',
+          text: 'Paradev switched from Elastic License 2.0 to MIT on November 4, 2026. On January 1 the <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">public repository</a> had about 17,800 stars and a commit that day. The team released <a href="https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.21" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">desktop v2.0.21</a> on December 18.',
         },
         {
           type: 'list',
@@ -115,9 +115,9 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
             ['Task management', 'Tasks view with list and kanban board (Linear, GitHub issues, native tasks), MCP task tools on their hosted server, and automations on paid plans', 'Kanban board the agents update themselves over MCP. No one-click PR button'],
             ['Open source', 'Yes. MIT since November 4, 2026 (Elastic License 2.0, source available, before that)', 'No. Closed source, no public app repository'],
             ['Price', 'Free: $0 for 1 user with local workspaces, the desktop app and the CLI. Pro $20 per user per month ($16 billed yearly), Team $60 ($54 yearly), Ultra $200, Enterprise custom', 'Free during beta with Pro included. You bring your own CLI subscriptions'],
-            ['Public repo activity (verified Dec 29, 2026)', 'ParadevAI/Paradev: last commit December 29, 2026, about 17,800 stars, public since October 21, 2025', 'Closed source, no public repo'],
+            ['Public repo activity (verified Jan 1, 2027)', 'ParadevAI/Paradev: last commit January 1, 2027, about 17,800 stars, public since October 21, 2025', 'Closed source, no public repo'],
           ],
-          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on December 29, 2026.',
+          caption: 'Product review from November 23, 2026. GitHub activity and release dates checked on January 1, 2027.',
         },
       ],
     },
@@ -188,7 +188,7 @@ We build CodeAgentSwarm. Check your operating system and agents first. They narr
     },
     {
       question: 'Which one is more actively maintained?',
-      answer: 'Paradev published desktop v2.0.21 on December 18, 2026 and its default branch had a commit on December 29. CodeAgentSwarm publishes releases but keeps the application repository private. Compare release notes for the features you need.',
+      answer: 'Paradev published desktop v2.0.21 on December 18, 2026 and its default branch had a commit on January 1. CodeAgentSwarm publishes releases but keeps the application repository private. Compare release notes for the features you need.',
     },
     {
       question: 'Can I try both for free?',

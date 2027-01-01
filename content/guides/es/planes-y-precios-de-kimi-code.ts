@@ -9,14 +9,14 @@ export const guide: Guide = {
     metaDescription: 'Compara los planes de Kimi Code y el pago por tokens. Calcula el coste de la misma petición en K3.1 Pro y K3 y revisa cómo migrar una configuración de K2.',
     intro: `A 21 de diciembre de 2026, la página oficial de membresías de Kimi lista cinco planes: Go por 49 ¥ al mes, Plus por 99 ¥, Pro por 199 ¥, Max por 699 ¥ y Ultra por 1.399 ¥. <strong>Go no incluye Kimi Code</strong>, así que la entrada real para programar es Plus por 99 ¥. Pro y los niveles superiores desbloquean hasta un millón de tokens de contexto en Kimi Code. Los antiguos Andante, Moderato, Allegretto y Allegro siguen solo para quien ya estaba suscrito.
 
-También existe la vía de pago por token mediante la plataforma de API de Kimi. Sus tarifas actuales para K3.1 Pro son 1,30 ¥ por acierto de caché, 13 ¥ por entrada y 68 ¥ por salida, todo por millón de tokens. K3 cuesta 2 ¥, 20 ¥ y 100 ¥.
+También existe la vía de pago por token mediante la plataforma de API de Kimi. Sus tarifas actuales para K3.1 Pro son 1,30 ¥ por acierto de caché, 13 ¥ por entrada y 68 ¥ por salida, todo por millón de tokens. K3 cuesta 2 ¥, 20 ¥ y 100 ¥. La API también añadió K3.2 Flash en diciembre de 2026, con contexto de 1M y entrada nativa de imagen y vídeo.
 
 Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante con la documentación oficial de Kimi. Los precios pueden cambiar: usa la fecha anterior y confirma el total en el checkout antes de pagar.`,
     ctaText: 'Ejecutar agentes de Kimi Code contra límites de uso estresa menos cuando puedes verlos. CodeAgentSwarm muestra el uso de Kimi junto al del resto de tus agentes.',
     ctaAgent: 'kimi-code',
     highlightedWords: ['Kimi Code', 'Precios'],
     publishedAt: '2026-07-18',
-    updatedAt: '2026-12-30',
+    updatedAt: '2027-01-01',
     alternateSlug: 'kimi-code-plans-and-pricing',
   },
   sections: [
@@ -122,14 +122,14 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
       content: [
         {
           type: 'paragraph',
-          text: 'Estas <a href="https://platform.kimi.com/docs/pricing/chat" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">tarifas de la API de Kimi</a> se expresan en yuanes por millón de tokens. Se comprobaron el 30 de diciembre de 2026. La suscripción de Kimi Code tiene su propio catálogo y su propia cuota.',
+          text: 'Estas <a href="https://platform.kimi.com/docs/pricing/chat" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:text-neon-purple transition-colors">tarifas de la API de Kimi</a> se expresan en yuanes por millón de tokens. Se comprobaron el 1 de enero de 2027. La suscripción de Kimi Code tiene su propio catálogo y su propia cuota.',
         },
         {
           type: 'list',
           items: [
             '<strong>K3.1 Pro:</strong> 1,30 ¥ por acierto de caché, 13 ¥ por entrada y 68 ¥ por salida, por millón de tokens; contexto de hasta 1M',
             '<strong>K3:</strong> 2 ¥ por acierto de caché, 20 ¥ por entrada y 100 ¥ por salida, por millón de tokens; contexto de hasta 1M',
-            '<strong>K2.7 Code (cuentas antiguas de la API):</strong> 1,30 ¥ por millón de tokens en caché, 6,50 ¥ de entrada y 27 ¥ de salida. Kimi cerró el acceso a K2 para cuentas nuevas de la API el 31 de octubre de 2026 y anunció que preveía retirarlo a finales de diciembre. Comprueba los modelos disponibles en tu cuenta antes de reutilizar una configuración antigua.',
+            '<strong>K2.7 Code (cuentas antiguas de la API):</strong> 1,30 ¥ por millón de tokens en caché, 6,50 ¥ de entrada y 27 ¥ de salida. Kimi cerró el acceso a K2 para cuentas nuevas de la API el 31 de octubre de 2026 y anunció que preveía retirarlo a finales de diciembre de 2026. Esa fecha ya ha pasado; la página de precios no ha confirmado si los modelos K2 están fuera de línea. Comprueba los modelos disponibles en tu cuenta antes de reutilizar una configuración antigua.',
           ],
         },
         {
@@ -226,7 +226,7 @@ Esta guía separa ambos sistemas de facturación y enlaza cada cifra cambiante c
     },
     {
       question: '¿Cuánto cuestan Kimi K3 y K2.7 Code mediante la API?',
-      answer: 'Por un millón de tokens de entrada sin caché y otro de salida, la API de Kimi indica 20 ¥ y 100 ¥ con K3, o 13 ¥ y 68 ¥ con K3.1 Pro. Las tarifas anteriores de K2.7 Code son 6,50 ¥ y 27 ¥. Las cuentas nuevas de la API no tienen acceso a K2 desde el 31 de octubre de 2026. Comprueba la disponibilidad antes de comparar una factura antigua con K3.',
+      answer: 'Por un millón de tokens de entrada sin caché y otro de salida, la API de Kimi indica 20 ¥ y 100 ¥ con K3, o 13 ¥ y 68 ¥ con K3.1 Pro. Las tarifas anteriores de K2.7 Code son 6,50 ¥ y 27 ¥. Las cuentas nuevas de la API no tienen acceso a K2 desde el 31 de octubre de 2026, y la fecha prevista de retirada a finales de diciembre ya ha pasado. Comprueba la disponibilidad en tu cuenta antes de comparar una factura antigua con K3.',
     },
     {
       question: '¿Qué es el coding plan de Kimi?',

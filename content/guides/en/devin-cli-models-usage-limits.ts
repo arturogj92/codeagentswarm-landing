@@ -7,14 +7,14 @@ const guide: Guide = {
     "title": "Devin Pro pricing, free SWE-2 and CLI usage limits",
     "metaTitle": "Devin Pro Pricing: Free SWE-2 and CLI Usage Limits",
     "metaDescription": "Devin Pro costs $20 a month and includes SWE-2, SWE-2.1 and SWE-2 Flash free in Desktop and CLI, with no end date. Check the daily and weekly limits.",
-    "intro": "Devin Pro costs $20 per month. SWE-2, SWE-2.1 and SWE-2 Flash are free with no end date on Pro, Max and Teams, both in Devin Desktop and in Devin CLI. Trial plans pay per token. Checked on December 29, 2026.",
+    "intro": "Devin Pro costs $20 per month. SWE-2, SWE-2.1 and SWE-2 Flash are free with no end date on Pro, Max and Teams, both in Devin Desktop and in Devin CLI. Trial plans pay per token; the SWE-2 trial discount ended December 31, 2026. Checked on January 1, 2027.",
     "ctaText": "The Devin model picker and quota panel are available in CodeAgentSwarm 2.4.0; the app download does not include a Devin subscription.",
     "ctaAgent": "devin",
     "highlightedWords": [
       "Devin"
     ],
     "publishedAt": "2026-09-11",
-    "updatedAt": "2026-12-30",
+    "updatedAt": "2027-01-01",
     "alternateSlug": "devin-cli-modelos-cuotas",
     "socialImage": "/images/guides/devin-cli-og-en.png"
   },
@@ -34,7 +34,7 @@ const guide: Guide = {
         {
           "type": "callout",
           "variant": "info",
-          "content": "On December 29, 2026 the <a href=\"https://docs.devin.ai/desktop/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">model documentation</a> lists SWE-2, SWE-2.1 and SWE-2 Flash as free with <strong>no end date</strong> on Pro, Max and Teams in Devin Desktop and Devin CLI. The offer leaves out Devin Cloud sessions and SWE-2.1 Ultrafast. Read the price label in the model picker before a long task."
+          "content": "On January 1, 2027 the <a href=\"https://docs.devin.ai/desktop/models\" class=\"text-neon-cyan hover:text-neon-purple transition-colors\">model documentation</a> lists SWE-2, SWE-2.1 and SWE-2 Flash as free with <strong>no end date</strong> on Pro, Max and Teams in Devin Desktop and Devin CLI. The offer leaves out Devin Cloud sessions and SWE-2.1 Ultrafast. Read the price label in the model picker before a long task."
         },
         {
           "type": "paragraph",
@@ -212,7 +212,7 @@ const guide: Guide = {
             ["SWE-2.1", "From January 31, 2027", "$2.00", "$0.20", "$10.00"],
             ["SWE-2 Flash", "No change announced", "$0.10", "$0.01", "$0.50"]
           ],
-          "caption": "Trial prices per million tokens in Pacific time. Checked against Devin’s model documentation on December 30, 2026."
+          "caption": "Trial prices per million tokens in Pacific time. Checked against Devin’s model documentation on January 1, 2027."
         },
         {
           "type": "paragraph",
@@ -228,7 +228,7 @@ const guide: Guide = {
   "faq": [
     {
       "question": "Is SWE-2 unlimited forever with Devin Pro?",
-      "answer": "Devin gives no end date. On December 29, 2026 its model page lists SWE-2, SWE-2.1 and SWE-2 Flash as free on Pro, Max and Teams in Desktop and CLI, and free models do not count against your quota. Trial plans pay per token. Devin Cloud has a separate Free mode with a limit of sessions at a time."
+      "answer": "Devin gives no end date. On January 1, 2027 its model page lists SWE-2, SWE-2.1 and SWE-2 Flash as free on Pro, Max and Teams in Desktop and CLI, and free models do not count against your quota. Trial plans pay per token at list rates after the December 31 discount expired. Devin Cloud has a separate Free mode with a limit of sessions at a time."
     },
     {
       "question": "Are context tokens the same as Devin quota?",

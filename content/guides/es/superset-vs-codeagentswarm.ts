@@ -14,7 +14,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por comprobar si cada herramienta adm
     ctaAgent: 'comparison',
     highlightedWords: ['Superset', 'Paradev', 'CodeAgentSwarm'],
     publishedAt: '2026-07-26',
-    updatedAt: '2026-12-29',
+    updatedAt: '2027-01-01',
     alternateSlug: 'superset-vs-codeagentswarm',
   },
   sections: [
@@ -33,7 +33,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por comprobar si cada herramienta adm
         {
           type: 'callout',
           variant: 'info',
-          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Paradev</a> el 29 de diciembre de 2026. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
+          content: 'Somos el equipo de CodeAgentSwarm. Revisamos el <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público de Paradev</a> el 1 de enero de 2027. Los demás datos del producto conservan su fecha de revisión salvo que indiquemos una fuente posterior.',
         },
       ],
     },
@@ -47,7 +47,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por comprobar si cada herramienta adm
         },
         {
           type: 'paragraph',
-          text: 'Paradev pasó de Elastic License 2.0 a MIT el 4 de noviembre de 2026. El 29 de diciembre el <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público</a> tenía unas 17.800 estrellas y un commit de ese día. El equipo publicó la <a href="https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.21" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">versión de escritorio v2.0.21</a> el 18 de diciembre.',
+          text: 'Paradev pasó de Elastic License 2.0 a MIT el 4 de noviembre de 2026. El 1 de enero el <a href="https://github.com/ParadevAI/Paradev" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">repositorio público</a> tenía unas 17.800 estrellas y un commit de ese día. El equipo publicó la <a href="https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.21" class="text-neon-cyan hover:text-neon-purple transition-colors" target="_blank" rel="noopener noreferrer">versión de escritorio v2.0.21</a> el 18 de diciembre.',
         },
         {
           type: 'list',
@@ -115,9 +115,9 @@ Somos el equipo de CodeAgentSwarm. Empieza por comprobar si cada herramienta adm
             ['Gestión de tareas', 'Vista Tasks con lista y tablero kanban (Linear, issues de GitHub, tareas propias), herramientas de tareas en su servidor MCP alojado y automatizaciones en planes de pago', 'Kanban que los agentes actualizan por MCP. Sin botón de PR con un clic'],
             ['Código abierto', 'Sí. MIT desde el 4 de noviembre de 2026 (antes, Elastic License 2.0, source available)', 'No. Código cerrado, sin repositorio público'],
             ['Precio', 'Free: 0 $ para 1 usuario con workspaces locales, app de escritorio y CLI. Pro 20 $ por usuario y mes (16 $ con pago anual), Team 60 $ (54 $ anual), Ultra 200 $, Enterprise a medida', 'Gratis durante la beta con Pro incluido. Pones tus suscripciones CLI'],
-            ['Actividad del repo público (verificado el 29 dic 2026)', 'ParadevAI/Paradev: último commit el 29 de diciembre de 2026, unas 17.800 estrellas, público desde el 21 de octubre de 2025', 'Código cerrado, sin repositorio público'],
+            ['Actividad del repo público (verificado el 1 ene 2027)', 'ParadevAI/Paradev: último commit el 1 de enero de 2027, unas 17.800 estrellas, público desde el 21 de octubre de 2025', 'Código cerrado, sin repositorio público'],
           ],
-          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 29 de diciembre de 2026.',
+          caption: 'Revisión del producto del 23 de noviembre de 2026. Actividad en GitHub y versiones comprobadas el 1 de enero de 2027.',
         },
       ],
     },
@@ -188,7 +188,7 @@ Somos el equipo de CodeAgentSwarm. Empieza por comprobar si cada herramienta adm
     },
     {
       question: '¿Cuál se mantiene de forma más activa?',
-      answer: 'Paradev publicó la versión de escritorio v2.0.21 el 18 de diciembre de 2026 y su rama principal recibió un commit el día 29. CodeAgentSwarm publica versiones y mantiene privado el repositorio de la aplicación. Compara los cambios que afectan a las funciones que necesitas.',
+      answer: 'Paradev publicó la versión de escritorio v2.0.21 el 18 de diciembre de 2026 y su rama principal recibió un commit el 1 de enero. CodeAgentSwarm publica versiones y mantiene privado el repositorio de la aplicación. Compara los cambios que afectan a las funciones que necesitas.',
     },
     {
       question: '¿Puedo probar las dos gratis?',
